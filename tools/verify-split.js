@@ -9,8 +9,8 @@ const original = fs.readFileSync(process.argv[2], 'utf8');
 const dir = path.join(__dirname, '..', 'public', 'js');
 const files = ['app.js', 'app-cloud.js', 'app-stock.js', 'app-shopping.js', 'app-assembly.js', 'app-editor.js', 'app-export.js'];
 
-const METHOD = /^\s{4}(?:async\s+)?([A-Za-z_$][\w$]*)\s*\([^)]*\)\s*\{\s*$/gm;
-const SINGLE = /^\s{4}(?:async\s+)?([A-Za-z_$][\w$]*)\s*\([^)]*\)\s*\{[^}]*\},\s*$/gm;
+const METHOD = /^\s{4}(?:async\s+)?([A-Za-z_$][\w$]*)\s*\([^)]*\)\s*\{.*$/gm;
+const SINGLE = /^\s{4}(?:async\s+)?([A-Za-z_$][\w$]*)\s*\([^)]*\)\s*\{[^}]*\},.*$/gm;
 
 function methodsOf(text) {
   const set = new Set();

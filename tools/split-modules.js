@@ -11,17 +11,6 @@ const L = src.split('\n');
 
 const slice = (a, b) => L.slice(a - 1, b).join('\n'); // inclusive, 1-based
 
-// absorb leading blank/comment lines into a block start
-function block(a, b) {
-  let s = a - 1;
-  while (s > 0) {
-    const t = L[s - 1];
-    if (t.trim() === '' || /^\s*\/\//.test(t)) s--;
-    else break;
-  }
-  return [s + 1, b];
-}
-
 // ---- module config: start line + stop-method name (exclusive) ----
 const MODULES = {
   cloud: [[91, 'saveSettings'], [1436, 'computeDims']],

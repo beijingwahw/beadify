@@ -14,7 +14,8 @@ const BROWSER_GLOBALS = {
 const NODE_GLOBALS = {
   require: 'readonly', module: 'readonly', process: 'readonly', __dirname: 'readonly',
   __filename: 'readonly', global: 'readonly', Buffer: 'readonly', console: 'readonly',
-  setTimeout: 'readonly', clearTimeout: 'readonly', fetch: 'readonly', btoa: 'readonly',
+  setTimeout: 'readonly', clearTimeout: 'readonly', setInterval: 'readonly', clearInterval: 'readonly',
+  fetch: 'readonly', btoa: 'readonly',
   atob: 'readonly', URL: 'readonly', URLSearchParams: 'readonly',
 };
 
@@ -29,11 +30,11 @@ module.exports = [
     },
     rules: {
       'no-undef': 'error',
-      'no-unused-vars': ['warn', { args: 'none', varsIgnorePattern: '^_' }],
+      'no-unused-vars': ['warn', { args: 'none', caughtErrors: 'none', varsIgnorePattern: '^_' }],
       'no-constant-condition': 'error',
       'no-dupe-keys': 'error',
       'no-duplicate-case': 'error',
-      'no-empty': 'warn',
+      'no-empty': ['warn', { allowEmptyCatch: true }],
       'no-func-assign': 'error',
       'no-implied-eval': 'error',
       'no-obj-calls': 'error',

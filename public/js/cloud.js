@@ -6,7 +6,6 @@
    decode() auto-detects both formats. */
 'use strict';
 window.Cloud = (function(){
-  const B64 = btoa.bind(window);
 
   function bytesToB64(u){
     let bin='';const CH=0x8000;
