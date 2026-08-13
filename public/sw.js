@@ -53,17 +53,26 @@ async function workerAssetFromShell(shellAssets) {
   return m ? m[1] : null;
 }
 
+// install must never hard-fail: cache each asset one at a time and continue
+// on any individual failure (e.g. a 404'd asset or a flaky network) — the
+// fetch handler's runtime fallbacks cover what is missing
+async function cacheAll(cache, urls) {
+  for (const u of urls) {
+    try {
+      const resp = await fetch(u);
+      if (resp && resp.ok) { const copy = resp.clone(); await cache.put(u, copy); }
+    } catch (e) {}
+  }
+}
+
 self.addEventListener('install', e => {
   e.waitUntil((async () => {
     const cache = await caches.open(CACHE);
-    await cache.addAll(BASE_ASSETS);
+    await cacheAll(cache, BASE_ASSETS);
     const extra = await versionedAssetsFromShell();
     const workerAsset = await workerAssetFromShell(extra);
     if (workerAsset) extra.push(workerAsset);
-    await Promise.all(extra.map(u => fetch(u).then(r => {
-      if (r && r.ok) { const copy = r.clone(); cache.put(u, copy); }
-      return r;
-    }).catch(() => {})));
+    await cacheAll(cache, extra);
     await self.skipWaiting();
   })());
 });

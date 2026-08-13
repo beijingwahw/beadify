@@ -110,6 +110,10 @@
       const counts=this.getColorCounts();
       const total=counts.reduce((s,e)=>s+e[1],0);
       if(!total||counts.length<2)return [];
+      // signature cache: the suggestion set depends only on the color counts
+      // and the active palette — skip the O(n²) ΔE2000 scan when unchanged
+      const sig=counts.map(c=>c[0]+':'+c[1]).join('|')+'|'+this.state.brand+':'+this.state.tier+':'+this.state.nospec;
+      if(sig===this._simpSig)return this._simpCache;
       const CS=window.ColorScience;
       const PAL=this.pal();
       const lowThr=Math.max(2,Math.round(total*0.01)); // ≤1% of beads (min 2)
@@ -125,6 +129,7 @@
         }
         if(bestJ>=0)sug.push({from:idx,to:counts[bestJ][0],cnt,dE:bestD});
       });
+      this._simpSig=sig;this._simpCache=sug;
       return sug;
     },
     renderSimplify(){
@@ -150,7 +155,6 @@
       const r=this.state.result;
       for(let i=0;i<r.length;i++){if(r[i]>=0&&map[r[i]]!==undefined)r[i]=map[r[i]]}
       this.invalidateCounts();
-      this.renderer._backDirty=true;
       this.renderer.setData(r,this.state.gridW,this.state.gridH);
       this._simpDismissed=null;
       this.updatePalette();this.updatePills();
@@ -190,7 +194,6 @@
     _applySnapshot(s){
       this.invalidateCounts();
       this.state.result=s.data;this.state.gridW=s.gridW;this.state.gridH=s.gridH;
-      this.renderer._backDirty=true;
       this.renderer.setData(s.data,s.gridW,s.gridH);
       this.fitZoom();
       this.updatePalette();this.updatePills();
@@ -205,7 +208,6 @@
       const r=this.state.result;
       for(let i=0;i<r.length;i++){if(r[i]===from)r[i]=toIdx}
       this.invalidateCounts();
-      this.renderer._backDirty=true;
       this.renderer.setData(r,this.state.gridW,this.state.gridH);
       this.updatePalette();this.updatePills();
       this.el.undoBtn.disabled=false;

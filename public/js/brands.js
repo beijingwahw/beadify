@@ -85,8 +85,9 @@ window.BRANDS=(function(){
     while(any){any=false;for(const q of qs){if(q.arr.length){const [code,hex]=q.arr.shift();ORDER.push({code,hex,name:code,series:(labels[q.g]||q.g)+'系',special:specials.includes(q.g)});any=true}}}
     // special-material-free variant (夜光/珍珠/闪 etc. behave unlike flat colors)
     const ORDER_CLEAN=ORDER.filter(e=>!e.special);
-    const LAB=FULL.map(e=>{const rgb=hexToRgb(e.hex);return rgbToLab(rgb[0],rgb[1],rgb[2])});
-    const CHR=LAB.map(p=>Math.sqrt(p[1]*p[1]+p[2]*p[2])); // chromas for ΔE94 coarse pass
+    const LAB=CM.flatLab(FULL.map(e=>{const rgb=hexToRgb(e.hex);return rgbToLab(rgb[0],rgb[1],rgb[2])}));
+    const CHR=new Float64Array(LAB.length/3);
+    for(let i=0;i<CHR.length;i++){const o=i*3;CHR[i]=Math.sqrt(LAB[o+1]*LAB[o+1]+LAB[o+2]*LAB[o+2])} // chromas for ΔE94 coarse pass
     // provably-correct two-stage perceptual matcher (ΔE94 coarse scan, then
     // CIEDE2000 on candidates within 4x d*); scratch buffers preallocated
     const match=CM.createMatcher(LAB,CHR);
@@ -101,7 +102,8 @@ window.BRANDS=(function(){
     function nearestLab(L,a,b){
       const best=match(L,a,b);
       if(best<0)return null;
-      return {entry:FULL[best],dE:deltaE2000(L,a,b,LAB[best][0],LAB[best][1],LAB[best][2])}}
+      const o=best*3;
+      return {entry:FULL[best],dE:deltaE2000(L,a,b,LAB[o],LAB[o+1],LAB[o+2])}}
     function nearestHex(hex){const rgb=hexToRgb(hex);const lab=rgbToLab(rgb[0],rgb[1],rgb[2]);return nearestLab(lab[0],lab[1],lab[2])}
     return Object.assign({},cfg,{FULL,ORDER,LAB,TIERS:cfg.tiers,full:FULL.length,fullClean:ORDER_CLEAN.length,hasSpecial:specials.length>0,buildPalette,tiers,nearestLab,nearestHex});
   }

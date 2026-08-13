@@ -36,6 +36,7 @@
     updateStockHint(){
       const s=this.stockStats();
       this.el.toggleUseStock.classList.toggle('on',this.state.useStock);
+      this.el.stockToggleRow.setAttribute('aria-pressed',this.state.useStock?'true':'false');
       this.el.stockHint.textContent=this.state.useStock
         ? (s.entries?('已录入 '+s.entries+' 色 · 共 '+s.total+' 颗'+(this.state.stockStrict?' · 未录入按 0 计':'')):'开关已开但未录入库存（'+(this.state.stockStrict?'未录入按 0 计，将无法配出任何色':'全部按不限处理')+'）')
         : '录入各品牌豆子持有量，按库存生成';
@@ -75,6 +76,16 @@
     },
     isStockEntered(v){return !(v===undefined||v===null||v==='')},
     stockQty(v){return this.isStockEntered(v)?Math.max(0,Math.floor(+v)||0):0},
+    // series index per brand (FULL is series-ordered; built once, reused by
+    // the grid renderer and the targeted group-count updates)
+    seriesAllFor(b){
+      if(!this._stockSeriesIdx||this._stockSeriesIdx.brand!==b.id){
+        const si=new Map();
+        b.FULL.forEach(e=>{const l=si.get(e.series)||[];l.push(e);si.set(e.series,l)});
+        this._stockSeriesIdx={brand:b.id,map:si};
+      }
+      return this._stockSeriesIdx.map;
+    },
     stockSeriesSum(seriesAll,map){
       return seriesAll.reduce((s,e)=>s+this.stockQty(map[e.code]),0);
     },
@@ -86,6 +97,7 @@
       const q=(this.el.stockFilter.value||'').trim().toLowerCase();
       const onlyU=this.state.stockOnlyUnentered;
       if(!this._stockCollapsed)this._stockCollapsed=new Set();
+      const seriesAllOf=this.seriesAllFor(b);
       // group by color series (FULL is already series-ordered), applying filters
       const groups=[];const gmap=new Map();
       b.FULL.forEach(e=>{
@@ -104,7 +116,7 @@
       const ph=this.state.stockStrict?'0':'不限';
       groups.forEach(series=>{
         const entries=gmap.get(series);
-        const seriesAll=b.FULL.filter(e=>e.series===series);
+        const seriesAll=seriesAllOf.get(series)||[];
         const enteredN=seriesAll.filter(e=>this.isStockEntered(map[e.code])).length;
         const seriesSum=this.stockSeriesSum(seriesAll,map);
         const collapsed=this._stockCollapsed.has(series)&&!q; // never collapse mid-search
@@ -122,7 +134,7 @@
           cell.innerHTML=`<span class="stk-sw" style="background:${e.hex}"></span>
             <span class="stk-code" title="${e.code} · ${e.hex}">${e.code}</span>
             <button type="button" class="stk-stepbtn" data-dir="down" data-code="${e.code}" aria-label="减少${e.code}" tabindex="-1">−</button>
-            <input class="stk-input" type="number" min="0" step="1" placeholder="${ph}" data-code="${e.code}" value="${val}">
+            <input class="stk-input" type="number" min="0" step="1" placeholder="${ph}" data-code="${e.code}" value="${this.esc(String(val))}">
             <button type="button" class="stk-stepbtn" data-dir="up" data-code="${e.code}" aria-label="增加${e.code}" tabindex="-1">＋</button>`;
           wrap.appendChild(cell);
         });
@@ -156,7 +168,7 @@
       const e=b.FULL.find(x=>x.code===code);if(!e)return;
       const head=this.el.stockGrid.querySelector('.stk-group-head[data-series="'+e.series+'"]');
       if(!head)return;
-      const seriesAll=b.FULL.filter(x=>x.series===e.series);
+      const seriesAll=this.seriesAllFor(b).get(e.series)||[];
       const enteredN=seriesAll.filter(x=>this.isStockEntered(map[x.code])).length;
       const gc=head.querySelector('.stk-gcount');if(gc)gc.textContent=enteredN+'/'+seriesAll.length;
       const gs=head.querySelector('.stk-gsum');if(gs)gs.textContent=this.stockSeriesSum(seriesAll,map)+' 颗';
@@ -183,16 +195,18 @@
     exportStock(){
       const b=this.brand();
       const map=this.stockData[b.id]||{};
-      const lines=[];
+      // CSV with a header row so it round-trips with the importer (and opens
+      // in spreadsheets); export and import share the code,qty format
+      const lines=['code,qty'];
       b.FULL.forEach(e=>{
-        if(this.isStockEntered(map[e.code]))lines.push(e.code+':'+this.stockQty(map[e.code]));
+        if(this.isStockEntered(map[e.code]))lines.push(e.code+','+this.stockQty(map[e.code]));
       });
-      if(!lines.length){this.toast('当前品牌还没有录入任何库存');return}
-      const blob=new Blob([lines.join('\n')+'\n'],{type:'text/plain;charset=utf-8'});
+      if(lines.length===1){this.toast('当前品牌还没有录入任何库存');return}
+      const blob=new Blob([lines.join('\n')+'\n'],{type:'text/csv;charset=utf-8'});
       const a=document.createElement('a');
-      a.href=URL.createObjectURL(blob);a.download='beadify-stock-'+b.id+'.txt';a.click();
+      a.href=URL.createObjectURL(blob);a.download='beadify-stock-'+b.id+'.csv';a.click();
       setTimeout(()=>URL.revokeObjectURL(a.href),1000);
-      this.toast('已导出 '+lines.length+' 色库存（文本，可再导入）');
+      this.toast('已导出 '+lines.length+' 色库存（CSV，可再导入）');
     },
 
     // ---- stock import (paste text/CSV, one entry per line) ----
@@ -209,6 +223,7 @@
       const applied=[];const skipped=[];
       String(text).split(/\r?\n/).forEach(line=>{
         const t=line.trim();if(!t)return;
+        if(/^code\s*[,，]/i.test(t))return; // header row (export round-trip)
         // code + separator(: ： = , ， space/tab) + qty; one entry per line
         const m=t.match(/^([A-Za-z]{1,3}\d{1,4})\s*[:：=,，\s]\s*(\d+)\s*$/);
         if(!m){skipped.push(t);return}
@@ -290,7 +305,7 @@
       this.el.stockClose.addEventListener('click',()=>{this.el.stockOverlay.hidden=true;this.updateStockHint()});
       this.el.stockDone.addEventListener('click',()=>{this.el.stockOverlay.hidden=true;this.updateStockHint();if(this.state.src&&this.state.useStock)this.generate()});
       this.el.stockOverlay.addEventListener('click',e=>{if(e.target===this.el.stockOverlay){this.el.stockOverlay.hidden=true;this.updateStockHint()}});
-      this.el.stockFilter.addEventListener('input',()=>this.renderStockGrid());
+      this.el.stockFilter.addEventListener('input',()=>{clearTimeout(this._stockFilterT);this._stockFilterT=setTimeout(()=>this.renderStockGrid(),120)});
       this.el.stockGrid.addEventListener('change',e=>{
         const inp=e.target.closest('.stk-input');if(!inp)return;
         const map=this.stockData[this.state.brand]||(this.stockData[this.state.brand]={});

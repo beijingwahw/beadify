@@ -5,12 +5,13 @@
 importScripts('colormath.js','pipeline.js');
 const CM=self.ColorMath;
 
-let PAL_CTX=null; // {LAB,RGB,LIN,C} arrays for the active palette
+let PAL_CTX=null; // {LAB,RGB,LIN,C} arrays for the active palette (LAB is flat)
 function buildCtx(palette){
   if(!palette||!palette.map)throw new Error('palette not initialized');
   const RGB=palette.map(p=>CM.hexToRgb(p.hex));
-  const LAB=RGB.map(([r,g,b])=>CM.rgbToLab(r,g,b));
-  const C=LAB.map(p=>Math.sqrt(p[1]*p[1]+p[2]*p[2])); // chromas (ΔE94 coarse pass)
+  const LAB=CM.flatLab(RGB.map(([r,g,b])=>CM.rgbToLab(r,g,b)));
+  const C=new Float64Array(LAB.length/3);
+  for(let i=0;i<C.length;i++){const o=i*3;C[i]=Math.sqrt(LAB[o+1]*LAB[o+1]+LAB[o+2]*LAB[o+2])} // chromas (ΔE94 coarse pass)
   const LIN=RGB.map(([r,g,b])=>[CM.srgbToLinear(r),CM.srgbToLinear(g),CM.srgbToLinear(b)]); // linear-light (dither buffer)
   return {LAB,RGB,LIN,C};
 }

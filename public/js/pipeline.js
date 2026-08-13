@@ -6,6 +6,24 @@
 (function(root){
   const CM=root.ColorMath;
 
+  // ---- module-level hot-path helpers (no per-pixel closure allocation) ----
+  const FLAT_T2=100; // flood-fill threshold (RGB² distance) for region consolidation
+  // push q onto the flood-fill stack when it's within FLAT_T2 of the seed color
+  function tryPush(stack,sp,visited,alphaMask,src,q,sr,sg,sb){
+    if(visited[q]||!alphaMask[q])return sp;
+    const o=q*4,dr=src[o]-sr,dg=src[o+1]-sg,db=src[o+2]-sb;
+    if(dr*dr+dg*dg+db*db<=FLAT_T2){visited[q]=1;stack[sp++]=q}
+    return sp;
+  }
+  // diffuse an error share into a neighbor cell (Floyd-Steinberg)
+  function diffuse(buf,alphaMask,gridW,gridH,x,y,dx,dy,er,eg,eb,fr){
+    const nx=x+dx,ny=y+dy;if(nx<0||nx>=gridW||ny<0||ny>=gridH)return;
+    const nidx=ny*gridW+nx;if(alphaMask[nidx]===0)return;
+    const o=nidx*3;buf[o]+=er*fr;buf[o+1]+=eg*fr;buf[o+2]+=eb*fr;
+  }
+  // per-channel std-dev over a 3x3 window (sum s / sum-of-squares q, count n)
+  function chanStd(s,q,n){let v=q/n-(s/n)*(s/n);return v>0?Math.sqrt(v):0}
+
   // Best <=K beads for THIS image: median-cut quantize opaque pixels in Lab,
   // map each box centroid to its nearest bead (provable two-stage), dedup,
   // then greedily refill by residual-error voting until K (or no improvement).
@@ -44,20 +62,30 @@
       if(i>=0&&!inSet.has(i)){inSet.add(i);chosen.push(i)}
     }
     // greedy refill: each sample votes for its nearest bead, weighted by the
-    // improvement over the current chosen set
+    // improvement over the current chosen set. The full-palette nearest bead
+    // and its distance don't depend on `chosen`, so they're computed once.
+    const votes0=[]; // {p, bi, db}
+    for(let s=0;s<pts.length;s+=13){
+      const p=pts[s];
+      const bi=fullNearest(p[0],p[1],p[2]);
+      if(bi<0)continue;
+      const bo=bi*3;
+      votes0.push({p,bi,db:CM.deltaE2000(p[0],p[1],p[2],PAL_LAB[bo],PAL_LAB[bo+1],PAL_LAB[bo+2])});
+    }
     while(chosen.length<K){
       const votes=new Map();
-      for(let s=0;s<pts.length;s+=13){
-        const p=pts[s];
+      for(let v=0;v<votes0.length;v++){
+        const s0=votes0[v];
+        if(inSet.has(s0.bi))continue;
         let dn=Infinity;
-        for(let c=0;c<chosen.length;c++){const cp=PAL_LAB[chosen[c]];const dd=CM.deltaE2000(p[0],p[1],p[2],cp[0],cp[1],cp[2]);if(dd<dn)dn=dd}
-        const bi=fullNearest(p[0],p[1],p[2]);
-        if(bi<0||inSet.has(bi))continue;
-        const bp=PAL_LAB[bi];
-        const db=CM.deltaE2000(p[0],p[1],p[2],bp[0],bp[1],bp[2]);
-        const gain=dn-db;
+        for(let c=0;c<chosen.length;c++){
+          const co=chosen[c]*3;
+          const dd=CM.deltaE2000(s0.p[0],s0.p[1],s0.p[2],PAL_LAB[co],PAL_LAB[co+1],PAL_LAB[co+2]);
+          if(dd<dn)dn=dd;
+        }
+        const gain=dn-s0.db;
         if(gain<=0)continue;
-        votes.set(bi,(votes.get(bi)||0)+gain);
+        votes.set(s0.bi,(votes.get(s0.bi)||0)+gain);
       }
       let bestI=-1,bestGain=0;
       votes.forEach((g,i)=>{if(g>bestGain){bestGain=g;bestI=i}});
@@ -95,11 +123,15 @@
     if(o.maxColors&&o.maxColors>0&&o.maxColors<pal.LAB.length){
       const idxs=pickSubset(src,gridW,gridH,o.maxColors,pal.LAB,fullNearest);
       if(idxs&&idxs.length){
-        SUB={idx:idxs,
-          LAB:idxs.map(i=>pal.LAB[i]),
-          RGB:idxs.map(i=>pal.RGB[i]),
-          LIN:idxs.map(i=>pal.LIN[i]),
-          C:idxs.map(i=>pal.C[i])};
+        // flat LAB slice for the subset matcher; LIN is not carried over —
+        // beads are always read from the FULL palette by index
+        const subLab=new Float64Array(idxs.length*3);
+        const subRgb=[];const subC=new Float64Array(idxs.length);
+        idxs.forEach((idx,j)=>{
+          const o=idx*3;subLab[j*3]=pal.LAB[o];subLab[j*3+1]=pal.LAB[o+1];subLab[j*3+2]=pal.LAB[o+2];
+          subRgb.push(pal.RGB[idx]);subC[j]=pal.C[idx];
+        });
+        SUB={idx:idxs,LAB:subLab,RGB:subRgb,LIN:null,C:subC};
         subNearest=CM.createMatcher(SUB.LAB,SUB.C);
         subRgbArr=SUB.RGB;
         LAST_SUB=idxs.length;
@@ -108,6 +140,7 @@
 
     // stock-aware setup: REM parallels the FULL palette (-1 = unlimited)
     const REM=(o.stock&&o.stock.length===pal.LAB.length)?Float64Array.from(o.stock):null;
+    if(o.stock&&REM===null)console.warn('stock length mismatch: '+o.stock.length+' entries vs palette '+pal.LAB.length+' colors');
     let OVERFLOW=0,SUBST=0;
     const ALLOWED=SUB?new Set(SUB.idx):null;
     const inStock=i=>{
@@ -170,6 +203,8 @@
       }
     } else if(mode==='medium'){
       // Tier 2 · perceptual: CIEDE2000 nearest via lazy LUT, no dithering.
+      // The LUT approximates cell centers (≤2px quantization); REM/SUB paths
+      // stay exact per-pixel below — stock accounting needs true matches.
       for(let i=0;i<total;i++){
         if(src[i*4+3]<128){result[i]=-1;continue}
         if(REM){const lab=CM.rgbToLab(src[i*4],src[i*4+1],src[i*4+2]);result[i]=takeLab(lab[0],lab[1],lab[2])}
@@ -188,7 +223,7 @@
       // (a) flood-fill pixels within FLAT_T (RGB distance from the region
       //     seed) and replace them with the region mean, so large flat areas
       //     use ONE bead instead of compression-noise speckles.
-      const FLAT_T2=100,MIN_REGION=6;
+      const MIN_REGION=6;
       const s2=new Uint8ClampedArray(src);
       {
         const visited=new Uint8Array(total);
@@ -202,11 +237,10 @@
             const p=stack[--sp];members[mc++]=p;
             sumR+=src[p*4];sumG+=src[p*4+1];sumB+=src[p*4+2];
             const x=p%gridW;
-            const tryQ=q=>{if(!visited[q]&&alphaMask[q]){const dr=src[q*4]-sr,dg=src[q*4+1]-sg,db=src[q*4+2]-sb;if(dr*dr+dg*dg+db*db<=FLAT_T2){visited[q]=1;stack[sp++]=q}}};
-            if(x>0)tryQ(p-1);
-            if(x<gridW-1)tryQ(p+1);
-            if(p>=gridW)tryQ(p-gridW);
-            if(p<total-gridW)tryQ(p+gridW);
+            if(x>0)sp=tryPush(stack,sp,visited,alphaMask,src,p-1,sr,sg,sb);
+            if(x<gridW-1)sp=tryPush(stack,sp,visited,alphaMask,src,p+1,sr,sg,sb);
+            if(p>=gridW)sp=tryPush(stack,sp,visited,alphaMask,src,p-gridW,sr,sg,sb);
+            if(p<total-gridW)sp=tryPush(stack,sp,visited,alphaMask,src,p+gridW,sr,sg,sb);
           }
           if(mc>=MIN_REGION){
             const mr=(sumR/mc+0.5)|0,mg=(sumG/mc+0.5)|0,mb=(sumB/mc+0.5)|0;
@@ -230,8 +264,7 @@
               n++;sR+=r;sG+=g;sB+=b;qR+=r*r;qG+=g*g;qB+=b*b}}
           let f=1;
           if(n>=2){
-            const std=(s,q)=>{let v=q/n-(s/n)*(s/n);return v>0?Math.sqrt(v):0};
-            const act=Math.max(std(sR,qR),std(sG,qG),std(sB,qB));
+            const act=Math.max(chanStd(sR,qR,n),chanStd(sG,qG,n),chanStd(sB,qB,n));
             nAct++;if(act<=LO)nFlat++;
             f=(act-LO)/(HI-LO);f=f<0?0:(f>1?1:f);
           }
@@ -269,9 +302,13 @@
           const bead=pal.LIN[pi];
           const f=gate[idx]*strength; // per-pixel gate x auto global strength
           const er=(buf[idx*3]-bead[0])*f,eg=(buf[idx*3+1]-bead[1])*f,eb=(buf[idx*3+2]-bead[2])*f;
-          const dist=(dx,dy,fr)=>{const nx=x+dx,ny=y+dy;if(nx<0||nx>=gridW||ny<0||ny>=gridH)return;const nidx=ny*gridW+nx;if(alphaMask[nidx]===0)return;buf[nidx*3]+=er*fr;buf[nidx*3+1]+=eg*fr;buf[nidx*3+2]+=eb*fr};
-          if(ltr){dist(1,0,7/16);dist(-1,1,3/16);dist(0,1,5/16);dist(1,1,1/16)}
-          else{dist(-1,0,7/16);dist(1,1,3/16);dist(0,1,5/16);dist(-1,1,1/16)}
+          if(ltr){
+            diffuse(buf,alphaMask,gridW,gridH,x,y,1,0,er,eg,eb,7/16);diffuse(buf,alphaMask,gridW,gridH,x,y,-1,1,er,eg,eb,3/16);
+            diffuse(buf,alphaMask,gridW,gridH,x,y,0,1,er,eg,eb,5/16);diffuse(buf,alphaMask,gridW,gridH,x,y,1,1,er,eg,eb,1/16);
+          }else{
+            diffuse(buf,alphaMask,gridW,gridH,x,y,-1,0,er,eg,eb,7/16);diffuse(buf,alphaMask,gridW,gridH,x,y,1,1,er,eg,eb,3/16);
+            diffuse(buf,alphaMask,gridW,gridH,x,y,0,1,er,eg,eb,5/16);diffuse(buf,alphaMask,gridW,gridH,x,y,-1,1,er,eg,eb,1/16);
+          }
         }
         if(onProgress&&(y%5===0))onProgress(y/gridH);
       }

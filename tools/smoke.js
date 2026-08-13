@@ -18,7 +18,7 @@ const sandbox = {
   Worker: function () { this.postMessage = () => {}; this.terminate = () => {}; },
   document: {
     addEventListener: () => {},
-    getElementById: () => ({ addEventListener: () => {}, classList: { add: () => {}, remove: () => {}, toggle: () => {} }, querySelectorAll: () => [], querySelector: () => null, closest: () => null, style: {}, hidden: true, value: '', textContent: '' }),
+    getElementById: () => ({ addEventListener: () => {}, classList: { add: () => {}, remove: () => {}, toggle: () => {} }, querySelectorAll: () => [], querySelector: () => null, closest: () => null, style: {}, hidden: true, value: '', textContent: '', setAttribute: () => {} }),
     createElement: () => ({ classList: { add: () => {}, remove: () => {}, toggle: () => {} }, style: {}, appendChild: () => {}, setAttribute: () => {} }),
     createElementNS: () => ({ getContext: () => ({ drawImage: () => {}, getImageData: () => ({ data: new Uint8ClampedArray(4) }), putImageData: () => {}, fillRect: () => {}, clearRect: () => {}, setTransform: () => {}, scale: () => {}, save: () => {}, restore: () => {}, beginPath: () => {}, fill: () => {}, stroke: () => {}, moveTo: () => {}, lineTo: () => {}, arc: () => {}, fillText: () => {}, translate: () => {}, rotate: () => {} }) }),
     createTextNode: () => ({}),
@@ -57,7 +57,7 @@ if (missing.length) { console.error('FAIL: missing methods', missing); process.e
 // optional-call contract: binders must be callable (they only addEventListener on stub els)
 const stubEl = () => ({
   addEventListener: () => {}, classList: { add: () => {}, remove: () => {}, toggle: () => {}, contains: () => false },
-  querySelectorAll: () => [], querySelector: () => null, closest: () => ({ addEventListener: () => {}, click: () => {} }), style: {},
+  querySelectorAll: () => [], querySelector: () => null,   closest: () => ({ addEventListener: () => {}, click: () => {}, setAttribute: () => {} }), style: {},
   dataset: {}, value: '', textContent: '', checked: false, hidden: true, appendChild: () => {}, setAttribute: () => {}
 });
 const elProxy = new Proxy({}, { get: (t, p) => stubEl() });

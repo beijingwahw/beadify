@@ -99,7 +99,7 @@
       <div class="panel-group adv">
         <div class="panel-label">色卡档位 <span class="val" id="tierLabel">96 色</span></div>
         <div class="tier-grid" id="tierGrid"></div>
-        <div class="toggle-row spec-toggle" id="specToggleRow" role="button" tabindex="0">
+        <div class="toggle-row spec-toggle" id="specToggleRow" role="button" tabindex="0" aria-pressed="true">
           <div>
             <div class="toggle-label">排除特殊材质色</div>
             <div class="toggle-hint" id="specHint">夜光 / 珍珠 / 闪色不参与配色</div>
@@ -116,7 +116,7 @@
 
       <div class="panel-group adv">
         <div class="panel-label">库存匹配</div>
-        <div class="toggle-row spec-toggle" id="stockToggleRow" role="button" tabindex="0">
+        <div class="toggle-row spec-toggle" id="stockToggleRow" role="button" tabindex="0" aria-pressed="false">
           <div>
             <div class="toggle-label">按库存生成</div>
             <div class="toggle-hint" id="stockHint">录入各品牌豆子持有量，按库存生成</div>
@@ -152,21 +152,21 @@
 
       <div class="panel-group adv">
         <div class="panel-label">显示选项</div>
-        <div class="toggle-row" data-toggle="grid" role="button" tabindex="0">
+        <div class="toggle-row" data-toggle="grid" role="button" tabindex="0" aria-pressed="true">
           <div>
             <div class="toggle-label">网格线</div>
             <div class="toggle-hint">每 5 格加粗，辅助计数</div>
           </div>
           <div class="switch on" id="toggleGrid" aria-hidden="true"></div>
         </div>
-        <div class="toggle-row" data-toggle="ruler" role="button" tabindex="0">
+        <div class="toggle-row" data-toggle="ruler" role="button" tabindex="0" aria-pressed="false">
           <div>
             <div class="toggle-label">坐标标尺</div>
             <div class="toggle-hint">行列编号刻度</div>
           </div>
           <div class="switch" id="toggleRuler" aria-hidden="true"></div>
         </div>
-        <div class="toggle-row" data-toggle="board" role="button" tabindex="0">
+        <div class="toggle-row" data-toggle="board" role="button" tabindex="0" aria-pressed="true">
           <div>
             <div class="toggle-label">拼豆板分组</div>
             <div class="toggle-hint">标准 29×29 板边界</div>

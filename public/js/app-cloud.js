@@ -3,6 +3,57 @@
 (function(){
   const App=window.BeadifyApp;
   Object.assign(App,{
+    // ---- shared result-view state (loadShared / restoreLocal) ----
+    _applyView(){
+      this.renderer.setData(this.state.result,this.state.gridW,this.state.gridH);
+      this.renderer.setCellSize(+this.el.cellSize.value);
+      this.renderer.setGrid(this.el.toggleGrid.classList.contains('on'));
+      this.renderer.setRuler(this.el.toggleRuler.classList.contains('on'));
+      this.renderer.setBoard(this.el.toggleBoard.classList.contains('on'));
+      this.fitZoom();this.updatePalette();this.updatePills();
+      this.el.canvasWrap.hidden=false;this.el.emptyState.style.display='none';
+      this.setResultEnabled(true);
+    },
+    setResultEnabled(b){
+      this.el.exportPngBtn.disabled=!b;this.el.exportCsvBtn.disabled=!b;this.el.saveCloudBtn.disabled=!b;
+      this.el.printBtn.disabled=!b;this.el.saveLocalBtn.disabled=!b;this.el.assemblyBtn.disabled=!b;this.el.generateBtn.disabled=!b;
+    },
+    setModeCards(mode){
+      this.state.mode=['perfect','medium','basic'].includes(mode)?mode:'perfect';
+      this.el.modeGrid.querySelectorAll('.mode-card').forEach(c=>c.classList.toggle('active',c.dataset.mode===this.state.mode));
+    },
+    // install a decoded pattern as the current document (indices -> result grid
+    // -> pseudo source -> view); undo/redo stacks come pre-decoded
+    restoreState(indices,opt){
+      this.invalidateCounts();
+      this.undoStack=opt.undo||[];this.redoStack=opt.redo||[];
+      this.el.undoBtn.disabled=this.undoStack.length===0;
+      this.state.result=indices;this.state.gridW=opt.gridW;this.state.gridH=opt.gridH;
+      this.setModeCards(opt.mode);
+      this.state.src=this._resultAsSource(indices,opt.gridW,opt.gridH);
+      this.state.srcName=opt.name;this.state.srcDims=opt.gridW+'×'+opt.gridH;
+      this.el.imgPreview.hidden=false;this.el.imgName.textContent=opt.name;
+      this.el.imgDims.textContent=opt.gridW+' × '+opt.gridH+' px';
+      this.el.imgThumb.src=this.state.src.toDataURL('image/png');
+      this._applyView();
+    },
+    // reconstruct a source canvas from indices so re-generate works on a loaded pattern
+    _resultAsSource(indices,gw,gh){
+      const c=document.createElement('canvas');c.width=gw;c.height=gh;const ctx=c.getContext('2d');
+      const img=ctx.createImageData(gw,gh);const CS=window.ColorScience;
+      // palette RGBs are pre-cached in ColorScience — avoid per-pixel hex parsing
+      const rgbArr=CS.PAL_RGB||null;const PAL=window.BEAD_PALETTE;
+      for(let i=0;i<indices.length;i++){
+        const v=indices[i];
+        if(v<0){img.data[i*4+3]=0;continue}
+        const pr=rgbArr?v*3:-1;
+        if(pr>=0){img.data[i*4]=rgbArr[pr][0];img.data[i*4+1]=rgbArr[pr][1];img.data[i*4+2]=rgbArr[pr][2]}
+        else{const rgb=CS.hexToRgb(PAL[v].hex);img.data[i*4]=rgb[0];img.data[i*4+1]=rgb[1];img.data[i*4+2]=rgb[2]}
+        img.data[i*4+3]=255;
+      }
+      ctx.putImageData(img,0,0);return c;
+    },
+
     async loadShared(id){
       this.showLoader('正在加载分享的图纸…');
       try{
@@ -16,39 +67,15 @@
         this.applyPalette(); // snaps tier to the brand's supported tiers
         this.buildBrands();this.buildTiers();this.buildMaxColors();this.updateSpecToggle();this.updateConvOptions();
         const indices=window.Cloud.decode(p.data,p.gridW*p.gridH);
-        this.invalidateCounts();
-        this.undoStack=[];this.redoStack=[];this.el.undoBtn.disabled=true; // new document = fresh history
-        this.state.result=indices;this.state.gridW=p.gridW;this.state.gridH=p.gridH;
-        this.state.mode=['perfect','medium','basic'].includes(p.mode)?p.mode:'perfect';
-        this.el.modeGrid.querySelectorAll('.mode-card').forEach(c=>c.classList.toggle('active',c.dataset.mode===p.mode));
-        // build a pseudo source so regenerate works; use result as source-equivalent via a tiny canvas
-        this.el.generateBtn.disabled=false;
-        this.renderer.setData(indices,p.gridW,p.gridH);
-        this.renderer.setCellSize(+this.el.cellSize.value);
-        this.renderer.setGrid(this.el.toggleGrid.classList.contains('on'));
-        this.renderer.setRuler(this.el.toggleRuler.classList.contains('on'));
-        this.renderer.setBoard(this.el.toggleBoard.classList.contains('on'));
-        this.fitZoom();this.updatePalette();this.updatePills();
-        this.el.canvasWrap.hidden=false;this.el.emptyState.style.display='none';
-        this.el.exportPngBtn.disabled=false;this.el.exportCsvBtn.disabled=false;this.el.saveCloudBtn.disabled=false;this.el.printBtn.disabled=false;this.el.saveLocalBtn.disabled=false;this.el.assemblyBtn.disabled=false;
-        this.state.src=this._resultAsSource(indices,p.gridW,p.gridH); // allow re-generate
-        this.state.srcName=p.name||'分享图纸';this.state.srcDims=p.gridW+'×'+p.gridH;
-        this.el.imgPreview.hidden=false;this.el.imgName.textContent=p.name||'分享图纸';this.el.imgDims.textContent=p.gridW+' × '+p.gridH;
-        this.el.imgThumb.src=this.state.src.toDataURL('image/png');
+        const name=p.name||'分享图纸';
+        this.restoreState(indices,{gridW:p.gridW,gridH:p.gridH,mode:p.mode,name,undo:[],redo:[]});
         this.hideLoader();
-        this.toast('已加载分享图纸：'+(p.name||''));
+        this.toast('已加载分享图纸：'+name);
       }catch(e){
         this.hideLoader();
         const msg=e.status===503?'云存储不可用（需升级套餐）':'加载失败：'+(e.message||'');
         this.toast(msg);
       }
-    },
-    // reconstruct a source canvas from indices so re-generate works on a loaded pattern
-    _resultAsSource(indices,gw,gh){
-      const c=document.createElement('canvas');c.width=gw;c.height=gh;const ctx=c.getContext('2d');
-      const img=ctx.createImageData(gw,gh);const PAL=window.BEAD_PALETTE;
-      for(let i=0;i<indices.length;i++){const v=indices[i];const rgb=v<0?[0,0,0]:window.ColorScience.hexToRgb(PAL[v].hex);img.data[i*4]=rgb[0];img.data[i*4+1]=rgb[1];img.data[i*4+2]=rgb[2];img.data[i*4+3]=v<0?0:255}
-      ctx.putImageData(img,0,0);return c;
     },
 
     openSaveModal(){
@@ -180,30 +207,13 @@
       }
       if(obj.tier && obj.tier!==this.state.tier){this.selectTier(obj.tier)}
       const indices=C.decode(obj.data,obj.gridW*obj.gridH);
-      this.invalidateCounts();
-      this.state.result=indices;this.state.gridW=obj.gridW;this.state.gridH=obj.gridH;this.state.mode=['perfect','medium','basic'].includes(obj.mode)?obj.mode:'perfect';
-      this.el.modeGrid.querySelectorAll('.mode-card').forEach(c=>c.classList.toggle('active',c.dataset.mode===obj.mode));
-      this.state.src=this._resultAsSource(indices,obj.gridW,obj.gridH);
-      this.state.srcName=obj.name;this.state.srcDims=obj.gridW+'×'+obj.gridH;
-      this.el.imgPreview.hidden=false;this.el.imgName.textContent=obj.name;this.el.imgDims.textContent=obj.gridW+' × '+obj.gridH+' px';
-      this.el.imgThumb.src=this.state.src.toDataURL('image/png');
-      this.el.generateBtn.disabled=false;
       // restore undo/redo stacks; v3 snapshots carry their own dims, legacy
       // v2 snapshots were plain base64 at the pattern's own dims
       const decSnap=(s)=>typeof s==='string'
         ?{data:C.decode(s,obj.gridW*obj.gridH),gridW:obj.gridW,gridH:obj.gridH}
         :{data:C.decode(s.d,s.w*s.h),gridW:s.w,gridH:s.h};
-      this.undoStack=(obj.undo||[]).map(decSnap);
-      this.redoStack=(obj.redo||[]).map(decSnap);
-      this.el.undoBtn.disabled=this.undoStack.length===0;
-      this.renderer.setData(indices,obj.gridW,obj.gridH);
-      this.renderer.setCellSize(+this.el.cellSize.value);
-      this.renderer.setGrid(this.el.toggleGrid.classList.contains('on'));
-      this.renderer.setRuler(this.el.toggleRuler.classList.contains('on'));
-      this.renderer.setBoard(this.el.toggleBoard.classList.contains('on'));
-      this.fitZoom();this.updatePalette();this.updatePills();
-      this.el.canvasWrap.hidden=false;this.el.emptyState.style.display='none';
-      this.el.exportPngBtn.disabled=false;this.el.exportCsvBtn.disabled=false;this.el.saveCloudBtn.disabled=false;this.el.printBtn.disabled=false;this.el.saveLocalBtn.disabled=false;this.el.assemblyBtn.disabled=false;
+      this.restoreState(indices,{gridW:obj.gridW,gridH:obj.gridH,mode:obj.mode,name:obj.name||'未命名图纸',
+        undo:(obj.undo||[]).map(decSnap),redo:(obj.redo||[]).map(decSnap)});
       this.el.esRestore.hidden=true;
       this.toast('已恢复上次图纸');
     },

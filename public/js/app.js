@@ -3,6 +3,8 @@
 (function(){
   const $=id=>document.getElementById(id);
   const STORE_KEY='beadify:settings:v3';
+  // mode labels (also used by the loader message and the export legend)
+  const MODE_NAMES={perfect:'完美复现',medium:'中等质量',basic:'基础呈现'};
 
   const App={
     state:{src:null,srcName:'',srcDims:'',mode:'perfect',beadSize:48,pinnedColor:null,tier:96,brand:'mard',conv:'',nospec:true,maxColors:0,useStock:false,stockStrict:false,stockStep:1,stockOnlyUnentered:false,asmGrid:true,asmSort:'order',asmFocus:false,beginner:false},
@@ -151,10 +153,7 @@
         // If the worker script fails to load/parse, fall back to sync processing
         // so the app never hangs on a broken worker.
         this.worker.onerror=()=>{
-          this.toast('Worker 加载失败，改用同步处理');
-          try{this.worker.terminate()}catch(e){}
-          this.worker=null;
-          if(this._pendingJob){this.syncProcessJob(this._pendingJob);this._pendingJob=null}
+          this._fallbackToSync(this._pendingJob,'Worker 加载失败，改用同步处理');
         };
         this.worker.onmessage=e=>{
           const m=e.data;
@@ -217,7 +216,9 @@
       // toggles
       const bindToggle=(elKey,fn)=>{
         const row=this.el[elKey].closest('.toggle-row');
-        row.addEventListener('click',()=>{this.el[elKey].classList.toggle('on');fn(this.el[elKey].classList.contains('on'));this.saveSettings()});
+        const syncAria=()=>row.setAttribute('aria-pressed',this.el[elKey].classList.contains('on')?'true':'false');
+        syncAria();
+        row.addEventListener('click',()=>{this.el[elKey].classList.toggle('on');fn(this.el[elKey].classList.contains('on'));syncAria();this.saveSettings()});
         row.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();row.click()}});
       };
       bindToggle('toggleGrid',b=>this.renderer.setGrid(b));
@@ -461,6 +462,7 @@
       const avail=b.hasSpecial;
       this.el.specToggleRow.classList.toggle('disabled',!avail);
       this.el.toggleNospec.classList.toggle('on',this.state.nospec&&avail);
+      this.el.specToggleRow.setAttribute('aria-pressed',(this.state.nospec&&avail)?'true':'false');
       this.el.specHint.textContent=avail
         ?(this.state.nospec?'夜光/珍珠/闪色系不参与配色':'特殊材质色参与配色（'+(b.full-b.fullClean)+' 色）')
         :'当前品牌无特殊材质色';
@@ -594,6 +596,17 @@
     },
 
     // ---- generate via worker ----
+    // shared fallback for a dead/hung worker: terminate, drop to sync, and
+    // ignore the job if a newer one superseded it meanwhile
+    _fallbackToSync(job,reason){
+      clearTimeout(this._genTimer);
+      if(reason)this.toast(reason);
+      try{if(this.worker)this.worker.terminate()}catch(e){}
+      this.worker=null;
+      if(!job||this._pendingJob!==job)return;
+      this._pendingJob=null;
+      this.syncProcessJob(job);
+    },
     generate(){
       if(!this.state.src)return;
       const{gridW,gridH}=this.computeDims();
@@ -605,8 +618,7 @@
       tctx.drawImage(this.state.src,0,0,gridW,gridH);
       const imgData=tctx.getImageData(0,0,gridW,gridH);
       performance.mark('beadify:downsample-end');
-      const modeNames={perfect:'完美复现',medium:'中等质量',basic:'基础呈现'};
-      this.showLoader(`正在生成图纸 · ${modeNames[this.state.mode]} · ${gridW}×${gridH}`);
+      this.showLoader(`正在生成图纸 · ${MODE_NAMES[this.state.mode]||this.state.mode} · ${gridW}×${gridH}`);
       this.jobId++;
       if(this.worker){
         // transfer the underlying buffer to avoid copy; but keep a detached-
@@ -614,14 +626,14 @@
         // still process synchronously (a transferred buffer is unusable)
         const buf=imgData.data.buffer;
         const keep=new ImageData(new Uint8ClampedArray(imgData.data),gridW,gridH);
-        const job={imgData:keep,gridW,gridH,mode:this.state.mode,maxColors:this.state.maxColors,stock:this.stockArrayForPalette()};
+        const stock=this.stockArrayForPalette();
+        // explicit payload (no spread): keeps transfer + job payload in lockstep
+        const job={imgData:keep,gridW,gridH,mode:this.state.mode,maxColors:this.state.maxColors,stock};
         this._pendingJob=job;
-        this.worker.postMessage({type:'process',...job,jobId:this.jobId,imgData:new ImageData(new Uint8ClampedArray(buf),gridW,gridH)},[buf]);
+        this.worker.postMessage({type:'process',imgData:new ImageData(new Uint8ClampedArray(buf),gridW,gridH),gridW,gridH,mode:this.state.mode,maxColors:this.state.maxColors,stock,jobId:this.jobId},[buf]);
         // safety net: if the worker silently dies, fall back after 6s
         clearTimeout(this._genTimer);
-        this._genTimer=setTimeout(()=>{
-          if(this._pendingJob===job){this.toast('Worker 超时，改用同步处理');try{this.worker.terminate()}catch(e){}this.worker=null;this.syncProcessJob(job);this._pendingJob=null}
-        },6000);
+        this._genTimer=setTimeout(()=>this._fallbackToSync(job,'Worker 超时，改用同步处理'),6000);
       } else {
         this.syncProcessJob({imgData,gridW,gridH,mode:this.state.mode,maxColors:this.state.maxColors,stock:this.stockArrayForPalette()});
       }
@@ -632,6 +644,18 @@
     },
     onProcessDone(m){
       clearTimeout(this._genTimer);
+      this.applyResult(m);
+      // observability: record timing
+      try{
+        performance.mark('beadify:gen-end');
+        performance.measure('beadify:downsample','beadify:gen-start','beadify:downsample-end');
+        performance.measure('beadify:process','beadify:downsample-end','beadify:gen-end');
+        performance.measure('beadify:total','beadify:gen-start','beadify:gen-end');
+      }catch(e){}
+      const stockIssue=this.state.useStock&&(m.out>0||m.swaps>0);
+      this.toast(this.composeToast(m),stockIssue?{label:'查看还差哪些 →',fn:()=>this.openShopping()}:null);
+    },
+    applyResult(m){
       if(this.state.result)this.pushSnapshot(); // regenerate becomes undoable
       this.renderer.setData(m.result,m.gridW,m.gridH);
       this.renderer.setCellSize(+this.el.cellSize.value);
@@ -646,13 +670,8 @@
       this.el.exportPngBtn.disabled=false;this.el.exportCsvBtn.disabled=false;this.el.saveCloudBtn.disabled=false;this.el.printBtn.disabled=false;this.el.saveLocalBtn.disabled=false;this.el.assemblyBtn.disabled=false;
       this.el.undoBtn.disabled=this.undoStack.length===0;
       this.hideLoader();
-      // observability: record timing
-      try{
-        performance.mark('beadify:gen-end');
-        performance.measure('beadify:downsample','beadify:gen-start','beadify:downsample-end');
-        performance.measure('beadify:process','beadify:downsample-end','beadify:gen-end');
-        performance.measure('beadify:total','beadify:gen-start','beadify:gen-end');
-      }catch(e){}
+    },
+    composeToast(m){
       const dInfo=(this.state.mode==='perfect'&&typeof m.dither==='number')?(' · 自动抖动 '+Math.round(m.dither*100)+'%'):'';
       const sInfo=m.sub?(' · 限'+m.sub+'色'):'';
       let kInfo='';
@@ -661,9 +680,7 @@
         else if(m.swaps)kInfo=' · 库存替换'+m.swaps+'颗';
         else kInfo=' · 库存充足';
       }
-      const stockIssue=this.state.useStock&&(m.out>0||m.swaps>0);
-      this.toast(`图纸已生成 · ${m.dt}ms · ${m.gridW}×${m.gridH}${sInfo}${kInfo}${dInfo}`,
-        stockIssue?{label:'查看还差哪些 →',fn:()=>this.openShopping()}:null);
+      return `图纸已生成 · ${m.dt}ms · ${m.gridW}×${m.gridH}${sInfo}${kInfo}${dInfo}`;
     },
 
     // sync fallback (if worker unavailable) — same shared pipeline as the worker

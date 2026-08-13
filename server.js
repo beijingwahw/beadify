@@ -3,29 +3,29 @@
    Without DB credentials the API returns 503 and the app stays client-only. */
 'use strict';
 const http = require('node:http');
-const fs = require('node:fs');
 const path = require('node:path');
 const crypto = require('node:crypto');
 const { URL } = require('node:url');
 const { getDb, isReady } = require('./db');
+const { serveStatic } = require('./lib/static');
 
 const PORT = Number(process.env.PORT) || 3000;
 const HOST = process.env.HOST || '0.0.0.0';
 const PUBLIC_DIR = path.join(__dirname, 'public');
 const MAX_BODY = 6 * 1024 * 1024;
 const BRAND_RE = /^[a-z0-9]{1,16}$/;
+const UUID_RE = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
+// pagination cursor: "<id>@<created_at>" — id disambiguates same-timestamp rows
+const CURSOR_RE = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}@\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(?:\.\d+)?(?:Z|[+-]\d{2}:\d{2})$/i;
+// per-IP rate limit table (retrySec feeds the Retry-After header)
+const RATE_LIMITS = {
+  write: { limit: 10, windowMs: 60 * 60 * 1000, retrySec: 3600 },
+  delete: { limit: 20, windowMs: 60 * 60 * 1000, retrySec: 3600 },
+  read: { limit: 300, windowMs: 10 * 60 * 1000, retrySec: 600 },
+};
 // Trust X-Forwarded-For ONLY when explicitly enabled (behind a reverse proxy).
 // Default: rate limiting keys off the socket address so clients can't spoof.
 const TRUST_PROXY = process.env.TRUST_PROXY === '1';
-
-const MIME = {
-  '.html':'text/html; charset=utf-8','.css':'text/css; charset=utf-8',
-  '.js':'text/javascript; charset=utf-8','.svg':'image/svg+xml',
-  '.png':'image/png','.json':'application/json','.webmanifest':'application/manifest+json',
-  '.ico':'image/x-icon','.woff':'font/woff','.woff2':'font/woff2',
-};
-// app shell + update-critical files must never be served stale
-const NO_CACHE_FILES = new Set(['sw.js', 'manifest.webmanifest']);
 
 // Hardened default headers on every response (callers may override via headers)
 const SECURITY_HEADERS = {
@@ -103,28 +103,27 @@ function tokenMatches(a, b) {
   return ab.length === bb.length && crypto.timingSafeEqual(ab, bb);
 }
 
-function serveStatic(req, res, urlPath) {
-  let p;
-  try { p = decodeURIComponent(urlPath); } catch { return sendJSON(res, 400, { error: 'bad request' }); }
-  if (p.includes('\u0000')) return sendJSON(res, 400, { error: 'bad request' });
-  if (p === '/' || p === '') p = '/index.html';
-  // also serve service worker / manifest at root (they live in public/)
-  const resolved = path.normalize(path.join(PUBLIC_DIR, p));
-  // strict containment check (startsWith alone would match sibling dirs like public-evil)
-  if (resolved !== PUBLIC_DIR && !resolved.startsWith(PUBLIC_DIR + path.sep)) {
-    return sendJSON(res, 403, { error: 'forbidden' });
+// run a DB op: supabase returns { error } instead of throwing, but a broken
+// connection/abort does throw — normalize both into { error } so callers
+// handle one shape and reply 500 via dbFail()
+async function dbSafe(op) {
+  try {
+    const r = await op();
+    return (r && r.error) ? { error: r.error } : r;
+  } catch (e) {
+    console.error('API error:', e.message);
+    return { error: e };
   }
-  fs.readFile(resolved, (err, buf) => {
-    if (err) {
-      if (err.code === 'ENOENT' && !path.extname(p)) return serveStatic(req, res, '/index.html');
-      return sendJSON(res, 404, { error: 'not found' });
-    }
-    const ext = path.extname(resolved).toLowerCase();
-    const base = path.basename(resolved);
-    const cache = (ext === '.html' || NO_CACHE_FILES.has(base))
-      ? 'no-cache'
-      : 'public, max-age=3600';
-    send(res, 200, buf, MIME[ext] || 'application/octet-stream', cache);
+}
+function dbFail(res, e) {
+  console.error('API error:', e && e.message);
+  return sendJSON(res, 500, { error: 'server error' });
+}
+
+// static files: shared implementation (lib/static.js) with security headers attached
+function serveStaticApp(req, res, urlPath) {
+  serveStatic(req, res, urlPath, PUBLIC_DIR, {
+    send: (res2, code, type, cache, body) => send(res2, code, body, type, cache),
   });
 }
 
@@ -140,7 +139,7 @@ function validPatternData(data, cells) {
 async function apiPatterns(req, res, method, idSeg, ip, query) {
   // Validate request shape BEFORE checking DB — reject malformed input regardless.
   if (method === 'POST') {
-    if (!rateLimit('w:' + ip, 10, 60 * 60 * 1000)) return rateLimited(res, 3600);
+    if (!rateLimit('w:' + ip, RATE_LIMITS.write.limit, RATE_LIMITS.write.windowMs)) return rateLimited(res, RATE_LIMITS.write.retrySec);
     let body;
     try { body = JSON.parse((await readBody(req)).toString()); }
     catch (e) { return sendJSON(res, e && e.code === 'PAYLOAD_TOO_LARGE' ? 413 : 400, { error: e && e.code === 'PAYLOAD_TOO_LARGE' ? 'payload too large' : 'invalid JSON' }); }
@@ -155,9 +154,8 @@ async function apiPatterns(req, res, method, idSeg, ip, query) {
     }
     if (!isReady()) return sendJSON(res, 503, { error: 'database unavailable', code: 'db-disabled' });
     const db = getDb();
-    try {
-      const tier = Number(body.tier);
-      const mc = Number(body.maxColors);
+    const tier = Number(body.tier);
+    const mc = Number(body.maxColors);
       // del_token is the owner credential for DELETE (returned to the creator,
       // never exposed in list/GET responses)
       const delToken = crypto.randomUUID();
@@ -173,76 +171,68 @@ async function apiPatterns(req, res, method, idSeg, ip, query) {
         data: body.data, palette: body.palette || null, thumb: body.thumb || null,
         del_token: delToken,
       };
-      const { data, error } = await db.from('patterns').insert(row).select('id, created_at').single();
-      if (error) throw error;
-      return sendJSON(res, 201, { id: data.id, createdAt: data.created_at, delToken });
-    } catch (e) {
-      console.error('API error:', e.message);
-      return sendJSON(res, 500, { error: 'server error' });
-    }
+      const r = await dbSafe(() => db.from('patterns').insert(row).select('id, created_at').single());
+      if (r.error) return dbFail(res, r.error);
+      return sendJSON(res, 201, { id: r.data.id, createdAt: r.data.created_at, delToken });
   }
   if (method === 'DELETE' && idSeg) {
-    if (!rateLimit('d:' + ip, 20, 60 * 60 * 1000)) return rateLimited(res, 3600);
-    if (!/^[0-9a-f-]{36}$/i.test(idSeg)) return sendJSON(res, 400, { error: 'invalid id' });
+    if (!rateLimit('d:' + ip, RATE_LIMITS.delete.limit, RATE_LIMITS.delete.windowMs)) return rateLimited(res, RATE_LIMITS.delete.retrySec);
+    if (!UUID_RE.test(idSeg)) return sendJSON(res, 400, { error: 'invalid id' });
     // deletion requires the creator's token — a share link alone is not enough
     const token = String(req.headers['x-delete-token'] || '').trim();
     if (!token) return sendJSON(res, 401, { error: 'missing delete token' });
     if (!isReady()) return sendJSON(res, 503, { error: 'database unavailable', code: 'db-disabled' });
     const db = getDb();
-    try {
-      const { data: row, error } = await db.from('patterns').select('del_token').eq('id', idSeg).maybeSingle();
-      if (error) throw error;
-      if (!row) return sendJSON(res, 404, { error: 'not found' });
-      if (!row.del_token || !tokenMatches(row.del_token, token)) return sendJSON(res, 403, { error: 'forbidden' });
-      const { error: delError } = await db.from('patterns').delete().eq('id', idSeg);
-      if (delError) throw delError;
-      return sendJSON(res, 200, { ok: true });
-    } catch (e) {
-      console.error('API error:', e.message);
-      return sendJSON(res, 500, { error: 'server error' });
-    }
+    const r = await dbSafe(() => db.from('patterns').select('del_token').eq('id', idSeg).maybeSingle());
+    if (r.error) return dbFail(res, r.error);
+    if (!r.data) return sendJSON(res, 404, { error: 'not found' });
+    if (!r.data.del_token || !tokenMatches(r.data.del_token, token)) return sendJSON(res, 403, { error: 'forbidden' });
+    const d = await dbSafe(() => db.from('patterns').delete().eq('id', idSeg));
+    if (d.error) return dbFail(res, d.error);
+    return sendJSON(res, 200, { ok: true });
   }
-  if (!rateLimit('r:' + ip, 300, 10 * 60 * 1000)) return rateLimited(res, 600);
+  if (!rateLimit('r:' + ip, RATE_LIMITS.read.limit, RATE_LIMITS.read.windowMs)) return rateLimited(res, RATE_LIMITS.read.retrySec);
   // unsupported methods get a deterministic 405 before the DB check
   if (method !== 'GET') return sendJSON(res, 405, { error: 'method not allowed' });
   if (!isReady()) return sendJSON(res, 503, { error: 'database unavailable', code: 'db-disabled' });
   const db = getDb();
-  try {
-    if (idSeg) {
-      const { data, error } = await db.from('patterns')
-        .select('id,name,grid_w,grid_h,mode,brand,tier,nospec,max_colors,data,palette,thumb,created_at')
-        .eq('id', idSeg).maybeSingle();
-      if (error) throw error;
-      if (!data) return sendJSON(res, 404, { error: 'not found' });
-      return sendJSON(res, 200, {
-        id: data.id, name: data.name, gridW: data.grid_w, gridH: data.grid_h,
-        mode: data.mode,
-        brand: data.brand || 'mard', tier: data.tier || 96,
-        nospec: data.nospec !== false, maxColors: data.max_colors || 0,
-        data: data.data, palette: data.palette, thumb: data.thumb,
-        createdAt: data.created_at,
-      });
-    }
-    if (method === 'GET') {
-      const LIMIT = 60;
-      let q = db.from('patterns')
-        .select('id,name,grid_w,grid_h,mode,thumb,created_at')
-        .order('created_at', { ascending: false })
-        .limit(LIMIT + 1); // fetch one extra row to detect "has more"
-      const cursor = query ? query.get('cursor') : null;
-      if (cursor && !isNaN(Date.parse(cursor))) q = q.lt('created_at', new Date(cursor).toISOString());
-      const { data, error } = await q;
-      if (error) throw error;
-      const page = data || [];
-      const hasMore = page.length > LIMIT;
-      const items = hasMore ? page.slice(0, LIMIT) : page;
-      const next = hasMore && items.length ? items[items.length - 1].created_at : null;
-      return sendJSON(res, 200, { patterns: items, next });
-    }
-  } catch (e) {
-    console.error('API error:', e.message);
-    return sendJSON(res, 500, { error: 'server error' });
+  if (idSeg) {
+    const r = await dbSafe(() => db.from('patterns')
+      .select('id,name,grid_w,grid_h,mode,brand,tier,nospec,max_colors,data,palette,thumb,created_at')
+      .eq('id', idSeg).maybeSingle());
+    if (r.error) return dbFail(res, r.error);
+    if (!r.data) return sendJSON(res, 404, { error: 'not found' });
+    return sendJSON(res, 200, {
+      id: r.data.id, name: r.data.name, gridW: r.data.grid_w, gridH: r.data.grid_h,
+      mode: r.data.mode,
+      brand: r.data.brand || 'mard', tier: r.data.tier || 96,
+      nospec: r.data.nospec !== false, maxColors: r.data.max_colors || 0,
+      data: r.data.data, palette: r.data.palette, thumb: r.data.thumb,
+      createdAt: r.data.created_at,
+    });
   }
+  // list with (created_at, id) composite cursor — no skipped/duplicated rows
+  // when several patterns share the same timestamp
+  const LIMIT = 60;
+  let q = db.from('patterns')
+    .select('id,name,grid_w,grid_h,mode,thumb,created_at')
+    .order('created_at', { ascending: false })
+    .order('id', { ascending: false })
+    .limit(LIMIT + 1); // fetch one extra row to detect "has more"
+  const cursor = query ? query.get('cursor') : null;
+  if (cursor) {
+    if (!CURSOR_RE.test(cursor)) return sendJSON(res, 400, { error: 'invalid cursor' });
+    const [cid, cts] = cursor.split('@');
+    q = q.or(`created_at.lt.${cts},and(created_at.eq.${cts},id.lt.${cid})`);
+  }
+  const r = await dbSafe(() => q);
+  if (r.error) return dbFail(res, r.error);
+  const page = r.data || [];
+  const hasMore = page.length > LIMIT;
+  const items = hasMore ? page.slice(0, LIMIT) : page;
+  const last = items[items.length - 1];
+  const next = hasMore && last ? `${last.id}@${last.created_at}` : null;
+  return sendJSON(res, 200, { patterns: items, next });
 }
 
 const server = http.createServer((req, res) => {
@@ -264,7 +254,7 @@ const server = http.createServer((req, res) => {
         return apiPatterns(req, res, req.method, idSeg, ipOf(req), query);
       }
       if (pathname.startsWith('/api/')) return sendJSON(res, 404, { error: 'not found' });
-      return serveStatic(req, res, pathname);
+      return serveStaticApp(req, res, pathname);
     })
     .catch(e => {
       console.error('Request error:', e && e.message);

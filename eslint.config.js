@@ -17,6 +17,7 @@ const NODE_GLOBALS = {
   setTimeout: 'readonly', clearTimeout: 'readonly', setInterval: 'readonly', clearInterval: 'readonly',
   fetch: 'readonly', btoa: 'readonly',
   atob: 'readonly', URL: 'readonly', URLSearchParams: 'readonly',
+  AbortSignal: 'readonly',
 };
 
 module.exports = [

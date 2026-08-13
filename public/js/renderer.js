@@ -62,15 +62,16 @@ class BeadRenderer{
   }
 
   // ---- backing: render all beads once ----
-  // Guard: cap backing bitmap device dimensions to MAX_BACK to bound memory.
-  static MAX_BACK=8192;
+  // Guard: cap the backing bitmap by AREA (16M px ≈ 64MB RGBA) — a per-side
+  // cap allowed 8192² ≈ 268MB. Exports share the same bound.
+  static MAX_BACK_PX=16*1024*1024;
   _renderBacking(){
     if(!this.data)return;
     const cs=this.cellSize,dpr=this._dpr;
     let w=this.gridW*cs,h=this.gridH*cs;
     let bw=Math.round(w*dpr),bh=Math.round(h*dpr);
-    const MAX=BeadRenderer.MAX_BACK;
-    if(bw>MAX||bh>MAX){const s=MAX/Math.max(bw,bh);bw=Math.round(bw*s);bh=Math.round(bh*s)}
+    const MAX=BeadRenderer.MAX_BACK_PX;
+    if(bw*bh>MAX){const s=Math.sqrt(MAX/(bw*bh));bw=Math.round(bw*s);bh=Math.round(bh*s)}
     this._back.width=Math.max(1,bw);this._back.height=Math.max(1,bh);
     const sx=bw/(w*dpr),sy=bh/(h*dpr);
     const b=this._bctx;b.setTransform(sx*dpr,0,0,sy*dpr,0,0);
@@ -124,6 +125,7 @@ class BeadRenderer{
 
   _drawHighlight(ctx,destX,destY,cellz){
     const hc=this.highlightColor,PAL=window.BEAD_PALETTE;
+    if(!PAL[hc])return; // stale index while a palette-switch regen is in flight
     // dim the whole grid region
     ctx.fillStyle='rgba(8,7,6,.62)';
     ctx.fillRect(destX,destY,this.gridW*cellz,this.gridH*cellz);
@@ -202,17 +204,20 @@ class BeadRenderer{
   // ---- export high-res PNG with legend ----
   exportPng(extra){
     const counts=extra.counts;const PAL=window.BEAD_PALETTE;
-    const cs=Math.max(10,this.cellSize);let sc=2;
+    // export deliberately renders at >=10px/cell with the shaded style, so it
+    // looks the same as the on-screen rendering at large cell sizes (the
+    // screen omits shading below 10px/cell for clarity)
+    const cs=Math.max(10,this.cellSize);const shade=cs>9;let sc=2;
     const bw=this.gridW*cs,bh=this.gridH*cs;
     const legendCols=Math.min(8,counts.length);
     const legendRows=Math.ceil(counts.length/legendCols);
     const lgW=cs*3.2,lgH=cs*1.6;
     const legendH=counts.length>0?legendRows*lgH+44:0;
     const tw=Math.max(bw,this.gridW*cs),th=bh+legendH+20;
-    // cap device pixels so huge grids don't exceed canvas bitmap limits
-    const MAX_EXP=BeadRenderer.MAX_BACK;
+    // cap device pixels by area (same bound as the backing store)
+    const MAX_EXP=BeadRenderer.MAX_BACK_PX;
     let ew=Math.round(tw*sc),eh=Math.round(th*sc);
-    if(ew>MAX_EXP||eh>MAX_EXP){sc*=MAX_EXP/Math.max(ew,eh);ew=Math.round(tw*sc);eh=Math.round(th*sc)}
+    if(ew*eh>MAX_EXP){const s=Math.sqrt(MAX_EXP/(ew*eh));ew=Math.round(ew*s);eh=Math.round(eh*s)}
     const exp=document.createElement('canvas');exp.width=Math.max(1,ew);exp.height=Math.max(1,eh);
     const e=exp.getContext('2d');e.scale(sc,sc);
     e.fillStyle='#0a0908';e.fillRect(0,0,tw,th);
@@ -221,8 +226,10 @@ class BeadRenderer{
       const bead=PAL[idx];if(!bead)continue;
       const cx=x*cs+cs/2,cy=y*cs+cs/2,r=cs*.42;
       e.fillStyle=bead.hex;e.beginPath();e.arc(cx,cy,r,0,Math.PI*2);e.fill();
-      e.strokeStyle='rgba(0,0,0,.18)';e.lineWidth=Math.max(.5,cs*.04);e.beginPath();e.arc(cx,cy,r,0,Math.PI*2);e.stroke();
-      e.fillStyle='rgba(255,255,255,.16)';e.beginPath();e.arc(cx-r*.3,cy-r*.3,r*.35,0,Math.PI*2);e.fill();
+      if(shade){
+        e.strokeStyle='rgba(0,0,0,.18)';e.lineWidth=Math.max(.5,cs*.04);e.beginPath();e.arc(cx,cy,r,0,Math.PI*2);e.stroke();
+        e.fillStyle='rgba(255,255,255,.16)';e.beginPath();e.arc(cx-r*.3,cy-r*.3,r*.35,0,Math.PI*2);e.fill();
+      }
     }
     if(this.showGrid&&cs>=7){
       for(let x=0;x<=this.gridW;x++){const b=x%5===0;e.strokeStyle=b?'rgba(255,255,255,.16)':'rgba(255,255,255,.05)';e.lineWidth=b?1.2:.6;e.beginPath();e.moveTo(x*cs,0);e.lineTo(x*cs,bh);e.stroke()}

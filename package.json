@@ -16,7 +16,7 @@
     "icons": "node tools/gen-icons.js"
   },
   "dependencies": {
-    "@supabase/supabase-js": "^2.45.0"
+    "@supabase/supabase-js": "^2.112.3"
   },
   "devDependencies": {
     "eslint": "^9.0.0"
