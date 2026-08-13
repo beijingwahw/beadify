@@ -56,6 +56,17 @@ async function main() {
     r = await fetch(BASE + '/js/app.js');
     assert.strictEqual(r.status, 200, 'js served');
     assert.ok((r.headers.get('cache-control') || '').includes('max-age'), 'assets cached');
+
+    // hardened security headers on every response
+    const h = r.headers;
+    assert.ok((h.get('x-content-type-options') || '').includes('nosniff'), 'nosniff');
+    assert.strictEqual(h.get('x-frame-options'), 'DENY', 'x-frame-options');
+    assert.strictEqual(h.get('referrer-policy'), 'no-referrer', 'referrer-policy');
+    const csp = h.get('content-security-policy') || '';
+    assert.ok(csp.includes("default-src 'self'"), 'csp default-src');
+    assert.ok(csp.includes("frame-ancestors 'none'"), 'csp frame-ancestors');
+    assert.ok(csp.includes('img-src'), 'csp img-src');
+
     // SPA fallback for extensionless paths
     r = await fetch(BASE + '/some/route');
     assert.strictEqual(r.status, 200, 'spa fallback');
@@ -146,10 +157,19 @@ async function main() {
     }
     assert.strictEqual(last.status, 429, '11th write within an hour -> 429 (got ' + last.status + ')');
     assert.ok(last.headers.get('retry-after'), 'retry-after present');
+    // forged X-Forwarded-For must NOT bypass the rate limit (TRUST_PROXY off by default)
+    const forged = await fetch(BASE + '/api/patterns', {
+      method: 'POST', headers: { 'content-type': 'application/json', 'x-forwarded-for': '8.8.8.8' },
+      body: JSON.stringify(good),
+    });
+    assert.strictEqual(forged.status, 429, 'forged XFF still rate-limited (got ' + forged.status + ')');
+    // forged XFF must not bypass the read path either (same socket -> db-disabled 503, not a fresh-IP free pass)
+    const forgedRead = await fetch(BASE + '/api/patterns', { headers: { 'x-forwarded-for': '8.8.8.8' } });
+    assert.strictEqual(forgedRead.status, 503, 'forged XFF read still on same socket (got ' + forgedRead.status + ')');
   } finally {
     srv.kill();
   }
 }
 
 module.exports = main().then(() =>
-  console.log('   health/static/cache-headers/traversal/validation/503/rate-limit'));
+  console.log('   health/static/security-headers/traversal/validation/503/rate-limit/XFF-spoof'));
