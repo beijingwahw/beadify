@@ -9,7 +9,6 @@ const BASE_ASSETS = [
   './index.html',
   './js/colormath.js',
   './js/pipeline.js',
-  './js/worker.js?v21',   // referenced from app.js (not index.html) — keep in sync with app.js
   './assets/favicon.svg',
   './manifest.webmanifest',
 ];
@@ -36,11 +35,31 @@ async function versionedAssetsFromShell() {
   return out;
 }
 
+// worker.js is referenced from app.js (not index.html). Resolve its versioned
+// URL from the app bundle so there is a single source of truth (app.js).
+async function workerAssetFromShell(shellAssets) {
+  const appAsset = (shellAssets || []).find(u => /js\/app\.js\?v\d+/.test(u));
+  if (!appAsset) return null;
+  let src = null;
+  try {
+    const resp = await fetch(appAsset);
+    if (resp && resp.ok) src = await resp.text();
+  } catch (e) {}
+  if (src === null) {
+    try { const cached = await caches.match(appAsset); if (cached) src = await cached.text(); } catch (e) {}
+  }
+  if (!src) return null;
+  const m = src.match(/new Worker\(['"]([^'"]+\.js(?:\?v\d+)?)['"]\)/);
+  return m ? m[1] : null;
+}
+
 self.addEventListener('install', e => {
   e.waitUntil((async () => {
     const cache = await caches.open(CACHE);
     await cache.addAll(BASE_ASSETS);
     const extra = await versionedAssetsFromShell();
+    const workerAsset = await workerAssetFromShell(extra);
+    if (workerAsset) extra.push(workerAsset);
     await Promise.all(extra.map(u => fetch(u).then(r => {
       if (r && r.ok) { const copy = r.clone(); cache.put(u, copy); }
       return r;
@@ -56,24 +75,31 @@ self.addEventListener('activate', e => {
   );
 });
 
-// Strategy: stale-while-revalidate for app shell, network-first fallback.
+// Strategy: app-shell-first for navigations (stale-while-revalidate with an
+// offline fallback to the cached index.html), stale-while-revalidate otherwise.
 self.addEventListener('fetch', e => {
   const req = e.request;
   if (req.method !== 'GET') return;
   const url = new URL(req.url);
   // Only handle same-origin (skip cross-origin fonts etc. — they cache via HTTP)
   if (url.origin !== self.location.origin) return;
-  e.respondWith(
-    caches.match(req).then(cached => {
-      const fetchPromise = fetch(req).then(resp => {
-        // cache successful same-origin responses
-        if (resp && resp.status === 200) {
-          const copy = resp.clone();
-          caches.open(CACHE).then(c => c.put(req, copy));
-        }
-        return resp;
-      }).catch(() => cached); // offline fallback
+  e.respondWith((async () => {
+    const cachePut = resp => {
+      if (resp && resp.status === 200) {
+        const copy = resp.clone();
+        caches.open(CACHE).then(c => c.put(req, copy));
+      }
+      return resp;
+    };
+    if (req.mode === 'navigate') {
+      // cached shell serves instantly; network refresh happens in the background
+      const cachedShell = await caches.match(req) || await caches.match('./index.html');
+      const net = fetch(req).then(cachePut).catch(() => cachedShell);
+      return cachedShell || net;
+    }
+    return caches.match(req).then(cached => {
+      const fetchPromise = fetch(req).then(cachePut).catch(() => cached);
       return cached || fetchPromise;
-    })
-  );
+    });
+  })());
 });

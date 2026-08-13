@@ -121,6 +121,14 @@ async function main() {
     });
     assert.strictEqual(r.status, 400, 'v2 prefix wrong length -> 400');
 
+    // oversized body (> 6MB) -> 413 with the connection kept writable
+    r = await fetch(BASE + '/api/patterns', {
+      method: 'POST', headers: { 'content-type': 'application/json' },
+      body: JSON.stringify({ gridW: 256, gridH: 256, data: 'A'.repeat(6 * 1024 * 1024 + 1024) }),
+    });
+    assert.strictEqual(r.status, 413, 'oversized POST -> 413 (got ' + r.status + ')');
+    assert.strictEqual((await r.json()).error, 'payload too large', '413 body');
+
     // well-formed POST but DB disabled -> 503 db-disabled (v1 and v2 shapes)
     const v1 = btoa('\x00\x01\x02\xff'); // 4 cells -> 8 chars base64
     const v2 = 'v2:' + btoa('\x00\x00\x01\x00\x02\x00\xff\xff'); // 4 cells -> 8 bytes -> 12 chars
@@ -139,6 +147,13 @@ async function main() {
     // GET also 503 without db
     r = await fetch(BASE + '/api/patterns');
     assert.strictEqual(r.status, 503, 'list without db -> 503');
+    // single GET by id also 503 without db (validation happens on DB path)
+    r = await fetch(BASE + '/api/patterns/00000000-0000-0000-0000-000000000000');
+    assert.strictEqual(r.status, 503, 'single GET without db -> 503');
+    // unsupported method -> deterministic 405 even with DB disabled
+    r = await fetch(BASE + '/api/patterns', { method: 'PUT' });
+    assert.strictEqual(r.status, 405, 'PUT -> 405 (got ' + r.status + ')');
+    assert.ok((r.headers.get('content-type') || '').includes('json'), '405 is JSON');
 
     // DELETE with malformed id -> 400
     r = await fetch(BASE + '/api/patterns/not-a-uuid', { method: 'DELETE' });
@@ -147,13 +162,25 @@ async function main() {
     r = await fetch(BASE + '/api/patterns/00000000-0000-0000-0000-000000000000', { method: 'DELETE' });
     assert.strictEqual(r.status, 401, 'delete without token -> 401');
 
-    // write rate limit: 10/hour per IP; attempts 1-7 above already counted
+    // delete rate limit is a separate bucket (20/hour); the 2 DELETEs above
+    // already counted, so 18 more pass then the 21st is rejected
+    const del = '00000000-0000-0000-0000-000000000000';
+    let dlast = null;
+    for (let i = 0; i < 18; i++) {
+      dlast = await fetch(BASE + '/api/patterns/' + del, { method: 'DELETE' });
+      assert.strictEqual(dlast.status, 401, 'delete bucket ' + (i + 3) + ' still accepted');
+    }
+    dlast = await fetch(BASE + '/api/patterns/' + del, { method: 'DELETE' });
+    assert.strictEqual(dlast.status, 429, '21st delete within an hour -> 429 (got ' + dlast.status + ')');
+    assert.ok(dlast.headers.get('retry-after'), 'delete retry-after present');
+
+    // write rate limit: 10/hour per IP; the 8 POSTs above already counted
     let last = null;
     for (let i = 0; i < 4; i++) {
       last = await fetch(BASE + '/api/patterns', {
         method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(good),
       });
-      if (i < 3) assert.strictEqual(last.status, 503, 'writes 8-10 still accepted (503 no-db)');
+      if (i < 2) assert.strictEqual(last.status, 503, 'writes 9-10 still accepted (503 no-db)');
     }
     assert.strictEqual(last.status, 429, '11th write within an hour -> 429 (got ' + last.status + ')');
     assert.ok(last.headers.get('retry-after'), 'retry-after present');
@@ -172,4 +199,4 @@ async function main() {
 }
 
 module.exports = main().then(() =>
-  console.log('   health/static/security-headers/traversal/validation/503/rate-limit/XFF-spoof'));
+  console.log('   health/static/security-headers/traversal/validation/413/405/503/rate-limits/XFF-spoof'));

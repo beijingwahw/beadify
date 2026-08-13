@@ -6,7 +6,7 @@
 
   const App={
     state:{src:null,srcName:'',srcDims:'',mode:'perfect',beadSize:48,pinnedColor:null,tier:96,brand:'mard',conv:'',nospec:true,maxColors:0,useStock:false,stockStrict:false,stockStep:1,stockOnlyUnentered:false,asmGrid:true,asmSort:'order',asmFocus:false,beginner:false},
-    el:{},renderer:null,worker:null,jobId:0,
+    el:{},renderer:null,worker:null,jobId:0,_loadSeq:0,
     // live palette accessor — always reflects current brand + tier (a stale const broke tier switches >96)
     pal(){return window.BEAD_PALETTE},
     brand(){return window.BRANDS.byId(this.state.brand)},
@@ -161,7 +161,7 @@
           if(m.type==='ready')return;
           if(m.type==='progress'&&m.jobId===this.jobId){this.el.loaderText.textContent=`正在生成… ${Math.round(m.p*100)}%`;this.el.loaderBar.style.width=Math.round(m.p*100)+'%';return}
           if(m.type==='done'&&m.jobId===this.jobId){this._pendingJob=null;this.onProcessDone(m)}
-          else if(m.type==='error'){clearTimeout(this._genTimer);this._pendingJob=null;this.hideLoader();this.toast('处理出错: '+m.message)}
+          else if(m.type==='error'&&(!m.jobId||m.jobId===this.jobId)){clearTimeout(this._genTimer);this._pendingJob=null;this.hideLoader();this.toast('处理出错: '+m.message)}
         };
         this.worker.postMessage({type:'init',palette:this.pal()});
       }catch(e){
@@ -504,9 +504,12 @@
       if(!file.type.startsWith('image/')){this.toast('请选择图片文件');return}
       if(file.size>50*1024*1024){this.toast('图片过大（>50MB），请压缩后上传');return}
       this.showLoader('正在加载图片…');
+      const seq=++this._loadSeq;
       const url=URL.createObjectURL(file);
       const img=new Image();
       img.onload=()=>{
+        URL.revokeObjectURL(url); // cleanup regardless of staleness
+        if(seq!==this._loadSeq)return; // stale read — a newer file was chosen meanwhile
         // guard against extremely large source images
         const MAX=4096;
         let sw=img.naturalWidth,sh=img.naturalHeight;
@@ -525,7 +528,7 @@
         this.hideLoader();
         this.openCrop();
       };
-      img.onerror=()=>{URL.revokeObjectURL(url);this.hideLoader();this.toast('图片加载失败')};
+      img.onerror=()=>{URL.revokeObjectURL(url);if(seq!==this._loadSeq)return;this.hideLoader();this.toast('图片加载失败')};
       img.src=url;
     },
 

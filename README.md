@@ -71,8 +71,7 @@ public/
     app-export.js   导出/打印/对照表 UI
 test/               断言测试（npm test）
 tools/gen-icons.js  PWA 图标生成（npm run icons）
-tools/split-modules.js  从单体 app.js 拆分模块（app-*.js 的单一来源，幂等）
-tools/verify-split.js   校验拆分完整性（方法无缺失/无重复/调用可解析）
+tools/verify-split.js   校验拆分完整性（方法无缺失/无重复/调用可解析；用于回归验证，需原始单体 app.js 作对照）
 tools/smoke.js      DOM 沙箱冒烟：合并后 App 对象方法齐全（已并入 npm test）
 tools/resolve-check.js  按方法名定位其归属模块文件
 ```

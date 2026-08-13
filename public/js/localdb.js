@@ -11,7 +11,7 @@ window.LocalDB=(function(){
       const r=indexedDB.open(DB,1);
       r.onupgradeneeded=()=>{r.result.createObjectStore(STORE)};
       r.onsuccess=()=>res(r.result);
-      r.onerror=()=>rej(r.error);
+      r.onerror=()=>{dbp=null;rej(r.error)}; // reset so a later call can retry
     });
     return dbp;
   }

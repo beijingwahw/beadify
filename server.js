@@ -62,7 +62,12 @@ const sendJSON = (res, code, obj, headers) =>
 function readBody(req, limit = MAX_BODY) {
   return new Promise((resolve, reject) => {
     let len = 0; const chunks = [];
-    req.on('data', c => { len += c.length; if (len > limit) { reject(new Error('payload too large')); req.destroy(); return; } chunks.push(c); });
+    req.on('data', c => {
+      if (len > limit) return; // keep draining so the socket stays writable for the 413 reply
+      len += c.length;
+      if (len > limit) { const e = new Error('payload too large'); e.code = 'PAYLOAD_TOO_LARGE'; reject(e); return; }
+      chunks.push(c);
+    });
     req.on('end', () => resolve(Buffer.concat(chunks)));
     req.on('error', reject);
   });
@@ -137,12 +142,15 @@ async function apiPatterns(req, res, method, idSeg, ip, query) {
   if (method === 'POST') {
     if (!rateLimit('w:' + ip, 10, 60 * 60 * 1000)) return rateLimited(res, 3600);
     let body;
-    try { body = JSON.parse((await readBody(req)).toString()); } catch { return sendJSON(res, 400, { error: 'invalid JSON' }); }
+    try { body = JSON.parse((await readBody(req)).toString()); }
+    catch (e) { return sendJSON(res, e && e.code === 'PAYLOAD_TOO_LARGE' ? 413 : 400, { error: e && e.code === 'PAYLOAD_TOO_LARGE' ? 'payload too large' : 'invalid JSON' }); }
     const gw = Number(body.gridW), gh = Number(body.gridH);
     if (!body.data || !Number.isInteger(gw) || !Number.isInteger(gh) || gw < 1 || gh < 1 || gw > 256 || gh > 256) {
       return sendJSON(res, 400, { error: 'invalid grid dimensions' });
     }
-    if (body.data.length > 4 * 1024 * 1024 || !validPatternData(body.data, gw * gh)) {
+    // payload length is already bounded by MAX_BODY in readBody; validPatternData
+    // rejects any data that cannot match the declared grid size
+    if (!validPatternData(body.data, gw * gh)) {
       return sendJSON(res, 400, { error: 'invalid pattern data' });
     }
     if (!isReady()) return sendJSON(res, 503, { error: 'database unavailable', code: 'db-disabled' });
@@ -195,10 +203,12 @@ async function apiPatterns(req, res, method, idSeg, ip, query) {
     }
   }
   if (!rateLimit('r:' + ip, 300, 10 * 60 * 1000)) return rateLimited(res, 600);
+  // unsupported methods get a deterministic 405 before the DB check
+  if (method !== 'GET') return sendJSON(res, 405, { error: 'method not allowed' });
   if (!isReady()) return sendJSON(res, 503, { error: 'database unavailable', code: 'db-disabled' });
   const db = getDb();
   try {
-    if (method === 'GET' && idSeg) {
+    if (idSeg) {
       const { data, error } = await db.from('patterns')
         .select('id,name,grid_w,grid_h,mode,brand,tier,nospec,max_colors,data,palette,thumb,created_at')
         .eq('id', idSeg).maybeSingle();
@@ -229,7 +239,6 @@ async function apiPatterns(req, res, method, idSeg, ip, query) {
       const next = hasMore && items.length ? items[items.length - 1].created_at : null;
       return sendJSON(res, 200, { patterns: items, next });
     }
-    return sendJSON(res, 405, { error: 'method not allowed' });
   } catch (e) {
     console.error('API error:', e.message);
     return sendJSON(res, 500, { error: 'server error' });
@@ -258,13 +267,11 @@ const server = http.createServer((req, res) => {
       return serveStatic(req, res, pathname);
     })
     .catch(e => {
-      const tooLarge = e && e.message === 'payload too large';
       console.error('Request error:', e && e.message);
       try {
-        // req may already be destroyed (oversized body) — never throw here
-        if (!res.headersSent && !req.destroyed) {
-          sendJSON(res, tooLarge ? 413 : 500, { error: tooLarge ? 'payload too large' : 'server error' });
-        }
+        // oversized bodies are answered 413 upstream (readBody → typed error);
+        // never throw here — the socket may already be gone
+        if (!res.headersSent && !req.destroyed) sendJSON(res, 500, { error: 'server error' });
       } catch {}
       try { res.end(); } catch {}
     });

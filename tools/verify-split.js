@@ -5,6 +5,10 @@
 const fs = require('fs');
 const path = require('path');
 
+if (!process.argv[2]) {
+  console.error('usage: node tools/verify-split.js <original-app.js>');
+  process.exit(2);
+}
 const original = fs.readFileSync(process.argv[2], 'utf8');
 const dir = path.join(__dirname, '..', 'public', 'js');
 const files = ['app.js', 'app-cloud.js', 'app-stock.js', 'app-shopping.js', 'app-assembly.js', 'app-editor.js', 'app-export.js'];
@@ -53,3 +57,12 @@ console.log('extra in generated (not in original):', extra.length ? extra : 'non
 console.log('methods defined in >1 file:', multi.length ? multi : 'none');
 console.log('this.* calls unresolved:', unresolved.length ? unresolved : 'none');
 console.log(perFile);
+
+// missing/unresolved methods are hard failures (a split that drops code must
+// fail CI, not print a report). Extra methods are allowed: the split modules
+// may legitimately add new ones (e.g. gallery pagination helpers).
+const failed = missing.length > 0 || unresolved.length > 0;
+if (failed) {
+  console.error('VERIFY FAILED: ' + missing.length + ' missing, ' + unresolved.length + ' unresolved');
+  process.exit(1);
+}
