@@ -1,0 +1,17 @@
+{
+  "name": "Beadify · 拼豆图纸生成器",
+  "short_name": "Beadify",
+  "description": "将任意图片转化为拼豆图纸，最大化保留图像特征。支持完美复现/中等质量/基础呈现三种模式。",
+  "lang": "zh-CN",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#1a1614",
+  "theme_color": "#1a1614",
+  "orientation": "any",
+  "icons": [
+    { "src": "assets/favicon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" },
+    { "src": "assets/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "assets/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable" }
+  ]
+}

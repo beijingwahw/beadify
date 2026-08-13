@@ -1,0 +1,24 @@
+{
+  "name": "beadify",
+  "version": "3.2.0",
+  "description": "Beadify · 拼豆图纸生成器 — 全栈版（云端保存/分享/画廊）",
+  "private": true,
+  "type": "commonjs",
+  "main": "server.js",
+  "engines": {
+    "node": ">=18"
+  },
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node dev-server.js",
+    "test": "node test/run.js",
+    "lint": "eslint public/js server.js db.js dev-server.js test tools",
+    "icons": "node tools/gen-icons.js"
+  },
+  "dependencies": {
+    "@supabase/supabase-js": "^2.45.0"
+  },
+  "devDependencies": {
+    "eslint": "^9.0.0"
+  }
+}

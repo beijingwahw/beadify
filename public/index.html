@@ -1,0 +1,535 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Beadify · 拼豆图纸生成器</title>
+  <meta name="description" content="将任意图片转化为拼豆图纸，最大化保留图像特征。支持完美复现、中等质量、基础呈现三种模式。">
+  <meta name="theme-color" content="#1a1614">
+  <meta property="og:title" content="Beadify · 拼豆图纸生成器">
+  <meta property="og:description" content="将任意图片转化为拼豆图纸：三种质量模式、多品牌色卡、库存匹配与采购清单。">
+  <meta property="og:type" content="website">
+  <meta name="twitter:card" content="summary">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300;9..144,500;9..144,700;9..144,900&family=Spline+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css?v25">
+</head>
+<body>
+<div class="shell" id="shell">
+  <header class="topbar">
+    <div class="logo">
+      <div class="logo-mark" aria-hidden="true"></div>
+      <div class="logo-text">Bead<em>ify</em></div>
+    </div>
+    <div class="topbar-spacer"></div>
+    <button class="beginner-toggle" id="beginnerToggle" role="switch" aria-checked="false" title="新手模式：隐藏品牌/质量/档位/限色/库存等高级选项，只保留上传、尺寸、生成、导出">
+      <span class="beginner-toggle-label">新手模式</span>
+      <span class="beginner-toggle-track" aria-hidden="true"><span class="beginner-toggle-knob"></span></span>
+    </button>
+    <div class="topbar-meta">
+      <span class="topbar-dot"></span>
+      <span class="topbar-meta-text">拼豆图纸生成器</span>
+    </div>
+  </header>
+
+  <div class="workspace">
+    <!-- Sidebar Controls -->
+    <aside class="sidebar" id="sidebar">
+      <div class="panel-group">
+        <div class="panel-label">图片上传</div>
+        <div class="dropzone" id="dropzone" role="button" tabindex="0" aria-label="上传图片">
+          <div class="dropzone-icon" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M5 12l7-7 7 7"/></svg>
+          </div>
+          <div class="dropzone-title">拖拽图片到此处</div>
+          <div class="dropzone-sub">或点击选择文件 · PNG/JPG/WebP</div>
+        </div>
+        <input type="file" id="fileInput" accept="image/*" hidden>
+        <div class="img-preview" id="imgPreview" hidden>
+          <div class="img-thumb-wrap"><img id="imgThumb" alt="预览"></div>
+          <div class="img-info">
+            <span id="imgName" class="img-name">—</span>
+            <span id="imgDims" class="img-dims">—</span>
+          </div>
+          <button class="img-remove" id="imgRemove" title="移除图片" aria-label="移除图片">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg>
+          </button>
+        </div>
+      </div>
+
+      <div class="panel-group adv">
+        <div class="panel-label">品牌色卡</div>
+        <div class="brand-grid" id="brandGrid"></div>
+        <div class="brand-hint">黄豆豆 / 小舞与 MARD 通用色号；其余品牌为近似对照</div>
+      </div>
+
+      <div class="panel-group adv">
+        <div class="panel-label">转换质量</div>
+        <div class="mode-grid" id="modeGrid">
+          <div class="mode-card active" data-mode="perfect" role="button" tabindex="0">
+            <div class="mode-icon perfect" aria-hidden="true"></div>
+            <div class="mode-info">
+              <div class="mode-name">完美复现</div>
+              <div class="mode-desc">双向 FS 抖动 · CIEDE2000 感知匹配 · 平面保护</div>
+            </div>
+            <div class="mode-check" aria-hidden="true"></div>
+          </div>
+          <div class="mode-card" data-mode="medium" role="button" tabindex="0">
+            <div class="mode-icon medium" aria-hidden="true"></div>
+            <div class="mode-info">
+              <div class="mode-name">中等质量</div>
+              <div class="mode-desc">CIEDE2000 感知匹配 · 区域均值采样 · 无抖动</div>
+            </div>
+            <div class="mode-check" aria-hidden="true"></div>
+          </div>
+          <div class="mode-card" data-mode="basic" role="button" tabindex="0">
+            <div class="mode-icon basic" aria-hidden="true"></div>
+            <div class="mode-info">
+              <div class="mode-name">基础呈现</div>
+              <div class="mode-desc">RGB 直连匹配 · 跳过 Lab/LUT · 最快速度</div>
+            </div>
+            <div class="mode-check" aria-hidden="true"></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="panel-group adv">
+        <div class="panel-label">色卡档位 <span class="val" id="tierLabel">96 色</span></div>
+        <div class="tier-grid" id="tierGrid"></div>
+        <div class="toggle-row spec-toggle" id="specToggleRow" role="button" tabindex="0">
+          <div>
+            <div class="toggle-label">排除特殊材质色</div>
+            <div class="toggle-hint" id="specHint">夜光 / 珍珠 / 闪色不参与配色</div>
+          </div>
+          <div class="switch on" id="toggleNospec" aria-hidden="true"></div>
+        </div>
+      </div>
+
+      <div class="panel-group adv">
+        <div class="panel-label">限色数 <span class="val" id="maxColorsLabel">不限</span></div>
+        <div class="maxcolors-grid" id="maxColorsGrid"></div>
+        <div class="brand-hint">为当前图像智能挑选最优的 K 种豆色，从源头减少购豆种类</div>
+      </div>
+
+      <div class="panel-group adv">
+        <div class="panel-label">库存匹配</div>
+        <div class="toggle-row spec-toggle" id="stockToggleRow" role="button" tabindex="0">
+          <div>
+            <div class="toggle-label">按库存生成</div>
+            <div class="toggle-hint" id="stockHint">录入各品牌豆子持有量，按库存生成</div>
+          </div>
+          <div class="switch" id="toggleUseStock" aria-hidden="true"></div>
+        </div>
+        <div class="btn-row">
+          <button class="btn btn-ghost" id="stockOpenBtn">录入豆子库存…</button>
+          <button class="btn btn-ghost" id="shoppingBtn" title="按当前图纸反算还需购买哪些豆">采购清单…</button>
+        </div>
+      </div>
+
+      <div class="panel-group">
+        <div class="panel-label">图纸尺寸 <span class="val" id="beadSizeLabel">48 列</span></div>
+        <div class="slider-row">
+          <input type="range" id="beadSize" min="12" max="128" value="48" step="1" aria-label="图纸列数">
+          <div class="slider-presets" id="beadPresets">
+            <button data-val="29">29</button>
+            <button data-val="48" class="active">48</button>
+            <button data-val="64">64</button>
+            <button data-val="96">96</button>
+          </div>
+        </div>
+        <div class="size-hint" id="sizeHint" hidden></div>
+      </div>
+
+      <div class="panel-group adv">
+        <div class="panel-label">豆子渲染大小 <span class="val" id="cellSizeLabel">14 px</span></div>
+        <div class="slider-row">
+          <input type="range" id="cellSize" min="6" max="32" value="14" step="1" aria-label="豆子大小">
+        </div>
+      </div>
+
+      <div class="panel-group adv">
+        <div class="panel-label">显示选项</div>
+        <div class="toggle-row" data-toggle="grid" role="button" tabindex="0">
+          <div>
+            <div class="toggle-label">网格线</div>
+            <div class="toggle-hint">每 5 格加粗，辅助计数</div>
+          </div>
+          <div class="switch on" id="toggleGrid" aria-hidden="true"></div>
+        </div>
+        <div class="toggle-row" data-toggle="ruler" role="button" tabindex="0">
+          <div>
+            <div class="toggle-label">坐标标尺</div>
+            <div class="toggle-hint">行列编号刻度</div>
+          </div>
+          <div class="switch" id="toggleRuler" aria-hidden="true"></div>
+        </div>
+        <div class="toggle-row" data-toggle="board" role="button" tabindex="0">
+          <div>
+            <div class="toggle-label">拼豆板分组</div>
+            <div class="toggle-hint">标准 29×29 板边界</div>
+          </div>
+          <div class="switch on" id="toggleBoard" aria-hidden="true"></div>
+        </div>
+      </div>
+
+      <div class="panel-group">
+        <div class="btn-row">
+          <button class="btn btn-primary" id="generateBtn" disabled>
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2 3 14h9l-1 8 10-12h-9l1-8z"/></svg>
+            <span>生成图纸</span>
+          </button>
+        </div>
+        <div class="btn-row">
+          <button class="btn btn-ghost" id="exportPngBtn" disabled>导出 PNG</button>
+          <button class="btn btn-ghost" id="exportCsvBtn" disabled>导出色卡 CSV</button>
+        </div>
+        <div class="btn-row">
+          <button class="btn btn-ghost" id="printBtn" disabled>
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9V2h12v7M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2M6 14h12v8H6z"/></svg>
+            打印图纸
+          </button>
+          <button class="btn btn-ghost" id="assemblyBtn" disabled title="全屏逐行引导拼搭，记住进度">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h16M4 12h10M4 18h7"/><path d="M17 15l4 3-4 3"/></svg>
+            引导拼搭
+          </button>
+        </div>
+        <div class="btn-row">
+          <button class="btn btn-ghost" id="saveCloudBtn" disabled>
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 10h-1.26A8 8 0 1 0 9 20h9a5 5 0 0 0 0-10z"/></svg>
+            保存到云端
+          </button>
+          <button class="btn btn-ghost" id="saveLocalBtn" disabled>
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/><path d="M17 21v-5H7v5M7 3v5h5"/></svg>
+            存本地
+          </button>
+          <button class="btn btn-ghost" id="galleryBtn">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>
+            画廊
+          </button>
+        </div>
+      </div>
+
+      <div class="kbd-hints adv">
+        <div class="kbd-hint"><kbd>G</kbd> 网格</div>
+        <div class="kbd-hint"><kbd>R</kbd> 标尺</div>
+        <div class="kbd-hint"><kbd>±</kbd> 缩放</div>
+        <div class="kbd-hint"><kbd>0</kbd> 适应</div>
+        <div class="kbd-hint"><kbd>Space</kbd> 重新生成</div>
+      </div>
+    </aside>
+
+    <!-- Canvas Area -->
+    <section class="canvas-area">
+      <div class="canvas-toolbar">
+        <div class="tb-info">
+          <span class="pill" id="gridPill" title="图纸尺寸">— × —</span>
+          <span class="pill" id="colorPill" title="颜色数">0 色</span>
+          <span class="pill" id="beadPill" title="总豆数">0 豆</span>
+          <span class="pill" id="boardPill" title="拼豆板数" hidden>0 板</span>
+        </div>
+        <div class="tb-spacer"></div>
+        <div class="zoom-ctrl">
+          <button class="zoom-btn" id="zoomOut" title="缩小" aria-label="缩小">−</button>
+          <span class="zoom-display" id="zoomDisplay">100%</span>
+          <button class="zoom-btn" id="zoomIn" title="放大" aria-label="放大">+</button>
+          <button class="zoom-btn" id="zoomFit" title="适应窗口" aria-label="适应窗口">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8V3h5M21 8V3h-5M3 16v5h5M21 16v5h-5"/></svg>
+          </button>
+        </div>
+      </div>
+      <div class="canvas-scroll" id="canvasScroll">
+        <div class="canvas-stage" id="canvasStage">
+          <div class="canvas-wrap" id="canvasWrap" hidden tabindex="0" role="application" aria-label="拼豆图纸画布，可拖拽平移、滚轮缩放，方向键平移">
+            <canvas id="beadCanvas" aria-label="拼豆图纸"></canvas>
+          </div>
+        </div>
+        <div class="empty-state" id="emptyState">
+          <div class="es-icon" aria-hidden="true">
+            <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>
+          </div>
+          <h2>上传图片开始制作</h2>
+          <p>将任意图片转化为拼豆图纸。选择质量模式，调整尺寸，导出可打印的色卡与图纸。</p>
+          <button class="btn btn-ghost es-btn" id="esUpload">选择图片</button>
+          <button class="btn btn-ghost es-btn" id="esRestore" hidden>恢复上次图纸</button>
+        </div>
+        <div class="hover-tip" id="hoverTip" hidden>
+          <span class="ht-swatch" id="htSwatch"></span>
+          <span class="ht-name" id="htName">—</span>
+          <span class="ht-code" id="htCode">—</span>
+          <span class="ht-conv" id="htConv" hidden></span>
+        </div>
+      </div>
+      <div class="loader-overlay" id="loader">
+        <div class="spinner"></div>
+        <div class="loader-text" id="loaderText">正在生成拼豆图纸…</div>
+        <div class="loader-bar-track"><div class="loader-bar" id="loaderBar"></div></div>
+      </div>
+    </section>
+
+    <!-- Palette Panel -->
+    <aside class="palette-panel">
+      <div class="palette-head">
+        <h3>色卡清单</h3>
+        <div class="sub">所需拼豆颜色与用量统计</div>
+        <div class="palette-stats">
+          <div class="stat-chip">
+            <div class="num" id="statColors">0</div>
+            <div class="lbl">颜色数</div>
+          </div>
+          <div class="stat-chip">
+            <div class="num" id="statBeads">0</div>
+            <div class="lbl">总豆数</div>
+          </div>
+        </div>
+        <div class="conv-row">
+          <select id="convSelect" class="conv-select" aria-label="色号对照目标品牌"></select>
+          <button class="btn btn-ghost conv-table-btn" id="convTableBtn" title="打开品牌色号对照表">对照表</button>
+        </div>
+        <button class="btn btn-ghost undo-btn" id="undoBtn" disabled style="font-size:11px;padding:6px 10px">↶ 撤销替换</button>
+      </div>
+      <div class="palette-list" id="paletteList">
+        <div class="palette-empty">生成图纸后显示色卡</div>
+      </div>
+      <div class="simplify-box" id="simplifyBox" hidden></div>
+    </aside>
+  </div>
+</div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<!-- Save modal -->
+<div class="modal-overlay" id="saveModal" hidden>
+  <div class="modal">
+    <div class="modal-head">
+      <h3>保存到云端</h3>
+      <button class="modal-close" id="saveModalClose" aria-label="关闭">&times;</button>
+    </div>
+    <div class="modal-body">
+      <label class="field-label">图纸名称</label>
+      <input type="text" id="saveName" class="text-input" placeholder="我的拼豆图纸" maxlength="80">
+      <div class="save-preview" id="savePreview">
+        <span id="savePreviewMeta">—</span>
+      </div>
+    </div>
+    <div class="modal-foot">
+      <button class="btn btn-ghost" id="saveCancel">取消</button>
+      <button class="btn btn-primary" id="saveConfirm">保存</button>
+    </div>
+    <div class="save-result" id="saveResult" hidden>
+      <div class="save-result-title">已保存，分享链接：</div>
+      <div class="share-link-row">
+        <input type="text" id="shareLink" class="text-input" readonly>
+        <button class="btn btn-ghost" id="copyLinkBtn">复制</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Gallery overlay -->
+<div class="gallery-overlay" id="galleryOverlay" hidden>
+  <div class="gallery">
+    <div class="gallery-head">
+      <h3>云端画廊</h3>
+      <button class="modal-close" id="galleryClose" aria-label="关闭">&times;</button>
+    </div>
+    <div class="gallery-grid" id="galleryGrid">
+      <div class="palette-empty">加载中…</div>
+    </div>
+    <button class="btn btn-ghost gallery-more" id="galleryMore" hidden>加载更多</button>
+  </div>
+</div>
+
+<!-- Bead stock entry -->
+<div class="gallery-overlay" id="stockOverlay" hidden>
+  <div class="gallery stock-gallery">
+    <div class="gallery-head stock-head">
+      <h3>豆子库存 · <span id="stockBrandName">—</span></h3>
+      <button class="modal-close" id="stockClose" aria-label="关闭">&times;</button>
+    </div>
+    <div class="stock-toolbar">
+      <input type="text" id="stockFilter" class="cmp-filter" placeholder="搜索色号 / HEX">
+      <label class="stk-opt" title="只显示还没录入数量的色，便于聚焦录入">
+        <input type="checkbox" id="stockOnlyUnentered"> 只看未录入
+      </label>
+      <button class="btn btn-ghost stock-strict" id="stockStrictBtn" title="严格模式：未录入的色按 0 颗处理，不会配出你没登记的色；关闭则未录入按不限处理">未录入按不限计</button>
+      <span class="stk-sep" aria-hidden="true"></span>
+      <span class="stk-step-label">步进</span>
+      <div class="stk-step" id="stockStep" role="group" aria-label="步进数量">
+        <button type="button" data-step="1" class="active">1</button>
+        <button type="button" data-step="10">10</button>
+        <button type="button" data-step="50">50</button>
+      </div>
+      <span class="stk-sep" aria-hidden="true"></span>
+      <button class="btn btn-ghost stock-bulk" data-v="0" title="推荐：先全部归 0，再只填你实际持有的色">全部 0</button>
+      <button class="btn btn-ghost stock-bulk" data-v="100">全部 100</button>
+      <button class="btn btn-ghost stock-bulk" data-v="all">全部不限</button>
+      <span class="stk-sep" aria-hidden="true"></span>
+      <button class="btn btn-ghost" id="stockImportBtn" title="粘贴文本批量导入数量，如 A1:50, B3:100">导入…</button>
+      <button class="btn btn-ghost" id="stockExportBtn" title="把当前品牌已录入的库存导出为文本（可备份、可再导入）">导出</button>
+      <select id="stockProfileSel" class="cmp-select" title="库存档案" aria-label="库存档案"></select>
+      <button class="btn btn-ghost" id="stockProfileSave" title="把当前所有品牌的库存存为命名档案">存档案</button>
+      <button class="btn btn-ghost" id="stockProfileDel" title="删除选中的档案">删档案</button>
+    </div>
+    <div class="stock-grid" id="stockGrid"></div>
+    <div class="modal-foot stock-foot">
+      <div class="stock-summary" id="stockSummary">—</div>
+      <button class="btn btn-primary" id="stockDone">完成</button>
+    </div>
+  </div>
+</div>
+
+<!-- Stock import (paste text/CSV) -->
+<div class="modal-overlay" id="stockImportOverlay" hidden>
+  <div class="modal" style="max-width:480px">
+    <div class="modal-head">
+      <h3>批量导入库存</h3>
+      <button class="modal-close" id="stockImportClose" aria-label="关闭">&times;</button>
+    </div>
+    <div class="modal-body">
+      <div class="field-label">粘贴文本（当前品牌：<span id="stockImportBrand">—</span>）</div>
+      <textarea id="stockImportText" class="text-input stk-import-text" rows="8" spellcheck="false"
+        placeholder="每行一条，支持：&#10;A1:50&#10;B3 = 100&#10;C2,80&#10;D5 20"></textarea>
+      <div class="stk-import-hint">色号 + 数量，可用 <b>: ： = , ， 空格</b> 分隔；无法识别的行会被跳过。只影响当前品牌。</div>
+      <div class="stk-import-result" id="stockImportResult" hidden></div>
+    </div>
+    <div class="modal-foot">
+      <button class="btn btn-ghost" id="stockImportCancel">取消</button>
+      <button class="btn btn-primary" id="stockImportApply">导入</button>
+    </div>
+  </div>
+</div>
+
+<!-- Shopping list (what the pattern still needs vs stock) -->
+<div class="gallery-overlay" id="shoppingOverlay" hidden>
+  <div class="gallery shopping-gallery">
+    <div class="gallery-head shopping-head">
+      <h3>采购清单</h3>
+      <div class="shopping-tools">
+        <select id="shoppingBrand" class="cmp-select" aria-label="采购目标品牌"></select>
+        <button class="btn btn-ghost cmp-export" id="shoppingExport">导出 CSV</button>
+      </div>
+      <button class="modal-close" id="shoppingClose" aria-label="关闭">&times;</button>
+    </div>
+    <div class="shopping-summary" id="shoppingSummary">—</div>
+    <div class="compare-wrap" id="shoppingWrap">
+      <table class="cmp-table" id="shoppingTable"></table>
+    </div>
+  </div>
+</div>
+
+<!-- Cross-brand color-code comparison table -->
+<div class="gallery-overlay" id="compareOverlay" hidden>
+  <div class="gallery compare-gallery">
+    <div class="gallery-head compare-head">
+      <h3>品牌色号对照表</h3>
+      <div class="compare-tabs" id="compareTabs">
+        <button class="ctab active" data-tab="used">图纸用色</button>
+        <button class="ctab" data-tab="full">全色卡</button>
+      </div>
+      <div class="compare-tools">
+        <select id="compareBrand" class="cmp-select" aria-label="对照源品牌"></select>
+        <input type="search" id="compareFilter" class="cmp-filter" placeholder="搜索色号…" aria-label="筛选色号">
+        <button class="btn btn-ghost cmp-export" id="compareExport">导出 CSV</button>
+      </div>
+      <button class="modal-close" id="compareClose" aria-label="关闭">&times;</button>
+    </div>
+    <div class="compare-wrap" id="compareWrap">
+      <div class="palette-empty">加载中…</div>
+    </div>
+  </div>
+</div>
+
+<!-- Color picker (for replace) -->
+<div class="modal-overlay" id="replaceOverlay" hidden>
+  <div class="modal">
+    <div class="modal-head">
+      <h3>替换颜色</h3>
+      <button class="modal-close" id="replaceClose" aria-label="关闭">&times;</button>
+    </div>
+    <div class="modal-body">
+      <div class="replace-from" id="replaceFrom">—</div>
+      <div class="field-label">替换为…</div>
+      <div class="color-picker" id="colorPicker"></div>
+    </div>
+  </div>
+</div>
+
+<!-- Crop editor -->
+<div class="modal-overlay" id="cropOverlay" hidden>
+  <div class="modal" style="max-width:560px">
+    <div class="modal-head">
+      <h3>裁剪与旋转</h3>
+      <button class="modal-close" id="cropClose" aria-label="关闭">&times;</button>
+    </div>
+    <div class="modal-body">
+      <div class="crop-stage" id="cropStage"><canvas id="cropCanvas"></canvas></div>
+      <div class="crop-toolbar">
+        <button class="btn btn-ghost" id="cropRotL" title="逆时针90°">⟲ 90°</button>
+        <button class="btn btn-ghost" id="cropRotR" title="顺时针90°">⟳ 90°</button>
+        <label class="crop-aspect"><input type="checkbox" id="cropSquare"> 锁定 1:1</label>
+        <span class="crop-info" id="cropInfo">—</span>
+      </div>
+    </div>
+    <div class="modal-foot">
+      <button class="btn btn-ghost" id="cropSkip">用整图</button>
+      <button class="btn btn-primary" id="cropApply">裁剪并生成</button>
+    </div>
+  </div>
+</div>
+
+<!-- Guided assembly (board-first, row-by-row) -->
+<div class="gallery-overlay assembly-overlay" id="assemblyOverlay" hidden>
+  <div class="assembly" id="assemblyPanel">
+    <div class="asm-head">
+      <h3>引导拼搭</h3>
+      <div class="asm-pos">
+        <span id="asmBoardLabel">板 1/1</span>
+        <span class="asm-pos-sep">·</span>
+        <span id="asmRowLabel">行 1/1</span>
+      </div>
+      <div class="asm-head-spacer"></div>
+      <label class="stk-opt" title="显示网格线"><input type="checkbox" id="asmShowGrid" checked> 网格</label>
+      <button class="btn btn-ghost asm-tool" id="asmSortBtn" title="切换当前行色卡排序方式">色卡：出现顺序</button>
+      <button class="btn btn-ghost asm-tool" id="asmFocusBtn" title="专注模式：隐藏色卡条与底部提示，放大画布">专注</button>
+      <button class="btn btn-ghost asm-reset" id="asmReset" title="清空当前图纸的拼搭进度">重置进度</button>
+      <button class="modal-close" id="asmClose" aria-label="关闭">&times;</button>
+    </div>
+    <div class="asm-stage" id="asmStage"><canvas id="asmCanvas"></canvas></div>
+    <div class="asm-colors" id="asmColors"></div>
+    <div class="asm-controls">
+      <button class="btn btn-ghost asm-nav" id="asmPrevBoard" title="跳到上一板第一行">« 上一板</button>
+      <button class="btn btn-ghost asm-nav asm-big" id="asmPrev">‹ 上一行</button>
+      <div class="asm-progress" title="整体进度"><div class="asm-progress-fill" id="asmProgressFill"></div></div>
+      <button class="btn btn-primary asm-nav asm-big" id="asmNext">下一行 ›</button>
+      <button class="btn btn-ghost asm-nav" id="asmNextBoard" title="跳到下一板第一行">下一板 »</button>
+    </div>
+    <div class="asm-foot">
+      <span class="asm-hint" id="asmHint">—</span>
+    </div>
+  </div>
+</div>
+
+  <script src="js/colormath.js?v1"></script>
+  <script src="js/pipeline.js?v1"></script>
+  <script src="js/brands.js?v17"></script>
+  <script src="js/colorscience.js?v17"></script>
+  <script src="js/renderer.js?v14"></script>
+  <script src="js/cloud.js?v15"></script>
+  <script src="js/localdb.js?v14"></script>
+  <script src="js/app.js?v30"></script>
+  <!-- feature modules are mixed into window.BeadifyApp (must load after app.js) -->
+  <script src="js/app-cloud.js?v1"></script>
+  <script src="js/app-stock.js?v1"></script>
+  <script src="js/app-shopping.js?v1"></script>
+  <script src="js/app-assembly.js?v1"></script>
+  <script src="js/app-editor.js?v1"></script>
+  <script src="js/app-export.js?v1"></script>
+  <script>
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', () => navigator.serviceWorker.register('sw.js').catch(() => {}));
+    }
+  </script>
+</body>
+</html>
