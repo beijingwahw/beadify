@@ -1,3 +1,16 @@
 node_modules/
 .env
 *.log
+coverage/
+scratch/
+.venv-oracle/
+.zcode/
+# runtime SQLite lives INSIDE the repo by convention (SQLITE_PATH=data/beadify.db)
+# and carries every del_token — one `git add -A` away from a credentials leak
+data/
+*.db
+*.db-wal
+*.db-shm
+
+# golden-image debug output (large PNGs from local runs)
+test/golden/*.actual.png

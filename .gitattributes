@@ -1,0 +1,13 @@
+# 行尾敏感的部署工件钉死 LF。仓库 Windows 侧 core.autocrlf=true，全新检出会把
+# 文本文件物化成 CRLF，而这些文件要原样落到 Linux 源站：
+#   - deploy/esa-origin-pull-ips.txt 被 ufw 重放脚本做行尾锚定 grep（见
+#     deploy/DEPLOY-2026-11-06.md「源站锁定」）——CRLF 会让匹配数为 0，
+#     白名单清空且加不回，ESA 回源全量 502；
+#   - *.sh 带 \r 行尾无法被 bash 执行（shebang 即坏）；
+#   - systemd 单元（*.service/*.timer）CRLF 解析失败。
+# 其余文件维持 git 默认行为：刻意不做全局 `* text=auto`（会触发全仓重规范化，
+# 大 diff 与排查噪音），只钉死故障模式要求的最小集合。
+*.sh     text eol=lf
+*.service text eol=lf
+*.timer  text eol=lf
+deploy/*.txt text eol=lf

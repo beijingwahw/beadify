@@ -3,16 +3,111 @@ name: CI
 on:
   push:
   pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  # event_name in the key: a same-branch push used to cancel a manually
+  # dispatched run (the preheat --warm warm-up) mid-flight — pushes now only
+  # supersede pushes, dispatches run to completion
+  group: ci-${{ github.workflow }}-${{ github.event_name }}-${{ github.ref }}
+  cancel-in-progress: true
 
 jobs:
   test:
     runs-on: ubuntu-latest
+    timeout-minutes: 10
+    strategy:
+      fail-fast: false
+      # engines declares >=22.13 (node:sqlite floor; Node 20 hit EOL on
+      # 2026-04-30 and is out of the support matrix). Node 24 additionally
+      # exercises the zstd paths end-to-end: pickEncoding/compressWith
+      # feature-detect zlib.zstdCompress (>= 23.8), so on 22 those branches
+      # are dead code and server.test.js degrades its zstd assertions —
+      # 24 keeps them honest.
+      matrix:
+        node-version: [22, 24]
+    services:
+      # local PostgreSQL backend for test/localpg.test.js (DATABASE_URL mode);
+      # the *test* database name is what opts that suite's integration part in.
+      # Image pinned to an immutable digest: the 18-alpine tag is rebuilt
+      # almost daily; upgrades bump the digest explicitly.
+      postgres:
+        image: postgres:18-alpine@sha256:10a5c69a83035ab5239f5620d708520e8b28f5aa1f2b20143e6024532edadfb5 # 18-alpine (OCI index), pinned 2026-11-05
+        env:
+          POSTGRES_USER: beadify
+          POSTGRES_PASSWORD: beadify
+          POSTGRES_DB: beadify_test
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U beadify"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 10
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      # Actions pinned to full commit SHAs (mutable tags can be re-pointed);
+      # the trailing comment records the tag each SHA was resolved from.
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
         with:
-          node-version: 20
+          node-version: ${{ matrix.node-version }}
           cache: npm
       - run: npm ci
-      - run: npm test
+      # runtime-dependency vulnerability gate — npm audit ships with npm
+      # itself, so this adds zero dependencies (repo philosophy). Dev-only
+      # advisories (c8/eslint, never on the production path) are out of
+      # scope: --omit=dev keeps the gate on @supabase/supabase-js and pg.
+      - run: npm audit --omit=dev --audit-level=high
+      # DATABASE_URL is step-scoped: server.test.js asserts the db-off path and
+      # must not see it (it also deletes it defensively from process.env)
+      # Single full test run: the coverage script wraps the very same
+      # `node test/run.js` (see package.json), so its exit code IS the test
+      # result — a separate `npm test` step would execute the identical
+      # suite twice per matrix cell.
+      - run: npm run coverage
+        env:
+          DATABASE_URL: postgres://beadify:beadify@127.0.0.1:5432/beadify_test
       - run: npm run lint
+
+  # 发版收尾·缓存预热：部署是单机手动流程（systemd 重启 + /api/health 验证），
+  # 完成后手动 dispatch 本 job——按 tools/preheat-urls.js 生成的全量清单
+  # （HTML + 版本化入口 + 全部 modulepreload 目标）对线上逐 URL 做 br/zstd
+  # 双变体预热拉取并校验字节，让新版本在用户到达前已进各省边缘。
+  # 需要仓库 secret PUBLIC_ORIGIN（https://<域名>）；缺失时工具以退出 1 显式报错。
+  preheat:
+    if: github.event_name == 'workflow_dispatch'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+        with:
+          node-version: 24 # warm 校验 zstd 变体字节需 zlib.zstdDecompress（Node ≥ 23.8）
+      - run: node tools/preheat-urls.js --warm
+        env:
+          PUBLIC_ORIGIN: ${{ secrets.PUBLIC_ORIGIN }}
+
+  # 可选视觉基准：三画家（renderer/pipeline/pdfwriter）真实字体度量对拍。
+  # playwright 模块不在 package.json（零依赖哲学），本地默认自跳过；本 job 用
+  # `npm i --no-save playwright` 临时装进 node_modules（--no-save 不改写
+  # package.json/package-lock.json），模块就位后再装 chromium 浏览器——顺序
+  # 不能反：只装浏览器不装模块时 require('playwright') 命中缺模块跳过路径，
+  # job 曾长期零断言空转。continue-on-error：runner 镜像的字体栈差异会造成
+  # 亚像素级假红，结果作告警参考，不作为合入门禁。
+  golden:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    continue-on-error: true
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - run: npm i --no-save playwright
+      - run: npx playwright install --with-deps chromium
+      - run: npm run test:golden

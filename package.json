@@ -6,19 +6,28 @@
   "type": "commonjs",
   "main": "server.js",
   "engines": {
-    "node": ">=18"
+    "node": ">=22.13"
   },
+  "packageManager": "npm@11.17.0",
   "scripts": {
     "start": "node server.js",
     "dev": "node dev-server.js",
     "test": "node test/run.js",
-    "lint": "eslint public/js server.js db.js dev-server.js test tools",
+    "test:one": "node test/run.js",
+    "test:golden": "node test/golden-image.test.js --golden",
+    "coverage": "c8 --include=lib --include=public/js --include=server.js --include=db.js --include=dev-server.js --reporter=text node test/run.js",
+    "lint": "eslint public/js public/sw.js lib server.js db.js dev-server.js test tools",
+    "version:bump": "node tools/bump-version.js",
+    "preheat": "node tools/preheat-urls.js",
+    "preheat:warm": "node tools/preheat-urls.js --warm",
     "icons": "node tools/gen-icons.js"
   },
   "dependencies": {
-    "@supabase/supabase-js": "^2.112.3"
+    "@supabase/supabase-js": "^2.119.0",
+    "pg": "^8.23.1"
   },
   "devDependencies": {
-    "eslint": "^9.0.0"
+    "c8": "^12.0.0",
+    "eslint": "^10.14.0"
   }
 }

@@ -1,0 +1,19 @@
+# Dependabot — 每周检查依赖与 GitHub Actions 版本（与 ci.yml 的
+# `npm audit --omit=dev --audit-level=high` 门禁互补：audit 拦已知漏洞的
+# 存量版本，dependabot 负责把升级 PR 送上门）。
+# commit-message 前缀沿用仓库 conventional commits 风格（chore:/fix:…）。
+version: 2
+updates:
+  - package-ecosystem: npm
+    directory: "/"
+    schedule:
+      interval: weekly
+    commit-message:
+      prefix: "chore"
+      prefix-development: "chore"
+  - package-ecosystem: github-actions
+    directory: "/"
+    schedule:
+      interval: weekly
+    commit-message:
+      prefix: "chore"
