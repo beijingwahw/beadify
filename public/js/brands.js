@@ -5,12 +5,17 @@
    - 漫漫 278：HansBug/pindou-color-data · manman-278（公开色卡数据）
    - 优肯/Artkal 408：官方 C197 + M221 合并色卡（artkal-c197-m221-418-official，剔除透明色）
    - COCO 291：HansBug/pindou-color-data · coco-291（公开色卡数据）
-   注意：HEX 为屏幕参考值，不等于实物颜色；严谨对色请以实物色卡为准。 */
+   注意：HEX 为屏幕参考值，不等于实物颜色；严谨对色请以实物色卡为准。
+   严格色号对照（XREF）：以 MARD-291 色号为规范 uid，三组来源——
+   - 黄豆豆/小舞：色号体系与 MARD 完全通用（uid=自身色号，compat 品牌）
+   - 优肯 M 系：官方合并色卡固定前缀规则（MA1↔A1 … MM15↔M15，H1 透明未收录）
+   - 漫漫/COCO：abearxiong/get-colors-from-beans 单源数据集——同一 hex 即同一颗
+     源色样，经 Mard-291 桥接得色号对应（歧义 hex 与无对应色不入表，回落近似对照）
+   表格由 tools/gen-xref.js 派生，可离线复算校验。 */
 'use strict';
-window.BRANDS=(function(){
-  // ---- color math: shared ColorMath module (colormath.js, loaded first) ----
-  const CM=window.ColorMath;
-  const hexToRgb=CM.hexToRgb,rgbToLab=CM.rgbToLab,deltaE2000=CM.deltaE2000;
+import * as CM from './colormath.js';
+
+const hexToRgb=CM.hexToRgb,rgbToLab=CM.rgbToLab,deltaE2000=CM.deltaE2000;
 
   // ---- raw data: group -> [[code,hex],...] ----
   const MARD_LABEL={"A":"黄橙","B":"绿","C":"蓝","D":"紫","E":"粉","F":"红","G":"肤棕","H":"黑白灰","M":"莫兰迪"};
@@ -23,6 +28,11 @@ window.BRANDS=(function(){
     "G":[["G1","#FFE2CE"],["G2","#FFC4AA"],["G3","#F4C3A5"],["G4","#E1B383"],["G5","#EDB045"],["G6","#E99C17"],["G7","#9D5B3E"],["G8","#753832"],["G9","#E6B483"],["G10","#D98C39"],["G11","#E0C593"],["G12","#FFC890"],["G13","#B7714A"],["G14","#8D614C"],["G15","#FCF9E0"],["G16","#F2D9BA"],["G17","#78524B"],["G18","#FFE4CC"],["G19","#E07935"],["G20","#A94023"],["G21","#B88558"]],
     "H":[["H1","#FDFBFF"],["H2","#FEFFFF"],["H3","#B6B1BA"],["H4","#89858C"],["H5","#48464E"],["H6","#2F2B2F"],["H7","#000000"],["H8","#E7D6DB"],["H9","#EDEDED"],["H10","#EEE9EA"],["H11","#CECDD5"],["H12","#FFF5ED"],["H13","#F5ECD2"],["H14","#CFD7D3"],["H15","#98A6A8"],["H16","#1D1414"],["H17","#F1EDED"],["H18","#FFFDF0"],["H19","#F6EFE2"],["H20","#949FA3"],["H21","#FFFBE1"],["H22","#CACAD4"],["H23","#9A9D94"]],
     "M":[["M1","#BCC6B8"],["M2","#8AA386"],["M3","#697D80"],["M4","#E3D2BC"],["M5","#D0CCAA"],["M6","#B0A782"],["M7","#B4A497"],["M8","#B38281"],["M9","#A58767"],["M10","#C5B2BC"],["M11","#9F7594"],["M12","#644749"],["M13","#D19066"],["M14","#C77362"],["M15","#757D78"]]};
+  // NOTE: manman S8 and S9 both carry #D093BC, and "IC04" is zero-padded
+  // while its siblings are not. Both look like transcription slips but were
+  // verified to match the upstream source verbatim (HansBug/pindou-color-data
+  // · manman-278/colors.json, checked 2026-10) — do NOT "fix" them here or
+  // this palette diverges from the reference data every other tool uses.
   const MANMAN_GROUPS={"A":[["A1","#FF9280"],["A2","#F73D48"],["A3","#EF4D3E"],["A4","#F92B40"],["A5","#F36328"],["A6","#911932"],["A7","#FCC1DD"],["A10","#F1559F"],["A20","#F893BF"],["A11","#EC4072"],["A12","#C63674"],["A13","#FDDBE9"],["A14","#E575C7"],["A15","#E0677A"],["A16","#D33997"],["A17","#BB0126"],["A18","#FDA276"],["A19","#F7DAD4"],["A21","#B5026A"],["A22","#F8516D"],["A23","#F5C9CA"],["A24","#F45C45"],["A25","#FCADB2"],["A8","#F6BDE8"],["A9","#E9639E"]],
     "B":[["B1","#FCFED6"],["B2","#FCFF92"],["B3","#F7EC5C"],["B4","#F0D83A"],["B5","#FDA951"],["B6","#FA8C4F"],["B7","#E7B34E"],["B8","#F3A014"],["B9","#DA8C42"],["B10","#FDD94D"],["B11","#F99C5F"],["B12","#F47E36"],["B13","#FEC667"],["B14","#F85842"],["B15","#FBF65E"]],
     "C":[["C1","#DFF139"],["C2","#64F343"],["C3","#5FDF34"],["C4","#39E158"],["C5","#1D9E54"],["C6","#2A5037"],["C7","#9FF685"],["C8","#FFFEE4"],["C9","#64E0A4"],["C10","#3FAE7C"],["C11","#9AD1BA"],["C12","#627032"],["C13","#1A6E3D"],["C14","#C8E87D"],["C15","#ACE84C"],["C16","#305335"],["C17","#C0ED9C"],["C18","#9EB33E"],["C19","#E6ED4F"]],
@@ -73,21 +83,46 @@ window.BRANDS=(function(){
     "Y":[["Y01","#D5E8D7"],["Y02","#95B091"],["Y03","#62858A"],["Y04","#E0D6C3"],["Y05","#DED7B1"],["Y06","#BDB293"],["Y07","#C9BCA9"],["Y08","#B8A9A6"],["Y09","#CCB88B"],["Y10","#C2B5BC"],["Y11","#AE99B0"],["Y12","#5C5153"],["Y13","#E0AC82"],["Y14","#DE8D6D"],["Y15","#95A19C"]],
     "Z":[["Z01","#FFF3DE"],["Z02","#FFEAC2"],["Z03","#FDFCD9"],["Z04","#FAE8C8"],["Z05","#FFDDAB"],["Z06","#F5C69B"],["Z07","#F0E49E"],["Z08","#E6C495"],["Z09","#FCDA95"],["Z10","#F0AC46"],["Z11","#F5AE48"],["Z12","#FAB646"],["Z13","#F0D393"],["Z14","#BD8A6A"],["Z15","#BD9044"],["Z16","#54483A"],["Z17","#9E836C"],["Z18","#A67E61"],["Z19","#A36943"],["Z20","#A16446"],["Z21","#9E5B4E"],["Z22","#57423B"],["Z23","#5C3F3B"],["Z24","#C7A58D"]]};
 
+  // ---- strict cross-brand code crosswalk (严格色号对照) ----
+  // code -> canonical MARD-291 uid, derived from the single-source dataset
+  // (same hex = same source swatch). Ambiguous/duplicate hexes and colors with
+  // no counterpart are excluded — they fall back to approximate matching.
+  // Regenerate & verify with tools/gen-xref.js.
+  const MANMAN_UID={A1:'F1',A10:'E5',A11:'E6',A12:'E7',A13:'E8',A14:'E9',A15:'F9',A16:'E10',A17:'F8',A18:'A12',A19:'E11',A2:'F2',A20:'E12',A21:'E13',A22:'F12',A23:'E15',A24:'F13',A25:'F14',A3:'F3',A4:'F4',A6:'F7',A7:'E2',A8:'E3',A9:'E4',B1:'A2',B11:'A9',B12:'A10',B13:'A13',B14:'A14',B15:'A15',B2:'A3',B3:'A4',B5:'A6',B6:'A7',B7:'G5',B8:'G6',B9:'G10',C1:'B1',C10:'B7',C11:'B10',C12:'B11',C13:'B12',C14:'B13',C15:'B14',C16:'B15',C17:'B16',C18:'B17',C19:'B18',C2:'B2',C3:'B4',C4:'B5',C5:'B8',C6:'B9',C7:'B3',C9:'B6',D1:'C2',D10:'D3',D11:'D4',D12:'D7',D13:'D5',D14:'D6',D15:'D10',D16:'D8',D17:'D9',D18:'D15',D19:'D11',D2:'C3',D20:'D12',D21:'D13',D22:'D14',D23:'D16',D24:'D17',D25:'C10',D26:'C13',D27:'D18',D28:'C12',D29:'C15',D3:'C4',D30:'C14',D31:'C16',D32:'C17',D33:'D19',D34:'D20',D35:'D21',D36:'C18',D4:'C6',D5:'D1',D6:'D2',D7:'C5',D8:'C7',D9:'C8',DH1:'D22',DH10:'B20',DH11:'H16',DH12:'B23',DH13:'G20',DH14:'C21',DH15:'B19',DH2:'B21',DH3:'G19',DH4:'H15',DH5:'G18',DH6:'C19',DH7:'B22',DH8:'F15',DH9:'C20',E1:'E1',E10:'G9',E11:'A11',E12:'G11',E13:'G12',E14:'G14',E15:'F10',E17:'G13',E18:'H12',E2:'A1',E20:'G16',E21:'E14',E22:'G17',E23:'H13',E3:'G1',E4:'G2',E5:'G3',E6:'G4',E7:'G7',E9:'F6',F1:'H1',F10:'H9',F11:'H11',F12:'H14',F2:'H2',F3:'H3',F4:'H4',F5:'H5',F6:'H6',F7:'H7',F8:'H8',F9:'H10',G10:'F25',G11:'H23',G12:'B32',G13:'C28',G15:'C29',G2:'H22',G3:'A24',G4:'A25',G5:'A26',G6:'B30',G7:'B31',G8:'E24',G9:'F24',IC04:'A16',IC1:'H18',IC10:'F16',IC11:'H19',IC12:'E19',IC13:'E18',IC14:'A18',IC15:'A19',IC2:'E16',IC3:'C22',IC5:'B24',IC6:'H17',IC7:'E17',IC8:'D23',IC9:'A17',L2:'R10',L6:'T1',L7:'R13',N1:'R2',N2:'R3',N3:'R4',N4:'R5',N5:'C9',P1:'P1',P10:'P19',P11:'P18',P12:'P12',P13:'P9',P14:'P16',P15:'P20',P16:'P22',P17:'P13',P18:'P10',P19:'P17',P2:'P2',P20:'P21',P21:'P23',P22:'P14',P23:'P15',P3:'P5',P4:'P3',P5:'P4',P6:'P7',P7:'P8',P8:'P6',P9:'P11',Q1:'E20',Q10:'F18',Q11:'C23',Q12:'H20',Q13:'B25',Q14:'D24',Q15:'D25',Q2:'E21',Q3:'E23',Q4:'E22',Q5:'F19',Q6:'A20',Q7:'B26',Q8:'G21',Q9:'F17',R01:'D26',R02:'F22',R03:'F21',R04:'F20',R05:'F23',R06:'A22',R07:'A21',R08:'A23',R09:'B29',R10:'B27',R11:'B28',R12:'C26',R13:'C24',R14:'C25',R15:'C27',S1:'R14',S10:'R28',S11:'R19',S12:'R23',S13:'R21',S14:'R25',S15:'R22',S2:'R15',S3:'R16',S4:'R18',S5:'R17',S6:'R20',S7:'R24',T1:'R1',T2:'R9',T3:'R8',T4:'R6',T5:'R7',T6:'R11',T7:'R12',Y1:'Y1',Y2:'Y2',Y3:'Y3',Y4:'Y4',Y5:'Y5',YX1:'M6',YX10:'M9',YX11:'M1',YX12:'M2',YX13:'M7',YX14:'M8',YX15:'M4',YX2:'M3',YX3:'M14',YX4:'M11',YX5:'M12',YX6:'M5',YX7:'M15',YX8:'M13',YX9:'M10'};
+  const COCO_UID={L1:'R1',L10:'R10',L11:'R11',L12:'R12',L13:'R13',L2:'R2',L3:'R3',L4:'R4',L5:'R5',L6:'R6',L7:'R7',L8:'R8',L9:'R9',M01:'P1',M02:'P2',M03:'P3',M04:'P4',M05:'P5',M06:'P6',M07:'P7',M08:'P8',M09:'P9',M10:'P10',M11:'P11',M12:'P12',M13:'P13',M14:'P14',M15:'P15',M16:'P16',M17:'P17',M18:'P18',M19:'P19',M20:'P20',M21:'P21',M22:'P22',M23:'P23',N1:'Y1',N2:'Y2',N3:'Y3',N4:'Y4',N5:'Y5',S1:'R14',S10:'R23',S11:'R24',S12:'R25',S13:'R26',S14:'R27',S15:'R28',S2:'R15',S3:'R16',S4:'R17',S5:'R18',S6:'R19',S7:'R20',S8:'R21',S9:'R22',W2:'Q4',W3:'Q1',W4:'Q2',W5:'Q5'};
+
   // ---- brand factory ----
+  // uidOf: code -> canonical MARD-291 uid (null = no strict counterpart)
   function makeBrand(cfg){
-    const groups=cfg.groups,labels=cfg.labels||{},specials=cfg.special||[];
+    const groups=cfg.groups,labels=cfg.labels||{},specials=cfg.special||[],uidOf=cfg.uid||null;
     const keys=Object.keys(groups);
     const FULL=[];
-    keys.forEach(g=>groups[g].forEach(([code,hex])=>FULL.push({code,hex,name:code,series:(labels[g]||g)+'系',special:specials.includes(g)})));
+    // ONE entry object per color, referenced by BOTH FULL and ORDER: the old
+    // code built two separately-literal objects for the same bead, so any
+    // `ORDER[i] === FULL[j]` / Set / indexOf-by-reference silently failed
+    // even though the business-key convention (compare by .code) held. Codes
+    // are unique per brand, so the round-robin below can look the entry up.
+    const byCode=new Map();
+    keys.forEach(g=>groups[g].forEach(([code,hex])=>{
+      const e={code,hex,name:code,series:(labels[g]||g)+'系',special:specials.includes(g)};
+      FULL.push(e);byCode.set(code,e);
+    }));
     // round-robin across groups => tier subsets stay balanced across color families
     const qs=keys.map(g=>({g,arr:groups[g].slice()}));
     const ORDER=[];let any=true;
-    while(any){any=false;for(const q of qs){if(q.arr.length){const [code,hex]=q.arr.shift();ORDER.push({code,hex,name:code,series:(labels[q.g]||q.g)+'系',special:specials.includes(q.g)});any=true}}}
+    while(any){any=false;for(const q of qs){if(q.arr.length){const [code]=q.arr.shift();ORDER.push(byCode.get(code));any=true}}}
     // special-material-free variant (夜光/珍珠/闪 etc. behave unlike flat colors)
     const ORDER_CLEAN=ORDER.filter(e=>!e.special);
-    const LAB=CM.flatLab(FULL.map(e=>{const rgb=hexToRgb(e.hex);return rgbToLab(rgb[0],rgb[1],rgb[2])}));
-    const CHR=new Float64Array(LAB.length/3);
-    for(let i=0;i<CHR.length;i++){const o=i*3;CHR[i]=Math.sqrt(LAB[o+1]*LAB[o+1]+LAB[o+2]*LAB[o+2])} // chromas for ΔE94 coarse pass
+    // strict crosswalk tags: canonical MARD-291 uid per entry (null = none).
+    // FULL and ORDER share the same entry objects — one pass tags both
+    if(uidOf){FULL.forEach(e=>{e.uid=uidOf(e.code)||null})}
+    const STRICT=new Map(); // uid -> this brand's entry (uids are unique per brand)
+    FULL.forEach(e=>{if(e.uid!=null&&!STRICT.has(e.uid))STRICT.set(e.uid,e)});
+    const strictCount=STRICT.size;
+    // flat Lab + chroma via the shared context constructor (same definition
+    // the worker/colorscience use — one shape, no drift)
+    const CTX=CM.buildPaletteCtx(FULL);
+    const LAB=CTX.LAB,CHR=CTX.C;
     // provably-correct two-stage perceptual matcher (ΔE94 coarse scan, then
     // CIEDE2000 on candidates within 4x d*); scratch buffers preallocated
     const match=CM.createMatcher(LAB,CHR);
@@ -105,22 +140,188 @@ window.BRANDS=(function(){
       const o=best*3;
       return {entry:FULL[best],dE:deltaE2000(L,a,b,LAB[o],LAB[o+1],LAB[o+2])}}
     function nearestHex(hex){const rgb=hexToRgb(hex);const lab=rgbToLab(rgb[0],rgb[1],rgb[2]);return nearestLab(lab[0],lab[1],lab[2])}
-    return Object.assign({},cfg,{FULL,ORDER,LAB,TIERS:cfg.tiers,full:FULL.length,fullClean:ORDER_CLEAN.length,hasSpecial:specials.length>0,buildPalette,tiers,nearestLab,nearestHex});
+    // cross-brand conversion, strict-first: same uid = 严格色号对照 (official
+    // correspondence / same source swatch); otherwise CIELAB nearest = 近似对照.
+    // Pure function of (uid|hex), and the comparison table re-converts the same
+    // rows on every open/tab/filter — memoize so repeat renders are instant.
+    // BOUNDED (LRU): the cap covers the brand's WHOLE table (FULL.length
+    // distinct keys = the largest legit working set — a repeat full-table
+    // render asks exactly those keys again, so a 512 cap smaller than the
+    // table meant every reopen recomputed everything) plus headroom for
+    // arbitrary-hex traffic: nearestHex accepts ARBITRARY hex input, and the
+    // LRU (a hit refreshes via delete+re-insert; an insert past the cap drops
+    // the oldest key) keeps that path bounded without shrinking the palette set
+    const CONVERT_CACHE=new Map(),CONVERT_CACHE_MAX=FULL.length+128;
+    function convert(entry){
+      if(!entry)return null;
+      const key=(entry.uid!=null?'u'+entry.uid+':':'')+entry.hex;
+      let r=CONVERT_CACHE.get(key);
+      if(r){ // LRU refresh: eviction order must track USE, not first fill
+        CONVERT_CACHE.delete(key);CONVERT_CACHE.set(key,r);
+        return r;
+      }
+      if(entry.uid!=null){const t=STRICT.get(entry.uid);if(t)r={entry:t,dE:0,strict:true}}
+      if(!r){const n=nearestHex(entry.hex);r={entry:n.entry,dE:n.dE,strict:false}}
+      if(CONVERT_CACHE.size>=CONVERT_CACHE_MAX){ // drop the least-recently-used entry
+        const k=CONVERT_CACHE.keys().next().value;CONVERT_CACHE.delete(k);
+      }
+      CONVERT_CACHE.set(key,r);
+      return r}
+    return Object.assign({},cfg,{FULL,ORDER,LAB,TIERS:cfg.tiers,full:FULL.length,fullClean:ORDER_CLEAN.length,hasSpecial:specials.length>0,strictCount,buildPalette,tiers,nearestLab,nearestHex,convert});
   }
+
+  // uid rules per brand family
+  const UID_SELF=c=>c; // MARD-family: code system IS the canonical one
+  const UID_YOUKEN=c=>{const m=/^M([A-HM])(\d+)$/.exec(c);return m?m[1]+m[2]:null}; // MA1->A1 … MM15->M15
+  const UID_MAP=t=>c=>t[c]||null; // embedded crosswalk table
 
   const T6=[24,48,72,96,120,168];
   const LIST=[
-    makeBrand({id:'mard',name:'MARD',sub:'221 色 · 主流基准',compat:false,groups:MARD_GROUPS,labels:MARD_LABEL,tiers:T6.concat([221])}),
-    makeBrand({id:'doudou',name:'黄豆豆',sub:'221 色 · 与 MARD 通用色号',compat:true,groups:MARD_GROUPS,labels:MARD_LABEL,tiers:T6.concat([221])}),
-    makeBrand({id:'xiaowu',name:'小舞',sub:'221 色 · 与 MARD 通用色号',compat:true,groups:MARD_GROUPS,labels:MARD_LABEL,tiers:T6.concat([221])}),
-    makeBrand({id:'manman',name:'漫漫',sub:'278 色',compat:false,groups:MANMAN_GROUPS,tiers:T6.concat([278])}),
-    makeBrand({id:'youken',name:'优肯',sub:'408 色 · Artkal C系+M系',compat:false,groups:YOUKEN_GROUPS,special:['CE','CG','CP'],tiers:T6.concat([408])}),
-    makeBrand({id:'coco',name:'COCO',sub:'291 色',compat:false,groups:COCO_GROUPS,tiers:T6.concat([291])}),
+    makeBrand({id:'mard',name:'MARD',sub:'221 色 · 主流基准',compat:false,groups:MARD_GROUPS,labels:MARD_LABEL,uid:UID_SELF,tiers:T6.concat([221])}),
+    makeBrand({id:'doudou',name:'黄豆豆',sub:'221 色 · 与 MARD 通用色号',compat:true,groups:MARD_GROUPS,labels:MARD_LABEL,uid:UID_SELF,tiers:T6.concat([221])}),
+    makeBrand({id:'xiaowu',name:'小舞',sub:'221 色 · 与 MARD 通用色号',compat:true,groups:MARD_GROUPS,labels:MARD_LABEL,uid:UID_SELF,tiers:T6.concat([221])}),
+    makeBrand({id:'manman',name:'漫漫',sub:'278 色 · 212 色与 MARD 严格对照',compat:false,groups:MANMAN_GROUPS,uid:UID_MAP(MANMAN_UID),tiers:T6.concat([278])}),
+    makeBrand({id:'youken',name:'优肯',sub:'408 色 · M 系与 MARD 严格对照',compat:false,groups:YOUKEN_GROUPS,special:['CE','CG','CP'],uid:UID_YOUKEN,tiers:T6.concat([408])}),
+    makeBrand({id:'coco',name:'COCO',sub:'291 色 · 特色色严格对照',compat:false,groups:COCO_GROUPS,uid:UID_MAP(COCO_UID),tiers:T6.concat([291])}),
   ];
   const BYID={};LIST.forEach(b=>BYID[b.id]=b);
-  function byId(id){return BYID[id]||BYID.mard}
 
-  window.BEAD_PALETTE=BYID.mard.buildPalette(96);
+  // strict-pair liveness across brands: a 严格对照 needs BOTH sides — a uid
+  // held by a single brand can never produce a cross-brand conversion, yet it
+  // still inflated that brand's strictCount (COCO advertised 60 pairs while
+  // only 54 of its uids exist in any other brand; manman carried 1 such dead
+  // uid — 7 dead in total). Recount each brand's strictCount over uids held
+  // by ≥2 brands. The uid TAGS stay on the entries: they are provenance
+  // facts, and a future palette adding the counterpart color revives them.
+  const uidBrands=new Map();
+  LIST.forEach(b=>{const seen=new Set();
+    b.FULL.forEach(e=>{if(e.uid==null||seen.has(e.uid))return;seen.add(e.uid);
+      uidBrands.set(e.uid,(uidBrands.get(e.uid)||0)+1)})});
+  LIST.forEach(b=>{
+    const seen=new Set();let live=0;
+    b.FULL.forEach(e=>{if(e.uid==null||seen.has(e.uid))return;seen.add(e.uid);
+      if(uidBrands.get(e.uid)>=2)live++});
+    b.strictCount=live});
 
-  return {LIST,BYID,byId,hexToRgb,rgbToLab};
-})();
+  // ---- cross-brand MIXED palette (混拼) ----
+  // A pseudo-brand that unions several real palettes, interleaved
+  // round-robin so tier slices stay balanced across brands. Every entry is
+  // tagged with its member brand ({brand, brandName}) so stock/shopping/
+  // legends can route a bead to the brand you actually buy it from.
+  // Deterministic given the id list — 'mix:a+b' rebuilds identically on the
+  // server (OG preview) and on restore, so pattern indices stay in sync.
+  function makeMixedBrand(ids){
+    // compat brands (黄豆豆/小舞 share MARD's exact codes) add nothing to the
+    // union — drop them so shopping lists never list the same beads twice;
+    // dedupe repeated ids ('mix:mard+mard') so a brand is never unioned twice
+    let members=[...new Set(ids)].map(i=>BYID[i]).filter(Boolean).filter(m=>!m.compat);
+    if(!members.length)members=[BYID.mard]; // never build an empty union
+    const FULL=[],ORDER=[];
+    const qs=members.map(m=>({m,arr:m.ORDER.slice()}));
+    let any=true; // interleave member ORDERs (balanced color families)
+    while(any){any=false;for(const q of qs){if(q.arr.length){const e=q.arr.shift();any=true;
+      ORDER.push({code:e.code,hex:e.hex,name:e.code,series:e.series,special:e.special,uid:e.uid||null,brand:q.m.id,brandName:q.m.name})}}}
+    members.forEach(m=>m.FULL.forEach(e=>FULL.push({code:e.code,hex:e.hex,name:e.code,series:e.series,special:e.special,uid:e.uid||null,brand:m.id,brandName:m.name})));
+    const ORDER_CLEAN=ORDER.filter(e=>!e.special);
+    // strict crosswalk propagates from members — but a union may hold the same
+    // uid under several brands; keep the FIRST so convert() stays deterministic
+    const STRICT=new Map();
+    FULL.forEach(e=>{if(e.uid!=null&&!STRICT.has(e.uid))STRICT.set(e.uid,e)});
+    // live pairs only: within the union a uid held by exactly ONE bead can
+    // never yield a strict conversion (convert()'s own-bead guard skips it),
+    // so counting it inflated strictCount without a convertible pair
+    const uidHolders=new Map();
+    FULL.forEach(e=>{if(e.uid==null)return;const k=e.brand+'/'+e.code;
+      if(!uidHolders.has(e.uid))uidHolders.set(e.uid,new Set());
+      uidHolders.get(e.uid).add(k)});
+    const strictCount=[...uidHolders.values()].filter(s=>s.size>=2).length;
+    const CTX=CM.buildPaletteCtx(FULL);
+    const LAB=CTX.LAB,CHR=CTX.C;
+    const match=CM.createMatcher(LAB,CHR);
+    const hasSpecial=members.some(m=>m.hasSpecial);
+    const fullAll=FULL.length,fullClean=ORDER_CLEAN.length;
+    function buildPalette(tier,exclude){
+      const src=exclude?ORDER_CLEAN:ORDER;
+      const n=Math.max(1,Math.min(tier||src.length,src.length));
+      return src.slice(0,n)}
+    function tiers(exclude){
+      const base=[96,192,384,504];
+      const last=exclude?fullClean:fullAll;
+      const t=base.filter(v=>v<last);t.push(last);return t}
+    function nearestLab(L,a,b){
+      const best=match(L,a,b);
+      if(best<0)return null;
+      const o=best*3;
+      return {entry:FULL[best],dE:deltaE2000(L,a,b,LAB[o],LAB[o+1],LAB[o+2])}}
+    function nearestHex(hex){const rgb=hexToRgb(hex);const lab=rgbToLab(rgb[0],rgb[1],rgb[2]);return nearestLab(lab[0],lab[1],lab[2])}
+    // strict-first conversion (same uid); a strict target that IS the entry's
+    // own bead (same brand+code — STRICT holds the FULL wrapper while palette
+    // rows come from the ORDER wrapper, so object identity cannot be used) is
+    // skipped so a brand's own bead is never reported as its own cross-brand
+    // counterpart. Memoized like the single-brand convert(): pure function of
+    // the entry's identity (uid|hex|brand+code — member beads can share a uid
+    // AND hex, e.g. manman-P1/coco-M01, but convert differently), re-run per
+    // table render — and bounded by the same LRU cap: the union's FULL is the
+    // working set (a four-brand union is ~1.2k entries — the old fixed 512
+    // cap thrashed on exactly the biggest tables), plus headroom for arbitrary
+    // hex traffic (see makeBrand's CONVERT_CACHE note)
+    const CONVERT_CACHE=new Map(),CONVERT_CACHE_MAX=fullAll+128;
+    function convert(entry){
+      if(!entry)return null;
+      const key=(entry.uid!=null?'u'+entry.uid+':':'')+entry.hex+':'+entry.brand+'/'+entry.code;
+      let r=CONVERT_CACHE.get(key);
+      if(r){ // LRU refresh: eviction order must track USE, not first fill
+        CONVERT_CACHE.delete(key);CONVERT_CACHE.set(key,r);
+        return r;
+      }
+      if(entry.uid!=null){const t=STRICT.get(entry.uid);if(t&&(t.brand!==entry.brand||t.code!==entry.code))r={entry:t,dE:0,strict:true}}
+      if(!r){const n=nearestHex(entry.hex);r={entry:n.entry,dE:n.dE,strict:false}}
+      if(CONVERT_CACHE.size>=CONVERT_CACHE_MAX){ // drop the least-recently-used entry
+        const k=CONVERT_CACHE.keys().next().value;CONVERT_CACHE.delete(k);
+      }
+      CONVERT_CACHE.set(key,r);
+      return r}
+    const names=members.map(m=>m.name).join('+');
+    return {id:'mix',name:'混拼',sub:names+' · '+fullAll+' 色联合',
+      compat:false,groups:{},labels:{},special:[],mixed:true,
+      FULL,ORDER,LAB,TIERS:tiers(false),full:fullAll,fullClean,hasSpecial,strictCount,members:members.map(m=>m.id),
+      buildPalette,tiers,nearestLab,nearestHex,convert};
+  }
+
+  // live mixed selection (session-wide); 'mix' resolves to this
+  const MIX={ids:['mard','manman','youken','coco'],brand:null};
+  function refreshMix(){
+    const brand=makeMixedBrand(MIX.ids); // drops compat/unknown members
+    MIX.ids=brand.members;
+    MIX.brand=brand;
+    BYID.mix=brand;
+    return brand;
+  }
+  function setMixIds(ids){MIX.ids=ids.slice();return refreshMix()}
+  function mixId(){return 'mix:'+MIX.ids.join('+')}
+  const MIX_CACHE=new Map(); // explicit 'mix:a+b' forms (save/restore, OG), bounded (LRU-ish)
+  const MIX_CACHE_MAX=8;
+  function byId(id){
+    if(typeof id==='string'&&(id==='mix'||id.startsWith('mix:'))){
+      if(id==='mix')return MIX.brand||refreshMix();
+      const ids=[...new Set(id.slice(4).split('+'))].filter(x=>BYID[x]&&!BYID[x].compat);
+      if(ids.length){
+        if(MIX_CACHE.has(id)){ // refresh LRU position
+          const b=MIX_CACHE.get(id);MIX_CACHE.delete(id);MIX_CACHE.set(id,b);return b;
+        }
+        const b=makeMixedBrand(ids);
+        if(MIX_CACHE.size>=MIX_CACHE_MAX){ // drop the oldest entry
+          const k=MIX_CACHE.keys().next().value;MIX_CACHE.delete(k);
+        }
+        MIX_CACHE.set(id,b);
+        return b;
+      }
+    }
+    return BYID[id]||BYID.mard;
+  }
+
+// The ACTIVE palette no longer lives here as a mutable global — colorscience.js
+// (the palette runtime) owns it; app init seeds it with the MARD-96 default.
+export const DEFAULT_BRAND_ID='mard', DEFAULT_TIER=96;
+
+export {LIST,BYID,byId,hexToRgb,rgbToLab,makeMixedBrand,setMixIds,refreshMix,mixId,MIX};

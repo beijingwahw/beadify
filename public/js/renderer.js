@@ -4,8 +4,12 @@
    - The visible canvas is viewport-sized (constant memory); pan/zoom just blit
      the visible region of the backing (single drawImage) + draw visible grid overlay.
    - Pan via pointer drag; zoom via wheel. All O(visible) — independent of grid size. */
-'use strict';
-class BeadRenderer{
+import {getPalette} from './colorscience.js';
+
+export class BeadRenderer{
+  // single source of truth for the peg-board size (renderer overlay, guided
+  // assembly and the board-sheet PDF export all read this)
+  static BOARD_SIZE=29;
   constructor(canvas,wrap){
     this.canvas=canvas;this.ctx=canvas.getContext('2d',{alpha:false});
     this.wrap=wrap;
@@ -13,7 +17,8 @@ class BeadRenderer{
     this.cellSize=14;this.zoom=1;
     this.panX=0;this.panY=0;
     this.showGrid=true;this.showRuler=false;this.showBoard=true;
-    this.BOARD_SIZE=29;
+    this.heat=null; // per-cell ΔE overlay (Float32Array parallel to data, null = off)
+    this.BOARD_SIZE=BeadRenderer.BOARD_SIZE;
     this.highlightColor=-1; // palette index to highlight (-1 = none)
     this.onHover=null;
     this._dpr=window.devicePixelRatio||1;
@@ -23,19 +28,96 @@ class BeadRenderer{
     this._raf=0;
     this._vw=0;this._vh=0;
   }
-  attachScroll(el){this._scrollEl=el;const ro=new ResizeObserver(()=>this._resizeView());ro.observe(el);this._resizeView()}
+  attachScroll(el){
+    this._scrollEl=el;
+    // the observer is STORED: a dropped reference kept observing (and kept
+    // this renderer alive) forever — clearImage dismembers state but could
+    // never tear the observer down
+    this._ro=new ResizeObserver(()=>this._resizeView());
+    this._ro.observe(el);
+    this._syncDprQuery();
+    this._resizeView();
+  }
+  // The ResizeObserver only fires on CSS-size changes: two monitors with
+  // IDENTICAL CSS size but different scale factors (1080p@100% vs 4K@200%,
+  // both maximized to 1920 CSS px) never trigger it, so _dpr stayed stale
+  // and rendering stayed blurry until some unrelated resize. A value-specific
+  // '(resolution: <dpr>dpx)' query flips exactly when devicePixelRatio
+  // changes; on each change re-subscribe (the query string is value-specific)
+  // and route through _resizeView so the dpr refresh + backing rebuild +
+  // repaint mirror the RO path. Feature-detect: environments without
+  // matchMedia (test stubs, jsdom-like shims) skip cleanly.
+  _syncDprQuery(){
+    if(typeof window.matchMedia!=='function')return;
+    this._dropDprQuery();
+    const mq=window.matchMedia('(resolution: '+(window.devicePixelRatio||1)+'dpx)');
+    const onChange=()=>{this._syncDprQuery();this._resizeView()};
+    this._dprMq=mq;this._dprMqFn=onChange;
+    if(mq.addEventListener)mq.addEventListener('change',onChange);
+    else if(mq.addListener)mq.addListener(onChange); // Safari < 14
+  }
+  _dropDprQuery(){
+    const mq=this._dprMq;if(!mq)return;
+    if(mq.removeEventListener)mq.removeEventListener('change',this._dprMqFn);
+    else if(mq.removeListener)mq.removeListener(this._dprMqFn);
+    this._dprMq=null;this._dprMqFn=null;
+  }
+  // full teardown counterpart of attachScroll (also cancels a queued frame)
+  destroy(){
+    if(this._ro){try{this._ro.disconnect()}catch(e){}this._ro=null}
+    this._dropDprQuery();
+    this._unbindHover();
+    if(this._raf){cancelAnimationFrame(this._raf);this._raf=0}
+    this.data=null;
+  }
   _resizeView(){
     const el=this._scrollEl;if(!el)return;
+    // moving the window across monitors (or changing system zoom) swaps
+    // devicePixelRatio — the backing bitmap must re-rasterize at the new
+    // density or everything stays subtly blurry forever
+    const dpr=window.devicePixelRatio||1;
+    if(dpr!==this._dpr){this._dpr=dpr;this._backDirty=true}
     this._vw=el.clientWidth;this._vh=el.clientHeight;
     this.scheduleRender();
   }
-  setData(data,gridW,gridH){this.data=data;this.gridW=gridW;this.gridH=gridH;this._backDirty=true;this.scheduleRender()}
-  setCellSize(s){this.cellSize=s;this._backDirty=true;this.scheduleRender()}
-  setZoom(z){this.zoom=Math.max(.15,Math.min(8,z));this.scheduleRender()}
+  // every geometry change re-clamps pan: zoom buttons / +/- keys / the cell
+  // slider change content size without a pan gesture, and an un-re-clamped
+  // pan left the shrunken grid completely off-screen (empty canvas until the
+  // next drag). The wheel/pinch paths already did this by hand.
+  setData(data,gridW,gridH){this.data=data;this.gridW=gridW;this.gridH=gridH;this._backDirty=true;this._clampPan();this.scheduleRender()}
+  setCellSize(s){this.cellSize=s;this._backDirty=true;this._clampPan();this.scheduleRender()}
+  // dynamic zoom floor: never above (a shade below) the fit-to-viewport zoom,
+  // so ANY pattern can be pinched/zoomed out until its whole extent is on
+  // screen. A fixed .15 floor left max-size patterns (128px cells × 96+ cols
+  // ≈ 12k px content) 4-5× wider than a phone viewport on every zoom path —
+  // pinch, wheel, buttons, and even the fit button itself. Small patterns
+  // keep the old .15 floor (zooming far below fit is useless but harmless).
+  minZoom(){
+    if(!this.data||!this._vw)return .15;
+    const ruler=this.showRuler?22:0;
+    const fit=Math.min((this._vw-ruler-24)/(this.gridW*this.cellSize),
+                       (this._vh-ruler-24)/(this.gridH*this.cellSize));
+    return Math.max(1e-4,Math.min(.15,fit*.9));
+  }
+  setZoom(z){
+    const nz=Math.max(this.minZoom(),Math.min(8,z));
+    if(nz!==this.zoom&&this.data&&this._vw){
+      // anchor the viewport-center bead through the zoom (same contract the
+      // wheel path implements around the cursor), then clamp
+      const ruler=this.showRuler?22:0;
+      const cellz=this.cellPx();
+      const fx=(this._vw/2-ruler+this.panX)/cellz,fy=(this._vh/2-ruler+this.panY)/cellz;
+      this.zoom=nz;
+      const nc=this.cellPx();
+      this.panX=ruler+fx*nc-this._vw/2;this.panY=ruler+fy*nc-this._vh/2;
+    }else this.zoom=nz;
+    this._clampPan();this.scheduleRender();
+  }
   setGrid(b){this.showGrid=b;this.scheduleRender()}
   setRuler(b){this.showRuler=b;this.scheduleRender()}
   setBoard(b){this.showBoard=b;this.scheduleRender()}
   setHighlight(idx){this.highlightColor=idx==null?-1:idx;this.scheduleRender()}
+  setHeatmap(arr){this.heat=arr||null;this.scheduleRender()}
   get zoomLabel(){return Math.round(this.zoom*100)+'%'}
   cellPx(){return this.cellSize*this.zoom}
 
@@ -45,20 +127,36 @@ class BeadRenderer{
   panBy(dx,dy){this.panX-=dx;this.panY-=dy;this._clampPan();this.scheduleRender()}
   _clampPan(){
     const gw=this.gridW*this.cellPx(),gh=this.gridH*this.cellPx();
-    const maxX=Math.max(0,gw-this._vw),maxY=Math.max(0,gh-this._vh);
-    this.panX=Math.max(0,Math.min(maxX,this.panX));
-    this.panY=Math.max(0,Math.min(maxY,this.panY));
-    // if smaller than viewport, center
-    if(gw<this._vw)this.panX=(gw-this._vw)/2;
-    if(gh<this._vh)this.panY=(gh-this._vh)/2;
+    // content ≥ viewport: edges stay pinned (classic pan bounds).
+    // content < viewport (fitted view): the grid is still draggable — a
+    // single finger must move SOMETHING — but its center may not leave the
+    // viewport, so a small pattern can be nudged around yet never dragged
+    // fully out of sight.
+    const clampAxis=(pan,content,vp)=>{
+      if(content>=vp)return Math.max(0,Math.min(content-vp,pan));
+      const rest=(content-vp)/2; // centered resting position
+      return Math.max(rest-content/2,Math.min(rest+content/2,pan));
+    };
+    this.panX=clampAxis(this.panX,gw,this._vw);
+    this.panY=clampAxis(this.panY,gh,this._vh);
   }
 
   fitZoom(){
     if(!this.data)return;
-    const aw=this._vw-24,ah=this._vh-24;const cs=this.cellSize;
+    // fit into the band RIGHT of/below the 22px ruler strip: render() clips
+    // overlay drawing at the ruler edge, so fitting the full viewport left
+    // the pattern centered on space partly hidden under the ruler
+    const ruler=this.showRuler?22:0;
+    const aw=this._vw-ruler-24,ah=this._vh-ruler-24;const cs=this.cellSize;
     const z=Math.min(aw/(this.gridW*cs),ah/(this.gridH*cs),1.5);
-    this.zoom=z>.15?z:.15;
-    this.panX=0;this.panY=0;this._clampPan();this.scheduleRender();
+    this.zoom=Math.max(this.minZoom(),z);
+    // fitting axes center inside [ruler, vp] (clampPan permits the drift);
+    // overflowing axes start at the ruler origin as before
+    const bx=this._vw-ruler,by=this._vh-ruler;
+    const gw=this.gridW*this.cellPx(),gh=this.gridH*this.cellPx();
+    this.panX=gw<bx?(gw-bx)/2:0;
+    this.panY=gh<by?(gh-by)/2:0;
+    this._clampPan();this.scheduleRender();
   }
 
   // ---- backing: render all beads once ----
@@ -71,12 +169,15 @@ class BeadRenderer{
     let w=this.gridW*cs,h=this.gridH*cs;
     let bw=Math.round(w*dpr),bh=Math.round(h*dpr);
     const MAX=BeadRenderer.MAX_BACK_PX;
-    if(bw*bh>MAX){const s=Math.sqrt(MAX/(bw*bh));bw=Math.round(bw*s);bh=Math.round(bh*s)}
+    // FLOOR the post-cap dimensions (export path below uses floor for the
+    // same reason): round() can land both factors up and straddle the cap
+    // (4097² = 16,785,409 > 4096² = 16,777,216 = MAX on Safari's ceiling)
+    if(bw*bh>MAX){const s=Math.sqrt(MAX/(bw*bh));bw=Math.floor(bw*s);bh=Math.floor(bh*s)}
     this._back.width=Math.max(1,bw);this._back.height=Math.max(1,bh);
     const sx=bw/(w*dpr),sy=bh/(h*dpr);
     const b=this._bctx;b.setTransform(sx*dpr,0,0,sy*dpr,0,0);
     b.fillStyle='#0a0908';b.fillRect(0,0,w,h);
-    const PAL=window.BEAD_PALETTE;const shade=cs>9;
+    const PAL=getPalette();const shade=cs>9;
     for(let y=0;y<this.gridH;y++)for(let x=0;x<this.gridW;x++){
       const idx=this.data[y*this.gridW+x];
       if(idx<0){
@@ -118,19 +219,27 @@ class BeadRenderer{
     const destX=ruler-this.panX,destY=ruler-this.panY;
     const destW=this.gridW*cellz,destH=this.gridH*cellz;
     try{ctx.drawImage(this._back,0,0,this._back.width,this._back.height,destX,destY,destW,destH)}catch(e){}
+    // Deviation heatmap sits between the beads and the grid overlay
+    if(this.heat)this._drawHeat(ctx,destX,destY,cellz);
     // Highlight: dim everything, then re-draw matching beads at full opacity on top.
     if(this.highlightColor>=0)this._drawHighlight(ctx,destX,destY,cellz);
     this._drawOverlay(ctx,ruler,ruler,cellz,W-ruler,H-ruler);
   }
 
   _drawHighlight(ctx,destX,destY,cellz){
-    const hc=this.highlightColor,PAL=window.BEAD_PALETTE;
+    const hc=this.highlightColor,PAL=getPalette();
     if(!PAL[hc])return; // stale index while a palette-switch regen is in flight
     // dim the whole grid region
     ctx.fillStyle='rgba(8,7,6,.62)';
     ctx.fillRect(destX,destY,this.gridW*cellz,this.gridH*cellz);
-    // visible cell range (only redraw matching beads in view)
-    const vx=Math.max(0,Math.floor(this.panX/cellz)),vy=Math.max(0,Math.floor(this.panY/cellz));
+    // visible cell range — ruler-corrected lower bound (same as _drawHeat):
+    // cell x sits on screen from ruler-panX+x*cellz >= 0, i.e. x >=
+    // (panX-ruler)/cellz. The old panX/cellz bound skipped the ~ruler-width
+    // strip of hit beads still visible LEFT OF/ABOVE the ruler (no opaque
+    // fill under the ruler strip) — they stayed dimmed. Upper bounds stay
+    // over-inclusive (painting a bit extra is harmless)
+    const ruler=this.showRuler?22:0;
+    const vx=Math.max(0,Math.floor((this.panX-ruler)/cellz)),vy=Math.max(0,Math.floor((this.panY-ruler)/cellz));
     const vcx=Math.min(this.gridW,Math.ceil((this.panX+this._vw)/cellz));
     const vcy=Math.min(this.gridH,Math.ceil((this.panY+this._vh)/cellz));
     const r=cellz*.42;
@@ -140,6 +249,38 @@ class BeadRenderer{
       ctx.fillStyle=PAL[hc].hex;ctx.beginPath();ctx.arc(cx,cy,r,0,Math.PI*2);ctx.fill();
       ctx.strokeStyle='rgba(245,166,35,.9)';ctx.lineWidth=Math.max(1,cellz*.08);
       ctx.beginPath();ctx.arc(cx,cy,r+Math.max(1,cellz*.06),0,Math.PI*2);ctx.stroke();
+    }
+  }
+
+  // per-cell ΔE overlay: red intensity grows with perceptual error. Alpha is
+  // bucketed to 1 decimal so adjacent equal-bucket cells share one fillStyle
+  // (string churn is the expensive part of this loop at small cell sizes).
+  _drawHeat(ctx,destX,destY,cellz){
+    // ruler-corrected lower bound, same fix as _drawHighlight: heat cells
+    // still visible LEFT OF/ABOVE the ruler strip (no opaque fill under it)
+    // were skipped by the old panX/cellz bound — a ~22px missing band
+    const ruler=this.showRuler?22:0;
+    const vx=Math.floor((this.panX-ruler)/cellz),vy=Math.floor((this.panY-ruler)/cellz);
+    const vcx=Math.ceil((this.panX+this._vw)/cellz),vcy=Math.ceil((this.panY+this._vh)/cellz);
+    const ax=Math.max(0,vx),ay=Math.max(0,vy);
+    const bx=Math.min(this.gridW,vcx),by=Math.min(this.gridH,vcy);
+    const pad=cellz>=10?cellz*0.10:1;
+    // cellz<2 时 pad*2>cellz：负宽/高的 fillRect 按画布规范会镜像填充
+    // （热色斑涂抹到左/上邻格）——钳到 0 并跳过绘制
+    const sz=Math.max(0,cellz-pad*2);
+    for(let y=ay;y<by;y++){
+      for(let x=ax;x<bx;x++){
+        const d=this.heat[y*this.gridW+x];
+        // advisor writes NaN for invalid cells (the perCell skip contract):
+        // a NaN alpha builds an illegal fillStyle Canvas silently IGNORES,
+        // leaving the previous cell's color on this cell — skip anything
+        // that isn't a positive finite number
+        if(!(d>0)||!isFinite(d))continue;
+        if(sz<=0)continue;
+        const a=Math.min(0.72,(Math.max(0,d-1)/14)*0.72).toFixed(2);
+        ctx.fillStyle=`rgba(255,58,44,${a})`;
+        ctx.fillRect(destX+x*cellz+pad,destY+y*cellz+pad,sz,sz);
+      }
     }
   }
 
@@ -180,49 +321,148 @@ class BeadRenderer{
     }
   }
 
+  // ---- view rotation (横屏查看) ----
+  // Pure quarter-turn rotation of a row-major grid OR any parallel per-cell
+  // array (the ΔE heatmap). The App keeps the true orientation in
+  // state.result and feeds the renderer a rotated VIEW; export/assembly/PDF
+  // read the real data, so this stays a display-only transform. rot is
+  // clockwise degrees; multiples of 360 (or null data) return the input as-is.
+  static rotateGrid(data,w,h,rot){
+    const n=(((rot||0)%360)+360)%360;
+    // fail loudly on non-quarter-turn angles: the old else-branch silently
+    // rendered 45°/90.5° as a 270° view — confident wrong data, the worst
+    // failure mode for a display transform callers feed with UI state
+    if(n%90!==0)throw new RangeError('rotateGrid: rot must be a multiple of 90, got '+rot);
+    if(!data||n===0)return{data,w,h};
+    // 维度响亮校验（与 process/resampleLinear 同一哲学）：NaN/分数/负维度
+    // 让下面的循环零迭代，静默返回一个全零网格——「自信的错数据」；零尺寸
+    // 保持合法退化（轴交换照常、数据零长度）
+    if(!Number.isInteger(w)||!Number.isInteger(h)||w<0||h<0)
+      throw new RangeError('rotateGrid: w/h must be non-negative integers, got '+w+'x'+h);
+    const out=new data.constructor(data.length);
+    if(n===180){
+      for(let y=0;y<h;y++)for(let x=0;x<w;x++)out[(h-1-y)*w+(w-1-x)]=data[y*w+x];
+      return{data:out,w,h}
+    }
+    const W=h,H=w; // 90/270 swap the axes
+    if(n===90){for(let y=0;y<h;y++)for(let x=0;x<w;x++)out[x*W+(h-1-y)]=data[y*w+x]}
+    else{for(let y=0;y<h;y++)for(let x=0;x<w;x++)out[(w-1-x)*W+y]=data[y*w+x]}
+    return{data:out,w:W,h:H}
+  }
+
   boardCount(){if(!this.gridW)return 0;return Math.ceil(this.gridW/this.BOARD_SIZE)*Math.ceil(this.gridH/this.BOARD_SIZE)}
 
   // ---- hover ----
   bindHover(){
-    let rafPending=false;
-    const move=(e)=>{
-      if(!this.data)return;
+    // re-bind discipline: a second call unbinds the previous pair first —
+    // stored handlers are also what destroy() tears down
+    this._unbindHover();
+    // latest-event slot + leave-cancel. The old rAF captured the FIRST
+    // intra-frame event's coords (fast moves named a stale cell) and, after a
+    // mousemove→mouseleave sequence, the still-queued frame fired AFTER the
+    // leave's onHover(null) and resurrected the tip at the exit point
+    let raf=0,pend=null;
+    const cellOf=e=>{
       const rect=this.canvas.getBoundingClientRect();
       const ruler=this.showRuler?22:0;const cellz=this.cellPx();
       const offX=ruler-this.panX,offY=ruler-this.panY;
       const px=e.clientX-rect.left-offX,py=e.clientY-rect.top-offY;
       const x=Math.floor(px/cellz),y=Math.floor(py/cellz);
-      if(x<0||y<0||x>=this.gridW||y>=this.gridH){this.onHover&&this.onHover(null);return}
-      if(rafPending)return;rafPending=true;requestAnimationFrame(()=>{rafPending=false;
-        const idx=this.data[y*this.gridW+x];this.onHover&&this.onHover(idx>=0?{idx,x,y}:{idx:-1,x,y})});
+      return (x<0||y<0||x>=this.gridW||y>=this.gridH)?null:{x,y};
     };
-    const leave=()=>this.onHover&&this.onHover(null);
+    const move=e=>{
+      if(!this.data)return;
+      pend=cellOf(e);
+      if(!raf)raf=requestAnimationFrame(()=>{
+        raf=0;
+        const p=pend;
+        if(!p){this.onHover&&this.onHover(null);return}
+        const idx=this.data[p.y*this.gridW+p.x];
+        this.onHover&&this.onHover(idx>=0?{idx,x:p.x,y:p.y}:{idx:-1,x:p.x,y:p.y});
+      });
+    };
+    const leave=()=>{
+      pend=null;
+      if(raf){cancelAnimationFrame(raf);raf=0}
+      this.onHover&&this.onHover(null);
+    };
+    this._hoverMove=move;this._hoverLeave=leave;
     this.canvas.addEventListener('mousemove',move);
     this.canvas.addEventListener('mouseleave',leave);
   }
+  // destroy 的另一半：bindHover 挂上的监听此前从不解绑——destroy 后画布
+  // 闭包仍持着渲染器与 backing canvas（16M px 位图的常驻引用），靠 GC 永远
+  // 收不回（监听→canvas→renderer→backing 的引用链只有监听一环可断）
+  _unbindHover(){
+    if(this._hoverMove){try{this.canvas.removeEventListener('mousemove',this._hoverMove)}catch(e){}this._hoverMove=null}
+    if(this._hoverLeave){try{this.canvas.removeEventListener('mouseleave',this._hoverLeave)}catch(e){}this._hoverLeave=null}
+  }
 
   // ---- export high-res PNG with legend ----
-  exportPng(extra){
-    const counts=extra.counts;const PAL=window.BEAD_PALETTE;
+  // canvas painter shared by both export paths below. `grid` overrides the
+  // painted data — exports must paint the TRUE pattern, not the rotated view
+  // the renderer may currently be displaying (view rotation is display-only)
+  exportCanvas(extra,grid){
+    const PAL=getPalette();
+    // 图例口径统一来源：陈旧索引（换色板重生成窗口内）不进清单——旧实现
+    // 的「共 N 色」标题、列/行布局按原始长度计，而测量与绘制循环各自跳过
+    // 陈旧条目，计数与实际绘制行数不一致（陈旧条目还留下空洞列位）
+    const counts=extra.counts.filter(([pi])=>PAL[pi]);
+    const G=grid||{data:this.data,w:this.gridW,h:this.gridH};
     // export deliberately renders at >=10px/cell with the shaded style, so it
     // looks the same as the on-screen rendering at large cell sizes (the
     // screen omits shading below 10px/cell for clarity)
     const cs=Math.max(10,this.cellSize);const shade=cs>9;let sc=2;
-    const bw=this.gridW*cs,bh=this.gridH*cs;
+    const bw=G.w*cs,bh=G.h*cs;
+    const exp=document.createElement('canvas');const e=exp.getContext('2d');
+    // legend cell geometry is MEASURED, not guessed: with the old fixed cells
+    // (cs*3.2 wide) each column's code text ran under the NEXT column's swatch
+    // circle — drawn later, the swatch color covered the code font — and the
+    // cs*1.6-tall rows were too shallow for the two stacked text lines. Size
+    // the cells from the real label widths so text always fits its own cell.
+    let lgW=cs*3.2,lgH=cs*1.6,textW=0;
+    if(counts.length>0){
+      // two stacked lines — name 11px at +2, code 10px at +15 — need ~27px
+      lgH=Math.max(lgH,30);
+      for(const[pi,cnt]of counts){
+        const bead=PAL[pi];if(!bead)continue; // stale index while a palette-switch regen is in flight
+        e.font='11px sans-serif';
+        textW=Math.max(textW,e.measureText(bead.name).width);
+        e.font='10px monospace';
+        textW=Math.max(textW,e.measureText(bead.code+' ×'+cnt).width);
+      }
+      // cell = swatch (~lgH from cell start) + 4px gap + text + 12px pad
+      lgW=Math.max(lgW,lgH+16+textW);
+    }
     const legendCols=Math.min(8,counts.length);
     const legendRows=Math.ceil(counts.length/legendCols);
-    const lgW=cs*3.2,lgH=cs*1.6;
     const legendH=counts.length>0?legendRows*lgH+44:0;
-    const tw=Math.max(bw,this.gridW*cs),th=bh+legendH+20;
-    // cap device pixels by area (same bound as the backing store)
+    // narrow grids (min 12 cols) must still widen the canvas to fit the legend
+    const tw=Math.max(bw,legendCols*lgW),th=bh+legendH+20;
+    // cap device pixels by area (same bound as the backing store). FLOOR the
+    // post-cap dimensions: round() can land a few thousand px OVER the cap
+    // (each factor rounds up half a pixel), and the cap is exactly the Safari
+    // 16.7M-px total-canvas ceiling where toBlob() starts returning null
     const MAX_EXP=BeadRenderer.MAX_BACK_PX;
-    let ew=Math.round(tw*sc),eh=Math.round(th*sc);
-    if(ew*eh>MAX_EXP){const s=Math.sqrt(MAX_EXP/(ew*eh));ew=Math.round(ew*s);eh=Math.round(eh*s)}
-    const exp=document.createElement('canvas');exp.width=Math.max(1,ew);exp.height=Math.max(1,eh);
-    const e=exp.getContext('2d');e.scale(sc,sc);
-    e.fillStyle='#0a0908';e.fillRect(0,0,tw,th);
-    for(let y=0;y<this.gridH;y++)for(let x=0;x<this.gridW;x++){
-      const idx=this.data[y*this.gridW+x];if(idx<0)continue;
+    let ew=Math.round(tw*sc),eh=Math.round(th*sc),ks=1;
+    if(ew*eh>MAX_EXP){ks=Math.sqrt(MAX_EXP/(ew*eh));ew=Math.floor(ew*ks);eh=Math.floor(eh*ks)}
+    exp.width=Math.max(1,ew);exp.height=Math.max(1,eh);
+    // stash the effective device px per bead cell: exportPngBlob turns it into
+    // the PNG's physical-resolution (pHYs) chunk below
+    exp._pxPerCell=cs*sc*ks;
+    // fold the area-cap factor into the USER-SPACE scale too — shrinking only
+    // the bitmap kept drawing at the full sc× coordinate extent, so oversized
+    // exports were silently clipped at the old bitmap edge (pattern and legend
+    // cut off mid-way) instead of scaled down as a whole
+    // paint the base in DEVICE pixels before the user-space transform: the
+    // bitmap can be a fraction of a pixel LARGER than tw*sc*ks (round() up),
+    // and a user-space fillRect(0,0,tw,th) then leaves that fraction of the
+    // last column/row only partially covered — a translucent 1px edge in
+    // the exported PNG (caught by the golden-image opacity assert)
+    e.fillStyle='#0a0908';e.fillRect(0,0,exp.width,exp.height);
+    e.scale(sc*ks,sc*ks);
+    for(let y=0;y<G.h;y++)for(let x=0;x<G.w;x++){
+      const idx=G.data[y*G.w+x];if(idx<0)continue;
       const bead=PAL[idx];if(!bead)continue;
       const cx=x*cs+cs/2,cy=y*cs+cs/2,r=cs*.42;
       e.fillStyle=bead.hex;e.beginPath();e.arc(cx,cy,r,0,Math.PI*2);e.fill();
@@ -232,29 +472,84 @@ class BeadRenderer{
       }
     }
     if(this.showGrid&&cs>=7){
-      for(let x=0;x<=this.gridW;x++){const b=x%5===0;e.strokeStyle=b?'rgba(255,255,255,.16)':'rgba(255,255,255,.05)';e.lineWidth=b?1.2:.6;e.beginPath();e.moveTo(x*cs,0);e.lineTo(x*cs,bh);e.stroke()}
-      for(let y=0;y<=this.gridH;y++){const b=y%5===0;e.strokeStyle=b?'rgba(255,255,255,.16)':'rgba(255,255,255,.05)';e.lineWidth=b?1.2:.6;e.beginPath();e.moveTo(0,y*cs);e.lineTo(bw,y*cs);e.stroke()}
+      for(let x=0;x<=G.w;x++){const b=x%5===0;e.strokeStyle=b?'rgba(255,255,255,.16)':'rgba(255,255,255,.05)';e.lineWidth=b?1.2:.6;e.beginPath();e.moveTo(x*cs,0);e.lineTo(x*cs,bh);e.stroke()}
+      for(let y=0;y<=G.h;y++){const b=y%5===0;e.strokeStyle=b?'rgba(255,255,255,.16)':'rgba(255,255,255,.05)';e.lineWidth=b?1.2:.6;e.beginPath();e.moveTo(0,y*cs);e.lineTo(bw,y*cs);e.stroke()}
     }
     if(this.showBoard){e.strokeStyle='rgba(245,166,35,.45)';e.lineWidth=2;
-      for(let bx=0;bx<=this.gridW;bx+=this.BOARD_SIZE){e.beginPath();e.moveTo(bx*cs,0);e.lineTo(bx*cs,bh);e.stroke()}
-      for(let by=0;by<=this.gridH;by+=this.BOARD_SIZE){e.beginPath();e.moveTo(0,by*cs);e.lineTo(bw,by*cs);e.stroke()}}
+      for(let bx=0;bx<=G.w;bx+=this.BOARD_SIZE){e.beginPath();e.moveTo(bx*cs,0);e.lineTo(bx*cs,bh);e.stroke()}
+      for(let by=0;by<=G.h;by+=this.BOARD_SIZE){e.beginPath();e.moveTo(0,by*cs);e.lineTo(bw,by*cs);e.stroke()}}
     if(counts.length>0){
       e.fillStyle='#1a1614';e.fillRect(0,bh+20,tw,legendH);
       e.fillStyle='#f0e9e0';e.font='bold 14px sans-serif';e.textBaseline='top';
       e.fillText('色卡清单 · 共 '+counts.length+' 色',0,bh+20);
       e.font='11px sans-serif';
       counts.forEach(([pi,cnt],i)=>{
+        const bead=PAL[pi];if(!bead)return; // stale index while a palette-switch regen is in flight
         const col=i%legendCols,row=Math.floor(i/legendCols);
         const lx=col*lgW,ly=bh+44+row*lgH;
-        e.fillStyle=PAL[pi].hex;e.beginPath();e.arc(lx+lgH/2,ly+lgH/2,lgH*.4,0,Math.PI*2);e.fill();
+        e.fillStyle=bead.hex;e.beginPath();e.arc(lx+lgH/2,ly+lgH/2,lgH*.4,0,Math.PI*2);e.fill();
         e.strokeStyle='rgba(0,0,0,.2)';e.lineWidth=1;e.stroke();
         e.fillStyle='#f0e9e0';e.font='11px sans-serif';e.textAlign='left';
-        e.fillText(PAL[pi].name,lx+lgH+4,ly+2);
+        e.fillText(bead.name,lx+lgH+4,ly+2);
         e.fillStyle='#a99c8f';e.font='10px monospace';
-        e.fillText(PAL[pi].code+' ×'+cnt,lx+lgH+4,ly+15);
+        e.fillText(bead.code+' ×'+cnt,lx+lgH+4,ly+15);
       });
     }
-    return exp.toDataURL('image/png');
+    return exp;
+  }
+  // async Blob export: toDataURL synchronously encodes the whole bitmap (up
+  // to 16M px — seconds of frozen UI) and inflates it 1.33× as base64; toBlob
+  // encodes off the critical path with no string inflation
+  exportPngBlob(extra,grid){
+    return new Promise((resolve,reject)=>{
+      const cv=this.exportCanvas(extra,grid);
+      cv.toBlob(b=>{
+        // release the export bitmap NOW, not at GC's leisure: alongside the
+        // live backing store a second 16M-px canvas held ~128MB of device
+        // memory after a single click — the worst allocation path on
+        // low-RAM phones. Plain JS properties survive the resize.
+        const pxPerCell=cv._pxPerCell||0;
+        cv.width=0;cv.height=0;
+        if(!b){reject(new Error('PNG 编码失败'));return}
+        // 5mm standard bead pitch: device px per cell ÷ 0.005 m = px per meter
+        const ppm=pxPerCell>0?pxPerCell/0.005:0;
+        physPng(b,ppm).then(resolve,()=>resolve(b));
+      },'image/png');
+    });
   }
 }
-window.BeadRenderer=BeadRenderer;
+// ---- PNG physical-resolution (pHYs) injection ----
+// CRC-32 (IEEE polynomial, same table algorithm as lib/png.js — reimplemented
+// because renderer.js is browser ESM and lib/png.js is Node CJS)
+const CRC_TABLE=(()=>{const t=new Uint32Array(256);for(let n=0;n<256;n++){let c=n;for(let k=0;k<8;k++)c=c&1?0xEDB88320^(c>>>1):c>>>1;t[n]=c>>>0}return t})();
+function crc32(u8){let c=0xFFFFFFFF;for(let i=0;i<u8.length;i++)c=CRC_TABLE[(c^u8[i])&0xFF]^(c>>>8);return(c^0xFFFFFFFF)>>>0}
+// Insert a pHYs chunk (device pixels per meter) before the first IDAT: a PNG
+// without physical resolution prints at the 72dpi default, so 100%-scale
+// printing of a 5mm-bead pattern came out physically ~2× too large. Declaring
+// the true density makes 100% printing bead-accurate; any failure degrades to
+// the original blob (a print nicety must never fail an export).
+async function physPng(blob,ppm){
+  if(!(ppm>0))return blob;
+  const src=new Uint8Array(await blob.arrayBuffer());
+  const dv=new DataView(src.buffer,src.byteOffset,src.byteLength);
+  let off=8;
+  while(off+12<=src.length){
+    const len=dv.getUint32(off);
+    const type=String.fromCharCode(src[off+4],src[off+5],src[off+6],src[off+7]);
+    if(type==='IDAT')break;
+    off+=12+len;
+  }
+  const v=Math.round(ppm);
+  const chunk=new Uint8Array(21);
+  const cd=new DataView(chunk.buffer);
+  cd.setUint32(0,9);                       // payload length
+  chunk.set([0x70,0x48,0x59,0x73],4);      // 'pHYs'
+  cd.setUint32(8,v);cd.setUint32(12,v);    // x/y pixels-per-unit
+  chunk[16]=1;                             // unit: meter
+  cd.setUint32(17,crc32(chunk.subarray(4,17)));
+  const out=new Uint8Array(src.length+21);
+  out.set(src.subarray(0,off));
+  out.set(chunk,off);
+  out.set(src.subarray(off),off+21);
+  return new Blob([out],{type:'image/png'});
+}

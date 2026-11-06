@@ -3,9 +3,8 @@
    - legacy: 1 byte per cell (idx 0-253, 255 = transparent), plain base64.
    - v2:     2 bytes per cell little-endian (idx 0-65534, 65535 = transparent), 'v2:' + base64.
      Required for palettes with more than 254 colors (e.g. 优肯 408 色).
-   decode() auto-detects both formats. */
-'use strict';
-window.Cloud = (function(){
+   decode() auto-detects both formats. ES module (page + node tests). */
+export const Cloud = (function(){
 
   function bytesToB64(u){
     let bin='';const CH=0x8000;
@@ -41,32 +40,99 @@ window.Cloud = (function(){
     return out;
   }
 
+  // every call is bounded: a stalled network (captive portal, dead NAT, a
+  // hung service worker) must never leave the UI awaiting forever. 15s
+  // covers the slowest legitimate save on a bad mobile link. Callers can
+  // override per-call via opts.timeoutMs or take full control with opts.signal.
+  const API_TIMEOUT_MS=15000;
   async function api(path, opts){
-    const r=await fetch(path, opts||{});
-    const ct=r.headers.get('content-type')||'';
-    const body=ct.includes('json')?await r.json():await r.text();
-    if(!r.ok)throw Object.assign(new Error(body?.error||'request failed'),{status:r.status,body});
-    return body;
+    const o=opts||{};
+    // the signal must NEVER be undefined: engines without AbortSignal.timeout
+    // (Safari < 16) used to fall through to a fetch that could hang forever.
+    // Manual AbortController + timer fallback; abort() carries a TimeoutError
+    // DOMException so callers see the same e.name the native path rejects with.
+    // OLD engines ignore abort(reason) entirely (their fetch rejects with a
+    // generic AbortError), so the catch below reclassifies OUR deadline's
+    // AbortError as TimeoutError — otherwise the UI showed 网络请求已取消
+    // (user-cancel copy) for what is factually a timeout.
+    let signal=o.signal;
+    let timer=null;
+    let deadlineFired=false; // true once OUR manual fallback timer fired
+    if(!signal){
+      const ms=o.timeoutMs||API_TIMEOUT_MS;
+      if(typeof AbortSignal!=='undefined'&&AbortSignal.timeout){
+        signal=AbortSignal.timeout(ms);
+      }else if(typeof AbortController!=='undefined'){
+        const ac=new AbortController();
+        timer=setTimeout(()=>{
+          deadlineFired=true;
+          try{ac.abort(new DOMException('signal timed out','TimeoutError'))}
+          catch(e){ac.abort()} // pre-abort(reason) engines
+        },ms);
+        signal=ac.signal;
+      }
+    }
+    try{
+      const r=await fetch(path,Object.assign({},o,{signal}));
+      const ct=r.headers.get('content-type')||'';
+      const body=ct.includes('json')?await r.json():await r.text();
+      if(!r.ok)throw Object.assign(new Error(body?.error||'request failed'),{status:r.status,body});
+      return body;
+    }catch(e){
+      if(deadlineFired&&e&&e.name==='AbortError'){
+        // the manual deadline fired and the engine downgraded the reason to a
+        // plain AbortError — restore the native-path semantics (TimeoutError)
+        throw new DOMException('signal timed out','TimeoutError');
+      }
+      throw e;
+    }finally{
+      if(timer!==null)clearTimeout(timer);
+    }
   }
 
   // delete tokens: returned once at save time, stored locally so the owner can
-  // delete their own patterns (the server refuses DELETE without one)
+  // delete their own patterns (the server refuses DELETE without one).
+  // localStorage is primary; getToken() lets callers chain a fallback source
+  // (the IndexedDB token vault in localdb.js) before giving up
   const TOKEN_KEY='beadify:delTokens:v1';
+  const TOKEN_MAX=200; // bounded: a gallery lifetime of saves must not grow this forever
   function tokenStore(){try{return JSON.parse(localStorage.getItem(TOKEN_KEY)||'{}')}catch(e){return{}}}
-  function saveToken(id,token){if(!id||!token)return;const s=tokenStore();s[id]=token;try{localStorage.setItem(TOKEN_KEY,JSON.stringify(s))}catch(e){}}
+  function saveToken(id,token){
+    if(!id||!token)return;
+    const s=tokenStore();
+    // LRU by insertion order: a re-save refreshes the key by delete+set —
+    // plain re-assignment kept the ORIGINAL insertion position, so the
+    // oldest-first eviction below could evict a just-re-saved token
+    if(s[id]!==undefined)delete s[id];
+    s[id]=token;
+    const keys=Object.keys(s);
+    if(keys.length>TOKEN_MAX){for(const k of keys.slice(0,keys.length-TOKEN_MAX))delete s[k]}
+    try{localStorage.setItem(TOKEN_KEY,JSON.stringify(s))}catch(e){}
+  }
+  function getToken(id){return tokenStore()[id]||null}
+  // the pattern is gone — its token is dead weight on both storage tiers
+  function dropToken(id){
+    if(!id)return;
+    const s=tokenStore();
+    if(s[id]===undefined)return;
+    delete s[id];
+    try{localStorage.setItem(TOKEN_KEY,JSON.stringify(s))}catch(e){}
+  }
 
   function save(name, payload){ // payload: {gridW,gridH,mode,data,palette,thumb}
     return api('/api/patterns',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({name,...payload})})
       .then(r=>{saveToken(r.id,r.delToken);return r});
   }
   function load(id){return api('/api/patterns/'+encodeURIComponent(id))}
-  // cursor-based pagination: {patterns, next} where next is a created_at cursor
+  // cursor-based pagination: {patterns, next} — next is the composite
+  // "<id>@<created_at>" cursor (CURSOR_RE in server.js); pass it back verbatim
   function list(cursor){
     const q=cursor?('?cursor='+encodeURIComponent(cursor)):'';
     return api('/api/patterns'+q).then(r=>({patterns:r.patterns||[],next:r.next||null}));
   }
-  function remove(id){
-    const headers={};const t=tokenStore()[id];
+  // token: explicit credential (vault-rescued) wins over the localStorage copy
+  function remove(id,token){
+    const headers={};const t=token||tokenStore()[id];
     if(t)headers['x-delete-token']=t;
     return api('/api/patterns/'+encodeURIComponent(id),{method:'DELETE',headers});
   }
@@ -89,5 +155,5 @@ window.Cloud = (function(){
   // read ?p=ID from URL
   function sharedId(){const p=new URLSearchParams(location.search);return p.get('p')}
 
-  return {encode,decode,save,load,list,remove,makeThumb,palettePayload,sharedId,api};
+  return {encode,decode,save,load,list,remove,getToken,dropToken,saveToken,makeThumb,palettePayload,sharedId,api};
 })();
