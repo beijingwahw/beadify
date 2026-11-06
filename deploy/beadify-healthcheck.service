@@ -1,0 +1,19 @@
+# Beadify · 站点自检单元（与 beadify-healthcheck.timer 成对）
+# 每 5 分钟：本机健康/公网链路/证书余量/备份新鲜度/磁盘水位；失败即进
+# failed 状态（systemctl --failed 一眼可见），恢复后下一轮自动转绿
+[Unit]
+Description=Beadify 站点自检（服务/公网/证书/备份/磁盘）
+After=network-online.target beadify.service
+Wants=network-online.target
+# 主动通知未接入（失败仅 systemctl --failed 被动可见）：OnFailure 钩子位与
+# 最小接入方案见 deploy/DEPLOY-2026-11-06.md「主动通知」一节
+#OnFailure=beadify-notify@%n.service
+
+[Service]
+Type=oneshot
+ExecStart=/usr/local/sbin/beadify-healthcheck.sh
+# 自检只读 + 出网：strict 只读文件系统足够（脚本无任何写路径）
+NoNewPrivileges=true
+ProtectSystem=strict
+ProtectHome=true
+PrivateTmp=true

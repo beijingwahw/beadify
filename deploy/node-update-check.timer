@@ -1,0 +1,12 @@
+# Beadify · Node 巡检定时器（与 node-update-check.service 成对）
+# 每周一次 + 1h 随机抖动，错过的开机补跑
+[Unit]
+Description=Beadify Node 巡检（每周）
+
+[Timer]
+OnCalendar=weekly
+RandomizedDelaySec=1h
+Persistent=true
+
+[Install]
+WantedBy=timers.target

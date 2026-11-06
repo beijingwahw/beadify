@@ -1,0 +1,18 @@
+# Beadify · Node 安全更新巡检单元（与 node-update-check.timer 成对）
+# 每周比对 npmmirror 最新 24.x + npm audit 生产树；只告警不自动升级
+# （tarball 安装的 Node 不在 unattended-upgrades 覆盖内，这是补位哨兵）
+[Unit]
+Description=Beadify Node 版本与依赖漏洞巡检
+After=network-online.target
+Wants=network-online.target
+# 主动通知边界：本单元的更新提示恒 exit 0（静默绿语义），OnFailure 抓不到——
+# 推送取舍与方案见 deploy/DEPLOY-2026-11-06.md「主动通知」一节
+
+[Service]
+Type=oneshot
+ExecStart=/usr/local/sbin/node-update-check.sh
+# 巡检只读仓库 + 出网；npm 缓存已重定向到私有 /tmp（PrivateTmp）
+NoNewPrivileges=true
+ProtectSystem=strict
+ProtectHome=true
+PrivateTmp=true

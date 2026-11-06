@@ -1,0 +1,12 @@
+# Beadify · acme.sh 续期检查定时器（与 acme-renew.service 成对）
+# 每日一次 + 30 分钟随机抖动（避免整点扎堆），错过的开机补跑（Persistent）
+[Unit]
+Description=acme.sh 证书续期每日检查
+
+[Timer]
+OnCalendar=daily
+RandomizedDelaySec=30m
+Persistent=true
+
+[Install]
+WantedBy=timers.target
