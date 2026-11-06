@@ -268,7 +268,7 @@ const INTERACTIVE_SEL='button,a[href],input,select,textarea,label,summary,[conte
     // ---- worker ----
     initWorker(){
       try{
-        this.worker=new Worker('js/worker.js?v=68011470',{type:'module'});
+        this.worker=new Worker('js/worker.js?v=bf937a95',{type:'module'});
         this._workerReady=false;
         this._scanAhead=false; // fresh worker = empty queue (respawn paths reuse this)
         // onerror fires for load failures AND runtime crashes — classify:

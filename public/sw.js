@@ -9,8 +9,8 @@
    from index.html (js/app.js?v=…, css) and the worker (WORKER_ASSET,
    versioned by the same tool) are cached on top. */
 'use strict';
-const CACHE = 'beadify-d223db46';
-const WORKER_ASSET = 'js/worker.js?v=68011470'; // tools/bump-version.js rewrites this literal with the ?v= hash
+const CACHE = 'beadify-8cb4782b';
+const WORKER_ASSET = 'js/worker.js?v=bf937a95'; // tools/bump-version.js rewrites this literal with the ?v= hash
 // The bare 'js/worker.js' value carried between bumps is itself a requestable
 // URL, so an unbumped dev install precaches the very same file — no fallback
 // branch needed. Install precaches WORKER_ASSET directly (see installPrecache):
