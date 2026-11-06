@@ -1,13 +1,30 @@
-# 行尾敏感的部署工件钉死 LF。仓库 Windows 侧 core.autocrlf=true，全新检出会把
-# 文本文件物化成 CRLF，而这些文件要原样落到 Linux 源站：
-#   - deploy/esa-origin-pull-ips.txt 被 ufw 重放脚本做行尾锚定 grep（见
-#     deploy/DEPLOY-2026-11-06.md「源站锁定」）——CRLF 会让匹配数为 0，
-#     白名单清空且加不回，ESA 回源全量 502；
+# 全仓 LF 检出（2026-11-07 起）。
+#
+# 演变：最初只钉死部署工件（.sh/.service/.timer/.txt），刻意不做全局规则以避免
+# 一次性重规范化的大 diff——代价是其余文本文件在 Windows 检出成 CRLF，tar 发版
+# 把 CRLF 原样带上 Linux 源站，服务器文件与 git blob 出现行尾歧义（md5/git-hash
+# 对比全量失配，只有 sed 归一化后才能比对）。现在一次性付清：仓库 blob 本来就
+# 是 LF 存储（autocrlf 只影响工作区物化），本规则不改变任何 git 内容，只把工作
+# 区检出钉成 LF——此后本地工作区 == git blob == 服务器文件，逐字节可比。
+#
+# 保留的故障模式备忘（现已被全局规则覆盖，删之可惜，存档于此）：
+#   - deploy/esa-origin-pull-ips.txt 被 ufw 重放脚本做行尾锚定 grep——CRLF 会让
+#     匹配数为 0，白名单清空且加不回，ESA 回源全量 502；
 #   - *.sh 带 \r 行尾无法被 bash 执行（shebang 即坏）；
 #   - systemd 单元（*.service/*.timer）CRLF 解析失败。
-# 其余文件维持 git 默认行为：刻意不做全局 `* text=auto`（会触发全仓重规范化，
-# 大 diff 与排查噪音），只钉死故障模式要求的最小集合。
-*.sh     text eol=lf
-*.service text eol=lf
-*.timer  text eol=lf
-deploy/*.txt text eol=lf
+* text=auto eol=lf
+
+# 二进制（text=auto 本会按 NUL 字节自动判别，此处显式钉死双保险）
+*.png   binary
+*.jpg   binary
+*.jpeg  binary
+*.gif   binary
+*.ico   binary
+*.woff  binary
+*.woff2 binary
+*.ttf   binary
+*.otf   binary
+*.db    binary
+*.pyc   binary
+*.gz    binary
+*.zip   binary
