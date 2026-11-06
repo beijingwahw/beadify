@@ -1,0 +1,8 @@
+# tools/oracle/gen_reference.py 的依赖清单（python -m pip install -r）。
+# 锁死生成 appearance_reference.json（test/appearance.test.js 的固化基准）
+# 时所用的精确版本：不同版本的 colour-science 数值实现有差异，升级后必须
+# 重新跑 gen_reference.py 复算并同步基准，否则 oracle 复算会假红/假绿。
+# numpy 是 colour-science 的传递依赖但脚本也直接使用（np.linalg.norm 等），
+# 一并锁死——不锁则每次按解析到的最新版安装，口径随浮点细节漂移
+colour-science==0.4.7
+numpy==2.5.4

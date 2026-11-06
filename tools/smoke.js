@@ -1,50 +1,53 @@
 'use strict';
-/* Smoke test: load the 7 generated files in DOM-like order inside a vm sandbox,
-   then assert the merged App object exposes everything the UI needs. */
-const fs = require('fs');
-const path = require('path');
-const vm = require('vm');
+/* Smoke test: import the REAL app module graph (require(esm)) with minimal
+   DOM shims, then assert the merged App object exposes everything the UI
+   needs. Loading via the module loader (not a vm sandbox) means c8's
+   `--include=public/js` now sees the entire UI layer in coverage reports. */
+const stubEl = () => ({
+  addEventListener: () => {}, classList: { add: () => {}, remove: () => {}, toggle: () => {}, contains: () => false },
+  querySelectorAll: () => [], querySelector: () => null, closest: () => ({ addEventListener: () => {}, click: () => {}, setAttribute: () => {} }), style: {},
+  dataset: {}, value: '', textContent: '', checked: false, hidden: true, appendChild: () => {}, setAttribute: () => {}
+});
+const ctx2d = () => ({ drawImage: () => {}, getImageData: () => ({ data: new Uint8ClampedArray(4) }), putImageData: () => {}, fillRect: () => {}, clearRect: () => {}, setTransform: () => {}, scale: () => {}, save: () => {}, restore: () => {}, beginPath: () => {}, fill: () => {}, stroke: () => {}, moveTo: () => {}, lineTo: () => {}, arc: () => {}, fillText: () => {}, translate: () => {}, rotate: () => {} });
 
-const dir = path.join(__dirname, '..', 'public', 'js');
-const files = ['app.js', 'app-cloud.js', 'app-stock.js', 'app-shopping.js', 'app-assembly.js', 'app-editor.js', 'app-export.js'];
-
-const sandbox = {
-  console, setTimeout, clearTimeout, setInterval, clearInterval,
-  requestAnimationFrame: () => 0,
-  cancelAnimationFrame: () => {},
-  confirm: () => true,
-  localStorage: { getItem: () => null, setItem: () => {}, removeItem: () => {} },
-  ResizeObserver: function () { this.observe = () => {}; },
-  Worker: function () { this.postMessage = () => {}; this.terminate = () => {}; },
-  document: {
-    addEventListener: () => {},
-    getElementById: () => ({ addEventListener: () => {}, classList: { add: () => {}, remove: () => {}, toggle: () => {} }, querySelectorAll: () => [], querySelector: () => null, closest: () => null, style: {}, hidden: true, value: '', textContent: '', setAttribute: () => {} }),
-    createElement: () => ({ classList: { add: () => {}, remove: () => {}, toggle: () => {} }, style: {}, appendChild: () => {}, setAttribute: () => {} }),
-    createElementNS: () => ({ getContext: () => ({ drawImage: () => {}, getImageData: () => ({ data: new Uint8ClampedArray(4) }), putImageData: () => {}, fillRect: () => {}, clearRect: () => {}, setTransform: () => {}, scale: () => {}, save: () => {}, restore: () => {}, beginPath: () => {}, fill: () => {}, stroke: () => {}, moveTo: () => {}, lineTo: () => {}, arc: () => {}, fillText: () => {}, translate: () => {}, rotate: () => {} }) }),
-    createTextNode: () => ({}),
-    body: { appendChild: () => {} }
-  },
-  addEventListener: () => {}, dispatchEvent: () => {},
-  window: {},
-  URL: { createObjectURL: () => 'blob:x', revokeObjectURL: () => {} },
-  navigator: { clipboard: { writeText: () => Promise.resolve() } },
-  Blob: function () {}, FileReader: function () { this.readAsDataURL = () => {}; },
-  Image: function () { this.addEventListener = () => {}; this.setAttribute = () => {}; }
+// DOM shims — module top-levels only touch document/navigator lazily, but
+// app.js registers a DOMContentLoaded listener and sw-register probes
+// navigator at import time
+globalThis.document = {
+  addEventListener: () => {},
+  getElementById: () => stubEl(),
+  createElement: () => stubEl(),
+  createElementNS: () => ({ getContext: ctx2d }),
+  createTextNode: () => ({}),
+  body: { appendChild: () => {} }
 };
-sandbox.window = sandbox;
-sandbox.globalThis = sandbox;
-vm.createContext(sandbox);
+// navigator is a read-only global on newer Node — only define when absent
+// (no serviceWorker either way: registerSW() must no-op safely)
+if (!globalThis.navigator) globalThis.navigator = {};
+globalThis.localStorage = { getItem: () => null, setItem: () => {}, removeItem: () => {} };
+// bind() installs the overlay focus manager (MutationObserver over dialogs)
+globalThis.MutationObserver = globalThis.MutationObserver || function () { this.observe = () => {}; };
+globalThis.window = globalThis;
+// window===globalThis in this shim: bind() registers window-level listeners
+if (!globalThis.addEventListener) globalThis.addEventListener = () => {};
 
-for (const f of files) {
-  vm.runInContext(fs.readFileSync(path.join(dir, f), 'utf8'), sandbox, { filename: f });
-}
+// the single ESM entry pulls in the whole graph (algorithms + mixins)
+require('../public/js/app.js');
 
-const App = sandbox.BeadifyApp;
+const App = globalThis.window.BeadifyApp;
 if (!App) { console.error('FAIL: window.BeadifyApp missing'); process.exit(1); }
 
 const binders = ['bindCloud', 'bindStock', 'bindShopping', 'bindAssembly', 'bindEditor', 'bindExport'];
 const missingBinders = binders.filter(b => typeof App[b] !== 'function');
 if (missingBinders.length) { console.error('FAIL: missing binders', missingBinders); process.exit(1); }
+
+// undo history must exist on the literal App object from the very start:
+// applyResult reads undoStack on the FIRST generate (before clearImage ever
+// ran) and used to throw, freezing the loader overlay (P0 regression guard)
+if (!Array.isArray(App.undoStack) || !Array.isArray(App.redoStack)) {
+  console.error('FAIL: App.undoStack/redoStack must be initialized arrays');
+  process.exit(1);
+}
 
 const spot = ['init', 'bind', 'generate', 'undo', 'redo', 'updatePalette', 'loadFile', 'clearImage',
   'loadShared', 'doSave', 'openGallery', 'saveLocal', 'restoreLocal', 'renderStockGrid', 'bumpStock',
@@ -54,13 +57,14 @@ const spot = ['init', 'bind', 'generate', 'undo', 'redo', 'updatePalette', 'load
 const missing = spot.filter(m => typeof App[m] !== 'function');
 if (missing.length) { console.error('FAIL: missing methods', missing); process.exit(1); }
 
+// palette runtime must be seeded by import time (MARD 96 default)
+if (!Array.isArray(App.pal()) || App.pal().length !== 96) {
+  console.error('FAIL: palette runtime not seeded with the MARD-96 default');
+  process.exit(1);
+}
+
 // optional-call contract: binders must be callable (they only addEventListener on stub els)
-const stubEl = () => ({
-  addEventListener: () => {}, classList: { add: () => {}, remove: () => {}, toggle: () => {}, contains: () => false },
-  querySelectorAll: () => [], querySelector: () => null,   closest: () => ({ addEventListener: () => {}, click: () => {}, setAttribute: () => {} }), style: {},
-  dataset: {}, value: '', textContent: '', checked: false, hidden: true, appendChild: () => {}, setAttribute: () => {}
-});
-const elProxy = new Proxy({}, { get: (t, p) => stubEl() });
+const elProxy = new Proxy({}, { get: () => stubEl() });
 try { App.bind.call({ ...App, el: elProxy }); } catch (e) { console.error('FAIL: bind() threw', e.message); process.exit(1); }
 
 console.log('SMOKE OK — merged App methods:', Object.keys(App).length);
