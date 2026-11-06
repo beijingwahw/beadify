@@ -1,0 +1,794 @@
+'use strict';
+/* P2 overflow suite · app.js main-controller units over the REAL merged App
+   (smoke-style shims, Object.create(App) contexts, restore-everything in
+   finally — same process discipline as p3-ui):
+   - _capSourcePixels: identity under the cap, capped shape/max-edge, exact
+     linear-light area average (P2-9 memory cap for large sources)
+   - dirty flag contract: markClean() / _savedClean cleared by applyResult,
+     stamped _resultPalTok === live palette token (P2-14 + export gate)
+   - updatePills placeholders when no result + canvasSummary live region
+     (P2-1 + canvas digest contract)
+   - selectMode radio semantics: aria-checked true/false, never aria-pressed
+     (mode-card role=radio migration)
+   - updatePresetActive / buildTiers chips carry aria-pressed (a11y contract)
+   - onProcessDone quiet mode: operation-triggered regens skip the generic
+     "图纸已生成" toast (P2-15d)
+   - qualityScore delegates to Advisor.scoreOf (P2-16 dead-ternary removal)
+   - generate() dispatch: hidden tabs fall back to a short setTimeout (rAF
+     callbacks never fire while invisible — kick parked forever, loader stuck
+     on 正在生成, watchdog unarmed); foreground keeps the double-rAF
+     loader-paint arm (P2-11)
+   - palette-switch discard stays quiet while a switch-triggered regen is
+     queued in the dispatch window (the queued job repaints anyway); nothing
+     queued keeps the toast + loader cleanup (P2-12)
+   - onKey canvas/empty-focus gate: unmodified single-key shortcuts (Space
+     included) stay inert while any interactive control (native or ARIA
+     widget role — mode cards are role=radio) holds focus, live on body and
+     on the canvas (role=application); fixes the Space/arrow dual-trigger
+     family and lands the WCAG 2.1.4 character-key-shortcut gating
+   - _resetResultState: the shared result-half teardown resets _genQuiet with
+     the dead flight (a leaked flag silenced the next image's done-toast)
+   - generate watchdog queue exemption: while scan work provably occupies the
+     worker queue (_scanAhead), the window borrows the scan watchdog's 12s
+     budget instead of the idle-worker 6s; drain signals (process progress /
+     scanDone / a fresh worker) restore the normal budget
+   - sync Pareto scan: palette-switch discard gate (same predicate/wording as
+     the worker path) + a .catch that surfaces a throw from the completion
+     chain instead of stranding the panel on 正在扫描
+   - hoverTip mousemove: wrap rect + tip width are cached behind cheap
+     counters (scroll/viewport/bead text) — repeated moves do no layout reads
+     and identical positions do no writes */
+const assert = require('node:assert');
+
+const prevDoc = globalThis.document, prevNav = globalThis.navigator, prevLS = globalThis.localStorage,
+  prevWin = globalThis.window, prevAddEL = globalThis.addEventListener, prevRAF = globalThis.requestAnimationFrame;
+const stubEl = () => ({
+  addEventListener() {}, classList: { add() {}, remove() {}, toggle() {}, contains() { return false; } },
+  querySelectorAll() { return []; }, querySelector() { return null; }, style: {}, dataset: {},
+  value: '', textContent: '', checked: false, hidden: true, disabled: false, innerHTML: '', appendChild(c) { return c; },
+  setAttribute(k, v) { (this._attrs = this._attrs || {})[k] = v; }, focus() {},
+});
+globalThis.document = { addEventListener() {}, getElementById: () => stubEl(), createElement: () => stubEl(), body: { appendChild(c) { return c; } } };
+if (!prevNav) globalThis.navigator = {};
+globalThis.localStorage = (() => { const m = new Map(); return { getItem: k => (m.has(k) ? m.get(k) : null), setItem: (k, v) => m.set(k, String(v)), removeItem: k => m.delete(k), _m: m }; })();
+globalThis.window = globalThis;
+if (!prevAddEL) globalThis.addEventListener = () => {};
+globalThis.requestAnimationFrame = fn => { fn(); return 1; };
+
+// stateful fake chip/card: classList.toggle(cls, force) actually sticks so
+// contains() reflects the selected state the way a real element would
+const chip = (dataset) => {
+  const c = { dataset: Object.assign({}, dataset), attrs: {}, setAttribute(k, v) { c.attrs[k] = v; } };
+  let on = false;
+  c.classList = { toggle(_cls, force) { on = force === undefined ? !on : !!force; }, contains() { return on; } };
+  return c;
+};
+
+module.exports = (async () => {
+  require('../public/js/app.js');
+  const App = globalThis.window.BeadifyApp;
+  const { byId } = require('../public/js/brands.js');
+  const MARD = byId('mard');
+  const PAL = MARD.buildPalette(96, true);
+
+  const makeCtx = () => Object.assign(Object.create(App), {
+    state: { src: null, srcName: '', mode: 'perfect', beadSize: 48, tier: 96, brand: 'mard', nospec: true, conv: '', maxColors: 0, metric: 'de2000', result: null },
+    undoStack: [], redoStack: [], toasts: [],
+    toast(m) { this.toasts.push(m); },
+    hideLoader() {}, saveSettings() {},
+    pal: () => PAL,
+    renderer: { setCellSize() {}, setGrid() {}, setRuler() {}, setBoard() {}, setData() {}, setHeatmap() {}, setHighlight() {}, boardCount: () => 2 },
+    pushSnapshot() {}, pushPattern() {}, fitZoom() {}, invalidateCounts() {},
+    updatePalette() {}, updatePills() {}, updateQuality() {}, pushHeat() {}, setResultEnabled() {}, _refreshResultOverlays() {},
+  });
+  // full-enough el map for the REAL applyResult / onProcessDone
+  const resultEl = () => ({
+    cellSize: stubEl(), toggleGrid: stubEl(), toggleRuler: stubEl(), toggleBoard: stubEl(),
+    canvasWrap: stubEl(), emptyState: { style: {} },
+    exportPngBtn: stubEl(), exportCsvBtn: stubEl(), saveCloudBtn: stubEl(), printBtn: stubEl(),
+    saveLocalBtn: stubEl(), assemblyBtn: stubEl(), boardsPdfBtn: stubEl(), undoBtn: stubEl(),
+    generateBtn: stubEl(),
+  });
+
+  try {
+    // ---- P2-9: _capSourcePixels pure function ----
+    {
+      // identity: at/below the cap the buffer passes through untouched
+      const small = new Uint8ClampedArray(16 * 16 * 4);
+      const ident = App._capSourcePixels(small, 16, 16, 2048);
+      assert.strictEqual(ident.data, small, '≤cap returns the SAME buffer (no copy, no resample)');
+      assert.strictEqual(ident.w, 16); assert.strictEqual(ident.h, 16);
+
+      // 3000×2000 capped at 2048: shape + max edge
+      const W = 3000, H = 2000, CAP = 2048;
+      const big = new Uint8ClampedArray(W * H * 4);
+      for (let i = 0; i < W * H; i++) { big[i * 4] = 200; big[i * 4 + 1] = 90; big[i * 4 + 2] = 30; big[i * 4 + 3] = 255; }
+      const out = App._capSourcePixels(big, W, H, CAP);
+      assert.strictEqual(out.w, 2048, 'long edge lands exactly on the cap');
+      assert.strictEqual(out.h, Math.round(H * CAP / W), 'short edge keeps the aspect (area-average grid)');
+      assert.strictEqual(out.data.length, out.w * out.h * 4, 'output is a full RGBA plane');
+      assert.ok(Math.max(out.w, out.h) <= CAP, 'max edge ≤ cap');
+      // area average of a CONSTANT image is the constant (±1 sRGB quantization)
+      let ok = true;
+      for (let i = 0; i < out.w * out.h; i++) {
+        if (Math.abs(out.data[i * 4] - 200) > 1 || Math.abs(out.data[i * 4 + 1] - 90) > 1 ||
+          Math.abs(out.data[i * 4 + 2] - 30) > 1 || out.data[i * 4 + 3] !== 255) { ok = false; break; }
+      }
+      assert.ok(ok, 'constant-color source averages to itself');
+
+      // 2×1 black/white pair → 1×1 cell: the LINEAR midpoint (≈188 in sRGB),
+      // not the gamma-encoded 128 a naive byte average would give
+      const two = new Uint8ClampedArray([0, 0, 0, 255, 255, 255, 255, 255]);
+      const o2 = App._capSourcePixels(two, 2, 1, 1);
+      assert.strictEqual(o2.w, 1); assert.strictEqual(o2.h, 1);
+      assert.ok(Math.abs(o2.data[0] - 187.5) <= 1.5, `linear-light average (got ${o2.data[0]}, expected ~188 not 128)`);
+      assert.strictEqual(o2.data[3], 255, 'opaque cells stay opaque');
+    }
+
+    // ---- contract 1+2: dirty flag & palette-token stamp on result adoption ----
+    {
+      const c = makeCtx();
+      c.el = resultEl();
+      c._palTok = 'mard|96|1';
+      App.applyResult.call(c, { result: new Int32Array(4).fill(0), gridW: 2, gridH: 2 });
+      assert.strictEqual(c._savedClean, false, 'adopting a result clears the clean flag (beforeunload re-arms)');
+      assert.strictEqual(c._resultPalTok, 'mard|96|1', 'result stamped with the palette token it indexes');
+      App.markClean.call(c);
+      assert.strictEqual(c._savedClean, true, 'markClean() re-arms the clean flag (save paths call this)');
+      // a fresh adoption dirties again
+      App.applyResult.call(c, { result: new Int32Array(4).fill(0), gridW: 2, gridH: 2 });
+      assert.strictEqual(c._savedClean, false, 're-adoption dirties again');
+    }
+
+    // ---- P1-2: applyResult re-enables the FULL result set incl. generateBtn ----
+    // generate() disables via setResultEnabled(false); applyResult's manual
+    // re-enable list used to name only the seven result-encoding buttons, so
+    // the FIRST successful generate left the main button disabled forever
+    // (mobile mbGenerate mirrored it dead via the MutationObserver)
+    {
+      const c = makeCtx();
+      delete c.setResultEnabled; // makeCtx stubs it out — drive the REAL merged helper
+      c.el = resultEl();
+      const ALL = ['exportPngBtn', 'exportCsvBtn', 'saveCloudBtn', 'printBtn', 'saveLocalBtn', 'assemblyBtn', 'boardsPdfBtn', 'generateBtn'];
+      for (const k of ALL) c.el[k].disabled = true; // the state generate() left behind
+      c._palTok = 'mard|96|1';
+      App.applyResult.call(c, { result: new Int32Array(4).fill(0), gridW: 2, gridH: 2 });
+      for (const k of ALL) assert.strictEqual(c.el[k].disabled, false, `applyResult re-enables ${k} (setResultEnabled symmetry)`);
+    }
+
+    // ---- P1-1: palette-token staleness gate (counts refuse, cache is stamped) ----
+    {
+      // counts refuse to interpret a result whose palette was switched out:
+      // MARD(221)→优肯(408) leaves every old index IN RANGE of the new palette
+      // — the old v>=palLen skip never filtered that, so compare/shopping/CSV
+      // read recolored entries
+      const c = makeCtx();
+      c.state.result = new Int32Array([0, 1, 1, 0]);
+      c._palTok = 'mard|96|1'; c._resultPalTok = 'mard|96|1';
+      assert.strictEqual(App.getColorCounts.call(c).length, 2, 'matching tokens: counts served');
+      c._palTok = 'youken|408|1'; // the switch landed (applyPalette), result still old
+      assert.deepStrictEqual(App.getColorCounts.call(c), [], 'switched palette: counts refuse instead of recoloring');
+      c._palTok = 'mard|96|1';
+      assert.strictEqual(App.getColorCounts.call(c).length, 2, 'fresh counts under the restored token');
+
+      // the counts cache is palette-stamped: applyPalette does NOT call
+      // invalidateCounts, so the stamp is what blocks a cross-token serve
+      const c2 = makeCtx();
+      c2.state.result = new Int32Array([0, 1, 1, 0]);
+      c2._palTok = 'mard|96|1'; // no _resultPalTok: legacy context, gate skipped
+      const first = App.getColorCounts.call(c2);
+      assert.strictEqual(c2._countsTok, 'mard|96|1', 'cache stamped with the token it was computed under');
+      c2._palTok = 'mard|208|1'; // tier switch swaps the palette, no invalidation
+      const second = App.getColorCounts.call(c2);
+      assert.notStrictEqual(second, first, 'a token change recomputes even without invalidateCounts (token-keyed cache)');
+
+      // _exportBlocked sinks the token check: the stale arm toasts, the
+      // matching arm passes (the inline checks used to live in exportPng/
+      // exportPrint only, leaving six entry paths unguarded)
+      const c3 = makeCtx();
+      c3._pendingJob = null; c3._resultPalTok = 'mard|96|1'; c3._palTok = 'youken|408|1';
+      assert.strictEqual(App._exportBlocked.call(c3), true, 'stale palette blocks every result-derived export');
+      assert.ok(c3.toasts.some(t => t.includes('调色板已切换')), 'the block explains the palette switch');
+      c3._palTok = 'mard|96|1';
+      assert.strictEqual(App._exportBlocked.call(c3), false, 'matching tokens pass');
+
+      // openShopping / openCompare(used tab) refuse on the same predicate
+      const c4 = makeCtx();
+      c4.state.result = new Int32Array([0]);
+      c4._pendingJob = null; c4._resultPalTok = 'mard|96|1'; c4._palTok = 'youken|408|1';
+      c4.el = { shoppingOverlay: { hidden: true } };
+      App.openShopping.call(c4);
+      assert.strictEqual(c4.el.shoppingOverlay.hidden, true, 'stale palette keeps the buy list closed');
+      assert.ok(c4.toasts.some(t => t.includes('调色板已切换')), 'openShopping explains the palette switch');
+      const c5 = makeCtx();
+      c5._compareTab = 'used';
+      c5._pendingJob = null; c5._resultPalTok = 'mard|96|1'; c5._palTok = 'youken|408|1';
+      c5.el = { compareOverlay: { hidden: true } };
+      App.openCompare.call(c5);
+      assert.strictEqual(c5.el.compareOverlay.hidden, true, 'used tab blocked on a stale palette');
+      assert.ok(c5.toasts.some(t => t.includes('重新生成')), 'openCompare tells the user to regenerate');
+      // the full-card tab reads only the brand table — stays openable
+      const c6 = makeCtx();
+      c6._compareTab = 'full';
+      c6._resultPalTok = 'mard|96|1'; c6._palTok = 'youken|408|1'; // stale, irrelevant here
+      c6.el = {
+        compareOverlay: { hidden: true }, compareWrap: { innerHTML: '' },
+        compareTabs: { querySelectorAll: () => [] }, compareBrand: { innerHTML: '', value: '', appendChild() {} },
+      };
+      App.openCompare.call(c6);
+      clearTimeout(c6._cmpOpenT); // the deferred render is not under test — don't leak it
+      assert.strictEqual(c6.el.compareOverlay.hidden, false, 'full-card tab opens regardless of result staleness');
+    }
+
+    // ---- P2-1 + canvas digest: updatePills without a result ----
+    {
+      const c = makeCtx();
+      c.el = {
+        gridPill: stubEl(), colorPill: stubEl(), beadPill: stubEl(),
+        boardPill: stubEl(), canvasSummary: stubEl(),
+      };
+      App.updatePills.call(c);
+      assert.strictEqual(c.el.gridPill.textContent, '— × —', 'grid pill placeholder (was "undefined × undefined")');
+      assert.strictEqual(c.el.colorPill.textContent, '0 色');
+      assert.strictEqual(c.el.beadPill.textContent, '0 豆');
+      assert.strictEqual(c.el.boardPill.hidden, true, 'board pill hidden without a result');
+      assert.strictEqual(c.el.canvasSummary.textContent, '尚未生成图纸', 'live region digests the empty state');
+
+      // with a result: counts basis matches getColorCounts (stale idx −1 excluded)
+      c.state.result = new Int32Array([0, 1, 1, -1]); // 3 beads, 2 colors, 1 transparent
+      c.state.gridW = 2; c.state.gridH = 2;
+      App.updatePills.call(c);
+      assert.strictEqual(c.el.gridPill.textContent, '2 × 2');
+      assert.strictEqual(c.el.colorPill.textContent, '2 色');
+      assert.strictEqual(c.el.beadPill.textContent, '3 豆', 'bead total sums getColorCounts (excludes v<0)');
+      assert.strictEqual(c.el.canvasSummary.textContent, '图纸 2×2，3 豆，2 色', 'live region digest follows the result');
+      assert.strictEqual(c.el.boardPill.hidden, false, 'board pill returns with a result');
+      // canvasSummary absent (older index.html): must not throw AND the rest
+      // of the pill pass still lands — the old assert.ok(true) here was
+      // decorative (it could not fail: it only proved execution REACHED the
+      // line, never that the digest-less path kept computing). A changed
+      // result makes the pill values distinguishable from the stale ones the
+      // previous call left behind, so a throw now fails the assertion.
+      delete c.el.canvasSummary;
+      c.state.result = new Int32Array([0, 0, 0, 0]); // 4 beads / 1 color
+      App.invalidateCounts.call(c); // every real result change invalidates the counts cache
+      App.updatePills.call(c);
+      assert.strictEqual(c.el.beadPill.textContent, '4 豆', 'pills still computed without canvasSummary (path runs to the end)');
+      assert.strictEqual(c.el.colorPill.textContent, '1 色', 'digest-less pass keeps counting colors');
+    }
+
+    // ---- contract 3: selectMode is radio semantics (aria-checked, not pressed) ----
+    {
+      const c = makeCtx();
+      const cards = [chip({ mode: 'perfect' }), chip({ mode: 'medium' }), chip({ mode: 'basic' })];
+      c.el = { modeGrid: { querySelectorAll: () => cards } };
+      App.selectMode.call(c, 'medium');
+      assert.strictEqual(c.state.mode, 'medium');
+      assert.strictEqual(cards[1].attrs['aria-checked'], 'true', 'selected card checks');
+      assert.strictEqual(cards[0].attrs['aria-checked'], 'false', 'other cards uncheck');
+      assert.strictEqual(cards[2].attrs['aria-checked'], 'false');
+      assert.ok(!('aria-pressed' in cards[1].attrs), 'mode cards never express aria-pressed anymore');
+      assert.ok(c.toasts.length === 0, 'no generate toast without a source');
+      // roving tabindex (P2-E): exactly the checked radio is tabbable — Tab
+      // lands on the active mode, arrows (bound in bind()) move inside
+      assert.strictEqual(cards[1].tabIndex, 0, 'checked radio keeps tabindex=0');
+      assert.strictEqual(cards[0].tabIndex, -1, 'unchecked radio drops out of the tab order');
+      assert.strictEqual(cards[2].tabIndex, -1, 'third radio also tabindex=-1');
+    }
+
+    // ---- closeCrop releases the working copy (P2-D5): rotate builds a fresh
+    // 4096² canvas under _cropSrc — every dismiss path must drop it ----
+    {
+      const c = makeCtx();
+      c.el = { cropOverlay: stubEl() };
+      c.el.cropOverlay.hidden = false;
+      c._cropSrc = { SENTINEL: true };
+      c._cropRect = { x: 1, y: 2, w: 3, h: 4 };
+      App.closeCrop.call(c);
+      assert.strictEqual(c.el.cropOverlay.hidden, true, 'overlay hidden');
+      assert.strictEqual(c._cropSrc, null, 'the working-copy canvas is released');
+      assert.strictEqual(c._cropRect, null, 'the rect dropped with it');
+    }
+
+    // ---- contract 3: preset buttons + tier chips carry aria-pressed ----
+    {
+      const c = makeCtx();
+      c.state.beadSize = 48;
+      const presets = [chip({ val: '29' }), chip({ val: '48' }), chip({ val: '96' })];
+      c.el = { beadPresets: { querySelectorAll: () => presets } };
+      App.updatePresetActive.call(c);
+      assert.strictEqual(presets[1].attrs['aria-pressed'], 'true', 'active preset pressed');
+      assert.strictEqual(presets[0].attrs['aria-pressed'], 'false');
+      assert.strictEqual(presets[2].attrs['aria-pressed'], 'false');
+      assert.ok(presets[1].classList.contains(), '.active class retained for styling');
+
+      // tier grid rebuild: buttons + group role land together
+      const tierBtns = [];
+      const g = { attrs: {}, setAttribute(k, v) { g.attrs[k] = v; }, innerHTML: '', appendChild(b) { tierBtns.push(b); return b; } };
+      const c2 = makeCtx();
+      c2.el = { tierGrid: g, tierLabel: stubEl() };
+      App.buildTiers.call(c2);
+      assert.strictEqual(g.attrs.role, 'group', 'tier grid exposes group semantics');
+      const activeBtn = tierBtns.find(b => b._attrs['aria-pressed'] === 'true');
+      assert.ok(activeBtn, 'exactly the active tier carries aria-pressed=true');
+      assert.ok(String(activeBtn.dataset.tier) === String(c2.state.tier), 'active tier matches state');
+      assert.ok(tierBtns.every(b => typeof b._attrs['aria-pressed'] === 'string'), 'every tier chip exposes its state');
+    }
+
+    // ---- P2-15d: quiet mode suppresses the generic generate toast ----
+    {
+      const c = makeCtx();
+      c.el = resultEl();
+      c._palTok = 'mard|96|1';
+      const m = { result: new Int32Array(4).fill(0), gridW: 2, gridH: 2 };
+      c._genQuiet = true; // set by selectMode/selectTier/… before regenerating
+      App.onProcessDone.call(c, m);
+      assert.ok(!c.toasts.some(t => t.includes('图纸已生成')), 'quiet regen does not toast 图纸已生成');
+      assert.strictEqual(c._genQuiet, false, 'quiet flag consumed');
+      App.onProcessDone.call(c, m); // a manual generate toasts as before
+      assert.ok(c.toasts.some(t => t.includes('图纸已生成')), 'manual generate still toasts');
+    }
+
+    // ---- P2-16: qualityScore delegates to the shared advisor mapping ----
+    {
+      assert.strictEqual(App.qualityScore(0), 100, 'perfect fidelity scores 100');
+      assert.strictEqual(App.qualityScore(10), 30, 'meanΔE 10 → 100-7·10');
+      assert.strictEqual(App.qualityScore(50), 0, 'clamped at 0');
+    }
+
+    // ---- P1-3: clearImage invalidates any in-flight generation ----
+    {
+      const c = makeCtx();
+      c.el = Object.assign(resultEl(), {
+        generateBtn: stubEl(),
+        imgPreview: stubEl(), imgThumb: stubEl(), heatBtn: stubEl(), canvasWrap: stubEl(),
+        emptyState: { style: {} }, gridPill: stubEl(), colorPill: stubEl(), beadPill: stubEl(),
+        boardPill: stubEl(), paletteList: stubEl(), simplifyBox: stubEl(), statScore: stubEl(),
+        qualityHint: stubEl(), statColors: stubEl(), statBeads: stubEl(), fileInput: stubEl(),
+        sizeHint: stubEl(),
+      });
+      c.renderer = Object.assign(c.renderer, { data: null });
+      c.state.src = { any: 'src' };
+      c.jobId = 7;
+      c._pendingJob = { imgData: { data: new Uint8ClampedArray(16) } };
+      c._genQuiet = true; // a mode-switch regen was mid-flight when the user cleared
+      let watchdogFired = false;
+      c._genTimer = setTimeout(() => { watchdogFired = true; }, 20);
+      const seqBefore = c._genSeq || 0;
+      App.clearImage.call(c);
+      assert.strictEqual(c.jobId, 8, 'jobId bumped: a late worker done (echoing 7) no longer passes the gate');
+      assert.strictEqual(c._pendingJob, null, 'pending job dropped: watchdog/respawn paths have nothing to re-dispatch');
+      assert.strictEqual((c._genSeq || 0), seqBefore + 1, 'generate dispatch window cancelled (seq bumped)');
+      assert.strictEqual(c._genQuiet, false, 'quiet flag died with the dead flight (a leak silenced the next image\'s done-toast)');
+      assert.strictEqual(c.state.src, null, 'source cleared');
+      await new Promise(r => setTimeout(r, 35)); // would have fired at 20ms if still armed
+      assert.strictEqual(watchdogFired, false, 'watchdog timer disarmed by clearImage');
+    }
+
+    // ---- P1-5: _applySnapshot stamps the export-gate token ----
+    {
+      const c = makeCtx();
+      c.el = resultEl();
+      c._palTok = 'mard|96|1';
+      c._alignPalette = () => false; // no realign needed for this snapshot
+      App._applySnapshot.call(c, { data: new Int32Array(4).fill(0), gridW: 2, gridH: 2, tok: 'mard|96|1' });
+      assert.strictEqual(c._resultPalTok, 'mard|96|1',
+        'undo-restored result stamps the palette it indexes — exports of a restored state are not blocked by a stale token');
+    }
+
+    // ---- P1-8: replace dialog survives stale palette indices ----
+    {
+      const c = makeCtx();
+      const ro = stubEl(); // hidden:true by default
+      c.el = { replaceFrom: stubEl(), colorPicker: stubEl(), replaceOverlay: ro, undoBtn: stubEl() };
+      // healthy path: an in-range index opens the dialog
+      App.openReplace.call(c, 1);
+      assert.strictEqual(ro.hidden, false, 'valid index opens the replace dialog');
+      assert.strictEqual(c._replaceFrom, 1);
+      // stale path: an index past the (re-aligned, shorter) palette closes
+      // the dialog instead of throwing on PAL[fromIdx].hex
+      App.openReplace.call(c, PAL.length + 50);
+      assert.strictEqual(ro.hidden, true, 'out-of-range fromIdx closes the dialog');
+      assert.strictEqual(c._replaceFrom, null, 'stale from dropped');
+      // commit-side: doReplace with a stale from neither throws nor swaps
+      c._replaceFrom = PAL.length + 50;
+      c.state.result = new Int32Array([0, 1, 1, 2]);
+      c.state.gridW = 2; c.state.gridH = 2;
+      App.doReplace.call(c, 0);
+      assert.deepStrictEqual(Array.from(c.state.result), [0, 1, 1, 2], 'no cells remapped from a stale index');
+      assert.strictEqual(ro.hidden, true, 'dialog closed on the stale commit');
+      assert.ok(c.toasts.some(t => t.includes('调色板已切换')), 'stale commit explains itself');
+      // healthy commit still works
+      c._replaceFrom = 1;
+      App.doReplace.call(c, 2);
+      assert.deepStrictEqual(Array.from(c.state.result), [0, 2, 2, 2], 'valid commit remaps');
+    }
+
+    // ---- P2-11: hidden-tab generate() dispatches on a timer, not dead rAF ----
+    // rAF callbacks never fire while document.hidden: the double-rAF would
+    // park the kick forever — loader stuck on 正在生成, watchdog unarmed (it
+    // only arms inside _dispatchGenerate). Foreground keeps the double-rAF
+    // (its purpose is to let the loader paint before the sync downsample).
+    {
+      const prevRAF2 = globalThis.requestAnimationFrame, prevST = globalThis.setTimeout,
+        prevImageData = globalThis.ImageData;
+      const hadHidden = Object.prototype.hasOwnProperty.call(globalThis.document, 'hidden');
+      const rafQ = [], timers = [];
+      globalThis.requestAnimationFrame = fn => { rafQ.push(fn); return rafQ.length; }; // captured, NEVER fires
+      globalThis.setTimeout = (fn, ms) => { timers.push([fn, ms]); return timers.length; }; // captured, not scheduled
+      globalThis.ImageData = class { constructor(d, w, h) { this.data = d; this.width = w; this.height = h; } };
+      try {
+        const c = makeCtx();
+        c.closeDrawers = () => {};
+        let shown = 0; c.showLoader = () => { shown++; };
+        c.jobId = 1;
+        c.state.src = { width: 8, height: 8, getContext: () => ({ getImageData: (x, y, w, h) => ({ data: new Uint8ClampedArray(w * h * 4), width: w, height: h }) }) };
+        c.worker = { postMessage() {} };
+        c.el = resultEl();
+
+        // background tab: hidden=true → timer dispatch, rAF untouched
+        globalThis.document.hidden = true;
+        App.generate.call(c);
+        assert.strictEqual(shown, 1, 'generate() itself still shows the loader');
+        assert.strictEqual(rafQ.length, 0, 'hidden tab arms NO rAF (it would never fire)');
+        assert.strictEqual(timers.length, 1, 'hidden tab arms a timer dispatch');
+        assert.ok(timers[0][1] >= 0 && timers[0][1] <= 16, 'short timer delay (~one frame)');
+        assert.ok(!c._pendingJob, 'nothing dispatched before the timer fires');
+        timers[0][0](); // flush: the kick runs with rAF never having fired
+        assert.ok(c._pendingJob, 'timer kick reached _dispatchGenerate (_pendingJob set)');
+        assert.ok(c._genTimer, 'watchdog armed inside _dispatchGenerate (it was never armed while parked)');
+        assert.strictEqual(c._genQueued, false, 'kick closed the dispatch window');
+        clearTimeout(c._genTimer); // spy id — belt and braces, nothing was really scheduled
+
+        // foreground tab: hidden cleared → the double-rAF arm is kept
+        if (!hadHidden) delete globalThis.document.hidden;
+        const jobIdBefore = c.jobId, timersBefore = timers.length;
+        App.generate.call(c);
+        assert.strictEqual(rafQ.length, 1, 'foreground arms the outer rAF');
+        assert.strictEqual(timers.length, timersBefore, 'foreground uses no timer dispatch');
+        assert.strictEqual(c.jobId, jobIdBefore, 'dispatch waits for the committed loader frame');
+        rafQ.pop()(); // outer frame fires → queues the inner one
+        assert.strictEqual(rafQ.length, 1, 'inner rAF queued by the outer callback');
+        assert.strictEqual(c.jobId, jobIdBefore, 'still waiting on the second frame');
+        rafQ.pop()(); // inner frame = kick
+        assert.strictEqual(c.jobId, jobIdBefore + 1, 'double-rAF kick dispatched the job');
+        assert.strictEqual(c._genQueued, false, 'window closed after the rAF kick too');
+        clearTimeout(c._genTimer);
+      } finally {
+        globalThis.requestAnimationFrame = prevRAF2; globalThis.setTimeout = prevST;
+        if (prevImageData === undefined) { try { delete globalThis.ImageData; } catch (e) { /* n/a */ } }
+        else globalThis.ImageData = prevImageData;
+        if (!hadHidden) { try { delete globalThis.document.hidden; } catch (e) { /* n/a */ } }
+      }
+    }
+
+    // ---- P2-12: palette-switch discard stays quiet while a regen is queued ----
+    // A switch (tier/brand/nospec) calls generate() the same tick it swaps the
+    // palette; the OLD flight's done then lands inside the dispatch window and
+    // is discarded on the token gate. It used to toast 请重新生成 (a redundant
+    // THIRD generation — the queued one repaints in a moment) and hideLoader
+    // (flickering off the loader the queued flight still needs). With nothing
+    // queued (undo-realign mid-flight) the toast + loader cleanup must survive
+    // or the loader would stay up forever.
+    {
+      const prevWorker = globalThis.Worker, prevRAF3 = globalThis.requestAnimationFrame;
+      const rafQ = [];
+      globalThis.Worker = class { postMessage() {} terminate() {} };
+      globalThis.requestAnimationFrame = fn => { rafQ.push(fn); return rafQ.length; }; // captured, never fires
+      // ctx with the REAL initWorker done-handler installed on a fake worker
+      const mk = () => {
+        const c = makeCtx();
+        c.el = Object.assign(resultEl(), { scanProgress: stubEl(), loaderText: stubEl(), loaderBar: stubEl() });
+        c.hideCount = 0; c.hideLoader = function () { this.hideCount++; };
+        App.initWorker.call(c);
+        c.jobId = 1;
+        return c;
+      };
+      try {
+        // the race: old-palette done arrives while the switch's regen sits
+        // queued in the rAF window (generate() run, kick not yet fired)
+        const c = mk(), wk = c.worker, OLD = c._palTok;
+        c._palTok = 'youken|408|1'; // the switch landed (applyPalette)
+        c._pendingJob = { imgData: { data: new Uint8ClampedArray(16) } }; // old flight still in the air
+        c._genQuiet = true; // the switch handler set this for its queued regen
+        c.closeDrawers = () => {}; c.showLoader = () => {};
+        c.state.src = { width: 4, height: 4, getContext: () => ({ getImageData: (x, y, w, h) => ({ data: new Uint8ClampedArray(w * h * 4), width: w, height: h }) }) };
+        App.generate.call(c); // queues the kick behind a never-firing rAF
+        assert.strictEqual(c._genQueued, true, 'dispatch window open (regen queued)');
+        wk.onmessage({ data: { type: 'done', jobId: 1, tok: OLD, result: new Int32Array(4), gridW: 2, gridH: 2 } });
+        assert.ok(!c.toasts.some(t => t.includes('重新生成')), 'queued regen: NO redundant 请重新生成 toast');
+        assert.strictEqual(c.hideCount, 0, 'queued regen: loader untouched (it already shows the truth)');
+        assert.strictEqual(c._pendingJob, null, 'the finished old job still drops');
+        assert.strictEqual(c._genQuiet, true, 'the queued regen keeps its quiet flag (this is not a dead flight)');
+
+        // undo-realign shape: old flight pending, NOTHING queued → toast and
+        // loader cleanup are still required (no regen is coming)
+        const c2 = mk(), wk2 = c2.worker;
+        c2._palTok = 'youken|408|1';
+        c2._pendingJob = { imgData: { data: new Uint8ClampedArray(16) } };
+        wk2.onmessage({ data: { type: 'done', jobId: 1, tok: 'mard|96|1' } });
+        assert.ok(c2.toasts.some(t => t.includes('重新生成')), 'nothing queued: the regenerate toast still explains the discard');
+        assert.strictEqual(c2.hideCount, 1, 'nothing queued: loader hidden — no flight left to wait for');
+
+        // no pending job at all (plain stale done): same legacy cleanup
+        const c3 = mk(), wk3 = c3.worker;
+        c3._palTok = 'youken|408|1';
+        wk3.onmessage({ data: { type: 'done', jobId: 1, tok: 'mard|96|1' } });
+        assert.ok(c3.toasts.some(t => t.includes('重新生成')), 'no pending job: toast behavior preserved');
+        assert.strictEqual(c3.hideCount, 1, 'no pending job: hideLoader behavior preserved');
+      } finally {
+        if (prevWorker === undefined) { try { delete globalThis.Worker; } catch (e) { /* n/a */ } }
+        else globalThis.Worker = prevWorker;
+        globalThis.requestAnimationFrame = prevRAF3;
+      }
+    }
+
+    // ---- single-key shortcut gate: canvas/empty-focus only (WCAG 2.1.4) ----
+    // The unmodified bindings (g/r/b/t, +/-/0, arrows, Space) must stay live
+    // exactly on their own surface: body-focus and the canvas. Any focused
+    // interactive control (native or ARIA widget role) keeps its own key
+    // semantics without the global layer double-firing behind it. The old
+    // Space guard only matched button/[role=button] — a focused mode card
+    // (role=radio) ran its OWN Space activation AND kicked a generate, and
+    // arrows on it switched modes AND panned the canvas.
+    {
+      const keyCtx = () => {
+        const c = makeCtx();
+        c.generates = 0; c.generate = function () { this.generates++; };
+        c.el = { assemblyOverlay: stubEl(), toggleGrid: stubEl(), toggleRuler: stubEl(), toggleBoard: stubEl(), zoomIn: stubEl(), zoomOut: stubEl() };
+        for (const k of ['toggleGrid', 'toggleRuler', 'toggleBoard', 'zoomIn', 'zoomOut']) {
+          c.el[k].clicks = 0; c.el[k].click = function () { this.clicks++; };
+        }
+        c.pans = []; c.renderer.panBy = (dx, dy) => { c.pans.push([dx, dy]); };
+        return c;
+      };
+      const KEVT = (key, target) => ({ key, target, ctrlKey: false, metaKey: false, altKey: false, shiftKey: false, preventDefault() { (this.prevented = (this.prevented || 0) + 1); } });
+      // focus targets: a mode card (role=radio), a brand card (role=button),
+      // the body (no focus), and the canvas region (role=application — the
+      // app deliberately treats it as the shortcut surface, NOT a widget)
+      const radioCard = { matches: () => false, closest: sel => (/[role=radio]/.test(sel) ? radioCard : null) };
+      const brandCard = { matches: () => false, closest: sel => (/[role=button]/.test(sel) ? brandCard : null) };
+      const bodyFocus = { matches: () => false, closest: () => null };
+      const canvasFocus = { matches: () => false, closest: sel => (/[role=application]/.test(sel) ? null : null) }; // role=application is not interactive — gate passes
+
+      // Space on a focused role=radio card: NO native-activation steal, NO generate
+      let c = keyCtx(); c.state.src = { any: 'src' };
+      let ev = KEVT(' ', radioCard); App.onKey.call(c, ev);
+      assert.strictEqual(c.generates, 0, 'Space on a role=radio card does not also kick a generate (dual trigger dead)');
+      assert.strictEqual(ev.prevented || 0, 0, 'native Space activation on the radio card is not preventDefault-ed');
+
+      // Arrows on the same card: the radio group keeps its arrows, the canvas does not pan
+      ev = KEVT('ArrowDown', radioCard); App.onKey.call(c, ev);
+      assert.strictEqual(c.pans.length, 0, 'ArrowDown on a focused radio card no longer pans behind it');
+      assert.strictEqual(ev.prevented || 0, 0, 'native radio arrow handling is not hijacked');
+
+      // 'g' on a focused brand card (role=button): the letter shortcut stays inert
+      ev = KEVT('g', brandCard); App.onKey.call(c, ev);
+      assert.strictEqual(c.el.toggleGrid.clicks, 0, 'letter shortcut inert while a role=button card holds focus (WCAG 2.1.4 active-only-on-canvas)');
+      assert.strictEqual(ev.prevented || 0, 0, 'no preventDefault on a focused widget either');
+
+      // body focus: the full shortcut set stays live
+      ev = KEVT('g', bodyFocus); App.onKey.call(c, ev);
+      assert.strictEqual(c.el.toggleGrid.clicks, 1, "'g' toggles the grid from body focus");
+      App.onKey.call(c, KEVT(' ', bodyFocus));
+      assert.strictEqual(c.generates, 1, 'Space generates from body focus');
+      App.onKey.call(c, KEVT('ArrowLeft', bodyFocus));
+      assert.deepStrictEqual(c.pans, [[-60, 0]], 'arrows pan from body focus');
+
+      // canvas focus (role=application): the shortcuts stay live — the gate
+      // must NOT swallow the app's own shortcut surface
+      App.onKey.call(c, KEVT(' ', canvasFocus));
+      assert.strictEqual(c.generates, 2, 'Space still generates with the canvas focused (role=application is the shortcut surface)');
+      App.onKey.call(c, KEVT('b', canvasFocus));
+      assert.strictEqual(c.el.toggleBoard.clicks, 1, "'b' still toggles the board with the canvas focused");
+
+      // no source: Space does nothing but still prevents page scroll (legacy contract)
+      const c2 = keyCtx();
+      ev = KEVT(' ', bodyFocus); App.onKey.call(c2, ev);
+      assert.strictEqual(c2.generates, 0, 'no generate without a source');
+      assert.strictEqual(ev.prevented, 1, 'page-scroll preventDefault kept');
+    }
+
+    // ---- _resetResultState: shared result-half teardown ----
+    {
+      const c = makeCtx();
+      c.el = Object.assign(resultEl(), {
+        heatBtn: stubEl(), canvasWrap: stubEl(), emptyState: { style: {} },
+        gridPill: stubEl(), colorPill: stubEl(), beadPill: stubEl(), boardPill: stubEl(),
+        paletteList: stubEl(), simplifyBox: stubEl(), statScore: stubEl(), qualityHint: stubEl(),
+        statColors: stubEl(), statBeads: stubEl(),
+      });
+      c.renderer = Object.assign(c.renderer, { data: { stale: true } });
+      c.state.result = new Int32Array([0, 1]); c.state.gridW = 2; c.state.gridH = 1;
+      c.undoStack = [{}]; c.redoStack = [{}];
+      c.jobId = 5; c._pendingJob = { imgData: { data: new Uint8ClampedArray(16) } }; c._genQuiet = true;
+      const seqBefore = c._genSeq || 0;
+      App._resetResultState.call(c);
+      assert.strictEqual(c.jobId, 6, 'jobId bumped (late done results die at the gate)');
+      assert.strictEqual(c._pendingJob, null, 'pending job dropped');
+      assert.strictEqual((c._genSeq || 0), seqBefore + 1, 'dispatch window cancelled');
+      assert.strictEqual(c._genQuiet, false, 'quiet flag died with the dead flight');
+      assert.strictEqual(c.state.result, null, 'result dropped');
+      assert.strictEqual(c._srcGrid, null, 'grid-resolution source copy dropped');
+      assert.strictEqual(c.renderer.data, null, 'renderer data dropped');
+      assert.deepStrictEqual(c.undoStack, [], 'undo history dropped');
+      assert.strictEqual(c.el.undoBtn.disabled, true, 'undo button disabled');
+      assert.strictEqual(c.el.statColors.textContent, '0', 'stat counters zeroed (loadFile used to leave the previous image\'s counts)');
+      assert.strictEqual(c.el.statBeads.textContent, '0', 'bead counter zeroed');
+      assert.strictEqual(c.el.heatBtn._attrs['aria-pressed'], 'false', 'heat button state reset');
+      assert.strictEqual(c.el.emptyState.style.display, '', 'empty state reshown');
+      assert.strictEqual(c.el.generateBtn.disabled, false, 'generateBtn deliberately untouched by the shared reset (call sites own it)');
+    }
+
+    // ---- generate watchdog: queue-depth exemption while scan work is ahead ----
+    // A generate dispatched behind an in-flight Pareto scan used to arm the
+    // 6s window at post time; the queue wait plus one silent scan config blew
+    // past it and terminated a HEALTHY worker mid-scan. While scan work
+    // provably occupies the worker queue, the window borrows the scan
+    // watchdog's own 12s liveness budget; drain signals restore 6s.
+    {
+      const prevWorker = globalThis.Worker;
+      const realSetTO = globalThis.setTimeout, realClearTO = globalThis.clearTimeout;
+      globalThis.Worker = class { postMessage() {} terminate() {} };
+      const armed = []; let timerSeq = 0;
+      globalThis.setTimeout = (fn, ms) => { armed.push(ms); return ++timerSeq; };
+      globalThis.clearTimeout = () => {};
+      try {
+        const c = makeCtx();
+        c.el = Object.assign(resultEl(), { scanProgress: stubEl(), loaderText: stubEl(), loaderBar: stubEl() });
+        App.initWorker.call(c);
+        const wk = c.worker;
+        c.jobId = 1; c._scanSeq = 1;
+        // a stale-seq scanProgress still proves scan work occupies the queue
+        // (a cancelled scan grinds its current config to the end) — and must
+        // not touch the scan watchdog (seq mismatch)
+        wk.onmessage({ data: { type: 'scanProgress', done: 3, total: 15, seq: 99 } });
+        assert.strictEqual(c._scanAhead, true, 'any scan reply marks scan work ahead of a pending generate');
+        assert.deepStrictEqual(armed, [], 'nothing armed yet (no pending job)');
+        // the generate lands behind the scan
+        c._pendingJob = { imgData: { data: new Uint8ClampedArray(16) }, gridW: 2, gridH: 2, mode: 'basic', maxColors: 0, metric: 'de2000', stock: null };
+        wk.onmessage({ data: { type: 'alive', phase: 'dither', seq: 99 } });
+        assert.deepStrictEqual(armed, [12000], 'queued behind the scan: the 12s scan-liveness budget, not the idle-worker 6s');
+        // the worker reaches OUR process job (a process reply proves the scan
+        // queue drained — FIFO): back to the normal budget
+        wk.onmessage({ data: { type: 'progress', p: 0.5, jobId: 1 } });
+        assert.strictEqual(c._scanAhead, false, 'process progress proves the queue ahead drained');
+        assert.deepStrictEqual(armed, [12000, 6000], 'normal 6s budget restored once the worker runs our kind of work');
+        // scan work reported again (another scan beat): back to the exempt budget
+        wk.onmessage({ data: { type: 'scanProgress', done: 4, total: 15, seq: 99 } });
+        assert.deepStrictEqual(armed, [12000, 6000, 12000], 'scan work ahead again -> exempt budget again');
+        // the watched scan completes: drain point re-arms the normal budget
+        // for the still-pending generate
+        wk.onmessage({ data: { type: 'scanDone', seq: 1 } });
+        assert.strictEqual(c._scanAhead, false, 'scanDone drains the scan queue');
+        assert.strictEqual(armed[armed.length - 1], 6000, 'drain point arms the normal 6s window for the queued generate');
+        // a fresh worker starts with an empty queue
+        App.initWorker.call(c);
+        assert.strictEqual(c._scanAhead, false, 'respawned worker: queue-depth flag reset');
+      } finally {
+        if (prevWorker === undefined) { try { delete globalThis.Worker; } catch (e) { /* n/a */ } }
+        else globalThis.Worker = prevWorker;
+        globalThis.setTimeout = realSetTO; globalThis.clearTimeout = realClearTO;
+      }
+    }
+
+    // ---- sync Pareto scan: palette-switch discard + completion-chain catch ----
+    {
+      const elScan = () => ({
+        scanProgress: stubEl(), scanLegend: stubEl(), scanRec: stubEl(), scanApply: stubEl(),
+        scanChart: { width: 0, height: 0, style: {}, getContext: () => ({ fillStyle: '', strokeStyle: '', lineWidth: 1, font: '', textAlign: '', setTransform() {}, fillRect() {}, strokeRect() {}, beginPath() {}, moveTo() {}, lineTo() {}, arc() {}, fill() {}, stroke() {}, fillText() {} }) },
+      });
+      const tinyJobs = () => [{ src: { data: new Uint8ClampedArray(4) }, gridW: 1, gridH: 1, mode: 'basic', maxColors: 0, metric: 'oklab' }];
+      const settle = () => new Promise(r => setTimeout(r, 40)); // real timers: one chunk turn per config
+
+      // palette switch mid-scan: the sync path now runs the SAME discard gate
+      // as the worker path (same predicate, same wording)
+      {
+        const c = makeCtx();
+        c.worker = null; c._scanSeq = 1; c._palTok = 'mard|96|1';
+        c.el = elScan();
+        // _runScan captures the token at start; the switch lands while the
+        // chunked run is still yielding between configs
+        c._buildScanJobs = async () => { await Promise.resolve(); c._palTok = 'youken|408|1'; return tinyJobs(); };
+        await App._runScan.call(c, 1);
+        await settle();
+        assert.strictEqual(c.el.scanProgress.textContent, '色板已切换，扫描结果已忽略，请重新扫描',
+          'sync scan crossed a palette switch: discarded with the worker path\'s exact wording');
+      }
+
+      // a throw inside the completion chain surfaces on the panel instead of
+      // stranding it on 正在扫描 with an unhandled rejection
+      {
+        let rejections = 0; const onRej = () => { rejections++; };
+        process.on('unhandledRejection', onRej);
+        const c = makeCtx();
+        c.worker = null; c._scanSeq = 1; c._palTok = 'mard|96|1';
+        c.el = elScan();
+        c.el.scanChart.getContext = undefined; // poison: renderScanChart throws inside .then
+        c._buildScanJobs = async () => tinyJobs();
+        try {
+          await App._runScan.call(c, 1);
+          await settle();
+          assert.ok(String(c.el.scanProgress.textContent).startsWith('扫描失败'),
+            `completion-chain throw surfaced on the panel (got "${c.el.scanProgress.textContent}")`);
+          assert.strictEqual(rejections, 0, 'no unhandled rejection escaped (the chain is caught)');
+        } finally {
+          process.off('unhandledRejection', onRej);
+        }
+      }
+
+      // happy sync path still completes (the gate must not eat normal scans)
+      {
+        const c = makeCtx();
+        c.worker = null; c._scanSeq = 1; c._palTok = 'mard|96|1';
+        c.el = elScan();
+        c._buildScanJobs = async () => tinyJobs();
+        await App._runScan.call(c, 1);
+        await settle();
+        assert.ok(String(c.el.scanProgress.textContent).includes('扫描完成'), `sync scan completes (got "${c.el.scanProgress.textContent}")`);
+      }
+    }
+
+    // ---- hoverTip mousemove: cached rect/width, coordinate dirty check ----
+    // The old handler re-read getBoundingClientRect + offsetWidth on EVERY
+    // move and wrote left/top afterwards — the writes dirty layout, so the
+    // next move's reads forced a synchronous reflow at pointer frequency.
+    {
+      const prevScrollX = globalThis.scrollX;
+      const wrapHandlers = {};
+      let gbr = 0;
+      const wrap = {
+        addEventListener(ev, fn) { wrapHandlers[ev] = fn; },
+        getBoundingClientRect() { gbr++; return { left: 10, top: 20, width: 800, height: 600 }; },
+        classList: { add() {}, remove() {}, toggle() {}, contains: () => false },
+      };
+      const writes = { n: 0 };
+      const tip = {
+        hidden: false, offsetWidth: 120,
+        style: {
+          set left(v) { writes.n++; this._l = v; }, set top(v) { writes.n++; this._t = v; },
+          get left() { return this._l; }, get top() { return this._t; },
+        },
+      };
+      const c = makeCtx();
+      c.el = { canvasWrap: wrap, hoverTip: tip, htName: { textContent: '色1' }, htCode: { textContent: 'A1' } };
+      App.bindCanvasInteraction.call(c);
+      const move = wrapHandlers.mousemove;
+      try {
+        assert.strictEqual(typeof move, 'function', 'mousemove handler bound');
+
+        move({ clientX: 100, clientY: 100 });
+        move({ clientX: 150, clientY: 120 });
+        move({ clientX: 160, clientY: 130 });
+        assert.strictEqual(gbr, 1, 'three moves, ONE layout read (rect+width cached; was 6 reads before)');
+        assert.strictEqual(tip.style.left, '164px', 'position still tracks the pointer (min-clamped against the wrap edge)');
+        assert.strictEqual(tip.style.top, '76px', 'top keeps the above-cursor offset');
+
+        const writesBefore = writes.n;
+        move({ clientX: 160, clientY: 130 }); // identical coordinates
+        assert.strictEqual(writes.n, writesBefore, 'identical position: no style write at all');
+
+        // page scroll moves the wrap's viewport-relative rect: cache invalidates
+        globalThis.scrollX = 40;
+        move({ clientX: 160, clientY: 130 });
+        assert.strictEqual(gbr, 2, 'scroll counter change re-reads the rect (fresh clamping bounds)');
+
+        // a different hovered bead changes the tip's content-sized width: the
+        // text counters invalidate the width cache too
+        c.el.htCode.textContent = 'B2';
+        move({ clientX: 160, clientY: 130 });
+        assert.strictEqual(gbr, 3, 'bead-text change re-reads (tip width is content-sized)');
+      } finally {
+        if (prevScrollX === undefined) { try { delete globalThis.scrollX; } catch (e) { /* n/a */ } }
+        else globalThis.scrollX = prevScrollX;
+      }
+    }
+
+    console.log('   ui app: source cap / dirty flag + pal token stamp / clearImage invalidation + shared reset / snapshot stamp / replace stale-guard / pills / aria / quiet toast / shortcut focus gate / watchdog queue exemption / sync-scan gates / hover-tip cache / hidden-tab dispatch / queued-regen discard');
+  } finally {
+    globalThis.document = prevDoc; globalThis.localStorage = prevLS; globalThis.window = prevWin;
+    globalThis.requestAnimationFrame = prevRAF;
+    if (prevNav === undefined) { try { delete globalThis.navigator; } catch (e) { /* getter-only */ } }
+    if (prevAddEL === undefined) { try { delete globalThis.addEventListener; } catch (e) { /* n/a */ } }
+  }
+})().catch(e => { console.error(e); process.exit(1); });
