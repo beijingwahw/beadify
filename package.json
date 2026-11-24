@@ -23,7 +23,7 @@
     "icons": "node tools/gen-icons.js"
   },
   "dependencies": {
-    "@supabase/supabase-js": "^2.119.0",
+    "@supabase/supabase-js": "^2.119.2",
     "pg": "^8.23.1"
   },
   "devDependencies": {
