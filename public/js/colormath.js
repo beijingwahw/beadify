@@ -395,5 +395,48 @@
     };
   }
 
+  // ---- HyAB + hybrid perceptual distance (bead-design-handoff L2) ----
+  // HyAB (Abasi et al. 2020): |ΔL*| + hypot(Δa*,Δb*) — lightness difference
+  // weighted equally with the chroma-plane Euclidean distance. Tracks human
+  // ranking better than ΔE76 for large differences and is far cheaper than
+  // CIEDE2000. The hybrid blend keeps CIEDE2000's industrial-grade near-threshold
+  // accuracy while HyAB steadies the far/saturated region where ΔE2000's chroma
+  // weighting can over-rank a hue-shifted bead:
+  //   hybrid = 0.72·ΔE2000 + 0.28·(HyAB/3)
+  // (the /3 puts HyAB's larger numeric range on ΔE2000's scale; weights are the
+  // handoff's measured defaults). Both operate on CIELAB D65 coordinates.
+  function hyab(L1,a1,b1,L2,a2,b2){
+    const da=a1-a2,db=b1-b2;
+    return Math.abs(L1-L2)+Math.sqrt(da*da+db*db);
+  }
+  function hybridDeltaE(L1,a1,b1,L2,a2,b2){
+    return 0.72*deltaE2000(L1,a1,b1,L2,a2,b2)+0.28*hyab(L1,a1,b1,L2,a2,b2)/3;
+  }
+
+  // Exact full-scan nearest-bead matcher under an arbitrary Lab distance
+  // (hybrid / HyAB). Unlike createMatcher's provable ΔE94 prefilter, these
+  // distances carry no calibrated superset bound, so correctness is guaranteed
+  // by scanning every allowed entry — O(n) per query. Opt-in research metrics;
+  // the default CIEDE2000 path keeps its fast two-stage matcher. Honors allow(i)
+  // and returns -1 when nothing is available, matching createMatcher's contract.
+  function createDistanceMatcher(LAB,allow,dist){
+    const flat=LAB instanceof Float64Array;
+    const n=flat?LAB.length/3:LAB.length;
+    if(n===0)return function(){return -1};
+    return function(L,a,b){
+      let best=-1,minD=Infinity;
+      for(let i=0;i<n;i++){
+        if(allow&&!allow(i))continue;
+        const o=i*3;
+        const v=flat?LAB[o]:LAB[i][0],va=flat?LAB[o+1]:LAB[i][1],vb=flat?LAB[o+2]:LAB[i][2];
+        const d=dist(L,a,b,v,va,vb);
+        if(d<minD){minD=d;best=i}
+      }
+      return best;
+    };
+  }
+  const createHybridMatcher=(LAB,allow)=>createDistanceMatcher(LAB,allow,hybridDeltaE);
+  const createHyabMatcher=(LAB,allow)=>createDistanceMatcher(LAB,allow,hyab);
+
 export {srgbToLinear,linearToSrgb255,hexToRgb,rgbToLab,rgbToLabInto,linearToLab,linearToLabInto,linearToXYZ100,labToSrgb255,deltaE2000,createMatcher,createScanMatcher,flatLab,SRGB_LIN_LUT,
-  buildPaletteCtx,buildGamutEnvelope,compressLab,GAMUT_SECTORS};
+  buildPaletteCtx,buildGamutEnvelope,compressLab,GAMUT_SECTORS,hyab,hybridDeltaE,createHybridMatcher,createHyabMatcher,createDistanceMatcher};

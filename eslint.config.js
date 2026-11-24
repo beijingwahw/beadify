@@ -7,7 +7,7 @@ const BROWSER_GLOBALS = {
   Worker: 'readonly', Image: 'readonly', ImageData: 'readonly', Blob: 'readonly',
   CompressionStream: 'readonly', DecompressionStream: 'readonly', Response: 'readonly',
   AbortController: 'readonly', AbortSignal: 'readonly', DOMException: 'readonly',
-  FileReader: 'readonly', btoa: 'readonly', atob: 'readonly', URL: 'readonly',
+  FileReader: 'readonly', btoa: 'readonly', atob: 'readonly', URL: 'readonly', createImageBitmap: 'readonly',
   URLSearchParams: 'readonly', confirm: 'readonly', prompt: 'readonly', console: 'readonly',
   setTimeout: 'readonly', clearTimeout: 'readonly', devicePixelRatio: 'readonly',
   structuredClone: 'readonly', MutationObserver: 'readonly',

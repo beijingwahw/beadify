@@ -5,6 +5,7 @@
      the visible region of the backing (single drawImage) + draw visible grid overlay.
    - Pan via pointer drag; zoom via wheel. All O(visible) — independent of grid size. */
 import {getPalette} from './colorscience.js';
+import {srgbToLinear,linearToSrgb255} from './colormath.js';
 
 export class BeadRenderer{
   // single source of truth for the peg-board size (renderer overlay, guided
@@ -17,6 +18,7 @@ export class BeadRenderer{
     this.cellSize=14;this.zoom=1;
     this.panX=0;this.panY=0;
     this.showGrid=true;this.showRuler=false;this.showBoard=true;
+    this.realism=false; // physical preview: bead holes + pegboard backdrop
     this.heat=null; // per-cell ΔE overlay (Float32Array parallel to data, null = off)
     this.BOARD_SIZE=BeadRenderer.BOARD_SIZE;
     this.highlightColor=-1; // palette index to highlight (-1 = none)
@@ -116,6 +118,10 @@ export class BeadRenderer{
   setGrid(b){this.showGrid=b;this.scheduleRender()}
   setRuler(b){this.showRuler=b;this.scheduleRender()}
   setBoard(b){this.showBoard=b;this.scheduleRender()}
+  // physical-forward realism (display-only): draws the shadowed bead hole and
+  // a pegboard-toned backdrop so the preview approximates the FINISHED piece's
+  // far-view look — the same geometry the phys sampling compensates for
+  setRealism(b){this.realism=!!b;this._backDirty=true;this.scheduleRender()}
   setHighlight(idx){this.highlightColor=idx==null?-1:idx;this.scheduleRender()}
   setHeatmap(arr){this.heat=arr||null;this.scheduleRender()}
   get zoomLabel(){return Math.round(this.zoom*100)+'%'}
@@ -176,7 +182,9 @@ export class BeadRenderer{
     this._back.width=Math.max(1,bw);this._back.height=Math.max(1,bh);
     const sx=bw/(w*dpr),sy=bh/(h*dpr);
     const b=this._bctx;b.setTransform(sx*dpr,0,0,sy*dpr,0,0);
-    b.fillStyle='#0a0908';b.fillRect(0,0,w,h);
+    // realism backdrop: the pegboard tone the bead gaps actually expose (the
+    // same physics the phys forward model folds into effective colors)
+    b.fillStyle=this.realism?'#8d857b':'#0a0908';b.fillRect(0,0,w,h);
     const PAL=getPalette();const shade=cs>9;
     for(let y=0;y<this.gridH;y++)for(let x=0;x<this.gridW;x++){
       const idx=this.data[y*this.gridW+x];
@@ -193,6 +201,13 @@ export class BeadRenderer{
       if(shade){
         b.strokeStyle='rgba(0,0,0,.18)';b.lineWidth=Math.max(.5,cs*.04);b.beginPath();b.arc(cx,cy,r,0,Math.PI*2);b.stroke();
         b.fillStyle='rgba(255,255,255,.16)';b.beginPath();b.arc(cx-r*.3,cy-r*.3,r*.35,0,Math.PI*2);b.fill();
+      }
+      // the bead hole: shadowed same-plastic interior (holeK of the surface
+      // color in linear light), radius at the ironed-preset hole/bead ratio.
+      // Display-only approximation of physical.js' analytic far-field model.
+      if(this.realism&&shade){
+        b.fillStyle=holeColor(bead.hex);
+        b.beginPath();b.arc(cx,cy,r*.46,0,Math.PI*2);b.fill();
       }
     }
     this._backDirty=false;
@@ -517,6 +532,21 @@ export class BeadRenderer{
       },'image/png');
     });
   }
+}
+// ---- PNG physical-resolution (pHYs) injection ----
+// bead-hole display color: the surface color scaled by the hole-interior
+// linear-light factor (physical.js' holeK, default 0.42) — memoized per hex
+// (palettes repeat few distinct colors across redraws)
+const HOLE_K=0.42,HOLE_CACHE=new Map();
+function holeColor(hex){
+  let c=HOLE_CACHE.get(hex);
+  if(c===undefined){
+    const r=parseInt(hex.slice(1,3),16),g=parseInt(hex.slice(3,5),16),bl=parseInt(hex.slice(5,7),16);
+    const q=v=>linearToSrgb255(HOLE_K*srgbToLinear(v));
+    c=`rgb(${q(r)},${q(g)},${q(bl)})`;
+    HOLE_CACHE.set(hex,c);
+  }
+  return c;
 }
 // ---- PNG physical-resolution (pHYs) injection ----
 // CRC-32 (IEEE polynomial, same table algorithm as lib/png.js — reimplemented

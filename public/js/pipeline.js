@@ -5,6 +5,14 @@
    Depends on colormath.js + appearance.js. */
 import * as CM from './colormath.js';
 import * as AP from './appearance.js';
+import * as SV from './solver.js';
+import * as HL from './hull.js';
+import * as FR from './frontier.js';
+import * as AX from './apex.js';
+import * as PC from './perceptual.js';
+import * as RA from './adaptive.js';
+import * as PH from './physical.js';
+import * as VD from './vds.js';
 
   // ---- module-level hot-path helpers (no per-pixel closure allocation) ----
   const FLAT_T2=100; // flood-fill threshold (RGB² distance) for region consolidation
@@ -388,17 +396,179 @@ import * as AP from './appearance.js';
     return best;
   }
 
+  // ---- L5 manufacturing post-process: singleton cleanup + metrics ----
+  // A "singleton" is a same-color 4-connected component of size 1: one bead
+  // with no same-color orthogonal neighbor. These are the hardest to place by
+  // hand and the easiest to lose during assembly, so the manufacturability
+  // metric counts them and cleanSingletons repaints them away.
+  //
+  // BOUNDARY FIX (handoff finish_v2): the naive neighbor vote padded
+  // out-of-bounds cells with the bead's OWN color, so a corner/edge singleton
+  // always saw >=2 self-votes and was never cleaned. We tally ONLY real
+  // in-bounds neighbors that hold a bead (>=0); a boundary singleton is
+  // cleaned exactly like an interior one. Acceptance is MONOTONE: a pass is
+  // kept only if it strictly reduces the singleton count, else we stop and
+  // keep the better prefix (a repaint can spawn a new singleton elsewhere;
+  // without the guard the loop can oscillate).
+  function beadComponents(result,gridW,gridH){
+    const total=gridW*gridH;
+    const visited=new Uint8Array(total),stack=new Int32Array(total);
+    const cells=[];let components=0,beads=0;
+    for(let i=0;i<total;i++){
+      const v=result[i];if(v<0)continue;
+      beads++;
+      if(visited[i])continue;
+      let sp=0,size=0,only=i;
+      stack[sp++]=i;visited[i]=1;
+      while(sp>0){
+        const p=stack[--sp];size++;only=p;
+        const x=p%gridW;
+        if(x>0){const q=p-1;if(!visited[q]&&result[q]===v){visited[q]=1;stack[sp++]=q}}
+        if(x<gridW-1){const q=p+1;if(!visited[q]&&result[q]===v){visited[q]=1;stack[sp++]=q}}
+        if(p>=gridW){const q=p-gridW;if(!visited[q]&&result[q]===v){visited[q]=1;stack[sp++]=q}}
+        if(p<total-gridW){const q=p+gridW;if(!visited[q]&&result[q]===v){visited[q]=1;stack[sp++]=q}}
+      }
+      components++;
+      if(size===1)cells.push(only);
+    }
+    return {beads,components,cells};
+  }
+
+  // -> {beads, components, singletons, isolated, singletonRate, isolatedRate}
+  // singletonRate = size-1 same-color components / beads (truly hard to place).
+  // isolatedRate = beads whose REAL in-bounds neighbors are ALL a different
+  // color / beads (a stricter "surrounded" measure; a lone bead with no
+  // neighbor at all is a singleton but not isolated).
+  function singletonStats(result,gridW,gridH){
+    const total=gridW*gridH;
+    const {beads,components,cells}=beadComponents(result,gridW,gridH);
+    let isolated=0;
+    for(let i=0;i<total;i++){
+      const v=result[i];if(v<0)continue;
+      const x=i%gridW;let nb=0,diff=0;
+      if(x>0){const q=result[i-1];if(q>=0){nb++;if(q!==v)diff++}}
+      if(x<gridW-1){const q=result[i+1];if(q>=0){nb++;if(q!==v)diff++}}
+      if(i>=gridW){const q=result[i-gridW];if(q>=0){nb++;if(q!==v)diff++}}
+      if(i<total-gridW){const q=result[i+gridW];if(q>=0){nb++;if(q!==v)diff++}}
+      if(nb>0&&diff===nb)isolated++;
+    }
+    const singletons=cells.length;
+    return {beads,components,singletons,isolated,
+      singletonRate:beads?singletons/beads:0,isolatedRate:beads?isolated/beads:0};
+  }
+
+  // most common color among the REAL in-bounds neighbors of cell i (>=0 only).
+  // Ties break to the lower palette index (deterministic). -1 when no neighbor
+  // holds a bead (a lone bead on an empty board has nothing to borrow from).
+  function neighborMode(result,i,gridW,gridH,total){
+    const x=i%gridW,cs=[],ns=[];
+    const add=q=>{const c=result[q];if(c<0)return;const k=cs.indexOf(c);if(k<0){cs.push(c);ns.push(1)}else ns[k]++};
+    if(x>0)add(i-1);
+    if(x<gridW-1)add(i+1);
+    if(i>=gridW)add(i-gridW);
+    if(i<total-gridW)add(i+gridW);
+    let best=-1,bn=0;
+    for(let k=0;k<cs.length;k++)if(ns[k]>bn||(ns[k]===bn&&cs[k]<best)){bn=ns[k];best=cs[k]}
+    return best;
+  }
+
+  // Repaint singletons with their neighbor mode, monotonically. Returns a NEW
+  // grid (input untouched) plus {removed, before, after}. maxPasses caps the
+  // iteration (default 8); each pass reads the pre-pass snapshot so repaints
+  // never cascade within a pass.
+  function cleanSingletons(result,gridW,gridH,maxPasses){
+    const total=gridW*gridH;
+    let cur=Int32Array.from(result);
+    const before=beadComponents(cur,gridW,gridH).cells.length;
+    let prev=before;
+    const passes=Math.max(1,maxPasses==null?8:maxPasses);
+    for(let pass=0;pass<passes;pass++){
+      const cells=beadComponents(cur,gridW,gridH).cells;
+      if(!cells.length)break;
+      const trial=Int32Array.from(cur);
+      for(const i of cells){const b=neighborMode(cur,i,gridW,gridH,total);if(b>=0)trial[i]=b}
+      const now=beadComponents(trial,gridW,gridH).cells.length;
+      if(now>=prev)break; // no strict improvement: keep the better prefix, stop
+      cur=trial;prev=now;
+    }
+    return {result:cur,removed:before-prev,before,after:prev};
+  }
+
+  // ---- L3 ordered / blue-noise dither thresholds ----
+  // Bayer 8x8 ordered matrix, built by the standard recursion
+  // B_{2n} = [[4B_n, 4B_n+2],[4B_n+3, 4B_n+1]] (values 0..63).
+  function bayerMatrix(size){
+    let m=[[0]];
+    while(m.length<size){
+      const n=m.length,s=n*2,out=Array.from({length:s},()=>new Array(s));
+      for(let y=0;y<n;y++)for(let x=0;x<n;x++){
+        const v=m[y][x]*4;
+        out[y][x]=v;out[y][x+n]=v+2;out[y+n][x]=v+3;out[y+n][x+n]=v+1;
+      }
+      m=out;
+    }
+    return m;
+  }
+  const BAYER8=bayerMatrix(8);
+  // Linear-light amplitude of the per-cell threshold offset (±DITHER_AMP/2 at
+  // full gate). ~±0.03 linear ≈ ±8-15 sRGB counts in midtones — enough to break
+  // gradient banding without inventing colors far from the source.
+  const DITHER_AMP=0.06;
+  // Deterministic blue-noise-APPROXIMATION rank mask (NOT void-and-cluster):
+  // seeded white noise, high-passed by subtracting a 5x5 box lowpass (×5 gain),
+  // then rank-normalized to [0,1). Pushes dither energy to high frequencies so
+  // it reads as fine grain rather than FS's directional worms. O(n log n).
+  function blueNoiseMask(w,h){
+    const n=w*h,rnd=mulberry32(0x5EED);
+    const white=new Float32Array(n);
+    for(let i=0;i<n;i++)white[i]=rnd();
+    const lp=new Float32Array(n),R=2;
+    for(let y=0;y<h;y++)for(let x=0;x<w;x++){
+      let s=0,c=0;
+      for(let dy=-R;dy<=R;dy++){const ny=y+dy;if(ny<0||ny>=h)continue;
+        for(let dx=-R;dx<=R;dx++){const nx=x+dx;if(nx<0||nx>=w)continue;s+=white[ny*w+nx];c++}}
+      lp[y*w+x]=s/c;
+    }
+    const hp=new Float32Array(n);
+    for(let i=0;i<n;i++)hp[i]=(white[i]-lp[i])*5;
+    const order=Array.from({length:n},(_,i)=>i);
+    order.sort((a,b)=>hp[a]-hp[b]||a-b);
+    const mask=new Float32Array(n);
+    for(let r=0;r<n;r++)mask[order[r]]=n>1?r/(n-1):0.5;
+    return mask;
+  }
+
   // o: {src:Uint8ClampedArray(RGBA), gridW, gridH, mode:'perfect'|'medium'|'basic',
   //     maxColors:int, stock:ArrayLike|null, pal:{LAB,RGB,LIN,C}, onProgress:fn|null,
   //     onPhase:fn|null (liveness beats at stage boundaries — subset restarts,
   //     gamut detection, dither pre-passes — so callers can renew watchdogs
   //     during phases that produce no pixel progress),
-  //     metric:'de2000'|'oklab'|'itp'|'hellwig' (matching metric, medium/perfect)}
-  // -> {result:Int32Array, dither:number, sub:number, out:number, swaps:number}
+  //     metric:'de2000'|'hybrid'|'hyab'|'oklab'|'itp'|'hellwig' (matching metric,
+  //     medium/perfect), dither:'fs'|'blue'|'bayer'|'none' (perfect-tier kernel,
+  //     default 'fs'), clean:bool (L5 singleton post-process, default false),
+  //     phys:true|preset|{preset,bead,hole,holeK,plate} (physical forward model:
+  //      run the whole pipeline in artwork space — see physical.js; emitted
+  //      labels still address the real catalog, default off = bit-identical)}
+  // -> {result:Int32Array, dither:number, sub:number, out:number, swaps:number,
+  //     cleaned:number}
   function process(o){
     const src=o.src,gridW=o.gridW,gridH=o.gridH;
     let mode=o.mode;
-    const pal=o.pal,onProgress=o.onProgress||null;
+    const onProgress=o.onProgress||null;
+    // physical forward model (opt-in `phys`): swap the WORKING palette to the
+    // artwork-space transform before anything reads it — matching, subset
+    // selection, dither error, gamut envelope, every solver, the crown and
+    // the champion pool all run on effective colors (dot-gain pre-compensation,
+    // index-aligned), so emitted labels still address the REAL catalog and
+    // renderer/BOM/legend need zero changes. Default off → bit-identical.
+    const PHYS=o.phys?PH.params(typeof o.phys==='object'?o.phys:{}):null;
+    const pal=PHYS?PH.effectiveCtx(o.pal,PHYS):o.pal;
+    // the LUT cache key must not be shared across spaces: artwork-space and
+    // flat runs of the same palette+metric match DIFFERENTLY. The suffix is
+    // internalized here (callers stay unaware) and the crown/adaptive family
+    // recursion inherits it via RAWKEY below, so no family can pollute a
+    // flat-space cache entry (or read one).
+    const RAWKEY=String(o.lutKey==null?'':o.lutKey)+(PHYS?'|p='+PH.digest(PHYS):'');
     // loud input validation (same philosophy as strict hex parsing): a src
     // buffer shorter than w*h*4 reads undefined past its end — alpha reads as
     // opaque, LIN[undefined] NaNs, and the garbage silently becomes black
@@ -428,7 +598,7 @@ import * as AP from './appearance.js';
       // every Math.min/max below would propagate it into dither:NaN —
       // short-circuit with sane scalars instead
       if(onProgress)onProgress(1);
-      return {result,dither:1,sub:0,out:0,swaps:0};
+      return {result,dither:1,sub:0,out:0,swaps:0,cleaned:0};
     }
     const PROGRESS_INTERVAL=Math.max(1024,Math.floor(total/20)); // ~5% steps
     let strength=1;
@@ -446,17 +616,21 @@ import * as AP from './appearance.js';
     if(o.stock&&REM===null)console.warn('stock length mismatch: '+o.stock.length+' entries vs palette '+palN+' colors');
 
     // matching metric (medium/perfect tiers): 'de2000' (default) = two-stage
-    // CIEDE2000 over Lab; 'oklab' | 'itp' | 'hellwig' = Euclidean nearest in
-    // the research spaces from appearance.js (palette coords precomputed
-    // once). The basic tier always matches in plain RGB (its speed contract)
-    // and 限色 selection always optimizes the ΔE2000 objective (the metric
-    // the advisor scores).
-    const metric=o.metric==='oklab'||o.metric==='itp'||o.metric==='hellwig'?o.metric:'de2000';
+    // CIEDE2000 over Lab; 'hybrid' | 'hyab' = exact full-scan nearest over Lab
+    // under the hybrid blend / HyAB distance (colormath; no prefilter bound, so
+    // O(n) per query — opt-in research metrics); 'oklab' | 'itp' | 'hellwig' =
+    // Euclidean nearest in the research spaces from appearance.js (palette
+    // coords precomputed once). The basic tier always matches in plain RGB (its
+    // speed contract) and 限色 selection always optimizes the ΔE2000 objective
+    // (the metric the advisor scores), regardless of the per-pixel metric.
+    const metric=o.metric==='oklab'||o.metric==='itp'||o.metric==='hellwig'||o.metric==='hybrid'||o.metric==='hyab'?o.metric:'de2000';
     // Into twins of the research-metric converters: the per-pixel path used
     // to box one (gamut: two) triple per cell — the de2000 path had already
-    // eliminated its allocations; oklab had an Into, ictcp/hellwig now do too
+    // eliminated its allocations; oklab had an Into, ictcp/hellwig now do too.
+    // hybrid/hyab are LAB-space distances: they keep coordsInto=null and reuse
+    // the GB Lab scratch + labOf/matchAtLin path, swapping only the matcher.
     let coordsInto=null,palCoords=null;
-    if(metric!=='de2000'){
+    if(metric==='oklab'||metric==='itp'||metric==='hellwig'){
       coordsInto=metric==='oklab'?AP.rgbToOklabInto
         :metric==='itp'?AP.rgbToIctcpInto
         :AP.rgbToHellwigJabInto;
@@ -471,12 +645,18 @@ import * as AP from './appearance.js';
     // Lab matcher (subset-selection votes/snapping always work in Lab-ΔE2000)
     const labNearest=CM.createMatcher(FLAB,pal.C);
     // per-pixel full-palette nearest in the ACTIVE metric space
-    const fullNearest=metric==='de2000'?labNearest:AP.createEuclidMatcher(palCoords);
+    const fullNearest=metric==='de2000'?labNearest
+      :metric==='hybrid'?CM.createHybridMatcher(FLAB)
+      :metric==='hyab'?CM.createHyabMatcher(FLAB)
+      :AP.createEuclidMatcher(palCoords);
 
     // color-count limiting: candidate catalog = active tier; pick the K beads
     // that best cover THIS image's colors
     let SUB=null,subNearest=null,subRgbArr=null,LAST_SUB=0;
-    if(maxColors&&maxColors>0&&maxColors<palN){
+    // JPS (B3) selects the K colors itself from the FULL palette after labeling,
+    // so it bypasses pickSubset's pre-loop restriction (opt-in; default off keeps
+    // the greedy k-means subset path bit-identical).
+    if(maxColors&&maxColors>0&&maxColors<palN&&!o.jps){
       // stock gating: slots may only go to beads with (initial) stock, so
       // the K budget isn't wasted on beads that per-pixel substitution
       // would replace anyway
@@ -496,7 +676,10 @@ import * as AP from './appearance.js';
           subRgb.push(pal.RGB[idx]);subC[j]=pal.C[idx];
         });
         SUB={idx:idxs,LAB:subLab,RGB:subRgb,LIN:null,C:subC};
-        subNearest=metric==='de2000'?CM.createMatcher(SUB.LAB,SUB.C):AP.createEuclidMatcher(subLab);
+        subNearest=metric==='de2000'?CM.createMatcher(SUB.LAB,SUB.C)
+          :metric==='hybrid'?CM.createHybridMatcher(SUB.LAB)
+          :metric==='hyab'?CM.createHyabMatcher(SUB.LAB)
+          :AP.createEuclidMatcher(subLab);
         subRgbArr=SUB.RGB;
         LAST_SUB=idxs.length;
       }
@@ -511,7 +694,10 @@ import * as AP from './appearance.js';
       const v=REM?REM[i]:-1;return v<0||v>0; // -1 unlimited, 0 exhausted
     };
     // best AVAILABLE bead (two-stage, scoped by live stock predicate)
-    const availLab=REM?(metric==='de2000'?CM.createMatcher(FLAB,pal.C,inStock):AP.createEuclidMatcher(palCoords,inStock)):null;
+    const availLab=REM?(metric==='de2000'?CM.createMatcher(FLAB,pal.C,inStock)
+      :metric==='hybrid'?CM.createHybridMatcher(FLAB,inStock)
+      :metric==='hyab'?CM.createHyabMatcher(FLAB,inStock)
+      :AP.createEuclidMatcher(palCoords,inStock)):null;
     // memo for the basic tier's stock path: once a popular color's nearest
     // bead exhausts, every pixel of that color used to re-scan the FULL
     // palette O(n) (the exact 25M-distance resurrection the basicMemo
@@ -673,7 +859,7 @@ import * as AP from './appearance.js';
     // or missing key simply rebuilds — correctness never depends on it.
     let LUT=null;
     const lutCache=(mode==='medium'&&!REM&&!SUB)?o.lutCache:null;
-    const lutKey=lutCache?String(o.lutKey==null?'':o.lutKey)+'|'+(gm?'g':'-'):null;
+    const lutKey=lutCache?RAWKEY+'|'+(gm?'g':'-'):null;
     if(lutCache&&lutCache.key===lutKey&&lutCache.lut)LUT=lutCache.lut;
     const nearestLUT=(r,g,b)=>{
       if(!LUT)LUT=new Int32Array(64*64*64).fill(-1);
@@ -790,47 +976,213 @@ import * as AP from './appearance.js';
       const buf=new Float32Array(total*3);
       for(let i=0;i<total;i++){buf[i*3]=CM.srgbToLinear(s2[i*4]);buf[i*3+1]=CM.srgbToLinear(s2[i*4+1]);buf[i*3+2]=CM.srgbToLinear(s2[i*4+2])}
 
-      for(let y=0;y<gridH;y++){
-        const ltr=(y&1)===0; // even rows left→right, odd rows right→left
-        const xStart=ltr?0:gridW-1,xEnd=ltr?gridW:-1,xStep=ltr?1:-1;
-        for(let x=xStart;x!==xEnd;x+=xStep){
-          const idx=y*gridW+x;
-          if(alphaMask[idx]===0){result[idx]=-1;continue}
-          // the BEST tier matches the exact per-pixel color — no LUT cell
-          // quantization. The ≤2/255 cell-center noise of nearestLUT is the
-          // medium tier's speed/quality trade; here it only remained because
-          // the medium branch was copy-pasted. REM/SUB paths were already
-          // exact per-pixel (stock accounting needs true matches).
-          // !REM goes straight from the linear buffer via matchAtLin (see
-          // there); REM still materializes bytes for takeAt.
-          // 【取舍记录】REM 档保留 linearToSrgb255×3 的字节往返而不改走
-          // linearToLabInto 直入：实测（youken 408 色、2 万个扩散态线性
-          // 三元组）字节路径与 Lab 直入路径会在 2.55% 的查询上选中不同珠
-          // ——不满足「逐位一致才允许替换」的约束。该损耗只在主动扩散区
-          // 出现（buf 值非字节导出）；整流后的平坦区 buf 本身来自字节，
-          // 两条路径位一致（256 级灰阶实测 0 差异），所以 stock 档在平坦
-          // 图上并不付这笔代价。pow×3 是位一致性约束下的知情保留项。
-          let pi=REM?takeAt(CM.linearToSrgb255(buf[idx*3]),CM.linearToSrgb255(buf[idx*3+1]),CM.linearToSrgb255(buf[idx*3+2]))
-            :matchAtLin(buf[idx*3],buf[idx*3+1],buf[idx*3+2]);
-          result[idx]=pi;
-          const bead=pal.LIN[pi];
-          const f=gate[idx]*strength; // per-pixel gate x auto global strength
-          const er=(buf[idx*3]-bead[0])*f,eg=(buf[idx*3+1]-bead[1])*f,eb=(buf[idx*3+2]-bead[2])*f;
-          if(ltr){
-            diffuse(buf,alphaMask,gridW,gridH,x,y,1,0,er,eg,eb,7/16);diffuse(buf,alphaMask,gridW,gridH,x,y,-1,1,er,eg,eb,3/16);
-            diffuse(buf,alphaMask,gridW,gridH,x,y,0,1,er,eg,eb,5/16);diffuse(buf,alphaMask,gridW,gridH,x,y,1,1,er,eg,eb,1/16);
-          }else{
-            diffuse(buf,alphaMask,gridW,gridH,x,y,-1,0,er,eg,eb,7/16);diffuse(buf,alphaMask,gridW,gridH,x,y,1,1,er,eg,eb,3/16);
-            diffuse(buf,alphaMask,gridW,gridH,x,y,0,1,er,eg,eb,5/16);diffuse(buf,alphaMask,gridW,gridH,x,y,-1,1,er,eg,eb,1/16);
+      // dither kernel: 'fs' (default, serpentine Floyd-Steinberg — UNCHANGED,
+      // bit-identical), 'bayer' (8x8 ordered), 'blue' (blue-noise rank mask),
+      // 'none' (nearest color, no dither). Ordered/blue add a per-cell
+      // threshold offset in linear light gated by the SAME activity gate (flat
+      // areas get none, edges get full) and diffuse NO error — they trade FS's
+      // directional worms for isotropic grain. Unknown strings fall back to fs.
+      const ditherMode=o.dither==='blue'||o.dither==='bayer'||o.dither==='none'?o.dither:'fs';
+      if(ditherMode==='fs'){
+        for(let y=0;y<gridH;y++){
+          const ltr=(y&1)===0; // even rows left→right, odd rows right→left
+          const xStart=ltr?0:gridW-1,xEnd=ltr?gridW:-1,xStep=ltr?1:-1;
+          for(let x=xStart;x!==xEnd;x+=xStep){
+            const idx=y*gridW+x;
+            if(alphaMask[idx]===0){result[idx]=-1;continue}
+            // the BEST tier matches the exact per-pixel color — no LUT cell
+            // quantization. The ≤2/255 cell-center noise of nearestLUT is the
+            // medium tier's speed/quality trade; here it only remained because
+            // the medium branch was copy-pasted. REM/SUB paths were already
+            // exact per-pixel (stock accounting needs true matches).
+            // !REM goes straight from the linear buffer via matchAtLin (see
+            // there); REM still materializes bytes for takeAt.
+            // 【取舍记录】REM 档保留 linearToSrgb255×3 的字节往返而不改走
+            // linearToLabInto 直入：实测（youken 408 色、2 万个扩散态线性
+            // 三元组）字节路径与 Lab 直入路径会在 2.55% 的查询上选中不同珠
+            // ——不满足「逐位一致才允许替换」的约束。该损耗只在主动扩散区
+            // 出现（buf 值非字节导出）；整流后的平坦区 buf 本身来自字节，
+            // 两条路径位一致（256 级灰阶实测 0 差异），所以 stock 档在平坦
+            // 图上并不付这笔代价。pow×3 是位一致性约束下的知情保留项。
+            let pi=REM?takeAt(CM.linearToSrgb255(buf[idx*3]),CM.linearToSrgb255(buf[idx*3+1]),CM.linearToSrgb255(buf[idx*3+2]))
+              :matchAtLin(buf[idx*3],buf[idx*3+1],buf[idx*3+2]);
+            result[idx]=pi;
+            const bead=pal.LIN[pi];
+            const f=gate[idx]*strength; // per-pixel gate x auto global strength
+            const er=(buf[idx*3]-bead[0])*f,eg=(buf[idx*3+1]-bead[1])*f,eb=(buf[idx*3+2]-bead[2])*f;
+            if(ltr){
+              diffuse(buf,alphaMask,gridW,gridH,x,y,1,0,er,eg,eb,7/16);diffuse(buf,alphaMask,gridW,gridH,x,y,-1,1,er,eg,eb,3/16);
+              diffuse(buf,alphaMask,gridW,gridH,x,y,0,1,er,eg,eb,5/16);diffuse(buf,alphaMask,gridW,gridH,x,y,1,1,er,eg,eb,1/16);
+            }else{
+              diffuse(buf,alphaMask,gridW,gridH,x,y,-1,0,er,eg,eb,7/16);diffuse(buf,alphaMask,gridW,gridH,x,y,1,1,er,eg,eb,3/16);
+              diffuse(buf,alphaMask,gridW,gridH,x,y,0,1,er,eg,eb,5/16);diffuse(buf,alphaMask,gridW,gridH,x,y,-1,1,er,eg,eb,1/16);
+            }
           }
+          if(onProgress&&(y%5===0))onProgress(y/gridH);
         }
-        if(onProgress&&(y%5===0))onProgress(y/gridH);
+      }else{
+        const mask=ditherMode==='blue'?blueNoiseMask(gridW,gridH):null;
+        for(let y=0;y<gridH;y++){
+          for(let x=0;x<gridW;x++){
+            const idx=y*gridW+x;
+            if(alphaMask[idx]===0){result[idx]=-1;continue}
+            let lr=buf[idx*3],lg=buf[idx*3+1],lb=buf[idx*3+2];
+            const f=gate[idx]*strength;
+            if(ditherMode!=='none'&&f>0){
+              const t=ditherMode==='blue'?mask[idx]-0.5:BAYER8[y&7][x&7]/64-0.5;
+              const amp=t*f*DITHER_AMP; // equal per-channel offset = luminance grain
+              lr+=amp;lg+=amp;lb+=amp;
+            }
+            result[idx]=REM?takeAt(CM.linearToSrgb255(lr),CM.linearToSrgb255(lg),CM.linearToSrgb255(lb))
+              :matchAtLin(lr,lg,lb);
+          }
+          if(onProgress&&(y%5===0))onProgress(y/gridH);
+        }
       }
     }
     if(onProgress)onProgress(1);
+    // L4 iterative solvers (B-tier, opt-in; default off → grid bit-identical).
+    // Order mirrors BEAD-Σ: PEL neighborhood labeling → DPP/FEAS MS-minimizing
+    // repair → JPS joint K-color selection. Each returns a NEW grid copied back
+    // in place; labels stay full-palette indices (hard palette constraint).
+    let REPAIRED=0,JPS_COLORS=null;
+    if(o.pel){
+      const po=typeof o.pel==='object'?o.pel:{};
+      const r=SV.pel(result,src,pal,gridW,gridH,po);
+      result.set(r.result);
+    }
+    if(o.repair){
+      const ro=typeof o.repair==='object'?o.repair:{};
+      const tau=o.feas?20:(ro.tau||0);
+      const r=SV.dppSolve(result,src,pal,gridW,gridH,{rounds:ro.rounds,tau,seed:ro.seed,k:ro.k,track:true});
+      result.set(r.result);
+      REPAIRED=r.hist.length>1?Math.max(0,r.hist[0]-r.objective):0;
+    }
+    if(o.jps&&maxColors>0){
+      const jo=typeof o.jps==='object'?o.jps:{};
+      const r=SV.jps(result,src,pal,gridW,gridH,{K:maxColors,rounds:jo.rounds,seed:jo.seed,k:jo.k});
+      result.set(r.result);JPS_COLORS=r.colors;LAST_SUB=r.colors.length;
+    }
+    // C-tier representation leap (opt-in): HYB-GATE convex-hull optical mixing
+    // on the top-scoring flat blocks. Every bead stays a real palette color;
+    // the gain is from the enlarged feasible set, not a new optimizer. Default
+    // off → grid bit-identical. S = the active JPS/greedy subset (else full pal).
+    let HULL_MIXED=0;
+    if(o.hull){
+      const ho=typeof o.hull==='object'?o.hull:{};
+      const subset=JPS_COLORS||(SUB?SUB.idx:null);
+      const r=HL.hybGate(result,src,pal,gridW,gridH,Object.assign({},ho,{subset}));
+      result.set(r.result);HULL_MIXED=r.mixed;
+    }
+    // F-tier frontier optimizer (opt-in): PDS full-grid direct search on the
+    // advisor's own multi-scale objective. Runs AFTER the other solvers so it
+    // refines their best output; monotone by construction (never worse than
+    // its seed). Default off → grid bit-identical.
+    let PDS_GAIN=0;
+    if(o.pds){
+      const fo=Object.assign({lambda:0.3},typeof o.pds==='object'?o.pds:{});
+      const r=FR.pds(result,src,pal,gridW,gridH,fo);
+      result.set(r.result);PDS_GAIN=r.gain;
+    }
+    // A-tier all-metric Pareto sampler (opt-in): APEX constrained direct search
+    // + histogram-preserving relocation. Caps every advisor metric at the seed
+    // value while minimizing wms, then drops singletons and polishes per-cell
+    // ΔE → dominates the incoming grid on all five metrics by construction.
+    // Runs last so it refines any tier's output. Default off → bit-identical.
+    let APEX_GAIN=0;
+    if(o.apex){
+      const ao=typeof o.apex==='object'?o.apex:{};
+      const r=AX.apex(result,src,pal,gridW,gridH,ao);
+      result.set(r.result);APEX_GAIN=r.gain;
+    }
+    // B4 viewing-distance solver (opt-in, round 32): serial direct search on
+    // the OBSERVER's own CSF-weighted energy — the round-31 judge becomes the
+    // generator's objective (model-based halftoning transplanted to beads).
+    // Geometry (pitch/dist) is the CALLER's; `pal` is already the effective
+    // ctx under phys, so the measured/per-color covariance of rounds 29-30
+    // flows through unchanged. Every swap has a closed-form exact cost →
+    // monotone in the judged metric by construction. Default off →
+    // bit-identical. Runs before the G-tier pool so the configured family
+    // carries the refinement into the crown/adaptive selection.
+    let VDS=null;
+    if(o.vds){
+      const vo=typeof o.vds==='object'?o.vds:{};
+      const r=VD.vdsSolve(result,src,pal,gridW,gridH,vo);
+      result.set(r.result);
+      VDS={swaps:r.swaps,before:r.energy.before.total,after:r.energy.after.total};
+    }
+    // G-tier perceptual meta-samplers (opt-ins `adaptive` / `crown`). Shared
+    // family pool: the configured grid (carrying the user's solver opt-ins) +
+    // the four RAW dither families via recursive sub-runs (solver opt-ins
+    // stripped, LUT cache shared, onPhase liveness beats forwarded so the
+    // worker watchdog survives the pool; onProgress stays outer-only so the
+    // loader bar does not restart per family). Building the pool once serves
+    // both meta-samplers — enabling both does NOT re-run the families.
+    //
+    // DUAL-SPACE POOL under `phys`: no matching space PROVABLY dominates the
+    // WYSIWYG crown — on real palettes artwork-space wins the measured 10/10
+    // (bench-physical), but on tiny palettes flat-space FS wins smooth
+    // textured content (diffusion converges in the finer un-compressed
+    // palette before the physical map). So the pool carries BOTH spaces —
+    // flat families run against the real catalog (`flat:` prefix), artwork
+    // families against the effective palette — and the champion / region
+    // selector judges them all under the physical crown. Dominance over every
+    // family in EITHER space then holds by construction (round 26's
+    // meta-sampler, extended across spaces). Without phys the pool is exactly
+    // the historical five — bit-identical.
+    let POOL=null;
+    if(o.adaptive||o.crown){
+      if(onPhase)onPhase(o.adaptive?'adaptive':'crown');
+      POOL={configured:Int32Array.from(result)};
+      const spaces=PHYS
+        ?[{pal,tag:'',key:RAWKEY},{pal:o.pal,tag:'flat:',key:String(o.lutKey==null?'':o.lutKey)}]
+        :[{pal,tag:'',key:RAWKEY}];
+      for(const S of spaces)for(const d of ['none','bayer','blue','fs']){
+        POOL[S.tag+d]=process({src,gridW,gridH,mode,maxColors,stock:o.stock,metric,pal:S.pal,dither:d,lutCache,lutKey:S.key,onPhase}).result;
+      }
+    }
+    // Region-adaptive composite: origin-aligned power-of-two tiles (no scored
+    // pyramid block straddles a tile) → per-tile CSF-weighted multi-scale
+    // ΔE2000 argmin over the pool, hysteresis toward the global crown-best
+    // family. Flat regions measure point-sampling optimal, mixed-color regions
+    // spatial dithering — selection is measured, not hand-coded. Per-region
+    // dominance is exact by construction (see adaptive.js). When `crown` is
+    // also on, the composite joins the champion pool so the final output also
+    // dominates every family GLOBALLY.
+    let ADAPTIVE=null;
+    if(o.adaptive){
+      const ao=typeof o.adaptive==='object'?o.adaptive:{};
+      const a=RA.adaptive(POOL,src,pal,gridW,gridH,ao);
+      result.set(a.result);
+      ADAPTIVE={pref:a.pref,switches:a.switches,tiles:a.tiles,picks:a.picks};
+      POOL.adaptive=Int32Array.from(a.result);
+    }
+    // Crown champion: pool every raw candidate AND its APEX amplification,
+    // emit the crown-minimum → crown(output) ≤ crown(M) for every pooled M by
+    // construction. The per-cell ΔE proxy is separable and perceptually
+    // invalid (the eye low-pass filters the grid); the crown is the valid
+    // target. Default off → bit-identical.
+    let CROWN=null;
+    if(o.crown){
+      if(onPhase&&o.adaptive)onPhase('crown');
+      const ch=PC.champion(POOL,src,pal,gridW,gridH,typeof o.crown==='object'?o.crown:{});
+      result.set(ch.result);
+      CROWN={name:ch.name,crown:ch.crown,far:ch.far};
+    }
+    // L5 manufacturing post-process (opt-in): repaint singleton beads away.
+    // Applied to ANY tier's result; default off so the grid stays bit-identical.
+    // Hull splicing introduces boundary singletons, so hull forces cleanup
+    // (v6 hybrid_gate always cleans) to keep the singleton=0 guarantee.
+    let CLEANED=0;
+    if(o.hull||o.clean){
+      const c=cleanSingletons(result,gridW,gridH);
+      result.set(c.result);CLEANED=c.removed;
+    }
     // publish the LUT for the caller's next run (same palette+metric+gamut)
     if(lutCache){lutCache.key=lutKey;lutCache.lut=LUT}
-    return {result,dither:strength,sub:LAST_SUB,out:OVERFLOW,swaps:SUBST};
+    const PHYS_FR=PHYS?PH.fractions(PHYS):null;
+    return {result,dither:strength,sub:LAST_SUB,out:OVERFLOW,swaps:SUBST,cleaned:CLEANED,repaired:REPAIRED,jps:JPS_COLORS,hull:HULL_MIXED,pds:PDS_GAIN,apex:APEX_GAIN,adaptive:ADAPTIVE,crown:CROWN,vds:VDS,
+      phys:PHYS?{preset:PHYS.preset,bead:PHYS.bead,hole:PHYS.hole,holeK:PHYS.holeK,plate:PHYS.plate,kc:PHYS_FR.kc,kp:PHYS_FR.kp,measured:PHYS.measured?{kc:PHYS.measured.kc,add:PHYS.measured.add,mode:PHYS.measured.per?'per':'affine',perN:PHYS.measured.per?PHYS.measured.per.length/3:0}:null}:null};
   }
 
-export {process,pickSubset,pickSubsetLegacy};
+export {process,pickSubset,pickSubsetLegacy,singletonStats,cleanSingletons,beadComponents};

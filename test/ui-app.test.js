@@ -37,7 +37,11 @@
      chain instead of stranding the panel on 正在扫描
    - hoverTip mousemove: wrap rect + tip width are cached behind cheap
      counters (scroll/viewport/bead text) — repeated moves do no layout reads
-     and identical positions do no writes */
+     and identical positions do no writes
+   - PHYS report panel (_renderPhysReport/_physBias): hides without a
+     phys-built result, renders preset/geometry/bias/pairs from _lastPhys +
+     the live palette ctx, survives a malformed report by hiding, memoizes
+     the palette bias per (token, digest), and _resetResultState drops it */
 const assert = require('node:assert');
 
 const prevDoc = globalThis.document, prevNav = globalThis.navigator, prevLS = globalThis.localStorage,
@@ -784,7 +788,503 @@ module.exports = (async () => {
       }
     }
 
-    console.log('   ui app: source cap / dirty flag + pal token stamp / clearImage invalidation + shared reset / snapshot stamp / replace stale-guard / pills / aria / quiet toast / shortcut focus gate / watchdog queue exemption / sync-scan gates / hover-tip cache / hidden-tab dispatch / queued-regen discard');
+    // ---- PHYS report panel: _renderPhysReport / _physBias / reset wiring ----
+    // The forward-model report of the CURRENT result, surfaced in the
+    // 物理正向模型 panel group: hides without a phys-built result, renders
+    // preset/geometry/bias from _lastPhys + the live palette ctx (module
+    // colorscience.setPalette installs it), survives a malformed report by
+    // hiding (display layer only), memoizes the palette bias, and the shared
+    // result-half teardown drops it with everything else.
+    {
+      const { setPalette } = require('../public/js/colorscience.js');
+      const CMm = require('../public/js/colormath.js');
+      const PHm = require('../public/js/physical.js');
+      const ENTRIES = PAL.map(e => ({ hex: e.hex }));
+      setPalette(ENTRIES); // the module-level ctx() _renderPhysReport reads
+      const REP = { preset: 'ironed', bead: 0.98, hole: 0.34, holeK: 0.42, plate: '#8a8078', kc: 0.7016, kp: 0.2457 };
+
+      // null report → hidden + cleared (a flat re-gen must not keep stale numbers)
+      const c = makeCtx();
+      c.el = { physReport: stubEl() };
+      c.el.physReport.hidden = false; c.el.physReport.innerHTML = 'stale';
+      c._lastPhys = null;
+      App._renderPhysReport.call(c);
+      assert.strictEqual(c.el.physReport.hidden, true, 'no phys report → panel hidden');
+      assert.strictEqual(c.el.physReport.innerHTML, '', 'stale content cleared');
+
+      // real report → visible, preset label + geometry + bias + pairs
+      c._lastPhys = Object.assign({}, REP);
+      App._renderPhysReport.call(c);
+      assert.strictEqual(c.el.physReport.hidden, false, 'phys-built result → panel visible');
+      const html = c.el.physReport.innerHTML;
+      assert.ok(html.includes('熨烫成品'), 'preset label rendered');
+      assert.ok(html.includes('kc 0.702'), 'kc from the report geometry (fractions re-derived, not trusted)');
+      assert.ok(html.includes('ΔE2000'), 'medium-bias line rendered');
+      assert.ok((html.match(/pr-pair/g) || []).length >= 3, 'catalog→effective swatch pairs rendered');
+      // the bias number is PH.biasOf of the installed palette — one truth
+      // shared with bench-physical (not a re-implementation in the UI)
+      const bias = PHm.biasOf(CMm.buildPaletteCtx(ENTRIES), PHm.params(REP));
+      assert.ok(html.includes(bias.de.toFixed(2)), `panel bias equals PH.biasOf (${bias.de.toFixed(2)})`);
+      assert.ok(html.includes(String(ENTRIES.length)), 'palette size in the bias line');
+
+      // malformed report → hidden, no throw (adoption of the grid is never
+      // hostage to the display layer)
+      c._lastPhys = { preset: 'bogus' };
+      App._renderPhysReport.call(c);
+      assert.strictEqual(c.el.physReport.hidden, true, 'malformed report hides the panel instead of throwing');
+
+      // _physBias memoization: same (palette token, digest) serves the cached
+      // object; a token change recomputes
+      const c2 = makeCtx();
+      c2._palTok = 'mard|96|1';
+      const pp = PHm.params({});
+      const a = App._physBias.call(c2, pp);
+      assert.strictEqual(App._physBias.call(c2, pp), a, 'bias memoized per (token, digest)');
+      c2._palTok = 'mard|208|1';
+      const d = App._physBias.call(c2, pp);
+      assert.notStrictEqual(d, a, 'palette change recomputes the bias');
+      assert.strictEqual(d.n, a.n, 'same installed palette → same size (fresh numbers, same shape)');
+
+      // _resetResultState drops the report with the rest of the result half
+      const c3 = makeCtx();
+      c3.el = Object.assign(resultEl(), {
+        heatBtn: stubEl(), canvasWrap: stubEl(), emptyState: { style: {} },
+        gridPill: stubEl(), colorPill: stubEl(), beadPill: stubEl(), boardPill: stubEl(),
+        paletteList: stubEl(), simplifyBox: stubEl(), statScore: stubEl(), qualityHint: stubEl(),
+        statColors: stubEl(), statBeads: stubEl(), physReport: stubEl(),
+      });
+      c3._lastPhys = Object.assign({}, REP);
+      App._resetResultState.call(c3);
+      assert.strictEqual(c3._lastPhys, null, 'reset drops _lastPhys');
+      assert.strictEqual(c3.el.physReport.hidden, true, 'reset hides the report panel');
+
+      // applyResult wiring: a phys result shows the panel, a flat re-gen hides it
+      const c4 = makeCtx();
+      c4.el = Object.assign(resultEl(), { physReport: stubEl() });
+      c4._palTok = 'mard|96|1';
+      App.applyResult.call(c4, { result: new Int32Array(4).fill(0), gridW: 2, gridH: 2, phys: Object.assign({}, REP) });
+      assert.strictEqual(c4.el.physReport.hidden, false, 'applyResult renders the landing phys report');
+      assert.ok(c4.el.physReport.innerHTML.includes('成品空间报告'), 'panel content built on adoption');
+      App.applyResult.call(c4, { result: new Int32Array(4).fill(0), gridW: 2, gridH: 2 });
+      assert.strictEqual(c4.el.physReport.hidden, true, 'a non-phys re-gen hides it');
+    }
+
+    // ---- CAL: photometric calibration wiring (round 29) ----
+    // _physOpt upgrades the boolean toggle to the measured pair, the advisor
+    // palette follows, the report panel renders the MEASURED branch (fit
+    // residuals only while the live calibration matches the report), the
+    // calibration card walks its fit→apply→active states, and a full
+    // synthetic photo lands end-to-end (photo → fit → state.calib).
+    {
+      const { setPalette } = require('../public/js/colorscience.js');
+      const CMm = require('../public/js/colormath.js');
+      const PHm = require('../public/js/physical.js');
+      const CALm = require('../public/js/calibrate.js');
+      const ENTRIES = PAL.map(e => ({ hex: e.hex }));
+      setPalette(ENTRIES);
+      const KC = 0.62, ADD = '#52514f';
+
+      // _physOpt / _physParams: the single dispatch truth
+      const d = makeCtx();
+      d.state.phys = false;
+      assert.strictEqual(App._physOpt.call(d), undefined, 'phys off → no phys option');
+      d.state.phys = true;
+      assert.strictEqual(App._physOpt.call(d), true, 'phys on, no calibration → boolean (default preset)');
+      d.state.calib = { kc: KC, add: ADD };
+      assert.deepStrictEqual(App._physOpt.call(d), { measured: { kc: KC, add: ADD } }, 'calibration upgrades the option to the measured pair');
+      assert.strictEqual(PHm.digest(App._physParams.call(d)), 'measured:' + KC + ',' + ADD, '_physParams carries the measured pair');
+      d.state.calib = null;
+      assert.ok(PHm.digest(App._physParams.call(d)).startsWith('ironed:'), '_physParams falls back to the nominal preset');
+
+      // _advPal: judged in the CALIBRATED artwork space (generator and scorer
+      // must never disagree about which space is live)
+      const a = makeCtx();
+      a.state.phys = true; a.state.calib = { kc: KC, add: ADD }; a._palTok = 'mard|96|1';
+      const adv = App._advPal.call(a);
+      const want = PHm.effectiveCtx(CMm.buildPaletteCtx(ENTRIES), PHm.params({ measured: { kc: KC, add: ADD } }));
+      assert.deepStrictEqual(Array.from(adv.LAB), Array.from(want.LAB), 'advisor palette = effectiveCtx(measured)');
+      assert.strictEqual(App._advPal.call(a), adv, 'memoized per (token, digest) — calibrated included');
+
+      // report panel: measured branch
+      const r = makeCtx();
+      r.el = { physReport: stubEl() };
+      r._palTok = 'mard|96|1';
+      r._lastPhys = { preset: 'ironed', bead: 0.98, hole: 0.34, holeK: 0.42, plate: '#8a8078', kc: 0.7, kp: 0.25, measured: { kc: KC, add: ADD } };
+      r.state.calib = { kc: KC, add: ADD, meta: { residDE: 0.31, nullDE: 8.9, r2: 0.999, n: 16, R: 0.85, at: 1 } };
+      App._renderPhysReport.call(r);
+      assert.strictEqual(r.el.physReport.hidden, false, 'measured report renders');
+      assert.ok(r.el.physReport.innerHTML.includes('已标定（实测）'), 'measured badge');
+      assert.ok(r.el.physReport.innerHTML.includes('0.31') && r.el.physReport.innerHTML.includes('8.9'), 'fit + flat residuals surfaced while the live calibration matches');
+      r.state.calib = null;
+      App._renderPhysReport.call(r);
+      assert.ok(r.el.physReport.innerHTML.includes('已标定（实测）'), 'badge survives without local meta');
+      assert.ok(!r.el.physReport.innerHTML.includes('r²'), 'no stale residual line without matching meta');
+      r._lastPhys.measured = { kc: 0.9, add: 'nothex' };
+      App._renderPhysReport.call(r);
+      assert.strictEqual(r.el.physReport.hidden, true, 'malformed measured pair hides the panel');
+
+      // calibration card: fit → apply → active → clear state machine
+      const k = makeCtx();
+      const kEl = { calibBox: stubEl(), calibOut: stubEl(), calibApplyRow: stubEl(), calibActiveRow: stubEl(), calibRef: { value: '0.85' } };
+      k.el = kEl; k.state.phys = true;
+      App._renderCalibOut.call(k);
+      assert.strictEqual(kEl.calibBox.hidden, false, 'card visible while phys is on');
+      assert.strictEqual(kEl.calibOut.hidden, true, 'nothing to show yet');
+      assert.strictEqual(kEl.calibApplyRow.hidden, true, 'no fit → no apply row');
+      k.state.phys = false;
+      App._renderCalibOut.call(k);
+      assert.strictEqual(kEl.calibBox.hidden, true, 'card hidden while phys is off');
+      k.state.phys = true;
+      k._calibFit = { kc: KC, addHex: ADD, add: [0.08, 0.08, 0.075], residDE: 0.4, nullDE: 9.1, r2: 0.999, n: 16, rot: 1, R: 0.85, at: 1 };
+      App._renderCalibOut.call(k);
+      assert.strictEqual(kEl.calibOut.hidden, false, 'fit readout shown');
+      assert.ok(kEl.calibOut.innerHTML.includes('kc ' + KC.toFixed(3)), 'kc in readout');
+      assert.ok(kEl.calibOut.innerHTML.includes('9.1') && kEl.calibOut.innerHTML.includes('旋转 90°'), 'flat residual + rotation surfaced');
+      assert.strictEqual(kEl.calibApplyRow.hidden, false, 'apply row visible with a fit');
+      assert.strictEqual(kEl.calibActiveRow.hidden, true, 'not yet active');
+      let saved = 0; k.saveSettings = () => { saved++; };
+      App._applyCalib.call(k);
+      assert.strictEqual(k.state.calib.kc, KC, 'apply stores the measured kc');
+      assert.strictEqual(k.state.calib.add, ADD, 'apply stores the additive hex');
+      assert.strictEqual(k.state.calib.meta.residDE, 0.4, 'fit diagnostics travel into the state');
+      assert.strictEqual(saved, 1, 'apply persists');
+      assert.strictEqual(k._calibFit, null, 'fit consumed');
+      assert.strictEqual(kEl.calibActiveRow.hidden, false, 'active row visible after apply');
+      App._clearCalib.call(k);
+      assert.strictEqual(k.state.calib, null, 'clear drops the calibration');
+      assert.strictEqual(kEl.calibActiveRow.hidden, true, 'active row hidden after clear');
+      assert.strictEqual(saved, 2, 'clear persists');
+
+      // swatch generation: emitted through applyResult (export/print/BOM all
+      // serve it), border ring = darkest, palette token stamped for the photo fit
+      const g = makeCtx();
+      let adopted = null;
+      g.applyResult = m => { adopted = m; };
+      g.el = kEl; g.state.phys = true; g._palTok = 'mard|96|1';
+      App._genCalibSwatch.call(g);
+      assert.ok(adopted && adopted.result instanceof Int32Array, 'swatch adopted as a result');
+      assert.strictEqual(adopted.gridW, adopted.gridH, 'square swatch');
+      assert.strictEqual(adopted.phys, null, 'the swatch itself is NOT a phys-built result');
+      assert.strictEqual(g._calibSwatch.tok, 'mard|96|1', 'swatch bound to the palette token');
+      const size = g._calibSwatch.size, full = g._calibSwatch.full;
+      for (let rr = 0; rr < full; rr++) for (let cc = 0; cc < full; cc++) {
+        const border = rr === 0 || cc === 0 || rr === full - 1 || cc === full - 1;
+        const lab = adopted.result[rr * full + cc];
+        if (border) assert.strictEqual(lab, g._calibSwatch.ring, 'border cell is the ring color');
+        else assert.strictEqual(lab, g._calibSwatch.labels[(rr - 1) * size + (cc - 1)], 'inner cell matches the stored label order');
+      }
+
+      // end-to-end photo fit on the REAL module: synthetic swatch photo →
+      // _runCalibFit → _calibFit recovered → apply → state.calib
+      const sw = CALm.swatchLabels(CMm.buildPaletteCtx(ENTRIES));
+      const cell = 12, margin = 8, Wpx = margin * 2 + sw.full * cell, Hpx = Wpx;
+      const photo = new Uint8ClampedArray(Wpx * Hpx * 4);
+      const Wb = [1.08, 1, 0.9], R = 0.85;
+      const q = v => Math.max(0, Math.min(255, Math.round(CMm.linearToSrgb255(v))));
+      const put = (x, y, lin) => { const i = (y * Wpx + x) * 4; photo[i] = q(lin[0]); photo[i + 1] = q(lin[1]); photo[i + 2] = q(lin[2]); photo[i + 3] = 255; };
+      const palLin = CMm.buildPaletteCtx(ENTRIES).LIN;
+      for (let y = 0; y < Hpx; y++) for (let x = 0; x < Wpx; x++) put(x, y, [Wb[0] * R, Wb[1] * R, Wb[2] * R]);
+      for (let rr = 0; rr < sw.full; rr++) for (let cc = 0; cc < sw.full; cc++) {
+        const lab = rr === 0 || cc === 0 || rr === sw.full - 1 || cc === sw.full - 1 ? sw.ring : sw.labels[(rr - 1) * sw.size + (cc - 1)];
+        const lin = palLin[lab];
+        for (let y = margin + rr * cell; y < margin + (rr + 1) * cell; y++) for (let x = margin + cc * cell; x < margin + (cc + 1) * cell; x++)
+          put(x, y, [Wb[0] * (KC * lin[0] + 0.08), Wb[1] * (KC * lin[1] + 0.078), Wb[2] * (KC * lin[2] + 0.074)]);
+      }
+      const e = makeCtx();
+      e.el = kEl; e.state.phys = true; e._palTok = 'mard|96|1';
+      e._calibSwatch = { labels: Array.from(sw.labels), size: sw.size, ring: sw.ring, full: sw.full, tok: 'mard|96|1' };
+      App._runCalibFit.call(e, photo, Wpx, Hpx);
+      assert.ok(e._calibFit, 'photo fit landed');
+      assert.ok(Math.abs(e._calibFit.kc - KC) < 0.02, 'recovered kc ≈ truth, got ' + (e._calibFit && e._calibFit.kc));
+      assert.ok(e._calibFit.nullDE > 5, 'flat residual reported (the medium bias the calibration removes)');
+      // stale swatch guard: a palette switch between ① and ④ rejects loudly
+      e._palTok = 'youken|408|1';
+      App._runCalibFit.call(e, photo, Wpx, Hpx);
+      assert.ok(e.toasts.some(t => String(t).includes('失效')), 'palette switch invalidates the swatch loudly');
+
+      // ---- round 30: PROFILE mode wiring ----
+      // _physOpt/_physParams carry the per table in 'per' mode; the stale-tok
+      // guard falls back to the nominal preset LOUDLY (a per table is
+      // index-aligned and cannot survive a palette switch)
+      const PER = [];
+      for (let i = 0; i < 96; i++) for (let c = 0; c < 3; c++) PER.push(Math.round((KC * CMm.buildPaletteCtx(ENTRIES).LIN[i][c] + 0.05) * 1e4) / 1e4);
+      const pv = makeCtx();
+      pv.state.phys = true; pv._palTok = 'mard|96|1';
+      pv.state.calib = { mode: 'per', kc: KC, add: ADD, per: PER, meta: { residDE: 0.3, nullDE: 8.5, r2: 0.999, n: 100, R: 0.85, at: 1, gamma: 1.01, fieldOk: true, fieldRange: 0.12, perMeanDE: 1.9, perMaxDE: 3.3, perN: 96, tok: 'mard|96|1' } };
+      const optPer = App._physOpt.call(pv);
+      assert.strictEqual(optPer.measured.per.length, 288, '_physOpt carries the per table');
+      assert.strictEqual(optPer.measured.kc, KC, 'affine null travels alongside');
+      assert.ok(PHm.digest(App._physParams.call(pv)).startsWith('measured-per:'), 'per-mode params digest');
+      // affine mode: NO per key (round-29 shape preserved exactly)
+      pv.state.calib = { mode: 'affine', kc: KC, add: ADD, meta: { tok: 'mard|96|1' } };
+      assert.deepStrictEqual(App._physOpt.call(pv), { measured: { kc: KC, add: ADD } }, 'affine calibration keeps the round-29 option shape');
+      // stale token: per table must NOT be applied after a palette switch
+      pv.state.calib = { mode: 'per', kc: KC, add: ADD, per: PER, meta: { tok: 'mard|96|0' } };
+      assert.strictEqual(App._physOpt.call(pv), true, 'stale calibration falls back to the nominal preset');
+      assert.ok(pv.toasts.some(t => String(t).includes('回退标称')), 'the fallback is announced, not silent');
+      assert.ok(PHm.digest(App._physParams.call(pv)).startsWith('ironed:'), 'scorer and generator agree on the fallback');
+      let warns = pv.toasts.length;
+      App._physOpt.call(pv);
+      assert.strictEqual(pv.toasts.length, warns, 'stale warning fires once, not per dispatch');
+      // token match: no fallback
+      pv.state.calib.meta.tok = 'mard|96|1';
+      assert.ok(App._physOpt.call(pv).measured, 'matching token keeps the measured mode');
+
+      // _advPal in per mode: bit-exact vs effectiveCtx(measured-with-per)
+      const a2 = makeCtx();
+      a2.state.phys = true; a2._palTok = 'mard|96|1';
+      a2.state.calib = { mode: 'per', kc: KC, add: ADD, per: PER, meta: { tok: 'mard|96|1' } };
+      const adv2 = App._advPal.call(a2);
+      const want2 = PHm.effectiveCtx(CMm.buildPaletteCtx(ENTRIES), PHm.params({ measured: { kc: KC, add: ADD, per: PER } }));
+      assert.deepStrictEqual(Array.from(adv2.LAB), Array.from(want2.LAB), 'advisor palette = effectiveCtx(per)');
+      for (let i = 0; i < 96; i++)
+        assert.ok(adv2.LIN[i][0] === PER[i * 3] && adv2.LIN[i][1] === PER[i * 3 + 1] && adv2.LIN[i][2] === PER[i * 3 + 2],
+          'advisor LIN[i] is the measured triple verbatim at ' + i);
+
+      // report panel: per branch with a live matching calibration
+      const rp = makeCtx();
+      rp.el = { physReport: stubEl() };
+      rp._palTok = 'mard|96|1';
+      rp._lastPhys = { preset: 'ironed', bead: 0.98, hole: 0.34, holeK: 0.42, plate: '#8a8078', kc: 0.7, kp: 0.25,
+        measured: { kc: KC, add: ADD, mode: 'per', perN: 96 } };
+      rp.state.calib = { mode: 'per', kc: KC, add: ADD, per: PER, meta: { residDE: 0.3, nullDE: 8.5, r2: 0.999, n: 100, R: 0.85, at: 1, gamma: 1.012, fieldOk: true, fieldRange: 0.12, perMeanDE: 1.9, perMaxDE: 3.3, perN: 96, tok: 'mard|96|1' } };
+      App._renderPhysReport.call(rp);
+      assert.strictEqual(rp.el.physReport.hidden, false, 'per report renders');
+      assert.ok(rp.el.physReport.innerHTML.includes('全色实测（逐色 96 色）'), 'per badge with perN');
+      assert.ok(rp.el.physReport.innerHTML.includes('逐色实测表'), 'per model line');
+      assert.ok(rp.el.physReport.innerHTML.includes('1.9') && rp.el.physReport.innerHTML.includes('3.3'), 'per-vs-affine spread surfaced');
+      assert.ok(rp.el.physReport.innerHTML.includes('γ̂ 1.012'), 'tone response surfaced');
+      // a per report WITHOUT the live table (stale/cleared) degrades to the
+      // affine-null view, never crashes
+      rp.state.calib = null;
+      App._renderPhysReport.call(rp);
+      assert.strictEqual(rp.el.physReport.hidden, false, 'per report without live table still renders');
+      assert.ok(!rp.el.physReport.innerHTML.includes('逐色实测表'), 'per-specific line hidden without the live table');
+
+      // chart-mode radios drive _genCalibSwatch; the info line is computed
+      const cg = makeCtx();
+      let adopted2 = null;
+      cg.applyResult = m => { adopted2 = m; };
+      cg.el = { calibBox: stubEl(), calibOut: stubEl(), calibApplyRow: stubEl(), calibActiveRow: stubEl(),
+        calibChartRow: stubEl(), calibChartFull: stubEl(), calibChartQuick: stubEl(), calibChartInfo: stubEl() };
+      cg.state.phys = true; cg._palTok = 'mard|96|1'; cg.saveSettings = () => {};
+      cg.state.calibChart = 'quick';
+      App._genCalibSwatch.call(cg);
+      assert.strictEqual(cg._calibSwatch.size, 6, 'quick mode → 6×6 representative swatch');
+      assert.strictEqual(adopted2.gridW, 8, 'quick chart adopted as an 8×8 result');
+      assert.strictEqual(new Set(cg._calibSwatch.labels).size < 96, true, 'quick swatch does not cover the palette');
+      cg.state.calibChart = 'full';
+      App._genCalibSwatch.call(cg);
+      assert.strictEqual(cg._calibSwatch.size, 10, 'full mode → ⌈√96⌉ = 10 inner');
+      assert.strictEqual(adopted2.gridW, 12, 'full chart adopted as a 12×12 result');
+      assert.strictEqual(new Set(cg._calibSwatch.labels).size, 96, 'full chart covers every palette color');
+      App._renderCalibState.call(cg);
+      assert.ok(String(cg.el.calibChartInfo.textContent).includes('全色图 12×12'), 'chart info line computed');
+      assert.strictEqual(cg.el.calibChartFull.checked, true, 'radio reflects state');
+      cg.state.calibChart = 'quick';
+      App._renderCalibState.call(cg);
+      assert.strictEqual(cg.el.calibChartQuick.checked, true, 'radio follows the state');
+
+      // persistence round-trip: save → load keeps the per table EXACT and
+      // drops a corrupted per loudly (affine pair survives, per does not)
+      const rt = makeCtx();
+      rt.el = { calibBox: stubEl(), calibOut: stubEl(), calibApplyRow: stubEl(), calibActiveRow: stubEl(),
+        cellSize: stubEl(), toggleGrid: stubEl(), toggleRuler: stubEl(), toggleBoard: stubEl(), toggleReal: stubEl(),
+        beadSize: stubEl(), conv: stubEl() };
+      rt.state.phys = true; rt._palTok = 'mard|96|1';
+      const store = {};
+      const prevLS2 = globalThis.localStorage;
+      globalThis.localStorage = {
+        getItem: k => (k in store ? store[k] : null),
+        setItem: (k, v) => { store[k] = String(v); },
+        removeItem: k => { delete store[k]; },
+      };
+      try {
+        rt.saveSettings = () => App.saveSettings.call(rt); // the harness stub is a no-op
+        rt.state.calib = { mode: 'per', kc: KC, add: ADD, per: PER, meta: { residDE: 0.3, nullDE: 8.5, r2: 0.999, n: 100, R: 0.85, at: 1, gamma: 1.01, perMeanDE: 1.2, perMaxDE: 2.5, perN: 96, fieldOk: true, fieldRange: 0.1, tok: 'mard|96|1' } };
+        rt.state.calibChart = 'full';
+        rt.saveSettings();
+        const raw = JSON.parse(store['beadify:settings:v3']);
+        assert.strictEqual(raw.calib.mode, 'per', 'mode persisted');
+        assert.strictEqual(raw.calib.per.length, 288, 'per table persisted');
+        rt.state.calib = null;
+        rt.loadSettings();
+        assert.strictEqual(rt.state.calib.mode, 'per', 'mode restored');
+        assert.deepStrictEqual(rt.state.calib.per, PER, 'per table restored EXACTLY (bit-identical JSON numbers)');
+        assert.strictEqual(rt.state.calib.meta.gamma, 1.01, 'γ̂ travels through persistence');
+        assert.strictEqual(rt.state.calibChart, 'full', 'chart mode persisted');
+        // corrupted per: validation drops per but keeps the affine fallback? —
+        // NO: a corrupted table means the calibration record itself cannot be
+        // trusted for per mode; the pair remains valid (affine mode)
+        const raw2 = JSON.parse(store['beadify:settings:v3']);
+        raw2.calib.per = [0.1, -2, 0.3, 0, 0, 0, 0, 0, 0];
+        store['beadify:settings:v3'] = JSON.stringify(raw2);
+        rt.state.calib = null;
+        rt.loadSettings();
+        assert.strictEqual(rt.state.calib.mode, 'affine', 'corrupt per degrades to the affine pair');
+        assert.strictEqual(rt.state.calib.per, null, 'corrupt per table dropped');
+        // legacy round-29 record (no mode/per): loads as affine verbatim
+        const raw3 = JSON.parse(store['beadify:settings:v3']);
+        delete raw3.calib.mode; delete raw3.calib.per;
+        store['beadify:settings:v3'] = JSON.stringify(raw3);
+        rt.state.calib = null;
+        rt.loadSettings();
+        assert.strictEqual(rt.state.calib.mode, 'affine', 'legacy round-29 calibration loads');
+        assert.strictEqual(rt.state.calib.kc, KC, 'legacy kc kept');
+      } finally { globalThis.localStorage = prevLS2; }
+
+      // ---- VIS: the CSF observer panel (round 31) ----
+      // _renderVis shows/hides with phys, always renders the critical-
+      // distance table for the live pitch, computes this pattern's
+      // CSF-weighted error when result+srcGrid exist, and picks the honest
+      // verdict band for the selected distance. Persisted distance/pitch
+      // restore through loadSettings; the panel judges via _advPal (the
+      // advisor's space — effective when phys is on).
+      {
+        const OBm = require('../public/js/observer.js');
+        const vEl = { visBox: stubEl(), visOut: stubEl(), visDist: stubEl(), visPitch: stubEl() };
+        const mkVis = () => {
+          const c = makeCtx();
+          c.el = vEl; c.state.phys = true; c._palTok = 'mard|96|1';
+          return c;
+        };
+        const v1 = mkVis();
+        App._renderVis.call(v1);
+        assert.strictEqual(vEl.visBox.hidden, false, 'VIS card visible while phys on');
+        assert.ok(vEl.visOut.innerHTML.includes('混色临界'), 'critical-distance table rendered');
+        assert.ok(vEl.visOut.innerHTML.includes('4.62 m'), '5 mm R–G critical distance quoted (alternation)');
+        assert.ok(vEl.visOut.innerHTML.includes('2.40 m') === false, '5 mm pitch default (not mini)');
+        v1.state.phys = false;
+        App._renderVis.call(v1);
+        assert.strictEqual(vEl.visBox.hidden, true, 'VIS card hidden while phys off');
+        v1.state.phys = true;
+        // pitch switch → mini distances
+        v1.state.visPitch = 2.6;
+        App._renderVis.call(v1);
+        assert.ok(vEl.visOut.innerHTML.includes('2.40 m'), 'mini 2.6 mm R–G critical distance quoted');
+        v1.state.visPitch = 5;
+        // with a result + source grid: the pattern line + verdict bands
+        const W = 8, H = 8;
+        const src = new Uint8ClampedArray(W * H * 4);
+        for (let i = 0; i < W * H; i++) { src[i * 4] = 180; src[i * 4 + 1] = 90; src[i * 4 + 2] = 40; src[i * 4 + 3] = 255; }
+        const res = new Int32Array(W * H).fill(3);
+        const a2 = makeCtx();
+        a2.el = vEl; a2.state.phys = true; a2._palTok = 'mard|96|1';
+        a2._srcGrid = src; a2.state.result = res; a2.state.gridW = W; a2.state.gridH = H;
+        a2.state.visDist = 300;
+        App._renderVis.call(a2);
+        assert.ok(vEl.visOut.innerHTML.includes('本图加权误差'), 'pattern error line rendered');
+        assert.ok(vEl.visOut.innerHTML.includes('近距离展示建议'), 'close-distance verdict (below half-blend)');
+        a2.state.visDist = 2300;
+        App._renderVis.call(a2);
+        assert.ok(vEl.visOut.innerHTML.includes('亮度颗粒在此距离反而最显'), 'intermediate-band verdict');
+        a2.state.visDist = 6500;
+        App._renderVis.call(a2);
+        assert.ok(vEl.visOut.innerHTML.includes('已越过红绿混色临界'), 'beyond-critical verdict (6.5 m > 4.62 m for 5 mm)');
+        // the numbers themselves come from the REAL module (observer.js) —
+        // cross-check one against a direct call
+        const direct = OBm.visibility(OBm.errorFieldOf(res, App._advPal.call(a2).LIN, src, W, H), W, H, { pitch: 5, dist: 6500 });
+        assert.ok(vEl.visOut.innerHTML.includes((direct.rg.vrms * 1e3).toFixed(1)), 'pattern line = observer.js value');
+        // selector state syncs into the els (a settings load path)
+        a2.state.visDist = 1500;
+        App._renderVis.call(a2);
+        assert.strictEqual(vEl.visDist.value, '1500', 'distance select synced from state');
+        assert.strictEqual(vEl.visPitch.value, '5', 'pitch select synced from state');
+        // malformed runtime state hides lines, never throws
+        a2.state.result = null;
+        App._renderVis.call(a2);
+        assert.ok(vEl.visOut.innerHTML.includes('混色临界'), 'geometry lines survive without a result');
+        // persistence: save → load round-trip of distance/pitch
+        const vstore = {};
+        const prevLS3 = globalThis.localStorage;
+        globalThis.localStorage = {
+          getItem: k => (k in vstore ? vstore[k] : null),
+          setItem: (k, v) => { vstore[k] = String(v); },
+          removeItem: k => { delete vstore[k]; },
+        };
+        try {
+          const vp = makeCtx();
+          vp.el = Object.assign({}, vEl, { cellSize: stubEl(), toggleGrid: stubEl(), toggleRuler: stubEl(), toggleBoard: stubEl(), toggleReal: stubEl(), beadSize: stubEl(), conv: stubEl() });
+          vp.saveSettings = () => App.saveSettings.call(vp);
+          vp.state.visDist = 2300; vp.state.visPitch = 2.6;
+          vp.saveSettings();
+          const raw = JSON.parse(vstore['beadify:settings:v3']);
+          assert.strictEqual(raw.visDist, 2300, 'distance persisted');
+          assert.strictEqual(raw.visPitch, 2.6, 'pitch persisted');
+          vp.state.visDist = 300; vp.state.visPitch = 5;
+          vp.loadSettings();
+          assert.strictEqual(vp.state.visDist, 2300, 'distance restored');
+          assert.strictEqual(vp.state.visPitch, 2.6, 'pitch restored');
+          // out-of-set values are rejected on load — the prior valid values stay
+          const bad = JSON.parse(vstore['beadify:settings:v3']);
+          bad.visDist = 777; bad.visPitch = 3.7;
+          vstore['beadify:settings:v3'] = JSON.stringify(bad);
+          vp.loadSettings();
+          assert.strictEqual(vp.state.visDist, 2300, 'invalid distance rejected (kept prior valid)');
+          assert.strictEqual(vp.state.visPitch, 2.6, 'invalid pitch rejected (kept prior valid)');
+        } finally { globalThis.localStorage = prevLS3; }
+      }
+
+      // ---- VDS: the viewing-distance solver rides the VIS geometry (round 32) ----
+      // _vdsOpt is the single source of the solver's geometry: off → undefined
+      // (pipeline bit-identical), on → the VIS panel's LIVE pitch/dist so the
+      // generator descends exactly the energy the card judges with. The VIS
+      // panel then reports the refine outcome from _lastVds.
+      {
+        const vEl = { visBox: stubEl(), visOut: stubEl(), visDist: stubEl(), visPitch: stubEl() };
+        const mkVds = () => {
+          const c = makeCtx();
+          c.el = Object.assign({}, vEl); c.state.phys = true; c._palTok = 'mard|96|1';
+          return c;
+        };
+        const v = mkVds();
+        assert.strictEqual(App._vdsOpt.call(v), undefined, 'vds off → undefined (default pipeline untouched)');
+        v.state.vds = true;
+        assert.deepStrictEqual(App._vdsOpt.call(v), { pitch: 5, dist: 1000, rounds: 2 }, 'vds on → VIS defaults (5 mm @ 1 m, 2 rounds)');
+        v.state.visDist = 2300; v.state.visPitch = 2.6;
+        assert.deepStrictEqual(App._vdsOpt.call(v), { pitch: 2.6, dist: 2300, rounds: 2 }, 'geometry follows the LIVE VIS selection');
+        // the VIS card reports a landed refine (and stays silent without one)
+        const W = 8, H = 8;
+        const src = new Uint8ClampedArray(W * H * 4);
+        for (let i = 0; i < W * H; i++) { src[i * 4] = 180; src[i * 4 + 1] = 90; src[i * 4 + 2] = 40; src[i * 4 + 3] = 255; }
+        v.state.result = new Int32Array(W * H).fill(3);
+        v.state.gridW = W; v.state.gridH = H; v._srcGrid = src;
+        v.state.visDist = 1000; v.state.visPitch = 5;
+        v._lastVds = null;
+        App._renderVis.call(v);
+        assert.ok(!vEl.visOut.innerHTML.includes('观视距离精修已生效'), 'no refine line without a VDS result');
+        v._lastVds = { swaps: 214, before: 0.5, after: 0.125 };
+        App._renderVis.call(v);
+        assert.ok(vEl.visOut.innerHTML.includes('观视距离精修已生效'), 'refine line rendered');
+        assert.ok(vEl.visOut.innerHTML.includes('214 次换珠'), 'swap count quoted');
+        assert.ok(vEl.visOut.innerHTML.includes('−75.0%'), 'energy cut quoted (before>0 guard)');
+        // degenerate refine (before=0 → a perfect seed) does not divide by zero
+        v._lastVds = { swaps: 0, before: 0, after: 0 };
+        App._renderVis.call(v);
+        assert.ok(!vEl.visOut.innerHTML.includes('NaN'), 'zero-energy seed renders no NaN');
+        // persistence round-trip of the toggle
+        const vstore = {};
+        const prevLS4 = globalThis.localStorage;
+        globalThis.localStorage = {
+          getItem: k => (k in vstore ? vstore[k] : null),
+          setItem: (k, vv) => { vstore[k] = String(vv); },
+          removeItem: k => { delete vstore[k]; },
+        };
+        try {
+          const vp = makeCtx();
+          vp.el = Object.assign({}, vEl, { cellSize: stubEl(), toggleGrid: stubEl(), toggleRuler: stubEl(), toggleBoard: stubEl(), toggleReal: stubEl(), beadSize: stubEl(), conv: stubEl() });
+          vp.saveSettings = () => App.saveSettings.call(vp);
+          vp.state.vds = true;
+          vp.saveSettings();
+          assert.strictEqual(JSON.parse(vstore['beadify:settings:v3']).vds, true, 'vds persisted');
+          vp.state.vds = false;
+          vp.loadSettings();
+          assert.strictEqual(vp.state.vds, true, 'vds restored');
+        } finally { globalThis.localStorage = prevLS4; }
+      }
+    }
+
+    console.log('   ui app: source cap / dirty flag + pal token stamp / clearImage invalidation / shared reset / snapshot stamp / replace stale-guard / pills / aria / quiet toast / shortcut focus gate / watchdog queue exemption / sync-scan gates / hover-tip cache / hidden-tab dispatch / queued-regen discard / phys report panel / calibration card (fit→apply→active, photo end-to-end) / VDS 几何跟随+生效行+持久化');
   } finally {
     globalThis.document = prevDoc; globalThis.localStorage = prevLS; globalThis.window = prevWin;
     globalThis.requestAnimationFrame = prevRAF;

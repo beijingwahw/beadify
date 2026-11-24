@@ -4,9 +4,13 @@
    merge into the App object below, replacing the old load-order-sensitive
    global script chain (the class of bug assets.test.js was written for). */
 import * as BRANDS from './brands.js';
+import * as CM from './colormath.js';
 import * as Advisor from './advisor.js';
 import * as Pipeline from './pipeline.js';
 import * as Resample from './resample.js';
+import * as PHYS from './physical.js';
+import * as CAL from './calibrate.js';
+import * as OB from './observer.js';
 import {BeadRenderer} from './renderer.js';
 import {Cloud} from './cloud.js';
 import {setPalette,getPalette,ctx} from './colorscience.js';
@@ -23,6 +27,8 @@ const $=id=>document.getElementById(id);
 const STORE_KEY='beadify:settings:v3';
 // mode labels (also used by the loader message and the export legend)
 const MODE_NAMES={perfect:'完美复现',medium:'中等质量',basic:'基础呈现'};
+// PHYS preset display names (physical.js keys → product copy for the report panel)
+const PHYS_PRESET_NAMES={ironed:'熨烫成品',board:'未熨拼板',mini:'迷你 2.6mm'};
 // every modal dialog of the app (all carry role="dialog" aria-modal="true" in
 // index.html) — single source for the shortcut gate + the focus manager
 const OVERLAYS=['scanOverlay','saveModal','galleryOverlay','compareOverlay','convOverlay','stockImportOverlay',
@@ -44,7 +50,7 @@ const INTERACTIVE_SEL='button,a[href],input,select,textarea,label,summary,[conte
     // pinColor, read by highlight/palette-render paths); it was once also
     // declared here as state.pinnedColor and NEVER read or written through
     // state — a dual-track trap for any future whole-state persistence
-    state:{src:null,srcName:'',srcDims:'',mode:'perfect',beadSize:48,tier:96,brand:'mard',conv:'',nospec:true,maxColors:0,metric:'hellwig',useStock:false,stockStrict:false,stockStep:1,stockOnlyUnentered:false,asmGrid:true,asmSort:'order',asmFocus:false,beginner:false},
+    state:{src:null,srcName:'',srcDims:'',mode:'perfect',beadSize:48,tier:96,brand:'mard',conv:'',nospec:true,maxColors:0,metric:'hellwig',resample:'area',dither:'fs',clean:false,pel:false,repair:false,feas:false,jps:false,hull:false,crown:true,adaptive:true,phys:true,vds:false,calib:null,calibChart:'full',visDist:1000,visPitch:5,useStock:false,stockStrict:false,stockStep:1,stockOnlyUnentered:false,asmGrid:true,asmSort:'order',asmFocus:false,beginner:false},
     el:{},renderer:null,worker:null,jobId:0,_loadSeq:0,
     // undo history — must exist from the start: applyResult reads undoStack on
     // the very first generate (before clearImage/restoreState ever ran) and
@@ -65,6 +71,18 @@ const INTERACTIVE_SEL='button,a[href],input,select,textarea,label,summary,[conte
         specToggleRow:$('specToggleRow'),toggleNospec:$('toggleNospec'),specHint:$('specHint'),
         maxColorsGrid:$('maxColorsGrid'),maxColorsLabel:$('maxColorsLabel'),
         metricGrid:$('metricGrid'),metricLabel:$('metricLabel'),
+        resampleGrid:$('resampleGrid'),resampleLabel:$('resampleLabel'),
+        ditherGrid:$('ditherGrid'),ditherLabel:$('ditherLabel'),
+        cleanToggleRow:$('cleanToggleRow'),toggleClean:$('toggleClean'),
+        pelToggleRow:$('pelToggleRow'),togglePel:$('togglePel'),
+        repairToggleRow:$('repairToggleRow'),toggleRepair:$('toggleRepair'),
+        feasToggleRow:$('feasToggleRow'),toggleFeas:$('toggleFeas'),
+        jpsToggleRow:$('jpsToggleRow'),toggleJps:$('toggleJps'),
+        vdsToggleRow:$('vdsToggleRow'),toggleVds:$('toggleVds'),
+        hullToggleRow:$('hullToggleRow'),toggleHull:$('toggleHull'),
+        crownToggleRow:$('crownToggleRow'),toggleCrown:$('toggleCrown'),
+        adaptiveToggleRow:$('adaptiveToggleRow'),toggleAdaptive:$('toggleAdaptive'),
+        physToggleRow:$('physToggleRow'),togglePhys:$('togglePhys'),
         stockToggleRow:$('stockToggleRow'),toggleUseStock:$('toggleUseStock'),stockHint:$('stockHint'),stockOpenBtn:$('stockOpenBtn'),
         stockOverlay:$('stockOverlay'),stockClose:$('stockClose'),stockGrid:$('stockGrid'),stockFilter:$('stockFilter'),
         stockBrandName:$('stockBrandName'),stockSummary:$('stockSummary'),stockDone:$('stockDone'),stockStrictBtn:$('stockStrictBtn'),
@@ -77,7 +95,13 @@ const INTERACTIVE_SEL='button,a[href],input,select,textarea,label,summary,[conte
         shoppingBrand:$('shoppingBrand'),shoppingExport:$('shoppingExport'),shoppingExportImg:$('shoppingExportImg'),shoppingSummary:$('shoppingSummary'),shoppingTable:$('shoppingTable'),
         beadSize:$('beadSize'),beadSizeLabel:$('beadSizeLabel'),beadPresets:$('beadPresets'),sizeHint:$('sizeHint'),
         cellSize:$('cellSize'),cellSizeLabel:$('cellSizeLabel'),
-        toggleGrid:$('toggleGrid'),toggleRuler:$('toggleRuler'),toggleBoard:$('toggleBoard'),
+        toggleGrid:$('toggleGrid'),toggleRuler:$('toggleRuler'),toggleBoard:$('toggleBoard'),toggleReal:$('toggleReal'),
+        physReport:$('physReport'),
+        calibBox:$('calibBox'),calibSwatchBtn:$('calibSwatchBtn'),calibPhotoBtn:$('calibPhotoBtn'),calibFile:$('calibFile'),
+        calibRef:$('calibRef'),calibOut:$('calibOut'),calibApplyRow:$('calibApplyRow'),calibApplyBtn:$('calibApplyBtn'),
+        calibDiscardBtn:$('calibDiscardBtn'),calibActiveRow:$('calibActiveRow'),calibClearBtn:$('calibClearBtn'),
+        calibChartRow:$('calibChartRow'),calibChartQuick:$('calibChartQuick'),calibChartFull:$('calibChartFull'),calibChartInfo:$('calibChartInfo'),
+        visBox:$('visBox'),visDist:$('visDist'),visPitch:$('visPitch'),visOut:$('visOut'),
         generateBtn:$('generateBtn'),        exportPngBtn:$('exportPngBtn'),exportCsvBtn:$('exportCsvBtn'),printBtn:$('printBtn'),boardsPdfBtn:$('boardsPdfBtn'),
         canvas:$('beadCanvas'),canvasWrap:$('canvasWrap'),canvasScroll:$('canvasScroll'),canvasStage:$('canvasStage'),
         emptyState:$('emptyState'),esUpload:$('esUpload'),
@@ -123,11 +147,15 @@ const INTERACTIVE_SEL='button,a[href],input,select,textarea,label,summary,[conte
       this.loadSettings();
       this.loadStockData();
       this.applySettings();
+      this._renderCalibState(); // calibration card: restore visibility/radios/active state after settings load
+      this._renderVis(); // observer card: restore distance/pitch + critical table after settings load
       this.applyBeginner();
       this.buildBrands();
       this.buildTiers();
       this.buildMaxColors();
       this.buildMetrics();
+      this.buildResample();
+      this.buildDither();
       this.updateStockHint();
       this.updateConvOptions();
       this.initWorker();
@@ -146,13 +174,21 @@ const INTERACTIVE_SEL='button,a[href],input,select,textarea,label,summary,[conte
     // ---- cloud ----
     saveSettings(){
       const s={mode:this.state.mode,beadSize:this.state.beadSize,cellSize:+this.el.cellSize.value,tier:this.state.tier,
-        brand:this.state.brand,mixIds:this.state.brand==='mix'?BRANDS.MIX.ids:null,conv:this.state.conv,nospec:this.state.nospec,maxColors:this.state.maxColors,metric:this.state.metric,useStock:this.state.useStock,
+        brand:this.state.brand,mixIds:this.state.brand==='mix'?BRANDS.MIX.ids:null,conv:this.state.conv,nospec:this.state.nospec,maxColors:this.state.maxColors,metric:this.state.metric,resample:this.state.resample,dither:this.state.dither,clean:this.state.clean,pel:this.state.pel,repair:this.state.repair,feas:this.state.feas,jps:this.state.jps,hull:this.state.hull,crown:this.state.crown,adaptive:this.state.adaptive,phys:this.state.phys,vds:this.state.vds,useStock:this.state.useStock,
+        calib:this.state.calib?{mode:this.state.calib.mode||'affine',kc:this.state.calib.kc,add:this.state.calib.add,
+          per:this.state.calib.mode==='per'&&this.state.calib.per?Array.from(this.state.calib.per):null,
+          meta:this.state.calib.meta||null}:null,
+        calibChart:this.state.calibChart==='quick'?'quick':'full',
+        visDist:[300,500,1000,1500,2300,4600,6500].includes(+this.state.visDist)?+this.state.visDist:1000,
+        visPitch:+this.state.visPitch===2.6?2.6:5,
+        calibSwatch:this._calibSwatch?{labels:Array.from(this._calibSwatch.labels),size:this._calibSwatch.size,ring:this._calibSwatch.ring,full:this._calibSwatch.full,tok:this._calibSwatch.tok||''}:null,
         stockStrict:this.state.stockStrict,stockStep:this.state.stockStep,stockOnlyUnentered:this.state.stockOnlyUnentered,
         asmGrid:this.state.asmGrid,asmSort:this.state.asmSort,asmFocus:this.state.asmFocus,
         beginner:this.state.beginner,
         showGrid:this.el.toggleGrid.classList.contains('on'),
         showRuler:this.el.toggleRuler.classList.contains('on'),
         showBoard:this.el.toggleBoard.classList.contains('on'),
+        showReal:this.el.toggleReal?this.el.toggleReal.classList.contains('on'):false,
         rot:this._viewRot||0};
       try{localStorage.setItem(STORE_KEY,JSON.stringify(s))}catch(e){}
     },
@@ -178,7 +214,52 @@ const INTERACTIVE_SEL='button,a[href],input,select,textarea,label,summary,[conte
       if(typeof s.conv==='string')this.state.conv=s.conv;
       if(typeof s.nospec==='boolean')this.state.nospec=s.nospec;
       if(typeof s.maxColors==='number'&&s.maxColors>=0)this.state.maxColors=s.maxColors;
-      if(['de2000','oklab','itp','hellwig'].includes(s.metric))this.state.metric=s.metric;
+      if(['de2000','oklab','itp','hellwig','hybrid','hyab'].includes(s.metric))this.state.metric=s.metric;
+      if(['area','dominant','nearest'].includes(s.resample))this.state.resample=s.resample;
+      if(['fs','blue','bayer','none'].includes(s.dither))this.state.dither=s.dither;
+      if(typeof s.clean==='boolean')this.state.clean=s.clean;
+      if(typeof s.pel==='boolean')this.state.pel=s.pel;
+      if(typeof s.repair==='boolean')this.state.repair=s.repair;
+      if(typeof s.feas==='boolean')this.state.feas=s.feas;
+      if(typeof s.jps==='boolean')this.state.jps=s.jps;
+      if(typeof s.hull==='boolean')this.state.hull=s.hull;
+      if(typeof s.crown==='boolean')this.state.crown=s.crown;
+      if(typeof s.adaptive==='boolean')this.state.adaptive=s.adaptive;
+      if(typeof s.phys==='boolean')this.state.phys=s.phys;
+      // VDS (round 32): the viewing-distance solver rides the VIS geometry
+      // (visDist/visPitch below); the toggle itself is a plain boolean
+      if(typeof s.vds==='boolean')this.state.vds=s.vds;
+      // photometric calibration (rounds 29-30): the measured affine pair
+      // (kc, add) + optional per-color table (mode 'per') + fit diagnostics,
+      // applied as phys:{measured:…} by _physOpt. Validated hard — a corrupted
+      // store must fall back to the nominal preset, never silently
+      // mis-compensate every future generation.
+      if(s.calib&&Number.isFinite(+s.calib.kc)&&+s.calib.kc>0&&+s.calib.kc<=1.05&&
+         /^#[0-9a-f]{6}$/i.test(String(s.calib.add))){
+        const m=s.calib.meta||{};
+        let per=null;
+        if(s.calib.mode==='per'&&Array.isArray(s.calib.per)&&s.calib.per.length>=9&&s.calib.per.length%3===0&&
+           s.calib.per.every(v=>typeof v==='number'&&Number.isFinite(v)&&v>=0&&v<=2))
+          per=s.calib.per.map(v=>+v);
+        // 'per' survives only with a validated table — a corrupt table
+        // degrades the record to its still-valid affine pair
+        const mode=per?'per':'affine';
+        this.state.calib={mode,kc:+s.calib.kc,add:String(s.calib.add),per,
+          meta:{residDE:+m.residDE||0,nullDE:+m.nullDE||0,r2:+m.r2||0,n:+m.n||0,R:+m.R||0,at:+m.at||0,
+            gamma:+m.gamma||1,fieldOk:!!m.fieldOk,fieldRange:+m.fieldRange||0,
+            perMeanDE:+m.perMeanDE||0,perMaxDE:+m.perMaxDE||0,perN:+m.perN||0,
+            tok:typeof m.tok==='string'?m.tok:''}};
+      }
+      if(s.calibChart==='quick'||s.calibChart==='full')this.state.calibChart=s.calibChart;
+      // VIS (round 31): viewing distance + bead pitch for the CSF observer
+      if([300,500,1000,1500,2300,4600,6500].includes(+s.visDist))this.state.visDist=+s.visDist;
+      if(+s.visPitch===2.6||+s.visPitch===5)this.state.visPitch=+s.visPitch;
+      if(s.calibSwatch&&Array.isArray(s.calibSwatch.labels)&&s.calibSwatch.labels.every(v=>Number.isInteger(v)&&v>=0)&&
+         Number.isInteger(s.calibSwatch.size)&&s.calibSwatch.size>=3&&s.calibSwatch.size<=24&&
+         s.calibSwatch.labels.length===s.calibSwatch.size*s.calibSwatch.size){
+        this._calibSwatch={labels:Int32Array.from(s.calibSwatch.labels),size:s.calibSwatch.size,
+          ring:s.calibSwatch.ring|0,full:(s.calibSwatch.size|0)+2,tok:String(s.calibSwatch.tok||'')};
+      }
       if(typeof s.useStock==='boolean')this.state.useStock=s.useStock;
       if(typeof s.stockStrict==='boolean')this.state.stockStrict=s.stockStrict;
       if(typeof s.stockStep==='number'&&[1,10,50].includes(s.stockStep))this.state.stockStep=s.stockStep;
@@ -196,6 +277,24 @@ const INTERACTIVE_SEL='button,a[href],input,select,textarea,label,summary,[conte
       if(s.cellSize)this.el.cellSize.value=s.cellSize;
       this.el.modeGrid.querySelectorAll('.mode-card').forEach(c=>c.classList.toggle('active',c.dataset.mode===this.state.mode));
       this.updateMetricLabel();
+      this.updateResampleLabel();
+      this.updateDitherLabel();
+      this.setSwitch('toggleClean',this.state.clean);
+      this.setSwitch('togglePel',this.state.pel);
+      this.setSwitch('toggleRepair',this.state.repair);
+      this.setSwitch('toggleFeas',this.state.feas);
+      this.setSwitch('toggleJps',this.state.jps);
+      this.setSwitch('toggleHull',this.state.hull);
+      this.setSwitch('toggleCrown',this.state.crown);
+      this.setSwitch('toggleAdaptive',this.state.adaptive);
+      this.setSwitch('togglePhys',this.state.phys);
+      this.setSwitch('toggleVds',this.state.vds);
+      // sync solver-row aria-pressed to state (setSwitch only toggles the class;
+      // the HTML attribute is just the pre-JS default — returning users may have
+      // saved a different choice, so reconcile here for screen readers)
+      for(const [rowKey,flag] of [['pelToggleRow','pel'],['repairToggleRow','repair'],['feasToggleRow','feas'],['jpsToggleRow','jps'],['hullToggleRow','hull'],['crownToggleRow','crown'],['adaptiveToggleRow','adaptive'],['physToggleRow','phys'],['vdsToggleRow','vds']]){
+        if(this.el[rowKey])this.el[rowKey].setAttribute('aria-pressed',this.state[flag]?'true':'false');
+      }
       // apply brand + tier to palette BEFORE first generate
       this.applyPalette();
       this.syncModeAria();
@@ -203,6 +302,7 @@ const INTERACTIVE_SEL='button,a[href],input,select,textarea,label,summary,[conte
       this.setSwitch('toggleGrid',s.showGrid!==false);
       this.setSwitch('toggleRuler',s.showRuler===true);
       this.setSwitch('toggleBoard',s.showBoard!==false);
+      if(this.el.toggleReal)this.setSwitch('toggleReal',s.showReal===true);
       this.updatePresetActive();
       this.syncRotateUI();
     },
@@ -219,6 +319,12 @@ const INTERACTIVE_SEL='button,a[href],input,select,textarea,label,summary,[conte
       // restore realigns it mid-generate, without a regen) can be dropped
       this._palTok=this._palTokOf();
       if(this.worker){try{this.worker.postMessage({type:'init',palette:pal,tok:this._palTok})}catch(e){}}
+      // palette switch: the chart-size info line and the stale-calibration
+      // markers both depend on the live palette — refresh the card
+      if(this._calibSwatch&&this._calibSwatch.tok&&this._calibSwatch.tok!==this._palTok)
+        this._renderCalibOut(); // mark a persisted swatch as stale immediately
+      this._renderCalibState?.();
+      this._renderVis?.(); // the observer judges via _advPal — palette-dependent
     },
     // string identity of the live palette — buildPalette is deterministic per
     // (brand, tier, nospec), so equal tokens ⇔ equal palettes (mix membership
@@ -268,7 +374,7 @@ const INTERACTIVE_SEL='button,a[href],input,select,textarea,label,summary,[conte
     // ---- worker ----
     initWorker(){
       try{
-        this.worker=new Worker('js/worker.js?v=bf937a95',{type:'module'});
+        this.worker=new Worker('js/worker.js?v=9d45cf2d',{type:'module'});
         this._workerReady=false;
         this._scanAhead=false; // fresh worker = empty queue (respawn paths reuse this)
         // onerror fires for load failures AND runtime crashes — classify:
@@ -497,6 +603,37 @@ const INTERACTIVE_SEL='button,a[href],input,select,textarea,label,summary,[conte
       // color-count limiting
       this.el.maxColorsGrid.addEventListener('click',e=>{const b=e.target.closest('.tier-btn');if(b)this.selectMaxColors(+b.dataset.mc)});
       this.el.metricGrid.addEventListener('click',e=>{const b=e.target.closest('.metric-btn');if(b)this.selectMetric(b.dataset.metric)});
+      if(this.el.resampleGrid)this.el.resampleGrid.addEventListener('click',e=>{const b=e.target.closest('.metric-btn');if(b)this.selectResample(b.dataset.resample)});
+      if(this.el.ditherGrid)this.el.ditherGrid.addEventListener('click',e=>{const b=e.target.closest('.metric-btn');if(b)this.selectDither(b.dataset.dither)});
+      if(this.el.cleanToggleRow){
+        this.el.cleanToggleRow.addEventListener('click',()=>this.toggleClean());
+        this.el.cleanToggleRow.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();this.toggleClean()}});
+      }
+      for(const [rowKey,flag] of [['pelToggleRow','pel'],['repairToggleRow','repair'],['feasToggleRow','feas'],['jpsToggleRow','jps'],['hullToggleRow','hull'],['crownToggleRow','crown'],['adaptiveToggleRow','adaptive'],['physToggleRow','phys'],['vdsToggleRow','vds']]){
+        const row=this.el[rowKey];if(!row)continue;
+        row.addEventListener('click',()=>this.toggleSolver(flag));
+        row.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();this.toggleSolver(flag)}});
+      }
+      // photometric calibration (rounds 29-30): chart generation + photo fit.
+      // The photo NEVER routes through loadFile — it must not replace the
+      // working source image; it is analysis input only.
+      if(this.el.calibSwatchBtn)this.el.calibSwatchBtn.addEventListener('click',()=>this._genCalibSwatch());
+      if(this.el.calibPhotoBtn)this.el.calibPhotoBtn.addEventListener('click',()=>{if(this.el.calibFile)this.el.calibFile.click()});
+      // chart mode radios (round 30): full-palette per-color chart (default)
+      // vs quick 6×6 representative swatch (affine pair only)
+      if(this.el.calibChartFull)this.el.calibChartFull.addEventListener('change',()=>{if(this.el.calibChartFull.checked){this.state.calibChart='full';this.saveSettings();this._renderCalibState()}});
+      if(this.el.calibChartQuick)this.el.calibChartQuick.addEventListener('change',()=>{if(this.el.calibChartQuick.checked){this.state.calibChart='quick';this.saveSettings();this._renderCalibState()}});
+      if(this.el.calibFile)this.el.calibFile.addEventListener('change',e=>{
+        const f=e.target.files&&e.target.files[0];e.target.value='';
+        if(f)this._onCalibPhoto(f);
+      });
+      if(this.el.calibApplyBtn)this.el.calibApplyBtn.addEventListener('click',()=>this._applyCalib());
+      if(this.el.calibDiscardBtn)this.el.calibDiscardBtn.addEventListener('click',()=>{this._calibFit=null;this._renderCalibOut()});
+      if(this.el.calibClearBtn)this.el.calibClearBtn.addEventListener('click',()=>this._clearCalib());
+      // VIS observer (round 31): distance/pitch drive the critical-distance
+      // table + this pattern's CSF-weighted error; the card serves phys
+      if(this.el.visDist)this.el.visDist.addEventListener('change',()=>{this.state.visDist=+this.el.visDist.value||1000;this.saveSettings();this._renderVis()});
+      if(this.el.visPitch)this.el.visPitch.addEventListener('change',()=>{this.state.visPitch=+this.el.visPitch.value||5;this.saveSettings();this._renderVis()});
 
       // bead size slider (live label, debounced regen)
       let sizeTimer;
@@ -529,6 +666,7 @@ const INTERACTIVE_SEL='button,a[href],input,select,textarea,label,summary,[conte
       bindToggle('toggleGrid',b=>this.renderer.setGrid(b));
       bindToggle('toggleRuler',b=>this.renderer.setRuler(b));
       bindToggle('toggleBoard',b=>{this.renderer.setBoard(b);this.updatePills()});
+      if(this.el.toggleReal)bindToggle('toggleReal',b=>this.renderer.setRealism(b));
 
       // buttons
       this.el.generateBtn.addEventListener('click',()=>this.generate());
@@ -1170,12 +1308,14 @@ const INTERACTIVE_SEL='button,a[href],input,select,textarea,label,summary,[conte
     },
 
     // ---- perceptual matching metric (research spaces, appearance.js) ----
-    METRIC_NAMES:{de2000:'CIEDE2000',oklab:'OKLab',itp:'ΔE ITP',hellwig:'Hellwig'},
+    METRIC_NAMES:{de2000:'CIEDE2000',oklab:'OKLab',itp:'ΔE ITP',hellwig:'Hellwig',hybrid:'Hybrid 混合',hyab:'HyAB'},
     METRICS:[
       {id:'de2000',name:'CIEDE2000',desc:'CIE 2001 · 行业标准'},
       {id:'oklab',name:'OKLab',desc:'Ottosson 2020 · 快且稳'},
       {id:'itp',name:'ICtCp ΔE ITP',desc:'BT.2124 · HDR 感知'},
-      {id:'hellwig',name:'Hellwig CAM',desc:'CAM 2022 · 最新模型'}
+      {id:'hellwig',name:'Hellwig CAM',desc:'CAM 2022 · 最新模型'},
+      {id:'hybrid',name:'Hybrid 混合',desc:'0.72·ΔE00 + 0.28·HyAB'},
+      {id:'hyab',name:'HyAB',desc:'|ΔL| + 色度欧氏 · 快'}
     ],
     updateMetricLabel(){this.el.metricLabel.textContent=this.METRIC_NAMES[this.state.metric]||'CIEDE2000'},
     buildMetrics(){
@@ -1203,6 +1343,91 @@ const INTERACTIVE_SEL='button,a[href],input,select,textarea,label,summary,[conte
       this.saveSettings();
       if(this.state.src){this._genQuiet=true;this.generate()}
       this.toast('色差度量：'+(this.METRIC_NAMES[m]||m));
+    },
+
+    // ---- L1 resample mode (area / dominant / nearest) ----
+    RESAMPLE_NAMES:{area:'区域平均',dominant:'主导色',nearest:'最近邻'},
+    RESAMPLES:[
+      {id:'area',name:'区域平均',desc:'线性光面积均值 · 默认'},
+      {id:'dominant',name:'主导色',desc:'显著度加权 · 保边缘'},
+      {id:'nearest',name:'最近邻',desc:'中心像素 · 像素画'}
+    ],
+    updateResampleLabel(){if(this.el.resampleLabel)this.el.resampleLabel.textContent=this.RESAMPLE_NAMES[this.state.resample]||'区域平均'},
+    buildResample(){
+      const g=this.el.resampleGrid;if(!g)return;g.innerHTML='';
+      this.RESAMPLES.forEach(m=>{
+        const b=document.createElement('button');
+        b.className='metric-btn'+(m.id===this.state.resample?' active':'');
+        b.dataset.resample=m.id;
+        b.setAttribute('aria-pressed',m.id===this.state.resample?'true':'false');
+        const name=document.createElement('span');name.className='metric-name';name.textContent=m.name;
+        const desc=document.createElement('span');desc.className='metric-desc';desc.textContent=m.desc;
+        b.append(name,desc);g.appendChild(b);
+      });
+    },
+    selectResample(m){
+      if(m===this.state.resample)return;
+      this.state.resample=m;
+      this.el.resampleGrid.querySelectorAll('.metric-btn').forEach(b=>{
+        const on=b.dataset.resample===m;b.classList.toggle('active',on);b.setAttribute('aria-pressed',on?'true':'false');
+      });
+      this.updateResampleLabel();this.saveSettings();
+      if(this.state.src){this._genQuiet=true;this.generate()}
+      this.toast('重采样：'+(this.RESAMPLE_NAMES[m]||m));
+    },
+
+    // ---- L3 dither kernel (perfect tier only) ----
+    DITHER_NAMES:{fs:'Floyd-Steinberg',blue:'蓝噪声',bayer:'Bayer 有序',none:'关闭'},
+    DITHERS:[
+      {id:'fs',name:'F-S 误差扩散',desc:'蛇形扩散 · 默认'},
+      {id:'blue',name:'蓝噪声',desc:'各向同性细颗粒'},
+      {id:'bayer',name:'Bayer 有序',desc:'8×8 阈值矩阵'},
+      {id:'none',name:'关闭抖动',desc:'逐格最近色'}
+    ],
+    updateDitherLabel(){if(this.el.ditherLabel)this.el.ditherLabel.textContent=this.DITHER_NAMES[this.state.dither]||'Floyd-Steinberg'},
+    buildDither(){
+      const g=this.el.ditherGrid;if(!g)return;g.innerHTML='';
+      this.DITHERS.forEach(m=>{
+        const b=document.createElement('button');
+        b.className='metric-btn'+(m.id===this.state.dither?' active':'');
+        b.dataset.dither=m.id;
+        b.setAttribute('aria-pressed',m.id===this.state.dither?'true':'false');
+        const name=document.createElement('span');name.className='metric-name';name.textContent=m.name;
+        const desc=document.createElement('span');desc.className='metric-desc';desc.textContent=m.desc;
+        b.append(name,desc);g.appendChild(b);
+      });
+    },
+    selectDither(m){
+      if(m===this.state.dither)return;
+      this.state.dither=m;
+      this.el.ditherGrid.querySelectorAll('.metric-btn').forEach(b=>{
+        const on=b.dataset.dither===m;b.classList.toggle('active',on);b.setAttribute('aria-pressed',on?'true':'false');
+      });
+      this.updateDitherLabel();this.saveSettings();
+      if(this.state.src){this._genQuiet=true;this.generate()}
+      this.toast('抖动：'+(this.DITHER_NAMES[m]||m));
+    },
+    toggleClean(){
+      this.state.clean=!this.state.clean;
+      this.setSwitch('toggleClean',this.state.clean);
+      if(this.el.cleanToggleRow)this.el.cleanToggleRow.setAttribute('aria-pressed',this.state.clean?'true':'false');
+      this.saveSettings();
+      if(this.state.src){this._genQuiet=true;this.generate()}
+      this.toast(this.state.clean?'已开启孤立单珠清理':'已关闭孤立单珠清理');
+    },
+    // B-tier iterative solvers (opt-in; default off keeps the classic pipeline
+    // bit-identical). Mirrors toggleClean: flip state, sync switch + aria,
+    // persist, quiet-regenerate, toast the action.
+    toggleSolver(flag){
+      const meta={pel:['togglePel','pelToggleRow','PEL 感知能量标号'],repair:['toggleRepair','repairToggleRow','DPP 多尺度修复'],feas:['toggleFeas','feasToggleRow','FEAS20 可行域约束'],jps:['toggleJps','jpsToggleRow','JPS 联合选色'],hull:['toggleHull','hullToggleRow','凸包光学混色'],crown:['toggleCrown','crownToggleRow','感知金标准冠军采样'],adaptive:['toggleAdaptive','adaptiveToggleRow','区域自适应采样'],phys:['togglePhys','physToggleRow','物理正向模型预补偿'],vds:['toggleVds','vdsToggleRow','观视距离精修 VDS']}[flag];
+      if(!meta)return;
+      this.state[flag]=!this.state[flag];
+      this.setSwitch(meta[0],this.state[flag]);
+      if(this.el[meta[1]])this.el[meta[1]].setAttribute('aria-pressed',this.state[flag]?'true':'false');
+      this.saveSettings();
+      if(this.state.src){this._genQuiet=true;this.generate()}
+      this.toast((this.state[flag]?'已开启 ':'已关闭 ')+meta[2]);
+      if(flag==='phys'){this._renderCalibState?.();this._renderVis?.()} // the calibration + observer UIs serve the phys feature
     },
 
     // ---- bead stock matching (use what you actually own) ----
@@ -1238,6 +1463,8 @@ const INTERACTIVE_SEL='button,a[href],input,select,textarea,label,summary,[conte
       this.el.simplifyBox.hidden=true;
       this.el.statScore.textContent='—';this.el.qualityHint.hidden=true;
       this.el.statColors.textContent='0';this.el.statBeads.textContent='0';
+      this._lastPhys=null; // the phys report panel describes A result — none survives the teardown
+      if(this.el.physReport){this.el.physReport.hidden=true;this.el.physReport.innerHTML=''}
     },
     loadFile(file){
       if(!file)return; // null File (paste of a non-file item) — belt & braces for the paste path
@@ -1384,14 +1611,14 @@ const INTERACTIVE_SEL='button,a[href],input,select,textarea,label,summary,[conte
         this.initWorker();
         if(this.worker&&job&&this._pendingJob===job){
           this._renewWatchdog();
-          const {imgData,gridW,gridH,mode,maxColors,metric,stock}=job;
+          const {imgData,gridW,gridH,mode,maxColors,metric,dither,clean,pel,repair,feas,jps,hull,crown,adaptive,phys,vds,stock}=job;
           // same copy+transfer discipline as the first dispatch (04-P2-14):
           // the job keeps its own copy for a further sync fallback
           if(typeof ImageData==='function'&&imgData&&imgData.data){
             const send=new ImageData(new Uint8ClampedArray(imgData.data),imgData.width||gridW,imgData.height||gridH);
-            this.worker.postMessage({type:'process',imgData:send,gridW,gridH,mode,maxColors,metric,stock,jobId:this.jobId},[send.data.buffer]);
+            this.worker.postMessage({type:'process',imgData:send,gridW,gridH,mode,maxColors,metric,dither,clean,pel,repair,feas,jps,hull,crown,adaptive,phys,vds,stock,jobId:this.jobId},[send.data.buffer]);
           }else{
-            this.worker.postMessage({type:'process',imgData,gridW,gridH,mode,maxColors,metric,stock,jobId:this.jobId});
+            this.worker.postMessage({type:'process',imgData,gridW,gridH,mode,maxColors,metric,dither,clean,pel,repair,feas,jps,hull,crown,adaptive,phys,vds,stock,jobId:this.jobId});
           }
         }else if(job&&this._pendingJob===job){
           // the respawn itself failed (constructor throw / CSP'd worker):
@@ -1475,7 +1702,7 @@ const INTERACTIVE_SEL='button,a[href],input,select,textarea,label,summary,[conte
         const keep=new ImageData(new Uint8ClampedArray(imgData.data),gridW,gridH);
         const stock=this.stockArrayForPalette();
         // explicit payload (no spread): keeps transfer + job payload in lockstep
-        const job={imgData:keep,gridW,gridH,mode:this.state.mode,maxColors:this.state.maxColors,metric:this.state.metric,stock};
+        const job={imgData:keep,gridW,gridH,mode:this.state.mode,maxColors:this.state.maxColors,metric:this.state.metric,dither:this.state.dither,clean:this.state.clean,pel:this.state.pel,repair:this.state.repair,feas:this.state.feas,jps:this.state.jps,hull:this.state.hull,crown:this.state.crown,adaptive:this.state.adaptive,phys:this._physOpt(),vds:this._vdsOpt(),stock};
         this._pendingJob=job;
         // 04-P2-14: copy once + transfer THAT copy's buffer. The job's keep
         // copy above is reused by the watchdog/respawn fallbacks, so one copy
@@ -1485,15 +1712,15 @@ const INTERACTIVE_SEL='button,a[href],input,select,textarea,label,summary,[conte
         // an untransferred clone — the transfer list bought nothing)
         if(typeof ImageData==='function'){
           const send=new ImageData(new Uint8ClampedArray(keep.data),gridW,gridH);
-          this.worker.postMessage({type:'process',imgData:send,gridW,gridH,mode:this.state.mode,maxColors:this.state.maxColors,metric:this.state.metric,stock,jobId:this.jobId},[send.data.buffer]);
+          this.worker.postMessage({type:'process',imgData:send,gridW,gridH,mode:this.state.mode,maxColors:this.state.maxColors,metric:this.state.metric,dither:this.state.dither,clean:this.state.clean,pel:this.state.pel,repair:this.state.repair,feas:this.state.feas,jps:this.state.jps,hull:this.state.hull,crown:this.state.crown,adaptive:this.state.adaptive,phys:this._physOpt(),vds:this._vdsOpt(),stock,jobId:this.jobId},[send.data.buffer]);
         }else{
           // stub shims without an ImageData ctor: send the keep copy as-is
-          this.worker.postMessage({type:'process',imgData:keep,gridW,gridH,mode:this.state.mode,maxColors:this.state.maxColors,metric:this.state.metric,stock,jobId:this.jobId});
+          this.worker.postMessage({type:'process',imgData:keep,gridW,gridH,mode:this.state.mode,maxColors:this.state.maxColors,metric:this.state.metric,dither:this.state.dither,clean:this.state.clean,pel:this.state.pel,repair:this.state.repair,feas:this.state.feas,jps:this.state.jps,hull:this.state.hull,crown:this.state.crown,adaptive:this.state.adaptive,phys:this._physOpt(),vds:this._vdsOpt(),stock,jobId:this.jobId});
         }
         // liveness watchdog (see _renewWatchdog): silent worker, not slow job
         this._renewWatchdog();
       } else {
-        this.syncProcessJob({imgData,gridW,gridH,mode:this.state.mode,maxColors:this.state.maxColors,metric:this.state.metric,stock:this.stockArrayForPalette()});
+        this.syncProcessJob({imgData,gridW,gridH,mode:this.state.mode,maxColors:this.state.maxColors,metric:this.state.metric,dither:this.state.dither,clean:this.state.clean,pel:this.state.pel,repair:this.state.repair,feas:this.state.feas,jps:this.state.jps,hull:this.state.hull,crown:this.state.crown,adaptive:this.state.adaptive,phys:this._physOpt(),vds:this._vdsOpt(),stock:this.stockArrayForPalette()});
       }
     },
     // full-res source pixels, cached per source canvas (load/crop/rotate swap
@@ -1528,7 +1755,7 @@ const INTERACTIVE_SEL='button,a[href],input,select,textarea,label,summary,[conte
     _gridPixels(gridW,gridH){
       const s=this._srcPixels();
       // s.data is the (possibly capped) raw RGBA buffer — see _capSourcePixels
-      if(s)return Resample.resampleLinear(s.data,s.w,s.h,gridW,gridH);
+      if(s)return Resample.resample(s.data,s.w,s.h,gridW,gridH,this.state.resample);
       // readback failed (rare) — fall back to canvas resampling
       const tmp=document.createElement('canvas');tmp.width=gridW;tmp.height=gridH;
       const tctx=tmp.getContext('2d',{willReadFrequently:true});
@@ -1542,14 +1769,14 @@ const INTERACTIVE_SEL='button,a[href],input,select,textarea,label,summary,[conte
       // this from event handlers (onerror, watchdog timers) where an
       // uncaught throw leaves the loader up forever with no toast
       try{
-        const out=this.syncProcess(job.imgData,job.gridW,job.gridH,job.mode,job.maxColors|0,job.stock||null,job.metric||null);
+        const out=this.syncProcess(job.imgData,job.gridW,job.gridH,job.mode,job.maxColors|0,job.stock||null,job.metric||null,job.dither||'fs',!!job.clean,{pel:job.pel,repair:job.repair,feas:job.feas,jps:job.jps,hull:job.hull,crown:job.crown,adaptive:job.adaptive,phys:job.phys,vds:job.vds});
         // the sync path never reports progress — the loader's last painted
         // frame must not read as a frozen 0% bar, so fill it before the hide
         this.el.loaderBar.style.width='100%';
         // sync ran against the live palette by construction — stamp it for
         // the export gate (same contract as the worker's done branch)
         this._resultPalTok=this._palTok;
-        this.onProcessDone({result:out.result,dither:out.dither,sub:out.sub,out:out.out,swaps:out.swaps,gridW:job.gridW,gridH:job.gridH,mode:job.mode,dt:'0'});
+        this.onProcessDone({result:out.result,dither:out.dither,sub:out.sub,out:out.out,swaps:out.swaps,cleaned:out.cleaned,repaired:out.repaired,jps:out.jps,hull:out.hull,crown:out.crown,adaptive:out.adaptive,vds:out.vds||null,phys:out.phys||null,gridW:job.gridW,gridH:job.gridH,mode:job.mode,dt:'0'});
       }catch(e){
         clearTimeout(this._genTimer);
         this._pendingJob=null;
@@ -1582,6 +1809,7 @@ const INTERACTIVE_SEL='button,a[href],input,select,textarea,label,summary,[conte
       this._resultPalTok=this._palTok;
       if(this.state.result)this.pushSnapshot(); // regenerate becomes undoable
       this.state.result=m.result;this.state.gridW=m.gridW;this.state.gridH=m.gridH;
+      this._lastRepaired=m.repaired||0;this._lastJps=m.jps||null;this._lastHull=m.hull||0;this._lastCrown=m.crown||null;this._lastAdaptive=m.adaptive||null;this._lastPhys=m.phys||null;this._lastVds=m.vds||null;
       this.pushPattern(); // renderer always receives the view-rotated grid
       this.renderer.setCellSize(+this.el.cellSize.value);
       this.renderer.setGrid(this.el.toggleGrid.classList.contains('on'));
@@ -1590,6 +1818,8 @@ const INTERACTIVE_SEL='button,a[href],input,select,textarea,label,summary,[conte
       this.invalidateCounts();
       this.fitZoom();
       this.updatePalette();this.updatePills();
+      this._renderPhysReport();
+      this._renderVis?.();
       this.el.canvasWrap.hidden=false;this.el.emptyState.style.display='none';
       // re-enable the FULL result button set via the single symmetric
       // counterpart of generate()'s setResultEnabled(false). The manual list
@@ -1634,18 +1864,393 @@ const INTERACTIVE_SEL='button,a[href],input,select,textarea,label,summary,[conte
       this.stockResultRefresh?.();
     },
     // sync fallback (if worker unavailable) — same shared pipeline as the worker
-    syncProcess(imgData,gridW,gridH,mode,maxColors,stock,metric){
+    syncProcess(imgData,gridW,gridH,mode,maxColors,stock,metric,dither,clean,solvers){
       // LUT cache handoff: the medium tier's 1MB step-4 cube is a pure
       // function of (palette, metric, gamut) — reuse it across regens of the
       // same settings instead of refilling per call (worker side mirrors this)
       if(!this._lutCache)this._lutCache={key:null,lut:null};
       return Pipeline.process({
-        src:imgData.data,gridW,gridH,mode,maxColors,stock,metric,
+        src:imgData.data,gridW,gridH,mode,maxColors,stock,metric,dither:dither||'fs',clean:!!clean,
+        pel:solvers&&solvers.pel,repair:solvers&&solvers.repair,feas:solvers&&solvers.feas,jps:solvers&&solvers.jps,hull:solvers&&solvers.hull,pds:solvers&&solvers.pds,apex:solvers&&solvers.apex,crown:solvers&&solvers.crown,adaptive:solvers&&solvers.adaptive,
+        phys:solvers&&solvers.phys||undefined,
+        vds:solvers&&solvers.vds||undefined,
         pal:ctx(),
         lutCache:this._lutCache,
         lutKey:(this._palTok||'')+'|'+(metric||'de2000'),
         onProgress:null
       });
+    },
+    // vds option for pipeline dispatches: off → undefined (the pipeline stays
+    // bit-identical); on → the VIS panel's LIVE geometry (pitch/dist in mm) so
+    // the solver descends EXACTLY the energy the VIS card judges with — one
+    // source of truth for both sides of round 31's judge/generator pair.
+    // Rounds bounded: each round is a full scan; the bench times real grids.
+    _vdsOpt(){
+      if(!this.state.vds)return undefined;
+      return {pitch:+this.state.visPitch||5,dist:+this.state.visDist||1000,rounds:2};
+    },
+    // phys option for pipeline dispatches: the toggle is boolean; a loaded
+    // calibration upgrades it to the MEASURED model ({measured:{kc,add}} —
+    // round 29 affine, plus per-table in 'per' mode — round 30), else the
+    // pipeline's default preset. Kept as a helper so every dispatch site
+    // (process/scan/worker/sync) changes in ONE place.
+    // STALE GUARD (round 30): a calibration is fitted against ONE palette
+    // (its beads ARE the palette's colors); after a brand/tier switch the
+    // pair describes different plastic. The affine pair degrades gracefully,
+    // but the per table is index-aligned and CANNOT — so any calibration
+    // carrying a fit-time palette token that no longer matches falls back to
+    // the nominal preset, loudly (one toast), instead of silently
+    // mis-compensating.
+    _physOpt(){
+      if(!this.state.phys)return undefined;
+      const c=this.state.calib;
+      if(!c)return true;
+      if(c.meta&&c.meta.tok&&this._palTok&&c.meta.tok!==this._palTok){
+        if(!this._calibStaleWarned){this._calibStaleWarned=true;this.toast('色板已更换，实测标定不再适用——已回退标称预设，请重新标定')}
+        return true;
+      }
+      const m={kc:c.kc,add:c.add};
+      if(c.mode==='per'&&c.per)m.per=c.per;
+      return {measured:m};
+    },
+    // the phys params object the app currently runs with (calibrated when a
+    // calibration is loaded) — single source for _advPal, the report panel
+    // and tests; validates loudly through physical.params. Carries the same
+    // stale guard as _physOpt so scorer and generator can never disagree.
+    _physParams(){
+      const c=this.state.calib;
+      if(c&&!(c.meta&&c.meta.tok&&this._palTok&&c.meta.tok!==this._palTok)){
+        const m={kc:c.kc,add:c.add};
+        if(c.mode==='per'&&c.per)m.per=c.per;
+        return PHYS.params({measured:m});
+      }
+      return PHYS.params({});
+    },
+    // advisor-space consistency: with the physical forward model active, the
+    // fidelity score / deviation heatmap / Pareto scan must judge the artwork
+    // the user will actually hold (effective colors), not the flat
+    // idealization the generator moved AWAY from. Memoized per palette token
+    // + param digest; params() validates once on first use — and the memo
+    // key covers the calibrated pair too (digest separates it).
+    _advPal(){
+      const base=ctx();
+      if(!this.state.phys)return base;
+      const p=this._physParams();
+      const key=(this._palTok||'')+'|'+PHYS.digest(p);
+      if(this._advPhys&&this._advPhysKey===key)return this._advPhys;
+      this._advPhys=PHYS.effectiveCtx(base,p);
+      this._advPhysKey=key;
+      return this._advPhys;
+    },
+
+    // ---- PHYS report panel (物理正向模型 panel group) ----
+    // Surfaces _lastPhys — the forward-model geometry the CURRENT result was
+    // pre-compensated with — as a to-scale one-cell diagram (lit bead face /
+    // hole / exposed plate), the geometry coefficients, and the medium bias
+    // of the live palette under that preset (mean ΔE2000 catalog→effective
+    // + signed ΔL/ΔC: the darkening/desaturation being pre-compensated).
+    // Pure display: grid/score/exports untouched. Hidden when the result
+    // wasn't phys-built; sparse-el tolerant; a malformed report hides the
+    // panel instead of killing result adoption (display layer only).
+    _renderPhysReport(){
+      const el=this.el.physReport;
+      if(!el)return;
+      const rep=this._lastPhys;
+      if(!rep){el.hidden=true;el.innerHTML='';return}
+      try{
+        // PROFILE live-match (round 30): a per-mode report carries only the
+        // affine pair (the per table never crosses the worker boundary), so
+        // when the live calibration IS the one that built this result, swap
+        // in the full per params — the panel then shows the very table the
+        // matching ran with, not its affine null
+        let p=PHYS.params(rep); // validates + normalizes (kc/kp extras ignored)
+        const cal0=this.state.calib;
+        const perLive=rep.measured&&rep.measured.mode==='per'&&cal0&&cal0.mode==='per'&&cal0.per&&
+          cal0.kc===rep.measured.kc&&cal0.add===rep.measured.add;
+        if(perLive)p=PHYS.params({measured:{kc:rep.measured.kc,add:rep.measured.add,per:cal0.per}});
+        const fr=PHYS.fractions(p);
+        const pal=ctx(); // numeric ctx, same source as _advPal
+        const n=pal.RGB.length;
+        const bias=this._physBias(p);
+        const eff=PHYS.effectiveCtx(pal,p);
+        const pc=v=>(100*v).toFixed(1)+'%',f3=v=>v.toFixed(3),sg=v=>(v>=0?'+':'')+v.toFixed(1);
+        const rgb=a=>`rgb(${a[0]},${a[1]},${a[2]})`;
+        const byL=n?[...Array(n).keys()].sort((a,b)=>pal.LAB[a*3]-pal.LAB[b*3]):[];
+        const mid=n?byL[Math.floor(n/2)]:-1;
+        // representative pairs (spread by lightness): each bead's catalog
+        // swatch vs what it physically reads at distance under this model
+        const picks=n?[...new Set([0,.25,.5,.75,1].map(q=>byL[Math.round(q*(n-1))]))]:[];
+        const pairs=picks.map(i=>`<span class="pr-pair" title="目录色 → 成品观感（色板第 ${i+1} 色）">`+
+          `<i style="background:${rgb(pal.RGB[i])}"></i><em>→</em>`+
+          `<i style="background:${rgb(eff.RGB[i])}"></i></span>`).join('');
+        let head,bar,rows;
+        if(p.measured){
+          // CALIBRATED: the affine pair came from the user's own photo —
+          // geometry segments are not meaningful; show the measured budget
+          // (bead-surface share kc + additive plate term + the remainder the
+          // fit leaves as absorbed light) and the fit's own honesty numbers.
+          // PROFILE (per-live): the forward model IS the per-color table —
+          // no budget bar exists; show the measured spread vs the affine null
+          const addLin=[0,1,2].map(c=>CM.srgbToLinear(CM.hexToRgb(p.measured.add)[c]));
+          const addFrac=Math.min(1-p.measured.kc,Math.max(0,(addLin[0]+addLin[1]+addLin[2])/3));
+          const rest=Math.max(0,1-p.measured.kc-addFrac);
+          const face=mid>=0?rgb(eff.RGB[mid]):'#3a332d';
+          const cal=this.state.calib;
+          const meta=cal&&cal.kc===p.measured.kc&&cal.add===p.measured.add&&cal.meta?cal.meta:null;
+          if(perLive){
+            head=`<div class="pr-head"><div class="pr-title">成品空间报告</div>`+
+              `<div class="pr-preset">全色实测（逐色 ${rep.measured.perN} 色）</div></div>`;
+            bar=`<div class="pr-bar" title="前向模型 = 逐色实测表：每个色板色的成品观感直接来自标定照片，无参数族">`+
+              `<span style="width:100%;background:${face}"></span></div>`+
+              `<div class="pr-legend">前向模型 = <b>逐色实测表</b>（照片直测，无参数族） · 相对仿射零模型：平均 <b>ΔE ${meta.perMeanDE.toFixed(2)}</b> · 最大 <b>${meta.perMaxDE.toFixed(2)}</b></div>`;
+            rows=`<div class="pr-row">γ̂ ${meta.gamma.toFixed(3)} · 光照场 ±${(meta.fieldRange*100).toFixed(0)}%（纸边实测，已校正） · 仿射零模型 kc ${f3(p.measured.kc)} · 加性<span class="sw" style="background:${this.esc(p.measured.add)}"></span>${this.esc(p.measured.add)}</div>`+
+              (meta?`<div class="pr-legend" style="margin-top:5px">拟合残差 <b>ΔE2000 ${meta.residDE.toFixed(2)}</b> · 平面模型残差 <b>${meta.nullDE.toFixed(2)}</b> · r² ${meta.r2.toFixed(3)}（${meta.n} 格）——逐颜料物理被实测，而非被假设</div>`:'');
+          }else{
+            head=`<div class="pr-head"><div class="pr-title">成品空间报告</div>`+
+              `<div class="pr-preset">${rep.measured&&rep.measured.mode==='per'?'全色实测（逐色）':'已标定（实测）'}</div></div>`;
+            bar=`<div class="pr-bar" title="实测仿射的一格预算：珠面贡献 + 加性底色 + 未归属（吸收）">`+
+              `<span style="width:${pc(p.measured.kc)};background:${face}"></span>`+
+              `<span style="width:${pc(addFrac)};background:${this.esc(p.measured.add)}"></span>`+
+              `<span style="width:${pc(rest)};background:#0c0a09"></span></div>`+
+              `<div class="pr-legend">珠面系数 <b>${pc(p.measured.kc)}</b> · 加性底色 <b>${pc(addFrac)}</b> · 其余 <b>${pc(rest)}</b>（实测仿射预算，非几何面积）</div>`;
+            rows=`<div class="pr-row">实测 kc ${f3(p.measured.kc)} · 加性底色<span class="sw" style="background:${this.esc(p.measured.add)}"></span>${this.esc(p.measured.add)}</div>`+
+              (meta?`<div class="pr-legend" style="margin-top:5px">拟合残差 <b>ΔE2000 ${meta.residDE.toFixed(2)}</b> · 平面模型残差 <b>${meta.nullDE.toFixed(2)}</b>（${meta.n} 格 · r² ${meta.r2.toFixed(3)}）${meta.gamma!=null?' · γ̂ '+meta.gamma.toFixed(3):''}——介质条件被量化，而非假设</div>`:'');
+          }
+        }else{
+          // the bar doubles as a to-scale "what one cell looks like" diagram:
+          // lit face carries the median-lightness bead's EFFECTIVE color, the
+          // hole its holeK-darkened interior, the plate the preset plate color
+          const face=mid>=0?rgb(eff.RGB[mid]):'#3a332d';
+          // hole interior = holeK·beadLin mapped back through sRGB — the same
+          // linear-light route renderer.js pixel-verifies for the realism preview
+          const hole=mid>=0?rgb(pal.RGB[mid].map(v=>CM.linearToSrgb255(p.holeK*CM.srgbToLinear(v)))):'#0c0a09';
+          head=`<div class="pr-head"><div class="pr-title">成品空间报告</div>`+
+            `<div class="pr-preset">${PHYS_PRESET_NAMES[p.preset]||this.esc(p.preset)}</div></div>`;
+          bar=`<div class="pr-bar" title="一格的面积构成（按预设几何比例）">`+
+            `<span style="width:${pc(fr.fDisk-fr.fHole)};background:${face}"></span>`+
+            `<span style="width:${pc(fr.fHole)};background:${hole}"></span>`+
+            `<span style="width:${pc(fr.fPlate)};background:${this.esc(p.plate)}"></span></div>`+
+            `<div class="pr-legend">珠面 <b>${pc(fr.fDisk-fr.fHole)}</b> · 孔洞 <b>${pc(fr.fHole)}</b> · 底板 <b>${pc(fr.fPlate)}</b>（一格面积占比）</div>`;
+          rows=`<div class="pr-row">kc ${f3(fr.kc)} · kp ${f3(fr.kp)} · 孔壁遮光 ${f3(p.holeK)} · 底板<span class="sw" style="background:${this.esc(p.plate)}"></span>${this.esc(p.plate)}</div>`;
+        }
+        el.innerHTML=head+bar+rows+
+          `<div class="pr-legend" style="margin-top:5px">介质偏差（本图色板 ${bias.n} 色 · 目录色 → 成品观感）：平均 <b>ΔE2000 ${bias.de.toFixed(2)}</b> · ΔL ${sg(bias.dl)}（偏暗） · ΔC ${sg(bias.dc)}（偏灰）</div>`+
+          (pairs?`<div class="pr-pairs">${pairs}</div>`:'')+
+          (p.measured&&p.measured.per
+            ?`<div class="pr-note">本图已按<b>你的逐色实测前向模型</b>匹配并预补偿：每个色板色的成品观感都来自你标定照片的直测值（色调 γ 与光照场同张照片实测）——不再有参数族假设。</div>`
+            :p.measured
+            ?`<div class="pr-note">本图已按<b>你的实测仿射模型</b>（照片标定）匹配并预补偿；标定把「补偿幅度」从标称几何换成了你手上豆子的测量值。</div>`
+            :`<div class="pr-note">本图已在成品空间匹配并预补偿（自动反偏暗、反去饱和）；数值以标称几何为条件（见上方说明）。</div>`);
+        el.hidden=false;
+      }catch(e){
+        el.hidden=true;el.innerHTML='';
+      }
+    },
+    // palette-level medium bias (PHYS.biasOf: mean ΔE2000 catalog→effective
+    // + signed ΔL/ΔC), memoized by palette token + param digest — recomputed
+    // only when the palette or preset changes, never per regen (same keying
+    // discipline as _advPal)
+    _physBias(p){
+      const key=(this._palTok||'')+'|'+PHYS.digest(p);
+      if(this._physBiasCache&&this._physBiasKey===key)return this._physBiasCache;
+      this._physBiasCache=PHYS.biasOf(ctx(),p);
+      this._physBiasKey=key;
+      return this._physBiasCache;
+    },
+
+    // ---- CAL: photometric calibration (round 29) -----------------------------
+    // Breaks the round-28 honesty boundary "geometry constants are nominal,
+    // magnitude not robust": the user builds a swatch of representative
+    // palette colors (black border ring), photographs the FINISHED piece on
+    // white paper, and the app fits the affine forward model to THEIR beads
+    // (calibrate.js). Ironed/un-ironed are calibrated independently — the fit
+    // measures whichever physics was photographed. Result: state.calib holds
+    // the measured pair, _physOpt dispatches phys:{measured:…} and every
+    // space (matching/dither/solvers/crown/adaptive/advisor) follows for free.
+
+    // step ① : emit the calibration chart as a normal RESULT (border ring +
+    // inner grid) so export/print/BOM/assembly serve it like any pattern.
+    // The working source image is NOT touched — the next 生成 returns to it.
+    // Chart modes (round 30): 全色 — every palette color gets its own patch
+    // (⌈√n⌉², per-color table becomes identifiable); 快速 — the round-29
+    // representative 6×6 (affine pair only).
+    _genCalibSwatch(){
+      let sw;
+      try{sw=CAL.swatchLabels(ctx(),this.state.calibChart==='quick'?{size:6}:{full:true})}
+      catch(e){this.toast('无法生成标定图: '+((e&&e.message)||e));return}
+      this._calibSwatch={labels:Array.from(sw.labels),size:sw.size,ring:sw.ring,full:sw.full,tok:this._palTok||''};
+      this.saveSettings();
+      this.applyResult({result:sw.grid,gridW:sw.full,gridH:sw.full,phys:null});
+      this._renderCalibOut();
+      const beads=sw.full*sw.full;
+      this.toast(this.state.calibChart==='quick'
+        ?`快速标定图已生成（${sw.full}×${sw.full}，${beads} 颗）：导出图纸 → 用你的豆拼好 → 放白纸上俯拍（四边留纸边）→ 上传照片`
+        :`全色标定图已生成（${sw.full}×${sw.full}，${beads} 颗，覆盖色板全部 ${ctx().RGB.length} 色）：拼好（熨烫或不熨均可）→ 放白纸上俯拍 → 上传照片`);
+    },
+    // step ④ : decode the photo (orientation-aware, downscaled — cell means
+    // survive resampling; the analysis needs ≤ a few hundred px per cell)
+    async _onCalibPhoto(file){
+      try{
+        const bmp=await createImageBitmap(file,{imageOrientation:'from-image'});
+        const MAX=768,sc=Math.min(1,MAX/Math.max(bmp.width,bmp.height));
+        const w=Math.max(1,Math.round(bmp.width*sc)),h=Math.max(1,Math.round(bmp.height*sc));
+        const cv=document.createElement('canvas');cv.width=w;cv.height=h;
+        const g=cv.getContext('2d',{willReadFrequently:true});
+        g.drawImage(bmp,0,0,w,h);
+        const id=g.getImageData(0,0,w,h);
+        if(bmp.close)bmp.close();
+        this._runCalibFit(id.data,w,h);
+      }catch(e){this.toast('无法读取照片: '+((e&&e.message)||e))}
+    },
+    // the fit itself: loud failures carry user-actionable guidance from
+    // calibrate.js; a stale swatch (palette switched since ①) rejects hard —
+    // fitting a photo against the wrong color map would silently mis-compensate
+    _runCalibFit(data,w,h){
+      if(!this._calibSwatch){this.toast('请先生成标定图，拼好并拍摄后再上传');return}
+      if(this._calibSwatch.tok&&(this._palTok||'')!==this._calibSwatch.tok){
+        this.toast('色板已更换，标定图失效——请重新生成标定图并重拼重拍');return;
+      }
+      let fit;
+      try{
+        const R=+((this.el.calibRef&&this.el.calibRef.value)||0.85);
+        fit=CAL.calibratePhoto(data,w,h,{labels:Int32Array.from(this._calibSwatch.labels),size:this._calibSwatch.size},ctx().LIN,{refLin:[R,R,R]});
+      }catch(e){this.toast('标定失败: '+((e&&e.message)||e));return}
+      fit.R=+((this.el.calibRef&&this.el.calibRef.value)||0.85);
+      fit.at=Date.now();
+      this._calibFit=fit;
+      this._renderCalibOut();
+    },
+    _applyCalib(){
+      const f=this._calibFit;
+      if(!f)return;
+      const per=f.per&&f.perN>0?Array.from(f.per):null;
+      this.state.calib={mode:per?'per':'affine',kc:f.kc,add:f.addHex,per,
+        meta:{residDE:f.residDE,nullDE:f.nullDE,r2:f.r2,n:f.n,R:f.R,at:f.at,
+          gamma:f.gamma==null?1:+f.gamma,fieldOk:!!(f.field&&f.field.ok),fieldRange:f.field?+f.field.range||0:0,
+          perMeanDE:f.perMeanDE||0,perMaxDE:f.perMaxDE||0,perN:f.perN||0,
+          tok:this._calibSwatch?this._calibSwatch.tok||'':(this._palTok||'')}};
+      this._calibFit=null;
+      this._calibStaleWarned=false;
+      this.saveSettings();
+      this._renderCalibOut();
+      this.toast(this.state.phys
+        ?(per?'已应用全色实测标定（逐色）:下次生成将按你豆子的逐色实测参数预补偿':'已应用实测标定：下次生成将按你豆子的实测参数预补偿')
+        :'已应用实测标定（当前「物理正向模型」为关闭状态，开启后生效）');
+      if(this.state.src){this._genQuiet=true;this.generate()}
+    },
+    _clearCalib(){
+      this.state.calib=null;
+      this._calibStaleWarned=false;
+      this.saveSettings();
+      this._renderCalibOut();
+      this.toast('已清除标定：回到标称几何预设');
+      if(this.state.src){this._genQuiet=true;this.generate()}
+    },
+    // the calibration card: steps + chart-mode radios + reference picker +
+    // fit readout + actions. Sparse-el tolerant like every panel (stub
+    // harnesses must not throw).
+    _renderCalibOut(){
+      const box=this.el.calibBox;
+      if(box)box.hidden=!this.state.phys;
+      const out=this.el.calibOut,applyRow=this.el.calibApplyRow,activeRow=this.el.calibActiveRow;
+      if(!out&&!applyRow&&!activeRow)return;
+      const f=this._calibFit,cal=this.state.calib;
+      if(out){
+        if(f){
+          out.hidden=false;
+          const gm=f.gamma==null?1:f.gamma;
+          const tone=Math.abs(gm-1)<0.02?'与标准 sRGB 一致':`偏离 ${(gm>=1?'+':'')}${((gm-1)*100).toFixed(1)}%（已实测并校正）`;
+          const field=f.field&&f.field.ok
+            ?`光照场 ±${(f.field.range*100).toFixed(0)}%（纸边实测，已逐格校正）`
+            :'光照场未校正（纸边不足）';
+          out.innerHTML=`<div class="co-line">${f.perN>0?'<b>全色逐色实测</b> '+f.perN+' 色':'快速仿射实测'} · <b>kc ${f.kc.toFixed(3)}</b> · 加性底色<span class="sw" style="background:${this.esc(f.addHex)}"></span>${this.esc(f.addHex)}</div>`+
+            `<div class="co-line">色调响应 γ̂ <b>${gm.toFixed(3)}</b>（${tone}） · ${field}</div>`+
+            `<div class="co-line">拟合残差 <b>ΔE2000 ${f.residDE.toFixed(2)}</b> · 平面模型残差 ${f.nullDE.toFixed(2)} · r² ${f.r2.toFixed(3)}（${f.n} 格 · 旋转 ${f.rot*90}° 自动识别）</div>`+
+            (f.perN>0
+              ?`<div class="co-line">逐色 vs 仿射：平均 ${f.perMeanDE.toFixed(2)} · 最大 ${f.perMaxDE.toFixed(2)} ΔE${f.perMeanDE>0.8?'——逐颜料差异真实存在，全色实测有效':'——本批豆的偏差可用仿射描述'}</div>`:'')+
+            (f.nullDE-f.residDE>1
+              ?`<div class="co-line co-good">实测模型显著优于平面模型（−${(f.nullDE-f.residDE).toFixed(1)} ΔE）——介质偏差真实存在，标定有效</div>`
+              :`<div class="co-line co-note">平面模型残差与实测持平——这批豆/工艺的介质偏差可忽略，标定如实反映</div>`);
+        }else if(cal){
+          out.hidden=false;
+          const stale=cal.meta&&cal.meta.tok&&this._palTok&&cal.meta.tok!==this._palTok;
+          out.innerHTML=`<div class="co-line">当前生效：${stale?'<b>（色板已更换，标定失效）</b> ':''}${cal.mode==='per'?`<b>全色逐色实测</b> ${cal.meta.perN} 色`:`实测 <b>kc ${cal.kc.toFixed(3)}</b> · 加性底色<span class="sw" style="background:${this.esc(cal.add)}"></span>${this.esc(cal.add)}`}`+
+            (cal.meta?` · 拟合残差 ΔE ${cal.meta.residDE.toFixed(2)} / 平面 ${cal.meta.nullDE.toFixed(2)}${cal.meta.gamma!=null?' · γ̂ '+cal.meta.gamma.toFixed(3):''}`:'')+
+            (stale?`<div class="co-line co-note">标定针对的色板与当前不同——生成已回退标称预设，请重新标定</div>`:'')+`</div>`;
+        }else out.hidden=true;
+      }
+      if(applyRow)applyRow.hidden=!f;
+      if(activeRow)activeRow.hidden=!cal;
+    },
+    // visibility entry (toggle + init + chart-mode radios): the whole card
+    // serves the phys feature; the radios reflect state.calibChart and the
+    // info line shows what the CURRENT palette's chart will look like
+    _renderCalibState(){
+      this._renderCalibOut();
+      if(this.el.calibChartFull&&this.el.calibChartFull.checked!==(this.state.calibChart!=='quick'))
+        this.el.calibChartFull.checked=this.state.calibChart!=='quick';
+      if(this.el.calibChartQuick&&this.el.calibChartQuick.checked!==(this.state.calibChart==='quick'))
+        this.el.calibChartQuick.checked=this.state.calibChart==='quick';
+      if(this.el.calibChartInfo){
+        try{
+          const n=ctx().RGB.length;
+          const inner=Math.max(3,Math.ceil(Math.sqrt(n)));
+          const qi=Math.max(3,Math.min(6,Math.floor(Math.sqrt(n))));
+          this.el.calibChartInfo.textContent=inner<=24
+            ?`全色图 ${inner+2}×${inner+2}（${(inner+2)*(inner+2)} 颗，逐色实测） · 快速图 ${qi+2}×${qi+2}（${(qi+2)*(qi+2)} 颗，仅仿射）`
+            :'当前色板过大，全色图不可用——请用快速标定';
+        }catch(e){this.el.calibChartInfo.textContent=''}
+      }
+    },
+
+    // ---- VIS: the CSF observer panel (round 31) -------------------------------
+    // The eye side, made a first-class citizen: critical distances for the
+    // CURRENT bead pitch (where adjacent-bead chromatic blending actually
+    // kicks in) + this pattern's CSF-weighted error per opponent channel at
+    // the selected viewing distance. Judged via _advPal — the same space the
+    // advisor uses (effective when phys is on, catalog when off); display
+    // layer only, sparse-el tolerant, a failure hides lines instead of the app.
+    _renderVis(){
+      const box=this.el.visBox,out=this.el.visOut;
+      if(box)box.hidden=!this.state.phys;
+      if(!out)return;
+      try{
+        const pitch=+this.state.visPitch||5,dist=+this.state.visDist||1000;
+        if(this.el.visDist&&this.el.visDist.value!=String(dist))this.el.visDist.value=String(dist);
+        if(this.el.visPitch&&+this.el.visPitch.value!==pitch)this.el.visPitch.value=String(pitch);
+        const m=v=>(v/1000).toFixed(2)+' m';
+        const dRg10=OB.criticalDistance(pitch,'rg',0.1,0.5);
+        const dRg50=OB.criticalDistance(pitch,'rg',0.5,0.5);
+        const dBy10=OB.criticalDistance(pitch,'by',0.1,0.5);
+        const fBead=OB.beadFreqDeg(pitch,dist);
+        const gAlt={rg:OB.gainRG(fBead*0.5),by:OB.gainBY(fBead*0.5),lum:OB.gainLum(fBead*0.5)};
+        let html=`<div class="co-line">混色临界（相邻豆交替 · 存活 &lt;10%）：<b>红绿 ${m(dRg10)}</b> · 蓝黄 ${m(dBy10)} · 亮度颗粒 ${m(OB.criticalDistance(pitch,'lum',0.1,0.5))}（几乎不可及）</div>`+
+          `<div class="co-line">本距离 ${m(dist)}：豆频 ${fBead.toFixed(2)} 周/度 · 交替分量存活 红绿 <b>${(gAlt.rg*100).toFixed(0)}%</b> / 蓝黄 ${(gAlt.by*100).toFixed(0)}% / 亮度 ${(gAlt.lum*100).toFixed(0)}%</div>`;
+        // this pattern's CSF-weighted error (needs the source grid + result)
+        const res=this.state.result,src=this._srcGrid;
+        if(res&&src&&src.length===res.length*4){
+          try{
+            const err=OB.errorFieldOf(res,this._advPal().LIN,src,this.state.gridW,this.state.gridH);
+            const v=OB.visibility(err,this.state.gridW,this.state.gridH,{pitch,dist});
+            html+=`<div class="co-line">本图加权误差（×10⁻³ 线性）：红绿 <b>${(v.rg.vrms*1e3).toFixed(1)}</b>（存活 ${(v.rg.ratio*100).toFixed(0)}%） · 蓝黄 ${(v.by.vrms*1e3).toFixed(1)}（${(v.by.ratio*100).toFixed(0)}%） · 亮度 ${(v.lum.vrms*1e3).toFixed(1)}（${(v.lum.ratio*100).toFixed(0)}%）</div>`;
+            // round 32: if THIS grid was VDS-refined (at any distance), report
+            // the refine — the energy above is already the post-refine number
+            const vd=this._lastVds;
+            if(vd&&typeof vd.swaps==='number'&&vd.swaps>0&&vd.before>0)
+              html+=`<div class="co-line co-good">观视距离精修已生效：${vd.swaps} 次换珠，观视者能量 −${(100*(1-vd.after/vd.before)).toFixed(1)}%</div>`;
+            if(dist<dRg50)
+              html+=`<div class="co-line co-note">距离 &lt; 红绿半混色（${m(dRg50)}）：抖动混色仍大半可见——近距离展示建议降低抖动强度或减少用色</div>`;
+            else if(dist<dRg10)
+              html+=`<div class="co-line co-note">介于半混色与混色临界之间（${m(dRg50)}–${m(dRg10)}）：色度混融部分生效，亮度颗粒在此距离反而最显</div>`;
+            else
+              html+=`<div class="co-line co-good">已越过红绿混色临界（${m(dRg10)}）：相邻豆色度混融基本生效</div>`;
+          }catch(e){/* oversized grid or stale palette — the geometry lines stay */}
+        }
+        out.hidden=false;
+        out.innerHTML=html;
+      }catch(e){
+        out.hidden=true;out.innerHTML='';
+      }
     },
 
     fitZoom(){this.renderer.fitZoom();this.updateZoomLabel()},
@@ -1720,11 +2325,11 @@ const INTERACTIVE_SEL='button,a[href],input,select,textarea,label,summary,[conte
       const src=this._srcGrid,res=this.state.result;
       if(!src||!res||src.length!==res.length*4){this._deviation=null;this._devStats=null;return null}
       if(this._devStats)return this._devStats;
-      const f=Advisor.fidelity(res,src,ctx(),
+      const f=Advisor.fidelity(res,src,this._advPal(),
         this.state.gridW,this.state.gridH);
       if(!f.perCell){this._deviation=null;this._devStats={mean:0,p95:0,none:true};return this._devStats}
       this._deviation=f.perCell;
-      this._devStats={mean:f.blockMean,p95:f.blockP95,cellMean:f.mean,bad:f.bad||0};
+      this._devStats={mean:f.blockMean,p95:f.blockP95,cellMean:f.mean,bad:f.bad||0,singleton:f.singleton||0,singletons:f.singletons||0};
       return this._devStats;
     },
     // score = 100 - 7·meanΔE (clamped) — delegate to the shared advisor
@@ -1755,7 +2360,9 @@ const INTERACTIVE_SEL='button,a[href],input,select,textarea,label,summary,[conte
       if(score<75&&this.state.mode!=='perfect')tips.push('「完美复现」模式配合抖动可提升渐变还原');
       const c=this.getColorCounts();
       if(c.length>40&&this.state.maxColors===0)tips.push('开启限色可减少购豆种类（当前 '+c.length+' 色）');
-      this.el.qualityHint.textContent=`区域平均色差 ΔE ${st.mean.toFixed(1)} · P95 ${st.p95.toFixed(1)}`+(tips.length?' · '+tips[0]:'');
+      if(!this.state.clean&&st.singleton>0.02)tips.push('孤立单珠 '+((st.singleton*100).toFixed(1))+'%，可开启「清理孤立单珠」便于拼制');
+      if(st.singleton>0.02&&!this.state.pel&&!this.state.repair)tips.push('感知求解器 PEL/DPP 可在 Worker 内迭代压制孤立单珠并降低远观误差');
+      this.el.qualityHint.textContent=`区域平均色差 ΔE ${st.mean.toFixed(1)} · P95 ${st.p95.toFixed(1)} · 单珠 ${(st.singleton*100).toFixed(1)}%`+(tips.length?' · '+tips[0]:'');
       this.el.qualityHint.hidden=false;
     },
     toggleHeatmap(){
@@ -1835,7 +2442,7 @@ const INTERACTIVE_SEL='button,a[href],input,select,textarea,label,summary,[conte
         const gh=Math.max(1,Math.round(cols*h/w));
         const data=this._gridPixels(cols,gh);
         for(const mode of ['perfect','medium','basic'])
-          jobs.push({src:new ImageData(new Uint8ClampedArray(data),cols,gh),gridW:cols,gridH:gh,mode,maxColors:this.state.maxColors,metric:this.state.metric});
+          jobs.push({src:new ImageData(new Uint8ClampedArray(data),cols,gh),gridW:cols,gridH:gh,mode,maxColors:this.state.maxColors,metric:this.state.metric,dither:this.state.dither,clean:this.state.clean,pel:this.state.pel,repair:this.state.repair,feas:this.state.feas,jps:this.state.jps,hull:this.state.hull});
       }
       return jobs;
     },
@@ -1857,7 +2464,7 @@ const INTERACTIVE_SEL='button,a[href],input,select,textarea,label,summary,[conte
       if(this.worker){
         // seq rides along: every scan reply carries it back so stale scans
         // (closed panel, superseded scan) can be dropped on arrival
-        this.worker.postMessage({type:'scan',jobs,seq},jobs.map(j=>j.src.data.buffer));
+        this.worker.postMessage({type:'scan',jobs,seq,phys:this._physOpt()},jobs.map(j=>j.src.data.buffer));
         // scan work now sits in the worker's queue ahead of any generate
         // dispatched while the scan grinds (armed BEFORE the first beat: the
         // worker's done:0 scanProgress only arrives after this post races a
@@ -1872,7 +2479,7 @@ const INTERACTIVE_SEL='button,a[href],input,select,textarea,label,summary,[conte
       // old single-shot loop froze the tab for all 15 configs (precisely in
       // the degraded sessions that lost the worker), and a throw inside it
       // stranded the modal on 正在扫描 forever with no handler
-      Advisor.scanChunked(jobs,ctx(),
+      Advisor.scanChunked(jobs,this._advPal(),
         (d,t)=>{if(seq===this._scanSeq)this.el.scanProgress.textContent=`正在扫描 ${d}/${t} 种配置…`},
         null, // no phase beats needed: every chunk boundary renews nothing
               // (no worker to watch) but yields the thread to paint

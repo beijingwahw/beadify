@@ -10,6 +10,7 @@
 import * as CM from './colormath.js';
 import * as BP from './pipeline.js';
 import * as BA from './advisor.js';
+import * as PH from './physical.js';
 
 // {LAB,RGB,LIN,C} arrays for the active palette (LAB is flat) — constructed
 // by the ONE shared builder in colormath.js (same shape as colorscience's
@@ -25,6 +26,19 @@ let PAL_TOK='';
 // PAL_TOK+metric so a palette switch naturally misses; dropped wholesale on
 // palette accept to free the 1MB array instead of leaving it for a dead key
 let LUT_CACHE=null;
+// artwork-space (physical forward model) palette, memoized by param digest
+// AND palette token — process/scan messages carrying `phys` run against the
+// bead-geometry effective colors (dot-gain pre-compensation) while labels
+// keep addressing the real catalog (index-aligned transform)
+let PHYS_CTX=null;
+function workPal(phys){
+  if(!phys)return PAL_CTX;
+  const p=PH.params(typeof phys==='object'?phys:{});
+  const dig=PH.digest(p);
+  if(!PHYS_CTX||PHYS_CTX.dig!==dig||PHYS_CTX.tok!==PAL_TOK)
+    PHYS_CTX={dig,tok:PAL_TOK,ctx:PH.effectiveCtx(PAL_CTX,p)};
+  return PHYS_CTX.ctx;
+}
 // highest process jobId accepted so far. Messages queue up while a job
 // grinds; a queued job the app has already superseded (slider drag, mode
 // switch) would still run to completion and burn seconds of CPU for a reply
@@ -49,7 +63,10 @@ function startScan(msg){
   // cross-config ranking lost). Finest grid's src IS the source resampled to
   // the reference resolution — no extra resample pass needed.
   const ref=BA.refOf(jobs);
-  const pal=PAL_CTX; // snapshot: an init arriving mid-scan must not mix palettes
+  // phys snapshot for the WHOLE scan (one params validation + one effective
+  // palette): every scored config and the reference-scale fidelity all judge
+  // the same artwork space the generator would emit
+  const pal=workPal(msg.phys); // snapshot: an init arriving mid-scan must not mix palettes
   const tok=PAL_TOK; // snapshot with it: scores are bound to the palette that was live at scan START — echoing a later PAL_TOK would stamp stale results with a token the app's gate trusts (process path does the same at its entry)
   const results=[];let i=0;
   // liveness beat BEFORE the first config: config 0 runs synchronously inside
@@ -111,20 +128,25 @@ self.onmessage=function(e){
       const out=BP.process({
         src:msg.imgData.data,gridW:msg.gridW,gridH:msg.gridH,mode:msg.mode,
         maxColors:msg.maxColors|0,stock:msg.stock||null,metric:msg.metric||null,pal:PAL_CTX,
+        dither:msg.dither||'fs',clean:!!msg.clean,phys:msg.phys||undefined,
+        pel:msg.pel,repair:msg.repair,jps:msg.jps,feas:msg.feas,hull:msg.hull,pds:msg.pds,apex:msg.apex,crown:msg.crown,adaptive:msg.adaptive,vds:msg.vds,
         lutCache:LUT_CACHE,lutKey:tok+'|'+(msg.metric||'de2000'),
         onPhase:phase=>self.postMessage({type:'alive',phase,jobId:msg.jobId}),
         onProgress:p=>self.postMessage({type:'progress',p,jobId:msg.jobId})
       });
       const dt=(performance.now()-t0).toFixed(0);
-      self.postMessage({type:'done',result:out.result,gridW:msg.gridW,gridH:msg.gridH,mode:msg.mode,dt,jobId:msg.jobId,tok,dither:out.dither,sub:out.sub,out:out.out,swaps:out.swaps},[out.result.buffer]);
+      self.postMessage({type:'done',result:out.result,gridW:msg.gridW,gridH:msg.gridH,mode:msg.mode,dt,jobId:msg.jobId,tok,dither:out.dither,sub:out.sub,out:out.out,swaps:out.swaps,cleaned:out.cleaned,repaired:out.repaired,jps:out.jps,hull:out.hull,pds:out.pds,apex:out.apex,crown:out.crown,adaptive:out.adaptive,vds:out.vds||null,phys:out.phys||null},[out.result.buffer]);
     }catch(err){
       self.postMessage({type:'error',message:String(err),jobId:msg.jobId,tok});
     }
     return;
   }
   // Pareto advisor: run the pipeline over configs (columns × mode) and score
-  // each with the shared fidelity metric; results are small plain objects
-  if(msg.type==='scan'){startScan(msg);return}
+  // each with the shared fidelity metric; results are small plain objects.
+  // The preamble (ref derivation, phys params) can throw on a malformed
+  // message — route that to scanError like the per-config failures instead of
+  // killing the worker
+  if(msg.type==='scan'){try{startScan(msg)}catch(err){self.postMessage({type:'scanError',message:String(err),seq:msg.seq})}return}
   // closing the scan panel (or superseding it with a new scan) must stop the
   // grind instead of burning the remaining configs for a discarded result
   if(msg.type==='scanCancel'){scanToken++;return}

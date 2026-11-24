@@ -497,6 +497,61 @@ input[type=range]:focus-visible{outline:2px solid var(--accent);outline-offset:2
 .spec-toggle.disabled{opacity:.5;cursor:default}
 .spec-toggle.disabled:hover{border-color:var(--border)}
 
+/* ===== PHYS forward-model report (物理正向模型 panel group) =====
+   Per-result card surfacing _lastPhys: cell-area fractions bar, geometry
+   coefficients and the medium bias of the live palette. Filled by
+   app.js _renderPhysReport from internal numbers only (no user data). */
+.phys-report{margin-top:8px;padding:9px 10px;border:1px solid var(--border);border-radius:var(--radius-sm);
+  background:var(--bg-card);font-size:10.5px;line-height:1.55;color:var(--text-dim)}
+.pr-head{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.pr-title{font-size:11px;font-weight:700;color:var(--text)}
+.pr-preset{flex-shrink:0;padding:1px 7px;border-radius:999px;background:var(--accent-soft);border:1px solid var(--accent);
+  color:var(--accent);font-size:10px;font-weight:600}
+/* one cell, to scale: lit bead face / hole aperture / exposed plate */
+.pr-bar{display:flex;height:12px;margin-top:7px;border-radius:3px;overflow:hidden;outline:1px solid var(--border)}
+.pr-bar>span{display:block;height:100%;box-shadow:inset -1px 0 0 rgba(0,0,0,.45)}
+.pr-legend{margin-top:3px;color:var(--text-mute);font-size:10px}
+.pr-legend b{color:var(--text-dim-strong);font-weight:600}
+.pr-row{margin-top:5px;font-family:var(--mono);font-size:10px;color:var(--text-mute)}
+.pr-row .sw{display:inline-block;width:9px;height:9px;border-radius:2px;vertical-align:-1px;margin:0 3px 0 5px;
+  outline:1px solid var(--border)}
+.pr-pairs{display:flex;gap:7px;margin-top:7px;flex-wrap:wrap}
+.pr-pair{display:flex;align-items:center;gap:2px}
+.pr-pair i{width:16px;height:16px;border-radius:3px;outline:1px solid var(--border);display:block}
+.pr-pair em{font-style:normal;color:var(--text-mute);font-size:9px;margin:0 1px}
+.pr-note{margin-top:6px;color:var(--text-mute);font-size:9.5px;line-height:1.5}
+/* photometric calibration card (round 29): swatch generation + photo fit —
+   swaps the nominal geometry for a photo-measured affine model of the user's
+   own beads. Same visual language as the phys report it extends. */
+.calib-box{margin-top:8px;padding:9px 10px;border:1px solid var(--border);border-radius:var(--radius-sm);
+  background:var(--bg-card);font-size:10.5px;line-height:1.55;color:var(--text-dim)}
+.calib-title{font-size:11px;font-weight:700;color:var(--text)}
+.calib-title .val{font-weight:400;color:var(--text-mute);font-size:9.5px;margin-left:4px}
+.calib-steps{margin-top:4px;color:var(--text-mute);font-size:10px}
+.calib-chart-row{margin-top:6px;display:flex;align-items:center;gap:10px;flex-wrap:wrap;font-size:10px;color:var(--text-dim)}
+.calib-chart-row .cc-opt{display:inline-flex;align-items:center;gap:3px;cursor:pointer;white-space:nowrap}
+.calib-chart-row input[type="radio"]{margin:0;accent-color:var(--accent)}
+.calib-chart-info{color:var(--text-mute);font-size:9px;flex:1;min-width:120px}
+.calib-box .btn-row{margin-top:7px;display:flex;gap:6px;flex-wrap:wrap}
+.calib-ref-row{margin-top:7px;font-size:10px;color:var(--text-mute);display:flex;align-items:center;gap:6px}
+.calib-ref-row select{font-size:10px;padding:1px 4px;border:1px solid var(--border);border-radius:3px;
+  background:var(--bg-card);color:var(--text-dim)}
+.calib-out{margin-top:7px;padding:6px 8px;border-radius:3px;background:rgba(127,127,127,.07);font-size:10.5px}
+.co-line{margin-top:2px}
+.co-line b{color:var(--text-dim-strong);font-weight:600}
+.co-line .sw{display:inline-block;width:9px;height:9px;border-radius:2px;vertical-align:-1px;margin:0 3px 0 5px;
+  outline:1px solid var(--border)}
+.co-good{color:var(--accent);font-size:10px}
+.co-note{color:var(--text-mute);font-size:10px}
+.calib-note{margin-top:6px;color:var(--text-mute);font-size:9.5px;line-height:1.5}
+.vis-box{margin-top:7px;padding:7px 9px;border:1px solid var(--border);border-radius:5px;background:rgba(127,127,127,.04)}
+.vis-ctrl-row{margin-top:5px;display:flex;gap:12px;flex-wrap:wrap;font-size:10px;color:var(--text-dim);align-items:center}
+.vis-ctrl-row label{display:inline-flex;align-items:center;gap:5px;white-space:nowrap}
+.vis-ctrl-row select{font-size:10px;padding:1px 4px;border:1px solid var(--border);border-radius:3px;
+  background:var(--bg-card);color:var(--text-dim)}
+
+/* ===== Color-count limiting ===== */
+
 /* ===== Color-count limiting ===== */
 .maxcolors-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:5px}
 

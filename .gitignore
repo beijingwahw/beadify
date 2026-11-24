@@ -14,3 +14,7 @@ data/
 
 # golden-image debug output (large PNGs from local runs)
 test/golden/*.actual.png
+
+# Python bytecode caches from oracle/tooling scripts
+__pycache__/
+*.pyc
