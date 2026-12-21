@@ -1,0 +1,86 @@
+[
+  {
+    "id": "apollo-moonwalker",
+    "file": "apollo11.jpg",
+    "scene": "a human silhouette and small reflective edges under harsh light",
+    "source": "https://nssdc.gsfc.nasa.gov/imgcat/html/object_page/a11_h_40_5903.html",
+    "asset": "https://nssdc.gsfc.nasa.gov/imgcat/higher_res/apollo/as11_40_5903.jpg",
+    "credit": "NASA Apollo 11, Neil Armstrong; analysis only",
+    "dimensions": [
+      3675,
+      3856
+    ],
+    "orientation": null,
+    "sha256": "5faf379bb46f48ef253ce0d8f2db0a4a716d833932b8c8d2362a4ab9631edcd3"
+  },
+  {
+    "id": "artemis-earthrise",
+    "file": "earthrise-nasa-original.jpg",
+    "scene": "sparse curved boundary and low-light portrait orientation",
+    "source": "https://images.nasa.gov/details/art002e009280b",
+    "asset": "https://images-assets.nasa.gov/image/art002e009280b/art002e009280b~orig.jpg",
+    "credit": "NASA Artemis II; already used for raster timing, not motif research",
+    "dimensions": [
+      5568,
+      3712
+    ],
+    "orientation": 6,
+    "sha256": "baa407f00962fa70cf5eeb35f7139a352a0f9d637ca529ed6f491aac93baa778"
+  },
+  {
+    "id": "ocean-city-heron",
+    "file": "heron.jpg",
+    "scene": "slender bill, long neck and reflective ripples",
+    "source": "https://www.usgs.gov/media/images/great-blue-heron-2",
+    "asset": "https://d9-wret.s3.us-west-2.amazonaws.com/assets/palladium/production/s3fs-public/media/images/Beach-28.jpg",
+    "credit": "Megan Evans / USGS EESC; public domain",
+    "dimensions": [
+      8256,
+      5504
+    ],
+    "orientation": null,
+    "sha256": "71cad446afee0e846f3acd93d0582f016dd22d3d77c64c93b2b88b3978d974c5"
+  },
+  {
+    "id": "himalaya-snow",
+    "file": "himalayas-original.jpg",
+    "scene": "small branching snow ridges at strong-scale contrast",
+    "source": "https://eol.jsc.nasa.gov/SearchPhotos/photo.pl?frame=92131&mission=ISS061&roll=E",
+    "asset": "https://eol.jsc.nasa.gov/DatabaseImages/ESC/large/ISS061/ISS061-E-92131.JPG",
+    "credit": "NASA/JSC; already used for raster timing, not motif research",
+    "dimensions": [
+      5568,
+      3712
+    ],
+    "orientation": 1,
+    "sha256": "e8ce1035c7e6764f6bcdaafae60b92ab6ea668d7a44d0a74c11b015462aceb03"
+  },
+  {
+    "id": "arches-milkyway",
+    "file": "milky-way.jpg",
+    "scene": "very low light, subtle gradients and sparse bright points",
+    "source": "https://npgallery.nps.gov/AssetDetail/442ba6e6-a681-438c-a821-d0d4532a8c06",
+    "asset": "https://npgallery.nps.gov/GetAsset/442ba6e6a681438ca821d0d4532a8c06/original.jpg",
+    "credit": "U.S. National Park Service; source marks Public Domain",
+    "dimensions": [
+      2048,
+      1365
+    ],
+    "orientation": null,
+    "sha256": "0aae150c15f46e80046f00b37df405f7c82b307e8a6b94db07c90ee99a09156e"
+  },
+  {
+    "id": "zinnia-bee",
+    "file": "zinnia.jpg",
+    "scene": "dense saturated foliage with small stripes",
+    "source": "https://www.ars.usda.gov/oc/images/photos/featuredphoto/jun21/honeybee/",
+    "asset": "https://www.ars.usda.gov/ARSUserFiles/oc/images/photos/300dpi/kesa/D4114-1.jpg",
+    "credit": "Peggy Greb / USDA ARS D4114-1; source marks Public Domain; reused elsewhere, not used to develop this motif solver",
+    "dimensions": [
+      2707,
+      1800
+    ],
+    "orientation": 1,
+    "sha256": "68f0744df31a025c1d62887c579114fe40f5bafa6b8a519002ab21fdcbab98d1"
+  }
+]

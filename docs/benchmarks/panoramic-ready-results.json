@@ -1,0 +1,287 @@
+[
+  {
+    "id": "mastcam",
+    "engine": "chromium",
+    "width": 1366,
+    "height": 900,
+    "forced": false,
+    "before": [
+      229.28125,
+      60.90283203125001
+    ],
+    "after": [
+      336.11764705882354,
+      89.28125
+    ],
+    "ratio": 2.149045189604347,
+    "proofExact": true,
+    "paper": "d9b385e37815cbf0e189581b86753da706bf306d813f2b19cdeb9e0e80f7f9fc",
+    "chart": "bbbfab5526de09ad4ef62062b1f102bb01e456361a323e72a946ce8ccfdc006d"
+  },
+  {
+    "id": "curiosity",
+    "engine": "chromium",
+    "width": 1366,
+    "height": 900,
+    "forced": false,
+    "before": [
+      229.28125,
+      23.644628906250002
+    ],
+    "after": [
+      583.6363636363636,
+      60.1875
+    ],
+    "ratio": 6.479591161046892,
+    "proofExact": true,
+    "paper": "e3ef244ba5f1f51092afa5fadd4862cc32edf31d80d780938c90161eb1f36604",
+    "chart": "8ff9bd84a86a463f62a26c62590b5e3189401158553d4f658e6eb638be81c09d"
+  },
+  {
+    "id": "earth",
+    "engine": "chromium",
+    "width": 1366,
+    "height": 900,
+    "forced": false,
+    "before": [
+      229.28125,
+      229.28125
+    ],
+    "after": [
+      229.28125,
+      229.28125
+    ],
+    "ratio": 1,
+    "proofExact": true,
+    "paper": "e896dc173a168278a6cacf2995764703c30b8c98f1b834394887eb02e9e2eb49",
+    "chart": "97b0f1b8b4c5996600f61704f463dfe4022f02c03150d6bb33515bdd8dc0a3a7"
+  },
+  {
+    "id": "upright",
+    "engine": "chromium",
+    "width": 1366,
+    "height": 900,
+    "forced": false,
+    "before": [
+      152.61533203125,
+      229.28125
+    ],
+    "after": [
+      152.61533203125,
+      229.28125
+    ],
+    "ratio": 1,
+    "proofExact": true,
+    "paper": "d949fda87aa713cff0d485d8cabcc119eb5a2318065c1ea2af4a68bb681f8d3b",
+    "chart": "de6776992938d42b17e057ed902212f3627211892a9e511be2475d1141054649"
+  },
+  {
+    "id": "mastcam",
+    "engine": "chromium",
+    "width": 320,
+    "height": 568,
+    "forced": true,
+    "before": [
+      82,
+      21.781249999999996
+    ],
+    "after": [
+      254.1764705882353,
+      67.515625
+    ],
+    "ratio": 9.608221029252238,
+    "proofExact": true,
+    "paper": "ede9a788580d55ca3d9e6a92b3c3a20c296f3a6f4a9ca3d8fe3109c785fc764a",
+    "chart": "59159427cf4d4ba73f43d97878ccb474c9abbd8bddfa00632f4e262c6b4a7e5c"
+  },
+  {
+    "id": "mastcam",
+    "engine": "chromium",
+    "width": 320,
+    "height": 568,
+    "forced": false,
+    "before": [
+      82,
+      21.781249999999996
+    ],
+    "after": [
+      254.1764705882353,
+      67.515625
+    ],
+    "ratio": 9.608221029252238,
+    "proofExact": true,
+    "paper": "d9b385e37815cbf0e189581b86753da706bf306d813f2b19cdeb9e0e80f7f9fc",
+    "chart": "bbbfab5526de09ad4ef62062b1f102bb01e456361a323e72a946ce8ccfdc006d"
+  },
+  {
+    "id": "curiosity",
+    "engine": "chromium",
+    "width": 320,
+    "height": 568,
+    "forced": false,
+    "before": [
+      82,
+      8.456249999999999
+    ],
+    "after": [
+      240.45454545454547,
+      24.796875
+    ],
+    "ratio": 8.598808511265924,
+    "proofExact": true,
+    "paper": "e3ef244ba5f1f51092afa5fadd4862cc32edf31d80d780938c90161eb1f36604",
+    "chart": "8ff9bd84a86a463f62a26c62590b5e3189401158553d4f658e6eb638be81c09d"
+  },
+  {
+    "id": "earth",
+    "engine": "chromium",
+    "width": 320,
+    "height": 568,
+    "forced": false,
+    "before": [
+      74,
+      74
+    ],
+    "after": [
+      74,
+      74
+    ],
+    "ratio": 1,
+    "proofExact": true,
+    "paper": "e896dc173a168278a6cacf2995764703c30b8c98f1b834394887eb02e9e2eb49",
+    "chart": "97b0f1b8b4c5996600f61704f463dfe4022f02c03150d6bb33515bdd8dc0a3a7"
+  },
+  {
+    "id": "upright",
+    "engine": "chromium",
+    "width": 320,
+    "height": 568,
+    "forced": false,
+    "before": [
+      49.25625,
+      74
+    ],
+    "after": [
+      49.25625,
+      74
+    ],
+    "ratio": 1,
+    "proofExact": true,
+    "paper": "d949fda87aa713cff0d485d8cabcc119eb5a2318065c1ea2af4a68bb681f8d3b",
+    "chart": "de6776992938d42b17e057ed902212f3627211892a9e511be2475d1141054649"
+  },
+  {
+    "id": "mastcam",
+    "engine": "chromium",
+    "width": 568,
+    "height": 320,
+    "forced": false,
+    "before": [
+      82,
+      21.781249999999996
+    ],
+    "after": [
+      82,
+      21.781249999999996
+    ],
+    "ratio": 1,
+    "proofExact": true,
+    "paper": null,
+    "chart": null
+  },
+  {
+    "id": "earth",
+    "engine": "chromium",
+    "width": 568,
+    "height": 320,
+    "forced": false,
+    "before": [
+      74,
+      74
+    ],
+    "after": [
+      74,
+      74
+    ],
+    "ratio": 1,
+    "proofExact": true,
+    "paper": null,
+    "chart": null
+  },
+  {
+    "id": "mastcam",
+    "engine": "firefox",
+    "width": 320,
+    "height": 568,
+    "forced": false,
+    "before": [
+      82,
+      21.781249999999996
+    ],
+    "after": [
+      254.2431640625,
+      67.53334045410156
+    ],
+    "ratio": 9.613263901325297,
+    "proofExact": true,
+    "paper": "6c6a69f39dd3e95bc5ac6701844cc00e2d1c39a7fe878a3734e11c227f22445e",
+    "chart": "9ce2d6e3b0f923ebd5933a189ad73c28699b323cb6e67e56e10b8b1764bbc344"
+  },
+  {
+    "id": "earth",
+    "engine": "firefox",
+    "width": 320,
+    "height": 568,
+    "forced": false,
+    "before": [
+      74,
+      74
+    ],
+    "after": [
+      74,
+      74
+    ],
+    "ratio": 1,
+    "proofExact": true,
+    "paper": "5855a462ef48024396d6dbac5c1309656cad028ce1f658767edc1c11a8a0ff3e",
+    "chart": "97b0f1b8b4c5996600f61704f463dfe4022f02c03150d6bb33515bdd8dc0a3a7"
+  },
+  {
+    "id": "mastcam",
+    "engine": "webkit",
+    "width": 320,
+    "height": 568,
+    "forced": false,
+    "before": [
+      82,
+      21.781249999999996
+    ],
+    "after": [
+      254.1764705882353,
+      67.515625
+    ],
+    "ratio": 9.608221029252238,
+    "proofExact": true,
+    "paper": "35f33ae02c80a6f65939bb741aa142ebbb3463e1651af894f31db41d02841383",
+    "chart": "5c2dfdf0dae3a439e5221a019635d1a451e92277b0d6c8ed1a5cd54026ed5630"
+  },
+  {
+    "id": "earth",
+    "engine": "webkit",
+    "width": 320,
+    "height": 568,
+    "forced": false,
+    "before": [
+      74,
+      74
+    ],
+    "after": [
+      74,
+      74
+    ],
+    "ratio": 1,
+    "proofExact": true,
+    "paper": "e06bdfec2409372e2ff5336a719523c4f6422d1dd1d5c035feae7d4df4b536d6",
+    "chart": "97b0f1b8b4c5996600f61704f463dfe4022f02c03150d6bb33515bdd8dc0a3a7"
+  }
+]

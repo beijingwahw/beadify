@@ -1,0 +1,326 @@
+From 67f39d03dbf0c8206e46b365304bfb3504ca169b Mon Sep 17 00:00:00 2001
+From: OpenAI <assistant@openai.com>
+Date: Sun, 20 Dec 2026 17:47:14 -0800
+Subject: [PATCH] Research only: try native bitmap transport with exact raw
+ fallback
+
+---
+ eslint.config.js                    |  2 +-
+ public/js/app-photo-prep.js         | 47 +++++++++++------
+ public/js/photo-prep-worker.js      | 19 +++++--
+ public/sw.js                        |  6 +--
+ test/bitmap-recovery.browser.js     | 81 +++++++++++++++++++++++++++++
+ tools/browser-bitmap-performance.js | 70 +++++++++++++++++++++++++
+ 6 files changed, 202 insertions(+), 23 deletions(-)
+ create mode 100644 test/bitmap-recovery.browser.js
+ create mode 100644 tools/browser-bitmap-performance.js
+
+diff --git a/eslint.config.js b/eslint.config.js
+index b718ca5..a2a3c53 100644
+--- a/eslint.config.js
++++ b/eslint.config.js
+@@ -78,7 +78,7 @@ module.exports = [
+     // Playwright tests are Node files whose evaluate closures are shipped
+     // to and executed inside Chromium (playwright page.evaluate) — it needs
+     // BOTH contexts' globals, and only this one file gets the union
+-    files: ['test/golden-image.test.js', 'test/workspace.browser.js', 'test/cell-edit.browser.js', 'test/recrop.browser.js', 'test/workshop-a11y.browser.js', 'test/crop-points.browser.js', 'test/camera-orientation.browser.js', 'test/chart-format-limits.browser.js', 'test/recent-chart.browser.js', 'test/portable-cross-engine.browser.js', 'test/wide-profile.browser.js', 'test/first-minute.browser.js', 'test/solve-cancel.browser.js', 'test/guarded-preview.browser.js', 'test/crop-raster.browser.js', 'test/physical-palette-summary.browser.js', 'test/assembly-reset.browser.js', 'test/letter-paper.browser.js', 'test/guarded-contours.browser.js', 'test/guarded-masked-integration.browser.js', 'test/native-intake.browser.js', 'test/offline-update.browser.js', 'test/assembly-tabs.browser.js', 'test/printed-edit-impact.browser.js', 'test/replacement-paper.browser.js', 'test/apex-trial-work.browser.js', 'test/short-phone.browser.js', 'test/short-crop.browser.js', 'test/crop-touch-targets.browser.js', 'test/cold-photo-intake.browser.js', 'test/chinese-paper.browser.js', 'test/pdf-geometry-perf.browser.js', 'test/canvas-pinch.browser.js', 'test/forced-color-materials.browser.js', 'test/replace-material.browser.js', 'test/nested-dialog-focus.browser.js', 'test/no-empty-photo-chart.browser.js', 'test/stock-backup.browser.js', 'test/stock-fit.browser.js', 'test/stock-rows.browser.js', 'test/exact-pixel-grid.browser.js', 'test/stock-quantity.browser.js', 'test/omit-empty-paper.browser.js', 'test/photo-privacy.browser.js', 'test/saved-clean.browser.js', 'test/draft-recovery.browser.js'],
++    files: ['test/golden-image.test.js', 'test/workspace.browser.js', 'test/cell-edit.browser.js', 'test/recrop.browser.js', 'test/workshop-a11y.browser.js', 'test/crop-points.browser.js', 'test/camera-orientation.browser.js', 'test/chart-format-limits.browser.js', 'test/recent-chart.browser.js', 'test/portable-cross-engine.browser.js', 'test/wide-profile.browser.js', 'test/first-minute.browser.js', 'test/solve-cancel.browser.js', 'test/guarded-preview.browser.js', 'test/crop-raster.browser.js', 'test/physical-palette-summary.browser.js', 'test/assembly-reset.browser.js', 'test/letter-paper.browser.js', 'test/guarded-contours.browser.js', 'test/guarded-masked-integration.browser.js', 'test/native-intake.browser.js', 'test/offline-update.browser.js', 'test/assembly-tabs.browser.js', 'test/printed-edit-impact.browser.js', 'test/replacement-paper.browser.js', 'test/apex-trial-work.browser.js', 'test/short-phone.browser.js', 'test/short-crop.browser.js', 'test/crop-touch-targets.browser.js', 'test/cold-photo-intake.browser.js', 'test/chinese-paper.browser.js', 'test/pdf-geometry-perf.browser.js', 'test/canvas-pinch.browser.js', 'test/forced-color-materials.browser.js', 'test/replace-material.browser.js', 'test/nested-dialog-focus.browser.js', 'test/no-empty-photo-chart.browser.js', 'test/stock-backup.browser.js', 'test/stock-fit.browser.js', 'test/stock-rows.browser.js', 'test/exact-pixel-grid.browser.js', 'test/stock-quantity.browser.js', 'test/omit-empty-paper.browser.js', 'test/photo-privacy.browser.js', 'test/saved-clean.browser.js', 'test/draft-recovery.browser.js', 'test/bitmap-recovery.browser.js'],
+     languageOptions: { ecmaVersion: 2022, sourceType: 'commonjs', globals: { ...NODE_GLOBALS, ...BROWSER_GLOBALS } },
+     rules: RULES,
+   },
+diff --git a/public/js/app-photo-prep.js b/public/js/app-photo-prep.js
+index dd55803..1ba74eb 100644
+--- a/public/js/app-photo-prep.js
++++ b/public/js/app-photo-prep.js
+@@ -1,5 +1,5 @@
+-/* Hold only the raw canvas read on the UI thread. The heavy first-photo
+-   reduction can be interrupted, and no external image service is involved. */
++/* First-photo reduction is cancellable and local; where supported, the
++   worker also reads the already-decoded canvas. */
+ import {SOURCE_CAP} from './photo-prep.js';
+ 
+ export const photoPrepMixin={
+@@ -30,6 +30,7 @@ export const photoPrepMixin={
+     let worker;
+     try{worker=new Worker(new URL('./photo-prep-worker.js',import.meta.url),{type:'module'})}catch(e){return false}
+     const state=this._sourcePrep={c,cutout,worker,timer:0};
++    const current=()=>this._sourcePrep===state&&this.state.src===c&&this._cutout===cutout;
+     const done=reply=>{
+       if(this._sourcePrep!==state)return;
+       this.stopSourcePrep();
+@@ -44,18 +45,34 @@ export const photoPrepMixin={
+       // into the existing generation path with the current settings.
+       if(!this._genQueued)this._dispatchGenerate();
+     };
+-    try{
+-      const {data,width:w,height:h}=c.getContext('2d',{willReadFrequently:true}).getImageData(0,0,c.width,c.height);
+-      worker.onmessage=e=>done(e.data);
+-      worker.onerror=e=>{e.preventDefault();done({error:'photo preparation unavailable'})};
+-      if(this.el.loaderText)this.el.loaderText.textContent='正在缩小原照片…';
+-      if(this.el.photoPrepCancel)this.el.photoPrepCancel.hidden=false;
+-      worker.postMessage({data,w,h,cutout},[data.buffer]);
+-      state.timer=setTimeout(()=>done({error:'photo preparation timed out'}),9000);
+-      return true;
+-    }catch(e){
+-      this.stopSourcePrep();
+-      return false; // normal unblocked synchronous compatibility path
+-    }
++    // Prefer a snapshot of the existing canvas, not a new image decode. A
++    // failed bitmap creation/transfer or worker read uses the original RGBA
++    // transport. Worker load failures still use the synchronous route.
++    let bitmapPath=typeof createImageBitmap==='function';
++    const sendRaw=()=>{
++      if(!current())return;
++      bitmapPath=false;
++      try{
++        const {data,width:w,height:h}=c.getContext('2d',{willReadFrequently:true}).getImageData(0,0,c.width,c.height);
++        worker.postMessage({data,w,h,cutout},[data.buffer]);
++      }catch(e){done({error:'photo read unavailable'})}
++    };
++    worker.onmessage=e=>{
++      if(bitmapPath&&e.data?.bitmapReadError){sendRaw();return}
++      done(e.data);
++    };
++    worker.onerror=e=>{e.preventDefault();done({error:'photo preparation unavailable'})};
++    if(this.el.loaderText)this.el.loaderText.textContent='正在缩小原照片…';
++    if(this.el.photoPrepCancel)this.el.photoPrepCancel.hidden=false;
++    state.timer=setTimeout(()=>done({error:'photo preparation timed out'}),9000);
++    if(bitmapPath){
++      Promise.resolve().then(()=>current()?createImageBitmap(c):null).then(bitmap=>{
++        if(!bitmap)return;
++        if(!current()||!bitmapPath){bitmap.close();return}
++        try{worker.postMessage({bitmap,w:c.width,h:c.height,cutout},[bitmap])}
++        catch(e){bitmap.close();sendRaw()}
++      },sendRaw);
++    }else sendRaw();
++    return true;
+   }
+ };
+diff --git a/public/js/photo-prep-worker.js b/public/js/photo-prep-worker.js
+index c112650..e15ce68 100644
+--- a/public/js/photo-prep-worker.js
++++ b/public/js/photo-prep-worker.js
+@@ -1,11 +1,22 @@
+-/* One cancellable source job. Transfer RGBA instead of decoding a new image
+-   so color management and alpha follow the input canvas on every browser. */
++/* global OffscreenCanvas */
++/* One cancellable source job. Both transports come from the existing
++   canvas, never a second decode of the image or fetch of source bytes. */
+ import {capPhotoPixels} from './photo-prep.js';
+ import {applyCutoutAlpha} from './cutout.js';
+ self.onmessage=e=>{
+   try{
+-    const {data,w,h,cutout}=e.data;
+-    const capped=capPhotoPixels(data,w,h);
++    const {data,w,h,cutout,bitmap}=e.data;
++    let pixels=data;
++    if(bitmap){
++      let canvas;
++      try{
++        canvas=new OffscreenCanvas(w,h);
++        const ctx=canvas.getContext('2d',{willReadFrequently:true});
++        ctx.drawImage(bitmap,0,0);pixels=ctx.getImageData(0,0,w,h).data;
++      }catch(err){self.postMessage({bitmapReadError:true});return}
++      finally{bitmap.close();if(canvas){canvas.width=1;canvas.height=1}}
++    }
++    const capped=capPhotoPixels(pixels,w,h);
+     if(cutout)applyCutoutAlpha(capped.data,capped.w,capped.h,cutout);
+     self.postMessage(capped,[capped.data.buffer]);
+   }catch(err){self.postMessage({error:String(err?.message||err)})}
+diff --git a/public/sw.js b/public/sw.js
+index 400b2eb..478fbaf 100644
+--- a/public/sw.js
++++ b/public/sw.js
+@@ -10,7 +10,7 @@
+    module, which is not a usable update. The visible entry references and the
+    primary worker are also verified and cached at their versioned URLs. */
+ 'use strict';
+-const CACHE = 'beadify-7f987b61';
++const CACHE = 'beadify-f7ed08d9';
+ const WORKER_ASSET = 'js/worker.js?v=e6d6541a'; // tools/bump-version.js rewrites this literal with the ?v= hash
+ // The bare 'js/worker.js' value carried between bumps is itself a requestable
+ // URL, so an unbumped dev install precaches the very same file — no fallback
+@@ -37,7 +37,7 @@ const RELEASE_ASSETS = {
+   "js/app-editor.js": "b6047979eac6e919125d12f791b1e2171a284564a82d67259d7ee33742a2ff56",
+   "js/app-export.js": "93404ec35807b00a1196bf24f92ae51ac4f7dc1079f30e9e7ab9b38a10542a47",
+   "js/app-guarded-beads.js": "2320222458cb63877ad7ac7d50a625db2fa85aa04e0cb5f4ee2b57a9fddb1429",
+-  "js/app-photo-prep.js": "0f0af62de896b4a2ffc4ed84ae4523fdba26511ecb03f7ce0cacd48a0658c026",
++  "js/app-photo-prep.js": "6710e6c582dc67caafd2ae58e7008865ad2b4bc8bed32f732b6ab3b4836ec493",
+   "js/app-portable.js": "4a6b0080ff54bf4568636733383be72a4d8f8f56907745f849f9919656f5c94e",
+   "js/app-shopping.js": "5f49afd66a7b122c0186c40f29ed0359af090d2a3d28016c942c09d956764bf0",
+   "js/app-silhouette.js": "7d8f59436131688624e61bf74d4e0b338a7f653d5f68f5a462de84f89436e150",
+@@ -74,7 +74,7 @@ const RELEASE_ASSETS = {
+   "js/pdfwriter.js": "004f5606a7282b9fa44f388371a849a85f1a4506408f360cbc95379392f048c4",
+   "js/perceptual.js": "4b371e4f1b9a5f33cb90bd3f7ac147c1b5f569c82101d8e36bb071bd49161bf7",
+   "js/photo-format.js": "42bb14dfa3fc2ee5e38d9da2b99a4c8537bcd9162ee4bcf82dfe7a097dfe5777",
+-  "js/photo-prep-worker.js": "c28ee097338ee9bb432f8354ed0089fb00c1ff7468b64b4acfadbc28716a63c2",
++  "js/photo-prep-worker.js": "b5a47190534a9b6c777db12520b27b30a10f6f4a9c88800bd464e85d7c57a1ff",
+   "js/photo-prep.js": "b4a4b0da8a7637da97d5c0f1477727d36aa786e58790589416a31b0fa9432b6d",
+   "js/physical.js": "16cfd6de31213a4ae1a5e9bf727b4c52a4d900603fc8bd6e6e94bfa1a0d2260d",
+   "js/pipeline.js": "d902b2345541fb6ac42efbf58f2b5455f39fcba9f73b2fae4261c18259fc9564",
+diff --git a/test/bitmap-recovery.browser.js b/test/bitmap-recovery.browser.js
+new file mode 100644
+index 0000000..db8a2ae
+--- /dev/null
++++ b/test/bitmap-recovery.browser.js
+@@ -0,0 +1,81 @@
++/* global ImageBitmap, Worker */
++'use strict';
++const assert=require('node:assert/strict'),fs=require('node:fs/promises');
++const {createHash}=require('node:crypto'),{chromium}=require('playwright');
++const url=process.env.BEADIFY_URL||'http://127.0.0.1:3000/',fixture=process.env.BEADIFY_ZINNIA_PHOTO;
++const workerPath='**/js/photo-prep-worker.js';
++async function one(browser,kind,buffer){
++ const context=await browser.newContext({viewport:{width:320,height:568},isMobile:true,hasTouch:true,acceptDownloads:true,
++  serviceWorkers:kind==='offline'?'allow':'block'});
++ try{
++  const p=await context.newPage(),errors=[],offOrigin=[];
++  p.on('pageerror',e=>errors.push(e.message));
++  p.on('request',r=>{if(!r.url().startsWith(new URL(url).origin+'/')&&!r.url().startsWith('blob:'))offOrigin.push(r.url())});
++  if(kind==='worker-read')await p.route(workerPath,async route=>{
++   const response=await route.fetch(),body=await response.text();
++   assert.ok(body.includes('canvas=new OffscreenCanvas'));
++   await route.fulfill({response,body:body.replace('canvas=new OffscreenCanvas(w,h);','throw new Error("synthetic unavailable bitmap read");')});
++  });
++  await p.addInitScript(kind=>{
++   const mk=window.createImageBitmap,post=Worker.prototype.postMessage,close=ImageBitmap.prototype.close;
++   const seen=window.__bitmapFaults={made:0,sent:[],closed:0};
++   ImageBitmap.prototype.close=function(){if(this.width>2048)seen.closed++;return close.call(this)};
++   if(kind==='absent')window.createImageBitmap=undefined;
++   else window.createImageBitmap=function(src,...args){
++    if(!(src instanceof window.HTMLCanvasElement)||Math.max(src.width,src.height)<=2048)return mk.call(window,src,...args);
++    seen.made++;
++    if(kind==='reject')return Promise.reject(new Error('synthetic bitmap rejection'));
++    if(kind==='cancel'&&seen.made===1)return new Promise(resolve=>{window.__releaseBitmap=()=>resolve(mk.call(window,src,...args))});
++    return mk.call(window,src,...args);
++   };
++   Worker.prototype.postMessage=function(m,...transfer){
++    if(m?.cutout!==undefined&&(m.bitmap||m.data)){
++     seen.sent.push(m.bitmap?'bitmap':'raw');
++     if(kind==='transfer'&&m.bitmap)throw new Error('synthetic bitmap transfer rejection');
++    }
++    return post.call(this,m,...transfer);
++   };
++  },kind);
++  await p.goto(url,{waitUntil:'domcontentloaded'});
++  if(kind==='offline'){
++   await p.waitForFunction(()=>!!navigator.serviceWorker.controller);
++   await context.setOffline(true);await p.reload({waitUntil:'domcontentloaded'});
++   assert.ok(await p.evaluate(()=>!!navigator.serviceWorker.controller));
++  }
++  const file=p.locator('#fileInput');
++  await file.setInputFiles({name:'test-fixture.jpg',mimeType:'image/jpeg',buffer});
++  await p.locator('#sourceReady').waitFor();await p.locator('#boardPlanChoices [data-budget="1"]').click();
++  await p.locator('#mbGenerate').click();
++  if(kind==='cancel'){
++   await p.waitForFunction(()=>!!window.__releaseBitmap);
++   await p.locator('#photoPrepCancel').click();
++   assert.equal(await p.locator('#sourceReady').isVisible(),true);
++   await p.evaluate(()=>window.__releaseBitmap());
++   await p.waitForFunction(()=>window.__bitmapFaults.closed===1);
++   assert.deepEqual(await p.evaluate(()=>window.__bitmapFaults.sent),[],'late canceled bitmap closes without entering any worker');
++   assert.equal(await p.locator('#resultActions').isVisible(),false);
++   await p.locator('#mbGenerate').click();
++  }
++  await p.locator('#resultActions').waitFor({timeout:45000});
++  const [d]=await Promise.all([p.waitForEvent('download'),p.locator('#boardsPdfBtn').click()]);
++  const pdf=await fs.readFile(await d.path());assert.match(pdf.subarray(0,12).toString(),/^%PDF-/);
++  const {audit,...exact}=await p.evaluate(()=>{
++   const a=window.BeadifyApp;return {grid:[...a.state.result],source:[...a._srcGrid],w:a.state.gridW,h:a.state.gridH,audit:window.__bitmapFaults};
++  });
++  assert.deepEqual(errors,[]);assert.deepEqual(offOrigin,[]);
++  assert.deepEqual(audit.sent,kind==='worker-read'||kind==='transfer'?['bitmap','raw']:kind==='offline'||kind==='cancel'?['bitmap']:['raw']);
++  if(kind==='absent')assert.equal(audit.made,0);
++  if(kind==='cancel')assert.deepEqual([audit.made,audit.closed],[2,1]);
++  console.log(kind+' '+audit.sent.join('→')+' '+exact.w+'×'+exact.h+' true downloaded PDF');
++  return {...exact,pdf};
++ }finally{await context.close()}
++}
++(async()=>{
++ assert.ok(fixture);const buffer=await fs.readFile(fixture);
++ assert.equal(createHash('sha256').update(buffer).digest('hex'),'68f0744df31a025c1d62887c579114fe40f5bafa6b8a519002ab21fdcbab98d1');
++ const browser=await chromium.launch({executablePath:process.env.CHROMIUM_EXECUTABLE||undefined});
++ try{
++  const raw=await one(browser,'absent',buffer);
++  for(const kind of ['reject','transfer','worker-read','cancel','offline'])assert.deepEqual(await one(browser,kind,buffer),raw);
++ }finally{await browser.close()}
++})().catch(e=>{console.error(e);process.exitCode=1});
+diff --git a/tools/browser-bitmap-performance.js b/tools/browser-bitmap-performance.js
+new file mode 100644
+index 0000000..7fc4595
+--- /dev/null
++++ b/tools/browser-bitmap-performance.js
+@@ -0,0 +1,70 @@
++/* global performance, window, Worker, PerformanceObserver */
++'use strict';
++// Optional A/B on two pinned real photos; compare full buffers and actual downloaded PDF.
++const assert=require('node:assert/strict'),fs=require('node:fs/promises');
++const {createHash}=require('node:crypto'),{chromium}=require('playwright');
++const base=process.env.BEADIFY_BASE_URL,alt=process.env.BEADIFY_URL;
++const repeat=+(process.env.BEADIFY_REPEATS||5),rate=+(process.env.BEADIFY_CPU_RATE||4);
++const fixtures=[
++ ['apollo',process.env.BEADIFY_BIG_PHOTO,'94d529d4338a5e9a227a5f4cacf332e89c180c5414d185ee7eb0c48a61a5a7e5'],
++ ['zinnia',process.env.BEADIFY_ZINNIA_PHOTO,'68f0744df31a025c1d62887c579114fe40f5bafa6b8a519002ab21fdcbab98d1']
++];
++const digest=v=>createHash('sha256').update(v).digest('hex');
++const median=xs=>[...xs].sort((a,b)=>a-b)[Math.floor(xs.length/2)];
++async function one(browser,url,name,buffer){
++ const c=await browser.newContext({viewport:{width:390,height:844},isMobile:true,hasTouch:true,serviceWorkers:'block',acceptDownloads:true});
++ try{
++  const p=await c.newPage(),errors=[];p.on('pageerror',e=>errors.push(e.message));
++  const session=await c.newCDPSession(p);await session.send('Emulation.setCPUThrottlingRate',{rate});
++  await p.addInitScript(()=>{
++   window.__bitmapMeasure=[];window.__bitmapTransfers=[];
++   const pm=Worker.prototype.postMessage;Worker.prototype.postMessage=function(message,...transfer){
++    if(message?.cutout!==undefined&&(message.bitmap||message.data))window.__bitmapTransfers.push(message.bitmap?'bitmap':'raw');
++    return pm.call(this,message,...transfer);
++   };
++   new PerformanceObserver(records=>{
++    for(const r of records.getEntries())window.__bitmapMeasure.push([r.startTime,r.duration]);
++   }).observe({type:'longtask',buffered:true});
++  });
++  await p.goto(url,{waitUntil:'domcontentloaded'});
++  const [file]=await Promise.all([p.waitForEvent('filechooser'),p.locator('#mbGenerate').tap()]);
++  await file.setFiles({name:name+'.jpg',mimeType:'image/jpeg',buffer});
++  await p.locator('#sourceReady').waitFor();
++  await p.locator('#boardPlanChoices [data-budget="1"]').tap();
++  await p.locator('#mbGenerate').tap();await p.locator('#resultActions').waitFor({timeout:45000});
++  const v=await p.evaluate(()=>{
++   const a=window.BeadifyApp;
++   const down=performance.getEntriesByName('beadify:downsample').at(-1),total=performance.getEntriesByName('beadify:total').at(-1);
++   const tasks=window.__bitmapMeasure.filter(([s])=>s>=down.startTime&&s<down.startTime+down.duration).map(([,d])=>d);
++   return {w:a.state.gridW,h:a.state.gridH,grid:[...a.state.result],input:[...a._srcGrid],transport:window.__bitmapTransfers,
++    prep:down.duration,total:total.duration,maxLong:Math.max(0,...tasks),tasks};
++  });
++  const [d]=await Promise.all([p.waitForEvent('download'),p.locator('#boardsPdfBtn').tap()]);
++  const pdf=await fs.readFile(await d.path());assert.match(pdf.subarray(0,12).toString(),/^%PDF-/);
++  assert.deepEqual(errors,[]);return {...v,pdf:digest(pdf)};
++ }finally{await c.close()}
++}
++async function main(){
++ assert.ok(base&&alt&&repeat>0);
++ const browser=await chromium.launch({executablePath:process.env.CHROMIUM_EXECUTABLE||undefined});
++ try{
++  for(const [name,filename,sha] of fixtures){
++   if(process.env.BEADIFY_BITMAP_PHOTO&&name!==process.env.BEADIFY_BITMAP_PHOTO)continue;
++   assert.ok(filename);const buffer=await fs.readFile(filename);assert.equal(digest(buffer),sha);
++   let expected;
++   const stats=[[],[]];
++   for(let i=0;i<repeat;i++)for(let j=0;j<2;j++){
++    const side=(i+j)%2,v=await one(browser,side?alt:base,name,buffer);
++    const {grid,input,pdf,w,h,...times}=v;
++    const exact={grid,input,pdf,w,h};if(expected)assert.deepEqual(exact,expected);else expected=exact;
++    assert.deepEqual(times.transport,[side?'bitmap':'raw'],'measure the intended transport, not a fallback or forced path');
++    stats[side].push(times);console.log(JSON.stringify({name,i,side:side?'bitmap':'raw',w,h,pdf,...times}));
++   }
++   const summary=stats.map(rows=>Object.fromEntries(['prep','total','maxLong'].map(k=>[k,median(rows.map(r=>r[k]))])));
++   const improvement=summary[0].maxLong-summary[1].maxLong;
++   console.log(JSON.stringify({name,version:browser.version(),repeat,rate,raw:summary[0],bitmap:summary[1],
++    passesMedian:(improvement>=40||(summary[0].maxLong>0&&improvement/summary[0].maxLong>=.3))&&summary[1].prep<=1.1*summary[0].prep}));
++  }
++ }finally{await browser.close()}
++}
++main().catch(e=>{console.error(e);process.exitCode=1});
+-- 
+2.56.1
+

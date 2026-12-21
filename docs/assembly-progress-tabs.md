@@ -1,0 +1,7 @@
+# Keep the physical rows confirmed in another Beadify tab
+
+With one 48×48 NASA Earth chart open in two tabs, the old workbench wrote the entire in-memory confirmation mask when either tab merely navigated. In the actual 320px Chromium baseline, moving the second tab from row 1 to row 2 changed the first tab's already-saved progress from one row back to zero.
+
+A navigation now resumes from the latest saved confirmations, without marking anything. A confirm or undo changes only its intended physical row on top of that saved state. Open tabs display changes to confirmations without moving their own cursors or rebuilding the color chips. A reset review compares confirmed rows, not timestamps or cursors: another tab browsing won't disrupt a valid review; a change to the confirmed rows invalidates it. If storage is full, an unsaved edit stays in the current tab and can be retried against the same confirmed snapshot; if the saved snapshot changes first, the newer states are kept and the app informs the maker that the unsaved change did not overwrite it.
+
+Run `node test/assembly-tabs.browser.js` against a loopback Beadify with Playwright installed to check the real two-tab flow. This is same-origin, same-browser local progress. It is not cross-device sync or a claim of transactional serialization of simultaneous writes in separate browser processes. Portable files and paper exports are unchanged.

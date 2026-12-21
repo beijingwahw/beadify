@@ -1,0 +1,7 @@
+# Faster identical conversions without changing the diagram
+
+The same resampled RGBA bytes, palette and solver settings can reuse a recent solved chart. The comparison is byte-exact rather than a visual approximation or a hash of the photo. The app keeps at most two entries with a combined 256 KiB of accounted source/result/metadata; unusual unsupported options and larger entries simply miss. Stock, calibration, cleanup, palette, dimensions or input changes do not share a result accidentally. The original photo is not cached by this feature or persisted to disk. Clearing/replacing/cropping a source or restoring a saved chart clears the memo.
+
+The stored response and readbacks are copied, so changing one peg never mutates the result that a repeated conversion will return. The same button restores that exact generated version, and the UI describes reuse when it happens.
+
+The real NASA sample at 320 CSS px in local Chromium 158 showed 125, 129 and 144 ms for three identical repeats after one 21.6 s cold solve in the same test (after JPEG decoding in both cases). The two recent entries accounted for 42,762 B. These are observations on a shared CPU, not a speed promise, and not an improvement to the first solve. The regression checks exact PNG and PDF bytes, all bead indices, no matching worker call on a hit, another real match on changing an option or opening a different photo, and immutability after a manual peg edit. Run node test/recent-chart.browser.js with the local server and Playwright.

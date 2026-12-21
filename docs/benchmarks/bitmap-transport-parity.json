@@ -1,0 +1,866 @@
+[
+  {
+    "browserName": "chromium",
+    "version": "158.0.8127.0",
+    "name": "apollo",
+    "source": "jpeg",
+    "w": 3918,
+    "h": 4096,
+    "raw": {
+      "source": "05e76496a1544d800beccf6a04e706c729cf4a46153ef9875f9c68f86972560d",
+      "capped": "a3e8b6875def0423533e02beaa5b091951ebe60ca2b3c12628f9f232e84b1f0b",
+      "noCut": [
+        "a39154bf5f8467946ab33d194b0f9d911ea993d64bec272652333a72861eec7d",
+        "83b79b0582733cd2d47ef9f8d87352f6670e3c71c59cc41b4ffdad23f5c58d61"
+      ],
+      "cut": [
+        "95c30ce329fe45d26501be4c95d9f0cc88a9ab79dec63fd62ccc06d7ae19cbfa",
+        "60f1649bed707428afbf25a102db54bc0e3f197ee2cc7abfbebe6d9da66f6daa"
+      ],
+      "capCut": "c3cd7ce2400d4acc5d5ab5eaff246fa6639d9603c942eb44f2814dac42ffe1e7",
+      "readTime": 0,
+      "main": 206.80000000074506,
+      "elapsed": 1095.199999999255
+    },
+    "rows": {
+      "bitmap": {
+        "source": "05e76496a1544d800beccf6a04e706c729cf4a46153ef9875f9c68f86972560d",
+        "capped": "a3e8b6875def0423533e02beaa5b091951ebe60ca2b3c12628f9f232e84b1f0b",
+        "noCut": [
+          "a39154bf5f8467946ab33d194b0f9d911ea993d64bec272652333a72861eec7d",
+          "83b79b0582733cd2d47ef9f8d87352f6670e3c71c59cc41b4ffdad23f5c58d61"
+        ],
+        "cut": [
+          "95c30ce329fe45d26501be4c95d9f0cc88a9ab79dec63fd62ccc06d7ae19cbfa",
+          "60f1649bed707428afbf25a102db54bc0e3f197ee2cc7abfbebe6d9da66f6daa"
+        ],
+        "capCut": "c3cd7ce2400d4acc5d5ab5eaff246fa6639d9603c942eb44f2814dac42ffe1e7",
+        "readTime": 249.5,
+        "main": 0.20000000298023224,
+        "elapsed": 1014.4000000022352,
+        "exact": {
+          "source": true,
+          "capped": true,
+          "noCut": true,
+          "capCut": true,
+          "cut": true
+        }
+      },
+      "bitmap-none": {
+        "source": "05e76496a1544d800beccf6a04e706c729cf4a46153ef9875f9c68f86972560d",
+        "capped": "a3e8b6875def0423533e02beaa5b091951ebe60ca2b3c12628f9f232e84b1f0b",
+        "noCut": [
+          "a39154bf5f8467946ab33d194b0f9d911ea993d64bec272652333a72861eec7d",
+          "83b79b0582733cd2d47ef9f8d87352f6670e3c71c59cc41b4ffdad23f5c58d61"
+        ],
+        "cut": [
+          "95c30ce329fe45d26501be4c95d9f0cc88a9ab79dec63fd62ccc06d7ae19cbfa",
+          "60f1649bed707428afbf25a102db54bc0e3f197ee2cc7abfbebe6d9da66f6daa"
+        ],
+        "capCut": "c3cd7ce2400d4acc5d5ab5eaff246fa6639d9603c942eb44f2814dac42ffe1e7",
+        "readTime": 148.10000000149012,
+        "main": 43,
+        "elapsed": 1136.699999999255,
+        "exact": {
+          "source": true,
+          "capped": true,
+          "noCut": true,
+          "capCut": true,
+          "cut": true
+        }
+      }
+    }
+  },
+  {
+    "browserName": "chromium",
+    "version": "158.0.8127.0",
+    "name": "zinnia",
+    "source": "jpeg",
+    "w": 2707,
+    "h": 1800,
+    "raw": {
+      "source": "b4757c9d2ee5f6e5ef21959b496ae01e7a8502f5ea3e8b8cfbebb7097dc21280",
+      "capped": "363b7bbdd1537e303d799e97d0dc7b104e27c642fecd528fbfd057f6611b11fc",
+      "noCut": [
+        "0ede2a63a905aefc3fd760e59f6a51daafaf1acfd1160282758cfb5c6eaa962a",
+        "2c064a5a62a2c992cc9a3ae3963aea40c053d59303c6b649ae23f121c360a7f7"
+      ],
+      "cut": [
+        "c6e7716fae2b21b4fbd2d0fd185e01b87b75275761092f600b37682d5d009e8e",
+        "3d92493e0f6ca08a6ba21ead5787706aab26e90bcac5970cbebe3c1e5d21c485"
+      ],
+      "capCut": "7111a70facb039be8d90d24ac2aa11ebd6e508ee6aa3085bd88c3fe3609454cf",
+      "readTime": 0,
+      "main": 53.600000001490116,
+      "elapsed": 1044
+    },
+    "rows": {
+      "bitmap": {
+        "source": "b4757c9d2ee5f6e5ef21959b496ae01e7a8502f5ea3e8b8cfbebb7097dc21280",
+        "capped": "363b7bbdd1537e303d799e97d0dc7b104e27c642fecd528fbfd057f6611b11fc",
+        "noCut": [
+          "0ede2a63a905aefc3fd760e59f6a51daafaf1acfd1160282758cfb5c6eaa962a",
+          "2c064a5a62a2c992cc9a3ae3963aea40c053d59303c6b649ae23f121c360a7f7"
+        ],
+        "cut": [
+          "c6e7716fae2b21b4fbd2d0fd185e01b87b75275761092f600b37682d5d009e8e",
+          "3d92493e0f6ca08a6ba21ead5787706aab26e90bcac5970cbebe3c1e5d21c485"
+        ],
+        "capCut": "7111a70facb039be8d90d24ac2aa11ebd6e508ee6aa3085bd88c3fe3609454cf",
+        "readTime": 63.5,
+        "main": 0.09999999776482582,
+        "elapsed": 846.5,
+        "exact": {
+          "source": true,
+          "capped": true,
+          "noCut": true,
+          "capCut": true,
+          "cut": true
+        }
+      },
+      "bitmap-none": {
+        "source": "b4757c9d2ee5f6e5ef21959b496ae01e7a8502f5ea3e8b8cfbebb7097dc21280",
+        "capped": "363b7bbdd1537e303d799e97d0dc7b104e27c642fecd528fbfd057f6611b11fc",
+        "noCut": [
+          "0ede2a63a905aefc3fd760e59f6a51daafaf1acfd1160282758cfb5c6eaa962a",
+          "2c064a5a62a2c992cc9a3ae3963aea40c053d59303c6b649ae23f121c360a7f7"
+        ],
+        "cut": [
+          "c6e7716fae2b21b4fbd2d0fd185e01b87b75275761092f600b37682d5d009e8e",
+          "3d92493e0f6ca08a6ba21ead5787706aab26e90bcac5970cbebe3c1e5d21c485"
+        ],
+        "capCut": "7111a70facb039be8d90d24ac2aa11ebd6e508ee6aa3085bd88c3fe3609454cf",
+        "readTime": 104.79999999701977,
+        "main": 15.399999998509884,
+        "elapsed": 935,
+        "exact": {
+          "source": true,
+          "capped": true,
+          "noCut": true,
+          "capCut": true,
+          "cut": true
+        }
+      }
+    }
+  },
+  {
+    "browserName": "chromium",
+    "version": "158.0.8127.0",
+    "name": "soft-alpha",
+    "source": "synthetic alpha",
+    "w": 2212,
+    "h": 3187,
+    "raw": {
+      "source": "4c67ab2cbc8c407d41be676ea26d479adda909a13c503f61f9869e9391c871d1",
+      "capped": "d67ad38f6bc05477c2cb443d804384b9fe4ab71007f3cb0ed1533d91b418dad6",
+      "noCut": [
+        "2cb4ffc0e16e7f665ad1f4d64d75aa59c0e3337c7d93d413067e008e3e12de5e",
+        "eb349375bc754d3998e7fdd29ab05b7f8896e0bec1d68dccf65297a28cb96509"
+      ],
+      "cut": [
+        "5403cafc752aeb785e9fad72a2796260c11fe864f0984b7c79080c8967748b4f",
+        "bc99d279c501b25aa8d1a3de6565cc6ac4936a2e70baf294a03c7e1e352685cf"
+      ],
+      "capCut": "2bc4ae0586592a6e645e236facd8bb3c01ac506f8902f32b5551b8332633a5cf",
+      "readTime": 0,
+      "main": 23.699999999254942,
+      "elapsed": 807.0999999977648
+    },
+    "rows": {
+      "bitmap": {
+        "source": "4c67ab2cbc8c407d41be676ea26d479adda909a13c503f61f9869e9391c871d1",
+        "capped": "d67ad38f6bc05477c2cb443d804384b9fe4ab71007f3cb0ed1533d91b418dad6",
+        "noCut": [
+          "2cb4ffc0e16e7f665ad1f4d64d75aa59c0e3337c7d93d413067e008e3e12de5e",
+          "eb349375bc754d3998e7fdd29ab05b7f8896e0bec1d68dccf65297a28cb96509"
+        ],
+        "cut": [
+          "5403cafc752aeb785e9fad72a2796260c11fe864f0984b7c79080c8967748b4f",
+          "bc99d279c501b25aa8d1a3de6565cc6ac4936a2e70baf294a03c7e1e352685cf"
+        ],
+        "capCut": "2bc4ae0586592a6e645e236facd8bb3c01ac506f8902f32b5551b8332633a5cf",
+        "readTime": 137.89999999850988,
+        "main": 0.10000000149011612,
+        "elapsed": 699,
+        "exact": {
+          "source": true,
+          "capped": true,
+          "noCut": true,
+          "capCut": true,
+          "cut": true
+        }
+      },
+      "bitmap-none": {
+        "source": "4c67ab2cbc8c407d41be676ea26d479adda909a13c503f61f9869e9391c871d1",
+        "capped": "d67ad38f6bc05477c2cb443d804384b9fe4ab71007f3cb0ed1533d91b418dad6",
+        "noCut": [
+          "2cb4ffc0e16e7f665ad1f4d64d75aa59c0e3337c7d93d413067e008e3e12de5e",
+          "eb349375bc754d3998e7fdd29ab05b7f8896e0bec1d68dccf65297a28cb96509"
+        ],
+        "cut": [
+          "5403cafc752aeb785e9fad72a2796260c11fe864f0984b7c79080c8967748b4f",
+          "bc99d279c501b25aa8d1a3de6565cc6ac4936a2e70baf294a03c7e1e352685cf"
+        ],
+        "capCut": "2bc4ae0586592a6e645e236facd8bb3c01ac506f8902f32b5551b8332633a5cf",
+        "readTime": 67.5,
+        "main": 22.900000002235174,
+        "elapsed": 594.9000000022352,
+        "exact": {
+          "source": true,
+          "capped": true,
+          "noCut": true,
+          "capCut": true,
+          "cut": true
+        }
+      }
+    }
+  },
+  {
+    "browserName": "chromium",
+    "version": "158.0.8127.0",
+    "name": "p3-to-srgb",
+    "source": "display-p3 to srgb",
+    "w": 2212,
+    "h": 3187,
+    "raw": {
+      "source": "53cc7002b25ecd81970973231958153f41a552b512ef68fcc22f446300845f0e",
+      "capped": "95172059ba6fb87ada126708df9c6acb9613430371915300efd47c9ba0cd37b0",
+      "noCut": [
+        "6a730a0633a465ad28b9520600474f9d47ecc2206f7ef5b51aceecc7c314cb86",
+        "edc536e1798c672047effc59c45350e7d01c6869254355ef6fc18d243b906cdb"
+      ],
+      "cut": [
+        "324af4383580c5c74d8ce636a0fa72f1c5742546235b0341797946ce0af07591",
+        "5754f47418a6a5c0a9fb2da4c8eef7b7cb1268a15b8e8c9ab5c3f074419d2800"
+      ],
+      "capCut": "6de1815a9ac5841dc191cca114ef4293bcd8a6b5e2761ebb07641b66d2c682a8",
+      "readTime": 0,
+      "main": 22.399999998509884,
+      "elapsed": 451.3999999985099
+    },
+    "rows": {
+      "bitmap": {
+        "source": "53cc7002b25ecd81970973231958153f41a552b512ef68fcc22f446300845f0e",
+        "capped": "95172059ba6fb87ada126708df9c6acb9613430371915300efd47c9ba0cd37b0",
+        "noCut": [
+          "6a730a0633a465ad28b9520600474f9d47ecc2206f7ef5b51aceecc7c314cb86",
+          "edc536e1798c672047effc59c45350e7d01c6869254355ef6fc18d243b906cdb"
+        ],
+        "cut": [
+          "324af4383580c5c74d8ce636a0fa72f1c5742546235b0341797946ce0af07591",
+          "5754f47418a6a5c0a9fb2da4c8eef7b7cb1268a15b8e8c9ab5c3f074419d2800"
+        ],
+        "capCut": "6de1815a9ac5841dc191cca114ef4293bcd8a6b5e2761ebb07641b66d2c682a8",
+        "readTime": 39.5,
+        "main": 0.10000000149011612,
+        "elapsed": 489,
+        "exact": {
+          "source": true,
+          "capped": true,
+          "noCut": true,
+          "capCut": true,
+          "cut": true
+        }
+      },
+      "bitmap-none": {
+        "source": "53cc7002b25ecd81970973231958153f41a552b512ef68fcc22f446300845f0e",
+        "capped": "95172059ba6fb87ada126708df9c6acb9613430371915300efd47c9ba0cd37b0",
+        "noCut": [
+          "6a730a0633a465ad28b9520600474f9d47ecc2206f7ef5b51aceecc7c314cb86",
+          "edc536e1798c672047effc59c45350e7d01c6869254355ef6fc18d243b906cdb"
+        ],
+        "cut": [
+          "324af4383580c5c74d8ce636a0fa72f1c5742546235b0341797946ce0af07591",
+          "5754f47418a6a5c0a9fb2da4c8eef7b7cb1268a15b8e8c9ab5c3f074419d2800"
+        ],
+        "capCut": "6de1815a9ac5841dc191cca114ef4293bcd8a6b5e2761ebb07641b66d2c682a8",
+        "readTime": 48.69999999925494,
+        "main": 17.800000000745058,
+        "elapsed": 516.5,
+        "exact": {
+          "source": true,
+          "capped": true,
+          "noCut": true,
+          "capCut": true,
+          "cut": true
+        }
+      }
+    }
+  },
+  {
+    "browserName": "firefox",
+    "version": "153.0",
+    "name": "apollo",
+    "source": "jpeg",
+    "w": 3918,
+    "h": 4096,
+    "raw": {
+      "source": "05e76496a1544d800beccf6a04e706c729cf4a46153ef9875f9c68f86972560d",
+      "capped": "a3e8b6875def0423533e02beaa5b091951ebe60ca2b3c12628f9f232e84b1f0b",
+      "noCut": [
+        "a39154bf5f8467946ab33d194b0f9d911ea993d64bec272652333a72861eec7d",
+        "83b79b0582733cd2d47ef9f8d87352f6670e3c71c59cc41b4ffdad23f5c58d61"
+      ],
+      "cut": [
+        "95c30ce329fe45d26501be4c95d9f0cc88a9ab79dec63fd62ccc06d7ae19cbfa",
+        "60f1649bed707428afbf25a102db54bc0e3f197ee2cc7abfbebe6d9da66f6daa"
+      ],
+      "capCut": "c3cd7ce2400d4acc5d5ab5eaff246fa6639d9603c942eb44f2814dac42ffe1e7",
+      "readTime": 0,
+      "main": 476,
+      "elapsed": 1940
+    },
+    "rows": {
+      "bitmap": {
+        "source": "05e76496a1544d800beccf6a04e706c729cf4a46153ef9875f9c68f86972560d",
+        "capped": "a3e8b6875def0423533e02beaa5b091951ebe60ca2b3c12628f9f232e84b1f0b",
+        "noCut": [
+          "a39154bf5f8467946ab33d194b0f9d911ea993d64bec272652333a72861eec7d",
+          "83b79b0582733cd2d47ef9f8d87352f6670e3c71c59cc41b4ffdad23f5c58d61"
+        ],
+        "cut": [
+          "95c30ce329fe45d26501be4c95d9f0cc88a9ab79dec63fd62ccc06d7ae19cbfa",
+          "60f1649bed707428afbf25a102db54bc0e3f197ee2cc7abfbebe6d9da66f6daa"
+        ],
+        "capCut": "c3cd7ce2400d4acc5d5ab5eaff246fa6639d9603c942eb44f2814dac42ffe1e7",
+        "readTime": 678,
+        "main": 55,
+        "elapsed": 1835,
+        "exact": {
+          "source": true,
+          "capped": true,
+          "noCut": true,
+          "capCut": true,
+          "cut": true
+        }
+      },
+      "bitmap-none": {
+        "source": "05e76496a1544d800beccf6a04e706c729cf4a46153ef9875f9c68f86972560d",
+        "capped": "a3e8b6875def0423533e02beaa5b091951ebe60ca2b3c12628f9f232e84b1f0b",
+        "noCut": [
+          "a39154bf5f8467946ab33d194b0f9d911ea993d64bec272652333a72861eec7d",
+          "83b79b0582733cd2d47ef9f8d87352f6670e3c71c59cc41b4ffdad23f5c58d61"
+        ],
+        "cut": [
+          "95c30ce329fe45d26501be4c95d9f0cc88a9ab79dec63fd62ccc06d7ae19cbfa",
+          "60f1649bed707428afbf25a102db54bc0e3f197ee2cc7abfbebe6d9da66f6daa"
+        ],
+        "capCut": "c3cd7ce2400d4acc5d5ab5eaff246fa6639d9603c942eb44f2814dac42ffe1e7",
+        "readTime": 731,
+        "main": 62,
+        "elapsed": 1793,
+        "exact": {
+          "source": true,
+          "capped": true,
+          "noCut": true,
+          "capCut": true,
+          "cut": true
+        }
+      }
+    }
+  },
+  {
+    "browserName": "firefox",
+    "version": "153.0",
+    "name": "zinnia",
+    "source": "jpeg",
+    "w": 2707,
+    "h": 1800,
+    "raw": {
+      "source": "b4757c9d2ee5f6e5ef21959b496ae01e7a8502f5ea3e8b8cfbebb7097dc21280",
+      "capped": "363b7bbdd1537e303d799e97d0dc7b104e27c642fecd528fbfd057f6611b11fc",
+      "noCut": [
+        "0ede2a63a905aefc3fd760e59f6a51daafaf1acfd1160282758cfb5c6eaa962a",
+        "2c064a5a62a2c992cc9a3ae3963aea40c053d59303c6b649ae23f121c360a7f7"
+      ],
+      "cut": [
+        "c6e7716fae2b21b4fbd2d0fd185e01b87b75275761092f600b37682d5d009e8e",
+        "3d92493e0f6ca08a6ba21ead5787706aab26e90bcac5970cbebe3c1e5d21c485"
+      ],
+      "capCut": "7111a70facb039be8d90d24ac2aa11ebd6e508ee6aa3085bd88c3fe3609454cf",
+      "readTime": 0,
+      "main": 28,
+      "elapsed": 526
+    },
+    "rows": {
+      "bitmap": {
+        "source": "b4757c9d2ee5f6e5ef21959b496ae01e7a8502f5ea3e8b8cfbebb7097dc21280",
+        "capped": "363b7bbdd1537e303d799e97d0dc7b104e27c642fecd528fbfd057f6611b11fc",
+        "noCut": [
+          "0ede2a63a905aefc3fd760e59f6a51daafaf1acfd1160282758cfb5c6eaa962a",
+          "2c064a5a62a2c992cc9a3ae3963aea40c053d59303c6b649ae23f121c360a7f7"
+        ],
+        "cut": [
+          "c6e7716fae2b21b4fbd2d0fd185e01b87b75275761092f600b37682d5d009e8e",
+          "3d92493e0f6ca08a6ba21ead5787706aab26e90bcac5970cbebe3c1e5d21c485"
+        ],
+        "capCut": "7111a70facb039be8d90d24ac2aa11ebd6e508ee6aa3085bd88c3fe3609454cf",
+        "readTime": 44,
+        "main": 11,
+        "elapsed": 543,
+        "exact": {
+          "source": true,
+          "capped": true,
+          "noCut": true,
+          "capCut": true,
+          "cut": true
+        }
+      },
+      "bitmap-none": {
+        "source": "b4757c9d2ee5f6e5ef21959b496ae01e7a8502f5ea3e8b8cfbebb7097dc21280",
+        "capped": "363b7bbdd1537e303d799e97d0dc7b104e27c642fecd528fbfd057f6611b11fc",
+        "noCut": [
+          "0ede2a63a905aefc3fd760e59f6a51daafaf1acfd1160282758cfb5c6eaa962a",
+          "2c064a5a62a2c992cc9a3ae3963aea40c053d59303c6b649ae23f121c360a7f7"
+        ],
+        "cut": [
+          "c6e7716fae2b21b4fbd2d0fd185e01b87b75275761092f600b37682d5d009e8e",
+          "3d92493e0f6ca08a6ba21ead5787706aab26e90bcac5970cbebe3c1e5d21c485"
+        ],
+        "capCut": "7111a70facb039be8d90d24ac2aa11ebd6e508ee6aa3085bd88c3fe3609454cf",
+        "readTime": 73,
+        "main": 15,
+        "elapsed": 597,
+        "exact": {
+          "source": true,
+          "capped": true,
+          "noCut": true,
+          "capCut": true,
+          "cut": true
+        }
+      }
+    }
+  },
+  {
+    "browserName": "firefox",
+    "version": "153.0",
+    "name": "soft-alpha",
+    "source": "synthetic alpha",
+    "w": 2212,
+    "h": 3187,
+    "raw": {
+      "source": "927f28715d7907bb2fe46730242796bcbc06271cb63ad670245d20710dd75e6f",
+      "capped": "0fca9db9e256e057d81c6651a2e8b2f435f08445f83e9e4f59381195076e1fa4",
+      "noCut": [
+        "0064a3b9d3e5cf52e143a08d486367f58b48f4050dbb4daeb02ec4251287f940",
+        "d1f38edd7a8b8589b1b8127a197a1c5d992cb796a4a2737b9ca6e6fceab4f161"
+      ],
+      "cut": [
+        "cd6534a003f3fe3a55cfc2174726163255c0bc6a01d8ff79e239b4beb6824a65",
+        "c7c71c085583915e0a4d368b4d6bac5bf768bcbd131b76759afc1c34d534ca86"
+      ],
+      "capCut": "b49b621a678ea0ddc5b12962aa126f3effc06730482c3f49e712bc7d40e3b6ab",
+      "readTime": 0,
+      "main": 36,
+      "elapsed": 1290
+    },
+    "rows": {
+      "bitmap": {
+        "source": "927f28715d7907bb2fe46730242796bcbc06271cb63ad670245d20710dd75e6f",
+        "capped": "0fca9db9e256e057d81c6651a2e8b2f435f08445f83e9e4f59381195076e1fa4",
+        "noCut": [
+          "0064a3b9d3e5cf52e143a08d486367f58b48f4050dbb4daeb02ec4251287f940",
+          "d1f38edd7a8b8589b1b8127a197a1c5d992cb796a4a2737b9ca6e6fceab4f161"
+        ],
+        "cut": [
+          "cd6534a003f3fe3a55cfc2174726163255c0bc6a01d8ff79e239b4beb6824a65",
+          "c7c71c085583915e0a4d368b4d6bac5bf768bcbd131b76759afc1c34d534ca86"
+        ],
+        "capCut": "b49b621a678ea0ddc5b12962aa126f3effc06730482c3f49e712bc7d40e3b6ab",
+        "readTime": 99,
+        "main": 16,
+        "elapsed": 1041,
+        "exact": {
+          "source": true,
+          "capped": true,
+          "noCut": true,
+          "capCut": true,
+          "cut": true
+        }
+      },
+      "bitmap-none": {
+        "source": "927f28715d7907bb2fe46730242796bcbc06271cb63ad670245d20710dd75e6f",
+        "capped": "0fca9db9e256e057d81c6651a2e8b2f435f08445f83e9e4f59381195076e1fa4",
+        "noCut": [
+          "0064a3b9d3e5cf52e143a08d486367f58b48f4050dbb4daeb02ec4251287f940",
+          "d1f38edd7a8b8589b1b8127a197a1c5d992cb796a4a2737b9ca6e6fceab4f161"
+        ],
+        "cut": [
+          "cd6534a003f3fe3a55cfc2174726163255c0bc6a01d8ff79e239b4beb6824a65",
+          "c7c71c085583915e0a4d368b4d6bac5bf768bcbd131b76759afc1c34d534ca86"
+        ],
+        "capCut": "b49b621a678ea0ddc5b12962aa126f3effc06730482c3f49e712bc7d40e3b6ab",
+        "readTime": 132,
+        "main": 22,
+        "elapsed": 1155,
+        "exact": {
+          "source": true,
+          "capped": true,
+          "noCut": true,
+          "capCut": true,
+          "cut": true
+        }
+      }
+    }
+  },
+  {
+    "browserName": "firefox",
+    "version": "153.0",
+    "name": "p3-to-srgb",
+    "source": "srgb to srgb",
+    "w": 2212,
+    "h": 3187,
+    "raw": {
+      "source": "62c3ec55b9626588136c430e111cb5345d5dbfaec4c50ed8cc902c9ac84f8d3a",
+      "capped": "00e80bc786cdcae32e3b79593b568f50ede8506cf606deb254ae3406e97289e7",
+      "noCut": [
+        "cc33bc7082549831f5dc7c59e7b041ded609363d39cdc9edcde7d58b654954c9",
+        "e145114178703cef5692c85dfc78c47246b31c0f5ee84d8bf966a425b149cfe7"
+      ],
+      "cut": [
+        "5d7630bab67d9df981656baf26aba716e5c70d046f4331c86ccafebdfee49004",
+        "f3cc7e09251c9bfc374dad543418d8ea4cc504bdfaf15645d5eb4faffeb3e485"
+      ],
+      "capCut": "61831c5b69289325e248a8f6511601b6414b2c9ca38aaa79339b84e523a1abd7",
+      "readTime": 0,
+      "main": 86,
+      "elapsed": 789
+    },
+    "rows": {
+      "bitmap": {
+        "source": "62c3ec55b9626588136c430e111cb5345d5dbfaec4c50ed8cc902c9ac84f8d3a",
+        "capped": "00e80bc786cdcae32e3b79593b568f50ede8506cf606deb254ae3406e97289e7",
+        "noCut": [
+          "cc33bc7082549831f5dc7c59e7b041ded609363d39cdc9edcde7d58b654954c9",
+          "e145114178703cef5692c85dfc78c47246b31c0f5ee84d8bf966a425b149cfe7"
+        ],
+        "cut": [
+          "5d7630bab67d9df981656baf26aba716e5c70d046f4331c86ccafebdfee49004",
+          "f3cc7e09251c9bfc374dad543418d8ea4cc504bdfaf15645d5eb4faffeb3e485"
+        ],
+        "capCut": "61831c5b69289325e248a8f6511601b6414b2c9ca38aaa79339b84e523a1abd7",
+        "readTime": 90,
+        "main": 16,
+        "elapsed": 629,
+        "exact": {
+          "source": true,
+          "capped": true,
+          "noCut": true,
+          "capCut": true,
+          "cut": true
+        }
+      },
+      "bitmap-none": {
+        "source": "62c3ec55b9626588136c430e111cb5345d5dbfaec4c50ed8cc902c9ac84f8d3a",
+        "capped": "00e80bc786cdcae32e3b79593b568f50ede8506cf606deb254ae3406e97289e7",
+        "noCut": [
+          "cc33bc7082549831f5dc7c59e7b041ded609363d39cdc9edcde7d58b654954c9",
+          "e145114178703cef5692c85dfc78c47246b31c0f5ee84d8bf966a425b149cfe7"
+        ],
+        "cut": [
+          "5d7630bab67d9df981656baf26aba716e5c70d046f4331c86ccafebdfee49004",
+          "f3cc7e09251c9bfc374dad543418d8ea4cc504bdfaf15645d5eb4faffeb3e485"
+        ],
+        "capCut": "61831c5b69289325e248a8f6511601b6414b2c9ca38aaa79339b84e523a1abd7",
+        "readTime": 116,
+        "main": 23,
+        "elapsed": 672,
+        "exact": {
+          "source": true,
+          "capped": true,
+          "noCut": true,
+          "capCut": true,
+          "cut": true
+        }
+      }
+    }
+  },
+  {
+    "browserName": "webkit",
+    "version": "26.5",
+    "name": "apollo",
+    "source": "jpeg",
+    "w": 3918,
+    "h": 4096,
+    "raw": {
+      "source": "d34e7e1454bcea31b11b6e5830dec353421e1e303451eb018467481ad52b8eff",
+      "capped": "939155132c104044841b885f9d6e8622d68362cb9a226d207b0a12bf939d13cc",
+      "noCut": [
+        "062fa170251e0ac2335742c4e0e5cc2e75f75d9ce8686f54702ec325f9540850",
+        "aefbb21cc0b10cbbfc431d08b5a8b6dbcf16bfeaf4d769ec785105f6344d6da2"
+      ],
+      "cut": [
+        "9e36e09768b88abddf22416652841b8b782a3bb54d22c59c4851b0b3d5460021",
+        "ffd8107c996c0dac849cad1d84a187a9a70da4d2ab391dde99f5bc61a6ed7f34"
+      ],
+      "capCut": "3c70a3720d13242af744e1ccb57d5ab646964da7988e2d05d549ea494be5b2bc",
+      "readTime": 0,
+      "main": 225,
+      "elapsed": 911
+    },
+    "rows": {
+      "bitmap": {
+        "source": "d34e7e1454bcea31b11b6e5830dec353421e1e303451eb018467481ad52b8eff",
+        "capped": "939155132c104044841b885f9d6e8622d68362cb9a226d207b0a12bf939d13cc",
+        "noCut": [
+          "062fa170251e0ac2335742c4e0e5cc2e75f75d9ce8686f54702ec325f9540850",
+          "aefbb21cc0b10cbbfc431d08b5a8b6dbcf16bfeaf4d769ec785105f6344d6da2"
+        ],
+        "cut": [
+          "9e36e09768b88abddf22416652841b8b782a3bb54d22c59c4851b0b3d5460021",
+          "ffd8107c996c0dac849cad1d84a187a9a70da4d2ab391dde99f5bc61a6ed7f34"
+        ],
+        "capCut": "3c70a3720d13242af744e1ccb57d5ab646964da7988e2d05d549ea494be5b2bc",
+        "readTime": 636,
+        "main": 3,
+        "elapsed": 1562,
+        "exact": {
+          "source": true,
+          "capped": true,
+          "noCut": true,
+          "capCut": true,
+          "cut": true
+        }
+      },
+      "bitmap-none": {
+        "source": "d34e7e1454bcea31b11b6e5830dec353421e1e303451eb018467481ad52b8eff",
+        "capped": "939155132c104044841b885f9d6e8622d68362cb9a226d207b0a12bf939d13cc",
+        "noCut": [
+          "062fa170251e0ac2335742c4e0e5cc2e75f75d9ce8686f54702ec325f9540850",
+          "aefbb21cc0b10cbbfc431d08b5a8b6dbcf16bfeaf4d769ec785105f6344d6da2"
+        ],
+        "cut": [
+          "9e36e09768b88abddf22416652841b8b782a3bb54d22c59c4851b0b3d5460021",
+          "ffd8107c996c0dac849cad1d84a187a9a70da4d2ab391dde99f5bc61a6ed7f34"
+        ],
+        "capCut": "3c70a3720d13242af744e1ccb57d5ab646964da7988e2d05d549ea494be5b2bc",
+        "readTime": 351,
+        "main": 0,
+        "elapsed": 1043,
+        "exact": {
+          "source": true,
+          "capped": true,
+          "noCut": true,
+          "capCut": true,
+          "cut": true
+        }
+      }
+    }
+  },
+  {
+    "browserName": "webkit",
+    "version": "26.5",
+    "name": "zinnia",
+    "source": "jpeg",
+    "w": 2707,
+    "h": 1800,
+    "raw": {
+      "source": "b4757c9d2ee5f6e5ef21959b496ae01e7a8502f5ea3e8b8cfbebb7097dc21280",
+      "capped": "363b7bbdd1537e303d799e97d0dc7b104e27c642fecd528fbfd057f6611b11fc",
+      "noCut": [
+        "0ede2a63a905aefc3fd760e59f6a51daafaf1acfd1160282758cfb5c6eaa962a",
+        "2c064a5a62a2c992cc9a3ae3963aea40c053d59303c6b649ae23f121c360a7f7"
+      ],
+      "cut": [
+        "c6e7716fae2b21b4fbd2d0fd185e01b87b75275761092f600b37682d5d009e8e",
+        "3d92493e0f6ca08a6ba21ead5787706aab26e90bcac5970cbebe3c1e5d21c485"
+      ],
+      "capCut": "7111a70facb039be8d90d24ac2aa11ebd6e508ee6aa3085bd88c3fe3609454cf",
+      "readTime": 0,
+      "main": 112,
+      "elapsed": 524
+    },
+    "rows": {
+      "bitmap": {
+        "source": "b4757c9d2ee5f6e5ef21959b496ae01e7a8502f5ea3e8b8cfbebb7097dc21280",
+        "capped": "363b7bbdd1537e303d799e97d0dc7b104e27c642fecd528fbfd057f6611b11fc",
+        "noCut": [
+          "0ede2a63a905aefc3fd760e59f6a51daafaf1acfd1160282758cfb5c6eaa962a",
+          "2c064a5a62a2c992cc9a3ae3963aea40c053d59303c6b649ae23f121c360a7f7"
+        ],
+        "cut": [
+          "c6e7716fae2b21b4fbd2d0fd185e01b87b75275761092f600b37682d5d009e8e",
+          "3d92493e0f6ca08a6ba21ead5787706aab26e90bcac5970cbebe3c1e5d21c485"
+        ],
+        "capCut": "7111a70facb039be8d90d24ac2aa11ebd6e508ee6aa3085bd88c3fe3609454cf",
+        "readTime": 115,
+        "main": 0,
+        "elapsed": 528,
+        "exact": {
+          "source": true,
+          "capped": true,
+          "noCut": true,
+          "capCut": true,
+          "cut": true
+        }
+      },
+      "bitmap-none": {
+        "source": "b4757c9d2ee5f6e5ef21959b496ae01e7a8502f5ea3e8b8cfbebb7097dc21280",
+        "capped": "363b7bbdd1537e303d799e97d0dc7b104e27c642fecd528fbfd057f6611b11fc",
+        "noCut": [
+          "0ede2a63a905aefc3fd760e59f6a51daafaf1acfd1160282758cfb5c6eaa962a",
+          "2c064a5a62a2c992cc9a3ae3963aea40c053d59303c6b649ae23f121c360a7f7"
+        ],
+        "cut": [
+          "c6e7716fae2b21b4fbd2d0fd185e01b87b75275761092f600b37682d5d009e8e",
+          "3d92493e0f6ca08a6ba21ead5787706aab26e90bcac5970cbebe3c1e5d21c485"
+        ],
+        "capCut": "7111a70facb039be8d90d24ac2aa11ebd6e508ee6aa3085bd88c3fe3609454cf",
+        "readTime": 49,
+        "main": 0,
+        "elapsed": 392,
+        "exact": {
+          "source": true,
+          "capped": true,
+          "noCut": true,
+          "capCut": true,
+          "cut": true
+        }
+      }
+    }
+  },
+  {
+    "browserName": "webkit",
+    "version": "26.5",
+    "name": "soft-alpha",
+    "source": "synthetic alpha",
+    "w": 2212,
+    "h": 3187,
+    "raw": {
+      "source": "ef30da75331977dae32a393b331f549ee22277d0315b8376f77c73320d1a725b",
+      "capped": "ef8c4bc91df3f4d8ffe222616b8654cafc1bbc10feff197751d03f65e8b120a9",
+      "noCut": [
+        "87ffebfa21d18585384b50146790d8043a78a49ad9991580b5d5d353cfab7838",
+        "605b67c929489d560068a9c13bf70b122212857cc140269350e976a7280ce50c"
+      ],
+      "cut": [
+        "31a12a58f9cea28743659e353b23d246c7f9530d9483e2fb779e1a1010994b84",
+        "bfe4e2eed330b87ba8a8fce8d91d96ad5e969ad101484f311826325cd7ce69f4"
+      ],
+      "capCut": "ce8d097bc35f07c0645e7f252b69dd74985f10867ba41c808f78dfdc9a3802be",
+      "readTime": 0,
+      "main": 21,
+      "elapsed": 361
+    },
+    "rows": {
+      "bitmap": {
+        "source": "ef30da75331977dae32a393b331f549ee22277d0315b8376f77c73320d1a725b",
+        "capped": "ef8c4bc91df3f4d8ffe222616b8654cafc1bbc10feff197751d03f65e8b120a9",
+        "noCut": [
+          "87ffebfa21d18585384b50146790d8043a78a49ad9991580b5d5d353cfab7838",
+          "605b67c929489d560068a9c13bf70b122212857cc140269350e976a7280ce50c"
+        ],
+        "cut": [
+          "31a12a58f9cea28743659e353b23d246c7f9530d9483e2fb779e1a1010994b84",
+          "bfe4e2eed330b87ba8a8fce8d91d96ad5e969ad101484f311826325cd7ce69f4"
+        ],
+        "capCut": "ce8d097bc35f07c0645e7f252b69dd74985f10867ba41c808f78dfdc9a3802be",
+        "readTime": 226,
+        "main": 16,
+        "elapsed": 672,
+        "exact": {
+          "source": true,
+          "capped": true,
+          "noCut": true,
+          "capCut": true,
+          "cut": true
+        }
+      },
+      "bitmap-none": {
+        "source": "ef30da75331977dae32a393b331f549ee22277d0315b8376f77c73320d1a725b",
+        "capped": "ef8c4bc91df3f4d8ffe222616b8654cafc1bbc10feff197751d03f65e8b120a9",
+        "noCut": [
+          "87ffebfa21d18585384b50146790d8043a78a49ad9991580b5d5d353cfab7838",
+          "605b67c929489d560068a9c13bf70b122212857cc140269350e976a7280ce50c"
+        ],
+        "cut": [
+          "31a12a58f9cea28743659e353b23d246c7f9530d9483e2fb779e1a1010994b84",
+          "bfe4e2eed330b87ba8a8fce8d91d96ad5e969ad101484f311826325cd7ce69f4"
+        ],
+        "capCut": "ce8d097bc35f07c0645e7f252b69dd74985f10867ba41c808f78dfdc9a3802be",
+        "readTime": 97,
+        "main": 0,
+        "elapsed": 464,
+        "exact": {
+          "source": true,
+          "capped": true,
+          "noCut": true,
+          "capCut": true,
+          "cut": true
+        }
+      }
+    }
+  },
+  {
+    "browserName": "webkit",
+    "version": "26.5",
+    "name": "p3-to-srgb",
+    "source": "unobservable to srgb",
+    "w": 2212,
+    "h": 3187,
+    "raw": {
+      "source": "a4b53a1116d6dfc1adabbecd5758c042a8b35f14556f69475fa86496e40657ac",
+      "capped": "1f009d11eb7fdd0ceebad7dd559ca269308ff3b6bbd2a7dcbd4aaabbaec60261",
+      "noCut": [
+        "227b5a999c0167c931db013f58a77c58f7485d039e957f27f6aa32f2a123c07b",
+        "50d7f1f93d583bd0ba8de7116436001400be07d3339de0907f0254892969d2b5"
+      ],
+      "cut": [
+        "17fbc1f9414c2e363851d9d6771c5133432d637ff1e6fb2c00cbb9dff7dab689",
+        "cb5c36fa0f4ae799b5cb751528fd0ea6b1972412f7ae252503a6d0915d1444e5"
+      ],
+      "capCut": "fab78f1d85b1e81d9ede42ef2443681f4bfd9104b230e767a890f47eac6fc282",
+      "readTime": 0,
+      "main": 48,
+      "elapsed": 559
+    },
+    "rows": {
+      "bitmap": {
+        "source": "a4b53a1116d6dfc1adabbecd5758c042a8b35f14556f69475fa86496e40657ac",
+        "capped": "1f009d11eb7fdd0ceebad7dd559ca269308ff3b6bbd2a7dcbd4aaabbaec60261",
+        "noCut": [
+          "227b5a999c0167c931db013f58a77c58f7485d039e957f27f6aa32f2a123c07b",
+          "50d7f1f93d583bd0ba8de7116436001400be07d3339de0907f0254892969d2b5"
+        ],
+        "cut": [
+          "17fbc1f9414c2e363851d9d6771c5133432d637ff1e6fb2c00cbb9dff7dab689",
+          "cb5c36fa0f4ae799b5cb751528fd0ea6b1972412f7ae252503a6d0915d1444e5"
+        ],
+        "capCut": "fab78f1d85b1e81d9ede42ef2443681f4bfd9104b230e767a890f47eac6fc282",
+        "readTime": 212,
+        "main": 0,
+        "elapsed": 597,
+        "exact": {
+          "source": true,
+          "capped": true,
+          "noCut": true,
+          "capCut": true,
+          "cut": true
+        }
+      },
+      "bitmap-none": {
+        "source": "a4b53a1116d6dfc1adabbecd5758c042a8b35f14556f69475fa86496e40657ac",
+        "capped": "1f009d11eb7fdd0ceebad7dd559ca269308ff3b6bbd2a7dcbd4aaabbaec60261",
+        "noCut": [
+          "227b5a999c0167c931db013f58a77c58f7485d039e957f27f6aa32f2a123c07b",
+          "50d7f1f93d583bd0ba8de7116436001400be07d3339de0907f0254892969d2b5"
+        ],
+        "cut": [
+          "17fbc1f9414c2e363851d9d6771c5133432d637ff1e6fb2c00cbb9dff7dab689",
+          "cb5c36fa0f4ae799b5cb751528fd0ea6b1972412f7ae252503a6d0915d1444e5"
+        ],
+        "capCut": "fab78f1d85b1e81d9ede42ef2443681f4bfd9104b230e767a890f47eac6fc282",
+        "readTime": 76,
+        "main": 0,
+        "elapsed": 390,
+        "exact": {
+          "source": true,
+          "capped": true,
+          "noCut": true,
+          "capCut": true,
+          "cut": true
+        }
+      }
+    }
+  }
+]

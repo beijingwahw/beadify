@@ -1,0 +1,45 @@
+{
+  "ctl": {
+    "engine": "chromium",
+    "w": 320,
+    "budget": 4,
+    "colors": 24,
+    "shape": [
+      58,
+      58
+    ],
+    "gridHash": "1602702b610cbc84c04e10f63021c609194ead54573ccabf3b415fb4d47c04cd",
+    "paper": "9f4a045e3d128f77c86ecac141d7b8bd77e163a08c08afc8d81029508ccd44f3"
+  },
+  "singles": [
+    1078,
+    600
+  ],
+  "edge": [
+    0.9733210345194593,
+    0.9532791866953976
+  ],
+  "lockedRim": 161,
+  "holes": 727,
+  "plates": [
+    {
+      "plate": 0.1,
+      "near": -0.016945967877921575,
+      "far": 0.04446400699383335
+    },
+    {
+      "plate": 0.8,
+      "near": -0.01694596787792335,
+      "far": 0.0470065625868199
+    }
+  ],
+  "horizon": [
+    1969,
+    1689
+  ],
+  "vertical": [
+    1955,
+    1731
+  ],
+  "paperAfter": "5f89ae06b544e179f8c815d8b4025ede94d3402934ac5faac9b0b0adcfb6bef1"
+}

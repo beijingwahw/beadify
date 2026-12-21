@@ -1,0 +1,3940 @@
+{
+  "node": "v24.24.0",
+  "gates": {
+    "minAbsolute": 3,
+    "minFraction": 0.1,
+    "near": 0.12,
+    "far": 0.15,
+    "edge": -0.025,
+    "materialNear": 0.3,
+    "materialFar": 0.3,
+    "materialEdge": -0.04,
+    "minCases": 8,
+    "horizontalMinAbsolute": 3,
+    "horizontalMinFraction": 0.01,
+    "qualified": 8,
+    "material": 0
+  },
+  "fixtures": [
+    {
+      "id": "denali",
+      "sha256": "bf54daa20940fb6bf54fe1488f5fcf640a1bc5249762a324ba2b91e94b7a127c"
+    },
+    {
+      "id": "m16",
+      "sha256": "6308dded350ba561e7b0124f5c24ce434777a74e7f1e33546bce780679458e48"
+    },
+    {
+      "id": "produce",
+      "sha256": "67a96bff961b2e97687249875359fb3df89dae870db3caf52d87106b7507bed0"
+    },
+    {
+      "id": "williams",
+      "sha256": "f07a5fbbd28521391b4c15aa8bcf466904958c3580bb0ed1a31db493826599a5"
+    }
+  ],
+  "summary": {
+    "guarded": {
+      "cases": 16,
+      "physicalQualified": 10,
+      "joinedQualified": 6,
+      "material": 0,
+      "horizontalWorse": 4,
+      "verticalWorse": 3,
+      "groupsWorse": 4,
+      "continueLab": false,
+      "medianRefinementMs": 13.138562,
+      "medianHorizontalRunsPct": -2.557152,
+      "medianVerticalRunsPct": -3.329805,
+      "medianIsolatedPct": -27.178353,
+      "medianRowColorGroupsPct": -0.399398
+    },
+    "horizontal+groups": {
+      "cases": 16,
+      "physicalQualified": 16,
+      "joinedQualified": 0,
+      "material": 0,
+      "horizontalWorse": 0,
+      "verticalWorse": 16,
+      "groupsWorse": 0,
+      "continueLab": false,
+      "medianRefinementMs": 14.968222,
+      "medianHorizontalRunsPct": -13.088891,
+      "medianVerticalRunsPct": 4.659299,
+      "medianIsolatedPct": -22.524829,
+      "medianRowColorGroupsPct": -5.281349
+    },
+    "both-strict": {
+      "cases": 16,
+      "physicalQualified": 15,
+      "joinedQualified": 15,
+      "material": 0,
+      "horizontalWorse": 0,
+      "verticalWorse": 0,
+      "groupsWorse": 3,
+      "continueLab": true,
+      "medianRefinementMs": 12.197957,
+      "medianHorizontalRunsPct": -5.272952,
+      "medianVerticalRunsPct": -4.669458,
+      "medianIsolatedPct": -20.084112,
+      "medianRowColorGroupsPct": -0.606601
+    },
+    "both-ledger": {
+      "cases": 16,
+      "physicalQualified": 15,
+      "joinedQualified": 15,
+      "material": 0,
+      "horizontalWorse": 0,
+      "verticalWorse": 0,
+      "groupsWorse": 4,
+      "continueLab": true,
+      "medianRefinementMs": 14.357343,
+      "medianHorizontalRunsPct": -6.310222,
+      "medianVerticalRunsPct": -6.296922,
+      "medianIsolatedPct": -27.82542,
+      "medianRowColorGroupsPct": -1.457596
+    }
+  },
+  "results": [
+    {
+      "photo": "denali",
+      "w": 29,
+      "h": 19,
+      "boardCap": 1,
+      "colorCap": 12,
+      "boards": 1,
+      "before": {
+        "nearDE": 6.2355,
+        "nearP95": 13.55731,
+        "farDE": 2.85265,
+        "farP95": 5.21509,
+        "edgeF1": 0.98684,
+        "edgeRecall": 1,
+        "edgePrecision": 0.97403,
+        "sourceEdges": 69,
+        "targetEdges": 77,
+        "edgeBias": 0.90806,
+        "edgeThreshold": 8.83583,
+        "colors": 12,
+        "beads": 551,
+        "singles": 55,
+        "singleRate": 0.09982,
+        "physicalSingles": 55,
+        "physicalSingleShare": 0.0998185117967332,
+        "horizontalRuns": 198,
+        "verticalRuns": 239,
+        "rowColorGroups": 57
+      },
+      "methods": {
+        "guarded": {
+          "after": {
+            "nearDE": 6.16362,
+            "nearP95": 12.60814,
+            "farDE": 2.86098,
+            "farP95": 5.2141,
+            "edgeF1": 0.97058,
+            "edgeRecall": 0.97101,
+            "edgePrecision": 0.97015,
+            "sourceEdges": 69,
+            "targetEdges": 67,
+            "edgeBias": 0.81614,
+            "edgeThreshold": 8.83583,
+            "colors": 12,
+            "beads": 551,
+            "singles": 34,
+            "singleRate": 0.06171,
+            "physicalSingles": 34,
+            "physicalSingleShare": 0.06170598911070781,
+            "horizontalRuns": 161,
+            "verticalRuns": 223,
+            "rowColorGroups": 52
+          },
+          "quality": {
+            "delta": {
+              "far": 0.008329999999999949,
+              "near": -0.07188000000000017,
+              "edge": -0.016260000000000052,
+              "singles": -21
+            },
+            "needReduction": 6,
+            "qualified": true,
+            "material": false
+          },
+          "deltas": {
+            "horizontalRuns": -37,
+            "verticalRuns": -16,
+            "rowColorGroups": -5
+          },
+          "horizNeed": 3,
+          "horizonQualified": true,
+          "verticalNeed": 3,
+          "verticalQualified": true,
+          "joinedQualified": true,
+          "refinementMs": [
+            11.936996,
+            15.833091,
+            9.06243
+          ],
+          "stockExact": true,
+          "swaps": 127
+        },
+        "horizontal+groups": {
+          "after": {
+            "nearDE": 6.19187,
+            "nearP95": 12.63236,
+            "farDE": 2.87021,
+            "farP95": 5.21391,
+            "edgeF1": 0.97101,
+            "edgeRecall": 0.97101,
+            "edgePrecision": 0.97101,
+            "sourceEdges": 69,
+            "targetEdges": 69,
+            "edgeBias": 0.83944,
+            "edgeThreshold": 8.83583,
+            "colors": 12,
+            "beads": 551,
+            "singles": 35,
+            "singleRate": 0.06352,
+            "physicalSingles": 35,
+            "physicalSingleShare": 0.06352087114337568,
+            "horizontalRuns": 149,
+            "verticalRuns": 240,
+            "rowColorGroups": 53
+          },
+          "quality": {
+            "delta": {
+              "far": 0.01756000000000002,
+              "near": -0.04363000000000028,
+              "edge": -0.01583000000000001,
+              "singles": -20
+            },
+            "needReduction": 6,
+            "qualified": true,
+            "material": false
+          },
+          "deltas": {
+            "horizontalRuns": -49,
+            "verticalRuns": 1,
+            "rowColorGroups": -4
+          },
+          "horizNeed": 3,
+          "horizonQualified": true,
+          "verticalNeed": 3,
+          "verticalQualified": false,
+          "joinedQualified": false,
+          "refinementMs": [
+            6.668818,
+            7.268129,
+            4.880281
+          ],
+          "stockExact": true,
+          "swaps": 78
+        },
+        "both-strict": {
+          "after": {
+            "nearDE": 6.23178,
+            "nearP95": 13.19123,
+            "farDE": 2.86145,
+            "farP95": 5.21421,
+            "edgeF1": 0.97122,
+            "edgeRecall": 0.97101,
+            "edgePrecision": 0.97143,
+            "sourceEdges": 69,
+            "targetEdges": 70,
+            "edgeBias": 0.86996,
+            "edgeThreshold": 8.83583,
+            "colors": 12,
+            "beads": 551,
+            "singles": 35,
+            "singleRate": 0.06352,
+            "physicalSingles": 35,
+            "physicalSingleShare": 0.06352087114337568,
+            "horizontalRuns": 180,
+            "verticalRuns": 222,
+            "rowColorGroups": 54
+          },
+          "quality": {
+            "delta": {
+              "far": 0.008799999999999919,
+              "near": -0.0037200000000003897,
+              "edge": -0.015620000000000078,
+              "singles": -20
+            },
+            "needReduction": 6,
+            "qualified": true,
+            "material": false
+          },
+          "deltas": {
+            "horizontalRuns": -18,
+            "verticalRuns": -17,
+            "rowColorGroups": -3
+          },
+          "horizNeed": 3,
+          "horizonQualified": true,
+          "verticalNeed": 3,
+          "verticalQualified": true,
+          "joinedQualified": true,
+          "refinementMs": [
+            11.816737,
+            10.499586,
+            12.733957
+          ],
+          "stockExact": true,
+          "swaps": 53
+        },
+        "both-ledger": {
+          "after": {
+            "nearDE": 6.18661,
+            "nearP95": 12.85959,
+            "farDE": 2.85777,
+            "farP95": 5.21975,
+            "edgeF1": 0.97101,
+            "edgeRecall": 0.97101,
+            "edgePrecision": 0.97101,
+            "sourceEdges": 69,
+            "targetEdges": 69,
+            "edgeBias": 0.84812,
+            "edgeThreshold": 8.83583,
+            "colors": 12,
+            "beads": 551,
+            "singles": 31,
+            "singleRate": 0.05626,
+            "physicalSingles": 31,
+            "physicalSingleShare": 0.056261343012704176,
+            "horizontalRuns": 158,
+            "verticalRuns": 218,
+            "rowColorGroups": 54
+          },
+          "quality": {
+            "delta": {
+              "far": 0.005119999999999791,
+              "near": -0.0488900000000001,
+              "edge": -0.01583000000000001,
+              "singles": -24
+            },
+            "needReduction": 6,
+            "qualified": true,
+            "material": false
+          },
+          "deltas": {
+            "horizontalRuns": -40,
+            "verticalRuns": -21,
+            "rowColorGroups": -3
+          },
+          "horizNeed": 3,
+          "horizonQualified": true,
+          "verticalNeed": 3,
+          "verticalQualified": true,
+          "joinedQualified": true,
+          "refinementMs": [
+            14.512609,
+            16.426009,
+            13.40068
+          ],
+          "stockExact": true,
+          "swaps": 90
+        }
+      }
+    },
+    {
+      "photo": "denali",
+      "w": 29,
+      "h": 19,
+      "boardCap": 1,
+      "colorCap": 24,
+      "boards": 1,
+      "before": {
+        "nearDE": 6.1436,
+        "nearP95": 12.85959,
+        "farDE": 2.8753,
+        "farP95": 5.21519,
+        "edgeF1": 0.9792,
+        "edgeRecall": 0.98551,
+        "edgePrecision": 0.97297,
+        "sourceEdges": 69,
+        "targetEdges": 74,
+        "edgeBias": 0.91155,
+        "edgeThreshold": 8.83583,
+        "colors": 13,
+        "beads": 551,
+        "singles": 57,
+        "singleRate": 0.10345,
+        "physicalSingles": 57,
+        "physicalSingleShare": 0.10344827586206896,
+        "horizontalRuns": 196,
+        "verticalRuns": 238,
+        "rowColorGroups": 57
+      },
+      "methods": {
+        "guarded": {
+          "after": {
+            "nearDE": 6.12754,
+            "nearP95": 12.63236,
+            "farDE": 2.86131,
+            "farP95": 5.2141,
+            "edgeF1": 0.97122,
+            "edgeRecall": 0.97101,
+            "edgePrecision": 0.97143,
+            "sourceEdges": 69,
+            "targetEdges": 70,
+            "edgeBias": 0.85883,
+            "edgeThreshold": 8.83583,
+            "colors": 13,
+            "beads": 551,
+            "singles": 35,
+            "singleRate": 0.06352,
+            "physicalSingles": 35,
+            "physicalSingleShare": 0.06352087114337568,
+            "horizontalRuns": 166,
+            "verticalRuns": 224,
+            "rowColorGroups": 53
+          },
+          "quality": {
+            "delta": {
+              "far": -0.013990000000000169,
+              "near": -0.016060000000000407,
+              "edge": -0.007979999999999987,
+              "singles": -22
+            },
+            "needReduction": 6,
+            "qualified": true,
+            "material": false
+          },
+          "deltas": {
+            "horizontalRuns": -30,
+            "verticalRuns": -14,
+            "rowColorGroups": -4
+          },
+          "horizNeed": 3,
+          "horizonQualified": true,
+          "verticalNeed": 3,
+          "verticalQualified": true,
+          "joinedQualified": true,
+          "refinementMs": [
+            26.776005,
+            20.621793,
+            20.623951
+          ],
+          "stockExact": true,
+          "swaps": 118
+        },
+        "horizontal+groups": {
+          "after": {
+            "nearDE": 6.14157,
+            "nearP95": 12.66346,
+            "farDE": 2.88192,
+            "farP95": 5.21499,
+            "edgeF1": 0.97122,
+            "edgeRecall": 0.97101,
+            "edgePrecision": 0.97143,
+            "sourceEdges": 69,
+            "targetEdges": 70,
+            "edgeBias": 0.86497,
+            "edgeThreshold": 8.83583,
+            "colors": 13,
+            "beads": 551,
+            "singles": 37,
+            "singleRate": 0.06715,
+            "physicalSingles": 37,
+            "physicalSingleShare": 0.06715063520871144,
+            "horizontalRuns": 155,
+            "verticalRuns": 240,
+            "rowColorGroups": 54
+          },
+          "quality": {
+            "delta": {
+              "far": 0.006619999999999848,
+              "near": -0.0020300000000004204,
+              "edge": -0.007979999999999987,
+              "singles": -20
+            },
+            "needReduction": 6,
+            "qualified": true,
+            "material": false
+          },
+          "deltas": {
+            "horizontalRuns": -41,
+            "verticalRuns": 2,
+            "rowColorGroups": -3
+          },
+          "horizNeed": 3,
+          "horizonQualified": true,
+          "verticalNeed": 3,
+          "verticalQualified": false,
+          "joinedQualified": false,
+          "refinementMs": [
+            13.051242,
+            11.849512,
+            9.816264
+          ],
+          "stockExact": true,
+          "swaps": 70
+        },
+        "both-strict": {
+          "after": {
+            "nearDE": 6.12911,
+            "nearP95": 12.83713,
+            "farDE": 2.87448,
+            "farP95": 5.21499,
+            "edgeF1": 0.97162,
+            "edgeRecall": 0.97101,
+            "edgePrecision": 0.97222,
+            "sourceEdges": 69,
+            "targetEdges": 72,
+            "edgeBias": 0.89252,
+            "edgeThreshold": 8.83583,
+            "colors": 13,
+            "beads": 551,
+            "singles": 36,
+            "singleRate": 0.06534,
+            "physicalSingles": 36,
+            "physicalSingleShare": 0.06533575317604355,
+            "horizontalRuns": 185,
+            "verticalRuns": 223,
+            "rowColorGroups": 57
+          },
+          "quality": {
+            "delta": {
+              "far": -0.0008200000000000429,
+              "near": -0.014490000000000336,
+              "edge": -0.00757999999999992,
+              "singles": -21
+            },
+            "needReduction": 6,
+            "qualified": true,
+            "material": false
+          },
+          "deltas": {
+            "horizontalRuns": -11,
+            "verticalRuns": -15,
+            "rowColorGroups": 0
+          },
+          "horizNeed": 3,
+          "horizonQualified": true,
+          "verticalNeed": 3,
+          "verticalQualified": true,
+          "joinedQualified": true,
+          "refinementMs": [
+            11.86793,
+            10.497637,
+            9.568417
+          ],
+          "stockExact": true,
+          "swaps": 43
+        },
+        "both-ledger": {
+          "after": {
+            "nearDE": 6.12061,
+            "nearP95": 12.66346,
+            "farDE": 2.8685,
+            "farP95": 5.21998,
+            "edgeF1": 0.97162,
+            "edgeRecall": 0.97101,
+            "edgePrecision": 0.97222,
+            "sourceEdges": 69,
+            "targetEdges": 72,
+            "edgeBias": 0.88623,
+            "edgeThreshold": 8.83583,
+            "colors": 13,
+            "beads": 551,
+            "singles": 35,
+            "singleRate": 0.06352,
+            "physicalSingles": 35,
+            "physicalSingleShare": 0.06352087114337568,
+            "horizontalRuns": 164,
+            "verticalRuns": 227,
+            "rowColorGroups": 56
+          },
+          "quality": {
+            "delta": {
+              "far": -0.006800000000000139,
+              "near": -0.022990000000000066,
+              "edge": -0.00757999999999992,
+              "singles": -22
+            },
+            "needReduction": 6,
+            "qualified": true,
+            "material": false
+          },
+          "deltas": {
+            "horizontalRuns": -32,
+            "verticalRuns": -11,
+            "rowColorGroups": -1
+          },
+          "horizNeed": 3,
+          "horizonQualified": true,
+          "verticalNeed": 3,
+          "verticalQualified": true,
+          "joinedQualified": true,
+          "refinementMs": [
+            7.038502,
+            11.390731,
+            5.643107
+          ],
+          "stockExact": true,
+          "swaps": 77
+        }
+      }
+    },
+    {
+      "photo": "denali",
+      "w": 58,
+      "h": 38,
+      "boardCap": 4,
+      "colorCap": 12,
+      "boards": 4,
+      "before": {
+        "nearDE": 6.14409,
+        "nearP95": 13.46988,
+        "farDE": 3.15572,
+        "farP95": 5.75094,
+        "edgeF1": 0.99,
+        "edgeRecall": 0.9802,
+        "edgePrecision": 1,
+        "sourceEdges": 303,
+        "targetEdges": 277,
+        "edgeBias": 0.6576,
+        "edgeThreshold": 5.28041,
+        "colors": 12,
+        "beads": 2204,
+        "singles": 183,
+        "singleRate": 0.08303,
+        "physicalSingles": 189,
+        "physicalSingleShare": 0.08575317604355717,
+        "horizontalRuns": 736,
+        "verticalRuns": 863,
+        "rowColorGroups": 220
+      },
+      "methods": {
+        "guarded": {
+          "after": {
+            "nearDE": 6.07911,
+            "nearP95": 13.19123,
+            "farDE": 3.18196,
+            "farP95": 5.70048,
+            "edgeF1": 0.98831,
+            "edgeRecall": 0.9769,
+            "edgePrecision": 1,
+            "sourceEdges": 303,
+            "targetEdges": 278,
+            "edgeBias": 0.60951,
+            "edgeThreshold": 5.28041,
+            "colors": 12,
+            "beads": 2204,
+            "singles": 75,
+            "singleRate": 0.03403,
+            "physicalSingles": 80,
+            "physicalSingleShare": 0.036297640653357534,
+            "horizontalRuns": 625,
+            "verticalRuns": 722,
+            "rowColorGroups": 208
+          },
+          "quality": {
+            "delta": {
+              "far": 0.02624000000000004,
+              "near": -0.06498000000000026,
+              "edge": -0.0016899999999999693,
+              "singles": -109
+            },
+            "needReduction": 19,
+            "qualified": true,
+            "material": false
+          },
+          "deltas": {
+            "horizontalRuns": -111,
+            "verticalRuns": -141,
+            "rowColorGroups": -12
+          },
+          "horizNeed": 8,
+          "horizonQualified": true,
+          "verticalNeed": 9,
+          "verticalQualified": true,
+          "joinedQualified": true,
+          "refinementMs": [
+            20.427919,
+            20.84159,
+            31.683352
+          ],
+          "stockExact": true,
+          "swaps": 619
+        },
+        "horizontal+groups": {
+          "after": {
+            "nearDE": 6.11345,
+            "nearP95": 13.25173,
+            "farDE": 3.16845,
+            "farP95": 5.72806,
+            "edgeF1": 0.99,
+            "edgeRecall": 0.9802,
+            "edgePrecision": 1,
+            "sourceEdges": 303,
+            "targetEdges": 279,
+            "edgeBias": 0.62086,
+            "edgeThreshold": 5.28041,
+            "colors": 12,
+            "beads": 2204,
+            "singles": 98,
+            "singleRate": 0.04446,
+            "physicalSingles": 103,
+            "physicalSingleShare": 0.04673321234119782,
+            "horizontalRuns": 530,
+            "verticalRuns": 896,
+            "rowColorGroups": 203
+          },
+          "quality": {
+            "delta": {
+              "far": 0.012729999999999908,
+              "near": -0.03064,
+              "edge": 0,
+              "singles": -86
+            },
+            "needReduction": 19,
+            "qualified": true,
+            "material": false
+          },
+          "deltas": {
+            "horizontalRuns": -206,
+            "verticalRuns": 33,
+            "rowColorGroups": -17
+          },
+          "horizNeed": 8,
+          "horizonQualified": true,
+          "verticalNeed": 9,
+          "verticalQualified": false,
+          "joinedQualified": false,
+          "refinementMs": [
+            36.909178,
+            46.607775,
+            25.597263
+          ],
+          "stockExact": true,
+          "swaps": 314
+        },
+        "both-strict": {
+          "after": {
+            "nearDE": 6.09687,
+            "nearP95": 13.25371,
+            "farDE": 3.15837,
+            "farP95": 5.7399,
+            "edgeF1": 0.99,
+            "edgeRecall": 0.9802,
+            "edgePrecision": 1,
+            "sourceEdges": 303,
+            "targetEdges": 271,
+            "edgeBias": 0.62705,
+            "edgeThreshold": 5.28041,
+            "colors": 12,
+            "beads": 2204,
+            "singles": 106,
+            "singleRate": 0.04809,
+            "physicalSingles": 113,
+            "physicalSingleShare": 0.05127041742286751,
+            "horizontalRuns": 608,
+            "verticalRuns": 785,
+            "rowColorGroups": 216
+          },
+          "quality": {
+            "delta": {
+              "far": 0.002650000000000041,
+              "near": -0.04722000000000026,
+              "edge": 0,
+              "singles": -76
+            },
+            "needReduction": 19,
+            "qualified": true,
+            "material": false
+          },
+          "deltas": {
+            "horizontalRuns": -128,
+            "verticalRuns": -78,
+            "rowColorGroups": -4
+          },
+          "horizNeed": 8,
+          "horizonQualified": true,
+          "verticalNeed": 9,
+          "verticalQualified": true,
+          "joinedQualified": true,
+          "refinementMs": [
+            26.1271,
+            25.646861,
+            23.589817
+          ],
+          "stockExact": true,
+          "swaps": 247
+        },
+        "both-ledger": {
+          "after": {
+            "nearDE": 6.07556,
+            "nearP95": 13.03998,
+            "farDE": 3.1739,
+            "farP95": 5.70531,
+            "edgeF1": 0.98831,
+            "edgeRecall": 0.9769,
+            "edgePrecision": 1,
+            "sourceEdges": 303,
+            "targetEdges": 274,
+            "edgeBias": 0.62,
+            "edgeThreshold": 5.28041,
+            "colors": 12,
+            "beads": 2204,
+            "singles": 91,
+            "singleRate": 0.04129,
+            "physicalSingles": 97,
+            "physicalSingleShare": 0.04401088929219601,
+            "horizontalRuns": 570,
+            "verticalRuns": 719,
+            "rowColorGroups": 207
+          },
+          "quality": {
+            "delta": {
+              "far": 0.018180000000000085,
+              "near": -0.06852999999999998,
+              "edge": -0.0016899999999999693,
+              "singles": -92
+            },
+            "needReduction": 19,
+            "qualified": true,
+            "material": false
+          },
+          "deltas": {
+            "horizontalRuns": -166,
+            "verticalRuns": -144,
+            "rowColorGroups": -13
+          },
+          "horizNeed": 8,
+          "horizonQualified": true,
+          "verticalNeed": 9,
+          "verticalQualified": true,
+          "joinedQualified": true,
+          "refinementMs": [
+            33.330782,
+            37.947625,
+            22.653283
+          ],
+          "stockExact": true,
+          "swaps": 402
+        }
+      }
+    },
+    {
+      "photo": "denali",
+      "w": 58,
+      "h": 38,
+      "boardCap": 4,
+      "colorCap": 24,
+      "boards": 4,
+      "before": {
+        "nearDE": 6.18579,
+        "nearP95": 13.54228,
+        "farDE": 3.15081,
+        "farP95": 5.7346,
+        "edgeF1": 0.99,
+        "edgeRecall": 0.9802,
+        "edgePrecision": 1,
+        "sourceEdges": 303,
+        "targetEdges": 289,
+        "edgeBias": 0.66497,
+        "edgeThreshold": 5.28041,
+        "colors": 15,
+        "beads": 2204,
+        "singles": 199,
+        "singleRate": 0.09029,
+        "physicalSingles": 207,
+        "physicalSingleShare": 0.09392014519056262,
+        "horizontalRuns": 763,
+        "verticalRuns": 883,
+        "rowColorGroups": 235
+      },
+      "methods": {
+        "guarded": {
+          "after": {
+            "nearDE": 6.08863,
+            "nearP95": 13.12526,
+            "farDE": 3.16606,
+            "farP95": 5.69625,
+            "edgeF1": 0.99168,
+            "edgeRecall": 0.9835,
+            "edgePrecision": 1,
+            "sourceEdges": 303,
+            "targetEdges": 275,
+            "edgeBias": 0.60998,
+            "edgeThreshold": 5.28041,
+            "colors": 15,
+            "beads": 2204,
+            "singles": 92,
+            "singleRate": 0.04174,
+            "physicalSingles": 97,
+            "physicalSingleShare": 0.04401088929219601,
+            "horizontalRuns": 626,
+            "verticalRuns": 744,
+            "rowColorGroups": 228
+          },
+          "quality": {
+            "delta": {
+              "far": 0.015249999999999986,
+              "near": -0.09715999999999969,
+              "edge": 0.0016800000000000148,
+              "singles": -110
+            },
+            "needReduction": 21,
+            "qualified": true,
+            "material": false
+          },
+          "deltas": {
+            "horizontalRuns": -137,
+            "verticalRuns": -139,
+            "rowColorGroups": -7
+          },
+          "horizNeed": 8,
+          "horizonQualified": true,
+          "verticalNeed": 9,
+          "verticalQualified": true,
+          "joinedQualified": true,
+          "refinementMs": [
+            28.471452,
+            39.484366,
+            35.610225
+          ],
+          "stockExact": true,
+          "swaps": 634
+        },
+        "horizontal+groups": {
+          "after": {
+            "nearDE": 6.13324,
+            "nearP95": 13.19123,
+            "farDE": 3.15402,
+            "farP95": 5.72799,
+            "edgeF1": 0.99336,
+            "edgeRecall": 0.9868,
+            "edgePrecision": 1,
+            "sourceEdges": 303,
+            "targetEdges": 278,
+            "edgeBias": 0.62648,
+            "edgeThreshold": 5.28041,
+            "colors": 15,
+            "beads": 2204,
+            "singles": 123,
+            "singleRate": 0.05581,
+            "physicalSingles": 129,
+            "physicalSingleShare": 0.05852994555353902,
+            "horizontalRuns": 580,
+            "verticalRuns": 906,
+            "rowColorGroups": 222
+          },
+          "quality": {
+            "delta": {
+              "far": 0.003210000000000157,
+              "near": -0.0525500000000001,
+              "edge": 0.0033600000000000296,
+              "singles": -78
+            },
+            "needReduction": 21,
+            "qualified": true,
+            "material": false
+          },
+          "deltas": {
+            "horizontalRuns": -183,
+            "verticalRuns": 23,
+            "rowColorGroups": -13
+          },
+          "horizNeed": 8,
+          "horizonQualified": true,
+          "verticalNeed": 9,
+          "verticalQualified": false,
+          "joinedQualified": false,
+          "refinementMs": [
+            24.680541,
+            20.225056,
+            21.602797
+          ],
+          "stockExact": true,
+          "swaps": 306
+        },
+        "both-strict": {
+          "after": {
+            "nearDE": 6.12631,
+            "nearP95": 13.31028,
+            "farDE": 3.16238,
+            "farP95": 5.73435,
+            "edgeF1": 0.99168,
+            "edgeRecall": 0.9835,
+            "edgePrecision": 1,
+            "sourceEdges": 303,
+            "targetEdges": 286,
+            "edgeBias": 0.62081,
+            "edgeThreshold": 5.28041,
+            "colors": 15,
+            "beads": 2204,
+            "singles": 119,
+            "singleRate": 0.05399,
+            "physicalSingles": 126,
+            "physicalSingleShare": 0.05716878402903811,
+            "horizontalRuns": 631,
+            "verticalRuns": 803,
+            "rowColorGroups": 241
+          },
+          "quality": {
+            "delta": {
+              "far": 0.011570000000000302,
+              "near": -0.059479999999999755,
+              "edge": 0.0016800000000000148,
+              "singles": -81
+            },
+            "needReduction": 21,
+            "qualified": true,
+            "material": false
+          },
+          "deltas": {
+            "horizontalRuns": -132,
+            "verticalRuns": -80,
+            "rowColorGroups": 6
+          },
+          "horizNeed": 8,
+          "horizonQualified": true,
+          "verticalNeed": 9,
+          "verticalQualified": true,
+          "joinedQualified": true,
+          "refinementMs": [
+            19.694913,
+            17.086044,
+            19.603151
+          ],
+          "stockExact": true,
+          "swaps": 259
+        },
+        "both-ledger": {
+          "after": {
+            "nearDE": 6.09165,
+            "nearP95": 13.09379,
+            "farDE": 3.16972,
+            "farP95": 5.72165,
+            "edgeF1": 0.99328,
+            "edgeRecall": 0.9901,
+            "edgePrecision": 0.99648,
+            "sourceEdges": 303,
+            "targetEdges": 284,
+            "edgeBias": 0.60528,
+            "edgeThreshold": 5.28041,
+            "colors": 15,
+            "beads": 2204,
+            "singles": 101,
+            "singleRate": 0.04583,
+            "physicalSingles": 108,
+            "physicalSingleShare": 0.04900181488203267,
+            "horizontalRuns": 604,
+            "verticalRuns": 741,
+            "rowColorGroups": 237
+          },
+          "quality": {
+            "delta": {
+              "far": 0.018909999999999982,
+              "near": -0.09414000000000033,
+              "edge": 0.0032800000000000606,
+              "singles": -99
+            },
+            "needReduction": 21,
+            "qualified": true,
+            "material": false
+          },
+          "deltas": {
+            "horizontalRuns": -159,
+            "verticalRuns": -142,
+            "rowColorGroups": 2
+          },
+          "horizNeed": 8,
+          "horizonQualified": true,
+          "verticalNeed": 9,
+          "verticalQualified": true,
+          "joinedQualified": true,
+          "refinementMs": [
+            17.041468,
+            19.839226,
+            20.337844
+          ],
+          "stockExact": true,
+          "swaps": 396
+        }
+      }
+    },
+    {
+      "photo": "m16",
+      "w": 29,
+      "h": 16,
+      "boardCap": 1,
+      "colorCap": 12,
+      "boards": 1,
+      "before": {
+        "nearDE": 15.65049,
+        "nearP95": 21.1644,
+        "farDE": 9.69231,
+        "farP95": 19.18007,
+        "edgeF1": 0,
+        "edgeRecall": 0,
+        "edgePrecision": 0,
+        "sourceEdges": 57,
+        "targetEdges": 0,
+        "edgeBias": 2.21069,
+        "edgeThreshold": 9.4274,
+        "colors": 11,
+        "beads": 464,
+        "singles": 46,
+        "singleRate": 0.09914,
+        "physicalSingles": 46,
+        "physicalSingleShare": 0.09913793103448276,
+        "horizontalRuns": 182,
+        "verticalRuns": 160,
+        "rowColorGroups": 87
+      },
+      "methods": {
+        "guarded": {
+          "after": {
+            "nearDE": 15.62936,
+            "nearP95": 20.98334,
+            "farDE": 9.72649,
+            "farP95": 18.77971,
+            "edgeF1": 0,
+            "edgeRecall": 0,
+            "edgePrecision": 0,
+            "sourceEdges": 57,
+            "targetEdges": 0,
+            "edgeBias": 2.15484,
+            "edgeThreshold": 9.4274,
+            "colors": 11,
+            "beads": 464,
+            "singles": 35,
+            "singleRate": 0.07543,
+            "physicalSingles": 35,
+            "physicalSingleShare": 0.07543103448275862,
+            "horizontalRuns": 169,
+            "verticalRuns": 161,
+            "rowColorGroups": 88
+          },
+          "quality": {
+            "delta": {
+              "far": 0.03417999999999921,
+              "near": -0.021129999999999427,
+              "edge": 0,
+              "singles": -11
+            },
+            "needReduction": 5,
+            "qualified": true,
+            "material": false
+          },
+          "deltas": {
+            "horizontalRuns": -13,
+            "verticalRuns": 1,
+            "rowColorGroups": 1
+          },
+          "horizNeed": 3,
+          "horizonQualified": true,
+          "verticalNeed": 3,
+          "verticalQualified": false,
+          "joinedQualified": false,
+          "refinementMs": [
+            3.445552,
+            3.289335,
+            4.482745
+          ],
+          "stockExact": true,
+          "swaps": 61
+        },
+        "horizontal+groups": {
+          "after": {
+            "nearDE": 15.60456,
+            "nearP95": 21.0532,
+            "farDE": 9.71957,
+            "farP95": 19.04546,
+            "edgeF1": 0,
+            "edgeRecall": 0,
+            "edgePrecision": 0,
+            "sourceEdges": 57,
+            "targetEdges": 0,
+            "edgeBias": 2.17632,
+            "edgeThreshold": 9.4274,
+            "colors": 11,
+            "beads": 464,
+            "singles": 35,
+            "singleRate": 0.07543,
+            "physicalSingles": 35,
+            "physicalSingleShare": 0.07543103448275862,
+            "horizontalRuns": 156,
+            "verticalRuns": 170,
+            "rowColorGroups": 83
+          },
+          "quality": {
+            "delta": {
+              "far": 0.027259999999998286,
+              "near": -0.04593000000000025,
+              "edge": 0,
+              "singles": -11
+            },
+            "needReduction": 5,
+            "qualified": true,
+            "material": false
+          },
+          "deltas": {
+            "horizontalRuns": -26,
+            "verticalRuns": 10,
+            "rowColorGroups": -4
+          },
+          "horizNeed": 3,
+          "horizonQualified": true,
+          "verticalNeed": 3,
+          "verticalQualified": false,
+          "joinedQualified": false,
+          "refinementMs": [
+            3.947803,
+            3.674016,
+            3.678508
+          ],
+          "stockExact": true,
+          "swaps": 34
+        },
+        "both-strict": {
+          "after": {
+            "nearDE": 15.64428,
+            "nearP95": 21.30762,
+            "farDE": 9.6975,
+            "farP95": 19.18007,
+            "edgeF1": 0,
+            "edgeRecall": 0,
+            "edgePrecision": 0,
+            "sourceEdges": 57,
+            "targetEdges": 0,
+            "edgeBias": 2.18008,
+            "edgeThreshold": 9.4274,
+            "colors": 11,
+            "beads": 464,
+            "singles": 37,
+            "singleRate": 0.07974,
+            "physicalSingles": 37,
+            "physicalSingleShare": 0.07974137931034483,
+            "horizontalRuns": 174,
+            "verticalRuns": 154,
+            "rowColorGroups": 87
+          },
+          "quality": {
+            "delta": {
+              "far": 0.005189999999998918,
+              "near": -0.006209999999999383,
+              "edge": 0,
+              "singles": -9
+            },
+            "needReduction": 5,
+            "qualified": true,
+            "material": false
+          },
+          "deltas": {
+            "horizontalRuns": -8,
+            "verticalRuns": -6,
+            "rowColorGroups": 0
+          },
+          "horizNeed": 3,
+          "horizonQualified": true,
+          "verticalNeed": 3,
+          "verticalQualified": true,
+          "joinedQualified": true,
+          "refinementMs": [
+            3.588485,
+            3.187767,
+            4.116752
+          ],
+          "stockExact": true,
+          "swaps": 17
+        },
+        "both-ledger": {
+          "after": {
+            "nearDE": 15.58937,
+            "nearP95": 21.16289,
+            "farDE": 9.7537,
+            "farP95": 19.17724,
+            "edgeF1": 0,
+            "edgeRecall": 0,
+            "edgePrecision": 0,
+            "sourceEdges": 57,
+            "targetEdges": 0,
+            "edgeBias": 2.16763,
+            "edgeThreshold": 9.4274,
+            "colors": 11,
+            "beads": 464,
+            "singles": 37,
+            "singleRate": 0.07974,
+            "physicalSingles": 37,
+            "physicalSingleShare": 0.07974137931034483,
+            "horizontalRuns": 175,
+            "verticalRuns": 155,
+            "rowColorGroups": 89
+          },
+          "quality": {
+            "delta": {
+              "far": 0.06138999999999939,
+              "near": -0.06111999999999895,
+              "edge": 0,
+              "singles": -9
+            },
+            "needReduction": 5,
+            "qualified": true,
+            "material": false
+          },
+          "deltas": {
+            "horizontalRuns": -7,
+            "verticalRuns": -5,
+            "rowColorGroups": 2
+          },
+          "horizNeed": 3,
+          "horizonQualified": true,
+          "verticalNeed": 3,
+          "verticalQualified": true,
+          "joinedQualified": true,
+          "refinementMs": [
+            4.246502,
+            3.283442,
+            3.081993
+          ],
+          "stockExact": true,
+          "swaps": 28
+        }
+      }
+    },
+    {
+      "photo": "m16",
+      "w": 29,
+      "h": 16,
+      "boardCap": 1,
+      "colorCap": 24,
+      "boards": 1,
+      "before": {
+        "nearDE": 15.42985,
+        "nearP95": 19.70318,
+        "farDE": 9.45495,
+        "farP95": 18.67925,
+        "edgeF1": 0,
+        "edgeRecall": 0,
+        "edgePrecision": 0,
+        "sourceEdges": 57,
+        "targetEdges": 0,
+        "edgeBias": 2.18387,
+        "edgeThreshold": 9.4274,
+        "colors": 19,
+        "beads": 464,
+        "singles": 78,
+        "singleRate": 0.1681,
+        "physicalSingles": 78,
+        "physicalSingleShare": 0.16810344827586207,
+        "horizontalRuns": 187,
+        "verticalRuns": 174,
+        "rowColorGroups": 111
+      },
+      "methods": {
+        "guarded": {
+          "after": {
+            "nearDE": 15.39924,
+            "nearP95": 20.0686,
+            "farDE": 9.56495,
+            "farP95": 18.63997,
+            "edgeF1": 0,
+            "edgeRecall": 0,
+            "edgePrecision": 0,
+            "sourceEdges": 57,
+            "targetEdges": 0,
+            "edgeBias": 2.14982,
+            "edgeThreshold": 9.4274,
+            "colors": 19,
+            "beads": 464,
+            "singles": 57,
+            "singleRate": 0.12284,
+            "physicalSingles": 57,
+            "physicalSingleShare": 0.12284482758620689,
+            "horizontalRuns": 180,
+            "verticalRuns": 164,
+            "rowColorGroups": 111
+          },
+          "quality": {
+            "delta": {
+              "far": 0.10999999999999943,
+              "near": -0.03060999999999936,
+              "edge": 0,
+              "singles": -21
+            },
+            "needReduction": 8,
+            "qualified": true,
+            "material": false
+          },
+          "deltas": {
+            "horizontalRuns": -7,
+            "verticalRuns": -10,
+            "rowColorGroups": 0
+          },
+          "horizNeed": 3,
+          "horizonQualified": true,
+          "verticalNeed": 3,
+          "verticalQualified": true,
+          "joinedQualified": true,
+          "refinementMs": [
+            3.569842,
+            4.611079,
+            3.805846
+          ],
+          "stockExact": true,
+          "swaps": 81
+        },
+        "horizontal+groups": {
+          "after": {
+            "nearDE": 15.47491,
+            "nearP95": 19.55459,
+            "farDE": 9.50075,
+            "farP95": 18.67925,
+            "edgeF1": 0,
+            "edgeRecall": 0,
+            "edgePrecision": 0,
+            "sourceEdges": 57,
+            "targetEdges": 0,
+            "edgeBias": 2.16394,
+            "edgeThreshold": 9.4274,
+            "colors": 19,
+            "beads": 464,
+            "singles": 60,
+            "singleRate": 0.12931,
+            "physicalSingles": 60,
+            "physicalSingleShare": 0.12931034482758622,
+            "horizontalRuns": 163,
+            "verticalRuns": 190,
+            "rowColorGroups": 104
+          },
+          "quality": {
+            "delta": {
+              "far": 0.04579999999999984,
+              "near": 0.045059999999999434,
+              "edge": 0,
+              "singles": -18
+            },
+            "needReduction": 8,
+            "qualified": true,
+            "material": false
+          },
+          "deltas": {
+            "horizontalRuns": -24,
+            "verticalRuns": 16,
+            "rowColorGroups": -7
+          },
+          "horizNeed": 3,
+          "horizonQualified": true,
+          "verticalNeed": 3,
+          "verticalQualified": false,
+          "joinedQualified": false,
+          "refinementMs": [
+            4.582874,
+            4.101427,
+            4.231935
+          ],
+          "stockExact": true,
+          "swaps": 45
+        },
+        "both-strict": {
+          "after": {
+            "nearDE": 15.42109,
+            "nearP95": 19.76689,
+            "farDE": 9.49515,
+            "farP95": 18.67925,
+            "edgeF1": 0,
+            "edgeRecall": 0,
+            "edgePrecision": 0,
+            "sourceEdges": 57,
+            "targetEdges": 0,
+            "edgeBias": 2.15895,
+            "edgeThreshold": 9.4274,
+            "colors": 19,
+            "beads": 464,
+            "singles": 62,
+            "singleRate": 0.13362,
+            "physicalSingles": 62,
+            "physicalSingleShare": 0.1336206896551724,
+            "horizontalRuns": 177,
+            "verticalRuns": 165,
+            "rowColorGroups": 113
+          },
+          "quality": {
+            "delta": {
+              "far": 0.04020000000000046,
+              "near": -0.008760000000000545,
+              "edge": 0,
+              "singles": -16
+            },
+            "needReduction": 8,
+            "qualified": true,
+            "material": false
+          },
+          "deltas": {
+            "horizontalRuns": -10,
+            "verticalRuns": -9,
+            "rowColorGroups": 2
+          },
+          "horizNeed": 3,
+          "horizonQualified": true,
+          "verticalNeed": 3,
+          "verticalQualified": true,
+          "joinedQualified": true,
+          "refinementMs": [
+            4.156376,
+            4.340536,
+            3.17915
+          ],
+          "stockExact": true,
+          "swaps": 29
+        },
+        "both-ledger": {
+          "after": {
+            "nearDE": 15.38225,
+            "nearP95": 19.44005,
+            "farDE": 9.53595,
+            "farP95": 18.67925,
+            "edgeF1": 0,
+            "edgeRecall": 0,
+            "edgePrecision": 0,
+            "sourceEdges": 57,
+            "targetEdges": 0,
+            "edgeBias": 2.15415,
+            "edgeThreshold": 9.4274,
+            "colors": 19,
+            "beads": 464,
+            "singles": 55,
+            "singleRate": 0.11853,
+            "physicalSingles": 55,
+            "physicalSingleShare": 0.11853448275862069,
+            "horizontalRuns": 182,
+            "verticalRuns": 153,
+            "rowColorGroups": 113
+          },
+          "quality": {
+            "delta": {
+              "far": 0.08099999999999952,
+              "near": -0.0475999999999992,
+              "edge": 0,
+              "singles": -23
+            },
+            "needReduction": 8,
+            "qualified": true,
+            "material": false
+          },
+          "deltas": {
+            "horizontalRuns": -5,
+            "verticalRuns": -21,
+            "rowColorGroups": 2
+          },
+          "horizNeed": 3,
+          "horizonQualified": true,
+          "verticalNeed": 3,
+          "verticalQualified": true,
+          "joinedQualified": true,
+          "refinementMs": [
+            3.649547,
+            3.214477,
+            3.540441
+          ],
+          "stockExact": true,
+          "swaps": 51
+        }
+      }
+    },
+    {
+      "photo": "m16",
+      "w": 58,
+      "h": 33,
+      "boardCap": 4,
+      "colorCap": 12,
+      "boards": 4,
+      "before": {
+        "nearDE": 15.43423,
+        "nearP95": 19.3025,
+        "farDE": 11.04217,
+        "farP95": 18.82224,
+        "edgeF1": 0.1741,
+        "edgeRecall": 0.09579,
+        "edgePrecision": 0.95455,
+        "sourceEdges": 261,
+        "targetEdges": 22,
+        "edgeBias": 1.53376,
+        "edgeThreshold": 7.59722,
+        "colors": 12,
+        "beads": 1914,
+        "singles": 187,
+        "singleRate": 0.0977,
+        "physicalSingles": 194,
+        "physicalSingleShare": 0.1013584117032393,
+        "horizontalRuns": 619,
+        "verticalRuns": 613,
+        "rowColorGroups": 380
+      },
+      "methods": {
+        "guarded": {
+          "after": {
+            "nearDE": 15.48435,
+            "nearP95": 19.40364,
+            "farDE": 11.07988,
+            "farP95": 18.79913,
+            "edgeF1": 0.16775,
+            "edgeRecall": 0.09195,
+            "edgePrecision": 0.95455,
+            "sourceEdges": 261,
+            "targetEdges": 22,
+            "edgeBias": 1.4818,
+            "edgeThreshold": 7.59722,
+            "colors": 12,
+            "beads": 1914,
+            "singles": 115,
+            "singleRate": 0.06008,
+            "physicalSingles": 121,
+            "physicalSingleShare": 0.06321839080459771,
+            "horizontalRuns": 591,
+            "verticalRuns": 611,
+            "rowColorGroups": 378
+          },
+          "quality": {
+            "delta": {
+              "far": 0.0377099999999988,
+              "near": 0.05011999999999972,
+              "edge": -0.0063499999999999945,
+              "singles": -73
+            },
+            "needReduction": 20,
+            "qualified": true,
+            "material": false
+          },
+          "deltas": {
+            "horizontalRuns": -28,
+            "verticalRuns": -2,
+            "rowColorGroups": -2
+          },
+          "horizNeed": 7,
+          "horizonQualified": true,
+          "verticalNeed": 7,
+          "verticalQualified": false,
+          "joinedQualified": false,
+          "refinementMs": [
+            14.460423,
+            13.367525,
+            12.32788
+          ],
+          "stockExact": true,
+          "swaps": 242
+        },
+        "horizontal+groups": {
+          "after": {
+            "nearDE": 15.47904,
+            "nearP95": 19.54461,
+            "farDE": 11.05892,
+            "farP95": 18.80669,
+            "edgeF1": 0.16775,
+            "edgeRecall": 0.09195,
+            "edgePrecision": 0.95455,
+            "sourceEdges": 261,
+            "targetEdges": 22,
+            "edgeBias": 1.4955,
+            "edgeThreshold": 7.59722,
+            "colors": 12,
+            "beads": 1914,
+            "singles": 120,
+            "singleRate": 0.0627,
+            "physicalSingles": 126,
+            "physicalSingleShare": 0.06583072100313479,
+            "horizontalRuns": 530,
+            "verticalRuns": 642,
+            "rowColorGroups": 358
+          },
+          "quality": {
+            "delta": {
+              "far": 0.016750000000000043,
+              "near": 0.044810000000000016,
+              "edge": -0.0063499999999999945,
+              "singles": -68
+            },
+            "needReduction": 20,
+            "qualified": true,
+            "material": false
+          },
+          "deltas": {
+            "horizontalRuns": -89,
+            "verticalRuns": 29,
+            "rowColorGroups": -22
+          },
+          "horizNeed": 7,
+          "horizonQualified": true,
+          "verticalNeed": 7,
+          "verticalQualified": false,
+          "joinedQualified": false,
+          "refinementMs": [
+            14.677075,
+            17.994446,
+            16.470877
+          ],
+          "stockExact": true,
+          "swaps": 135
+        },
+        "both-strict": {
+          "after": {
+            "nearDE": 15.4444,
+            "nearP95": 18.96109,
+            "farDE": 11.06967,
+            "farP95": 18.82224,
+            "edgeF1": 0.2174,
+            "edgeRecall": 0.12261,
+            "edgePrecision": 0.95833,
+            "sourceEdges": 261,
+            "targetEdges": 24,
+            "edgeBias": 1.51783,
+            "edgeThreshold": 7.59722,
+            "colors": 12,
+            "beads": 1914,
+            "singles": 131,
+            "singleRate": 0.06844,
+            "physicalSingles": 137,
+            "physicalSingleShare": 0.07157784743991641,
+            "horizontalRuns": 586,
+            "verticalRuns": 570,
+            "rowColorGroups": 377
+          },
+          "quality": {
+            "delta": {
+              "far": 0.027499999999999858,
+              "near": 0.010170000000000456,
+              "edge": 0.043300000000000005,
+              "singles": -57
+            },
+            "needReduction": 20,
+            "qualified": true,
+            "material": false
+          },
+          "deltas": {
+            "horizontalRuns": -33,
+            "verticalRuns": -43,
+            "rowColorGroups": -3
+          },
+          "horizNeed": 7,
+          "horizonQualified": true,
+          "verticalNeed": 7,
+          "verticalQualified": true,
+          "joinedQualified": true,
+          "refinementMs": [
+            13.341258,
+            12.579176,
+            12.361013
+          ],
+          "stockExact": true,
+          "swaps": 96
+        },
+        "both-ledger": {
+          "after": {
+            "nearDE": 15.44377,
+            "nearP95": 18.96109,
+            "farDE": 11.07078,
+            "farP95": 18.82224,
+            "edgeF1": 0.16775,
+            "edgeRecall": 0.09195,
+            "edgePrecision": 0.95455,
+            "sourceEdges": 261,
+            "targetEdges": 22,
+            "edgeBias": 1.49545,
+            "edgeThreshold": 7.59722,
+            "colors": 12,
+            "beads": 1914,
+            "singles": 113,
+            "singleRate": 0.05904,
+            "physicalSingles": 120,
+            "physicalSingleShare": 0.06269592476489028,
+            "horizontalRuns": 576,
+            "verticalRuns": 552,
+            "rowColorGroups": 381
+          },
+          "quality": {
+            "delta": {
+              "far": 0.028609999999998692,
+              "near": 0.009540000000001214,
+              "edge": -0.0063499999999999945,
+              "singles": -74
+            },
+            "needReduction": 20,
+            "qualified": true,
+            "material": false
+          },
+          "deltas": {
+            "horizontalRuns": -43,
+            "verticalRuns": -61,
+            "rowColorGroups": 1
+          },
+          "horizNeed": 7,
+          "horizonQualified": true,
+          "verticalNeed": 7,
+          "verticalQualified": true,
+          "joinedQualified": true,
+          "refinementMs": [
+            14.202078,
+            14.98179,
+            13.052934
+          ],
+          "stockExact": true,
+          "swaps": 145
+        }
+      }
+    },
+    {
+      "photo": "m16",
+      "w": 58,
+      "h": 33,
+      "boardCap": 4,
+      "colorCap": 24,
+      "boards": 4,
+      "before": {
+        "nearDE": 15.28694,
+        "nearP95": 18.62233,
+        "farDE": 10.9196,
+        "farP95": 18.84386,
+        "edgeF1": 0.1875,
+        "edgeRecall": 0.10345,
+        "edgePrecision": 1,
+        "sourceEdges": 261,
+        "targetEdges": 26,
+        "edgeBias": 1.51061,
+        "edgeThreshold": 7.59722,
+        "colors": 23,
+        "beads": 1914,
+        "singles": 244,
+        "singleRate": 0.12748,
+        "physicalSingles": 254,
+        "physicalSingleShare": 0.13270637408568442,
+        "horizontalRuns": 652,
+        "verticalRuns": 679,
+        "rowColorGroups": 434
+      },
+      "methods": {
+        "guarded": {
+          "after": {
+            "nearDE": 15.3208,
+            "nearP95": 18.62233,
+            "farDE": 10.9528,
+            "farP95": 18.80653,
+            "edgeF1": 0.1875,
+            "edgeRecall": 0.10345,
+            "edgePrecision": 1,
+            "sourceEdges": 261,
+            "targetEdges": 27,
+            "edgeBias": 1.48093,
+            "edgeThreshold": 7.59722,
+            "colors": 23,
+            "beads": 1914,
+            "singles": 184,
+            "singleRate": 0.09613,
+            "physicalSingles": 187,
+            "physicalSingleShare": 0.09770114942528736,
+            "horizontalRuns": 642,
+            "verticalRuns": 655,
+            "rowColorGroups": 434
+          },
+          "quality": {
+            "delta": {
+              "far": 0.03319999999999901,
+              "near": 0.03386000000000067,
+              "edge": 0,
+              "singles": -67
+            },
+            "needReduction": 26,
+            "qualified": true,
+            "material": false
+          },
+          "deltas": {
+            "horizontalRuns": -10,
+            "verticalRuns": -24,
+            "rowColorGroups": 0
+          },
+          "horizNeed": 7,
+          "horizonQualified": true,
+          "verticalNeed": 7,
+          "verticalQualified": true,
+          "joinedQualified": true,
+          "refinementMs": [
+            12.909598,
+            12.337798,
+            13.132533
+          ],
+          "stockExact": true,
+          "swaps": 246
+        },
+        "horizontal+groups": {
+          "after": {
+            "nearDE": 15.31665,
+            "nearP95": 18.62233,
+            "farDE": 10.95114,
+            "farP95": 18.81324,
+            "edgeF1": 0.1875,
+            "edgeRecall": 0.10345,
+            "edgePrecision": 1,
+            "sourceEdges": 261,
+            "targetEdges": 28,
+            "edgeBias": 1.49731,
+            "edgeThreshold": 7.59722,
+            "colors": 23,
+            "beads": 1914,
+            "singles": 197,
+            "singleRate": 0.10293,
+            "physicalSingles": 201,
+            "physicalSingleShare": 0.10501567398119123,
+            "horizontalRuns": 565,
+            "verticalRuns": 718,
+            "rowColorGroups": 411
+          },
+          "quality": {
+            "delta": {
+              "far": 0.03153999999999968,
+              "near": 0.02970999999999968,
+              "edge": 0,
+              "singles": -53
+            },
+            "needReduction": 26,
+            "qualified": true,
+            "material": false
+          },
+          "deltas": {
+            "horizontalRuns": -87,
+            "verticalRuns": 39,
+            "rowColorGroups": -23
+          },
+          "horizNeed": 7,
+          "horizonQualified": true,
+          "verticalNeed": 7,
+          "verticalQualified": false,
+          "joinedQualified": false,
+          "refinementMs": [
+            15.333792,
+            17.632751,
+            18.3963
+          ],
+          "stockExact": true,
+          "swaps": 140
+        },
+        "both-strict": {
+          "after": {
+            "nearDE": 15.29163,
+            "nearP95": 18.62233,
+            "farDE": 10.95009,
+            "farP95": 18.83837,
+            "edgeF1": 0.1875,
+            "edgeRecall": 0.10345,
+            "edgePrecision": 1,
+            "sourceEdges": 261,
+            "targetEdges": 28,
+            "edgeBias": 1.50153,
+            "edgeThreshold": 7.59722,
+            "colors": 23,
+            "beads": 1914,
+            "singles": 200,
+            "singleRate": 0.10449,
+            "physicalSingles": 204,
+            "physicalSingleShare": 0.10658307210031348,
+            "horizontalRuns": 618,
+            "verticalRuns": 646,
+            "rowColorGroups": 427
+          },
+          "quality": {
+            "delta": {
+              "far": 0.030489999999998574,
+              "near": 0.004690000000000083,
+              "edge": 0,
+              "singles": -50
+            },
+            "needReduction": 26,
+            "qualified": true,
+            "material": false
+          },
+          "deltas": {
+            "horizontalRuns": -34,
+            "verticalRuns": -33,
+            "rowColorGroups": -7
+          },
+          "horizNeed": 7,
+          "horizonQualified": true,
+          "verticalNeed": 7,
+          "verticalQualified": true,
+          "joinedQualified": true,
+          "refinementMs": [
+            13.963006,
+            13.308752,
+            14.998307
+          ],
+          "stockExact": true,
+          "swaps": 90
+        },
+        "both-ledger": {
+          "after": {
+            "nearDE": 15.29374,
+            "nearP95": 18.62233,
+            "farDE": 10.95654,
+            "farP95": 18.83421,
+            "edgeF1": 0.1875,
+            "edgeRecall": 0.10345,
+            "edgePrecision": 1,
+            "sourceEdges": 261,
+            "targetEdges": 28,
+            "edgeBias": 1.48949,
+            "edgeThreshold": 7.59722,
+            "colors": 23,
+            "beads": 1914,
+            "singles": 189,
+            "singleRate": 0.09875,
+            "physicalSingles": 194,
+            "physicalSingleShare": 0.1013584117032393,
+            "horizontalRuns": 614,
+            "verticalRuns": 618,
+            "rowColorGroups": 430
+          },
+          "quality": {
+            "delta": {
+              "far": 0.03693999999999953,
+              "near": 0.006800000000000139,
+              "edge": 0,
+              "singles": -60
+            },
+            "needReduction": 26,
+            "qualified": true,
+            "material": false
+          },
+          "deltas": {
+            "horizontalRuns": -38,
+            "verticalRuns": -61,
+            "rowColorGroups": -4
+          },
+          "horizNeed": 7,
+          "horizonQualified": true,
+          "verticalNeed": 7,
+          "verticalQualified": true,
+          "joinedQualified": true,
+          "refinementMs": [
+            15.562175,
+            16.0097,
+            12.933249
+          ],
+          "stockExact": true,
+          "swaps": 153
+        }
+      }
+    },
+    {
+      "photo": "produce",
+      "w": 20,
+      "h": 29,
+      "boardCap": 1,
+      "colorCap": 12,
+      "boards": 1,
+      "before": {
+        "nearDE": 11.33285,
+        "nearP95": 20.95147,
+        "farDE": 4.29975,
+        "farP95": 10.20543,
+        "edgeF1": 0.81301,
+        "edgeRecall": 0.68493,
+        "edgePrecision": 1,
+        "sourceEdges": 73,
+        "targetEdges": 28,
+        "edgeBias": 1.40297,
+        "edgeThreshold": 10.78414,
+        "colors": 12,
+        "beads": 580,
+        "singles": 59,
+        "singleRate": 0.10172,
+        "physicalSingles": 59,
+        "physicalSingleShare": 0.10172413793103448,
+        "horizontalRuns": 248,
+        "verticalRuns": 311,
+        "rowColorGroups": 168
+      },
+      "methods": {
+        "guarded": {
+          "after": {
+            "nearDE": 11.37111,
+            "nearP95": 20.75049,
+            "farDE": 4.30769,
+            "farP95": 9.68522,
+            "edgeF1": 0.78333,
+            "edgeRecall": 0.64384,
+            "edgePrecision": 1,
+            "sourceEdges": 73,
+            "targetEdges": 32,
+            "edgeBias": 1.2413,
+            "edgeThreshold": 10.78414,
+            "colors": 12,
+            "beads": 580,
+            "singles": 48,
+            "singleRate": 0.08276,
+            "physicalSingles": 48,
+            "physicalSingleShare": 0.08275862068965517,
+            "horizontalRuns": 248,
+            "verticalRuns": 316,
+            "rowColorGroups": 169
+          },
+          "quality": {
+            "delta": {
+              "far": 0.007939999999999614,
+              "near": 0.038259999999999295,
+              "edge": -0.02968000000000004,
+              "singles": -11
+            },
+            "needReduction": 6,
+            "qualified": false,
+            "material": false
+          },
+          "deltas": {
+            "horizontalRuns": 0,
+            "verticalRuns": 5,
+            "rowColorGroups": 1
+          },
+          "horizNeed": 3,
+          "horizonQualified": false,
+          "verticalNeed": 4,
+          "verticalQualified": false,
+          "joinedQualified": false,
+          "refinementMs": [
+            6.107578,
+            5.641172,
+            7.001373
+          ],
+          "stockExact": true,
+          "swaps": 92
+        },
+        "horizontal+groups": {
+          "after": {
+            "nearDE": 11.35089,
+            "nearP95": 20.76544,
+            "farDE": 4.27313,
+            "farP95": 10.12494,
+            "edgeF1": 0.832,
+            "edgeRecall": 0.71233,
+            "edgePrecision": 1,
+            "sourceEdges": 73,
+            "targetEdges": 27,
+            "edgeBias": 1.35217,
+            "edgeThreshold": 10.78414,
+            "colors": 12,
+            "beads": 580,
+            "singles": 52,
+            "singleRate": 0.08966,
+            "physicalSingles": 52,
+            "physicalSingleShare": 0.0896551724137931,
+            "horizontalRuns": 222,
+            "verticalRuns": 328,
+            "rowColorGroups": 160
+          },
+          "quality": {
+            "delta": {
+              "far": -0.02662000000000031,
+              "near": 0.018039999999999168,
+              "edge": 0.01898999999999995,
+              "singles": -7
+            },
+            "needReduction": 6,
+            "qualified": true,
+            "material": false
+          },
+          "deltas": {
+            "horizontalRuns": -26,
+            "verticalRuns": 17,
+            "rowColorGroups": -8
+          },
+          "horizNeed": 3,
+          "horizonQualified": true,
+          "verticalNeed": 4,
+          "verticalQualified": false,
+          "joinedQualified": false,
+          "refinementMs": [
+            5.367202,
+            5.152115,
+            5.827254
+          ],
+          "stockExact": true,
+          "swaps": 41
+        },
+        "both-strict": {
+          "after": {
+            "nearDE": 11.25597,
+            "nearP95": 20.39718,
+            "farDE": 4.30391,
+            "farP95": 10.12494,
+            "edgeF1": 0.82258,
+            "edgeRecall": 0.69863,
+            "edgePrecision": 1,
+            "sourceEdges": 73,
+            "targetEdges": 27,
+            "edgeBias": 1.36999,
+            "edgeThreshold": 10.78414,
+            "colors": 12,
+            "beads": 580,
+            "singles": 53,
+            "singleRate": 0.09138,
+            "physicalSingles": 53,
+            "physicalSingleShare": 0.09137931034482759,
+            "horizontalRuns": 237,
+            "verticalRuns": 300,
+            "rowColorGroups": 168
+          },
+          "quality": {
+            "delta": {
+              "far": 0.0041599999999997195,
+              "near": -0.07688000000000095,
+              "edge": 0.009569999999999967,
+              "singles": -6
+            },
+            "needReduction": 6,
+            "qualified": true,
+            "material": false
+          },
+          "deltas": {
+            "horizontalRuns": -11,
+            "verticalRuns": -11,
+            "rowColorGroups": 0
+          },
+          "horizNeed": 3,
+          "horizonQualified": true,
+          "verticalNeed": 4,
+          "verticalQualified": true,
+          "joinedQualified": true,
+          "refinementMs": [
+            5.086957,
+            5.59504,
+            6.180052
+          ],
+          "stockExact": true,
+          "swaps": 29
+        },
+        "both-ledger": {
+          "after": {
+            "nearDE": 11.2368,
+            "nearP95": 20.39718,
+            "farDE": 4.2715,
+            "farP95": 10.09759,
+            "edgeF1": 0.84127,
+            "edgeRecall": 0.72603,
+            "edgePrecision": 1,
+            "sourceEdges": 73,
+            "targetEdges": 29,
+            "edgeBias": 1.3269,
+            "edgeThreshold": 10.78414,
+            "colors": 12,
+            "beads": 580,
+            "singles": 51,
+            "singleRate": 0.08793,
+            "physicalSingles": 51,
+            "physicalSingleShare": 0.08793103448275862,
+            "horizontalRuns": 232,
+            "verticalRuns": 302,
+            "rowColorGroups": 165
+          },
+          "quality": {
+            "delta": {
+              "far": -0.028250000000000774,
+              "near": -0.09604999999999997,
+              "edge": 0.028259999999999952,
+              "singles": -8
+            },
+            "needReduction": 6,
+            "qualified": true,
+            "material": false
+          },
+          "deltas": {
+            "horizontalRuns": -16,
+            "verticalRuns": -9,
+            "rowColorGroups": -3
+          },
+          "horizNeed": 3,
+          "horizonQualified": true,
+          "verticalNeed": 4,
+          "verticalQualified": true,
+          "joinedQualified": true,
+          "refinementMs": [
+            6.522852,
+            5.195099,
+            5.124598
+          ],
+          "stockExact": true,
+          "swaps": 45
+        }
+      }
+    },
+    {
+      "photo": "produce",
+      "w": 20,
+      "h": 29,
+      "boardCap": 1,
+      "colorCap": 24,
+      "boards": 1,
+      "before": {
+        "nearDE": 11.37727,
+        "nearP95": 22.03794,
+        "farDE": 3.09481,
+        "farP95": 8.79069,
+        "edgeF1": 0.81301,
+        "edgeRecall": 0.68493,
+        "edgePrecision": 1,
+        "sourceEdges": 73,
+        "targetEdges": 29,
+        "edgeBias": 1.38859,
+        "edgeThreshold": 10.78414,
+        "colors": 24,
+        "beads": 580,
+        "singles": 113,
+        "singleRate": 0.19483,
+        "physicalSingles": 113,
+        "physicalSingleShare": 0.19482758620689655,
+        "horizontalRuns": 308,
+        "verticalRuns": 374,
+        "rowColorGroups": 219
+      },
+      "methods": {
+        "guarded": {
+          "after": {
+            "nearDE": 11.45253,
+            "nearP95": 22.20956,
+            "farDE": 2.95816,
+            "farP95": 7.98595,
+            "edgeF1": 0.78333,
+            "edgeRecall": 0.64384,
+            "edgePrecision": 1,
+            "sourceEdges": 73,
+            "targetEdges": 31,
+            "edgeBias": 1.16876,
+            "edgeThreshold": 10.78414,
+            "colors": 24,
+            "beads": 580,
+            "singles": 82,
+            "singleRate": 0.14138,
+            "physicalSingles": 82,
+            "physicalSingleShare": 0.1413793103448276,
+            "horizontalRuns": 309,
+            "verticalRuns": 357,
+            "rowColorGroups": 214
+          },
+          "quality": {
+            "delta": {
+              "far": -0.13664999999999994,
+              "near": 0.0752600000000001,
+              "edge": -0.02968000000000004,
+              "singles": -31
+            },
+            "needReduction": 12,
+            "qualified": false,
+            "material": false
+          },
+          "deltas": {
+            "horizontalRuns": 1,
+            "verticalRuns": -17,
+            "rowColorGroups": -5
+          },
+          "horizNeed": 4,
+          "horizonQualified": false,
+          "verticalNeed": 4,
+          "verticalQualified": true,
+          "joinedQualified": false,
+          "refinementMs": [
+            7.032899,
+            12.723063,
+            8.083803
+          ],
+          "stockExact": true,
+          "swaps": 132
+        },
+        "horizontal+groups": {
+          "after": {
+            "nearDE": 11.34725,
+            "nearP95": 22.03794,
+            "farDE": 3.03632,
+            "farP95": 8.36296,
+            "edgeF1": 0.79339,
+            "edgeRecall": 0.65753,
+            "edgePrecision": 1,
+            "sourceEdges": 73,
+            "targetEdges": 31,
+            "edgeBias": 1.33517,
+            "edgeThreshold": 10.78414,
+            "colors": 24,
+            "beads": 580,
+            "singles": 88,
+            "singleRate": 0.15172,
+            "physicalSingles": 88,
+            "physicalSingleShare": 0.15172413793103448,
+            "horizontalRuns": 277,
+            "verticalRuns": 377,
+            "rowColorGroups": 204
+          },
+          "quality": {
+            "delta": {
+              "far": -0.05848999999999993,
+              "near": -0.030019999999998603,
+              "edge": -0.01961999999999997,
+              "singles": -25
+            },
+            "needReduction": 12,
+            "qualified": true,
+            "material": false
+          },
+          "deltas": {
+            "horizontalRuns": -31,
+            "verticalRuns": 3,
+            "rowColorGroups": -15
+          },
+          "horizNeed": 4,
+          "horizonQualified": true,
+          "verticalNeed": 4,
+          "verticalQualified": false,
+          "joinedQualified": false,
+          "refinementMs": [
+            21.095469,
+            12.731831,
+            11.66896
+          ],
+          "stockExact": true,
+          "swaps": 57
+        },
+        "both-strict": {
+          "after": {
+            "nearDE": 11.36977,
+            "nearP95": 21.89716,
+            "farDE": 3.02184,
+            "farP95": 8.44512,
+            "edgeF1": 0.81301,
+            "edgeRecall": 0.68493,
+            "edgePrecision": 1,
+            "sourceEdges": 73,
+            "targetEdges": 31,
+            "edgeBias": 1.32637,
+            "edgeThreshold": 10.78414,
+            "colors": 24,
+            "beads": 580,
+            "singles": 90,
+            "singleRate": 0.15517,
+            "physicalSingles": 90,
+            "physicalSingleShare": 0.15517241379310345,
+            "horizontalRuns": 290,
+            "verticalRuns": 362,
+            "rowColorGroups": 207
+          },
+          "quality": {
+            "delta": {
+              "far": -0.07296999999999976,
+              "near": -0.007499999999998508,
+              "edge": 0,
+              "singles": -23
+            },
+            "needReduction": 12,
+            "qualified": true,
+            "material": false
+          },
+          "deltas": {
+            "horizontalRuns": -18,
+            "verticalRuns": -12,
+            "rowColorGroups": -12
+          },
+          "horizNeed": 4,
+          "horizonQualified": true,
+          "verticalNeed": 4,
+          "verticalQualified": true,
+          "joinedQualified": true,
+          "refinementMs": [
+            7.125265,
+            7.935112,
+            8.035723
+          ],
+          "stockExact": true,
+          "swaps": 39
+        },
+        "both-ledger": {
+          "after": {
+            "nearDE": 11.41924,
+            "nearP95": 22.20956,
+            "farDE": 2.99916,
+            "farP95": 8.37306,
+            "edgeF1": 0.81301,
+            "edgeRecall": 0.68493,
+            "edgePrecision": 1,
+            "sourceEdges": 73,
+            "targetEdges": 32,
+            "edgeBias": 1.26736,
+            "edgeThreshold": 10.78414,
+            "colors": 24,
+            "beads": 580,
+            "singles": 83,
+            "singleRate": 0.1431,
+            "physicalSingles": 83,
+            "physicalSingleShare": 0.14310344827586208,
+            "horizontalRuns": 289,
+            "verticalRuns": 347,
+            "rowColorGroups": 212
+          },
+          "quality": {
+            "delta": {
+              "far": -0.09565000000000001,
+              "near": 0.04197000000000095,
+              "edge": 0,
+              "singles": -30
+            },
+            "needReduction": 12,
+            "qualified": true,
+            "material": false
+          },
+          "deltas": {
+            "horizontalRuns": -19,
+            "verticalRuns": -27,
+            "rowColorGroups": -7
+          },
+          "horizNeed": 4,
+          "horizonQualified": true,
+          "verticalNeed": 4,
+          "verticalQualified": true,
+          "joinedQualified": true,
+          "refinementMs": [
+            6.464734,
+            12.232678,
+            8.339949
+          ],
+          "stockExact": true,
+          "swaps": 64
+        }
+      }
+    },
+    {
+      "photo": "produce",
+      "w": 40,
+      "h": 58,
+      "boardCap": 4,
+      "colorCap": 12,
+      "boards": 4,
+      "before": {
+        "nearDE": 11.18932,
+        "nearP95": 19.3719,
+        "farDE": 5.9026,
+        "farP95": 12.65847,
+        "edgeF1": 0.87125,
+        "edgeRecall": 0.77187,
+        "edgePrecision": 1,
+        "sourceEdges": 320,
+        "targetEdges": 169,
+        "edgeBias": 1.63468,
+        "edgeThreshold": 9.43837,
+        "colors": 12,
+        "beads": 2320,
+        "singles": 114,
+        "singleRate": 0.04914,
+        "physicalSingles": 119,
+        "physicalSingleShare": 0.05129310344827586,
+        "horizontalRuns": 761,
+        "verticalRuns": 935,
+        "rowColorGroups": 472
+      },
+      "methods": {
+        "guarded": {
+          "after": {
+            "nearDE": 11.26955,
+            "nearP95": 19.88696,
+            "farDE": 5.91866,
+            "farP95": 12.57441,
+            "edgeF1": 0.86926,
+            "edgeRecall": 0.76875,
+            "edgePrecision": 1,
+            "sourceEdges": 320,
+            "targetEdges": 168,
+            "edgeBias": 1.5089,
+            "edgeThreshold": 9.43837,
+            "colors": 12,
+            "beads": 2320,
+            "singles": 85,
+            "singleRate": 0.03664,
+            "physicalSingles": 87,
+            "physicalSingleShare": 0.0375,
+            "horizontalRuns": 807,
+            "verticalRuns": 974,
+            "rowColorGroups": 474
+          },
+          "quality": {
+            "delta": {
+              "far": 0.016060000000000407,
+              "near": 0.08023000000000025,
+              "edge": -0.0019899999999999363,
+              "singles": -32
+            },
+            "needReduction": 12,
+            "qualified": true,
+            "material": false
+          },
+          "deltas": {
+            "horizontalRuns": 46,
+            "verticalRuns": 39,
+            "rowColorGroups": 2
+          },
+          "horizNeed": 8,
+          "horizonQualified": false,
+          "verticalNeed": 10,
+          "verticalQualified": false,
+          "joinedQualified": false,
+          "refinementMs": [
+            21.087753,
+            23.714225,
+            21.941556
+          ],
+          "stockExact": true,
+          "swaps": 320
+        },
+        "horizontal+groups": {
+          "after": {
+            "nearDE": 11.21328,
+            "nearP95": 19.57659,
+            "farDE": 5.90799,
+            "farP95": 12.67391,
+            "edgeF1": 0.86903,
+            "edgeRecall": 0.77187,
+            "edgePrecision": 0.99415,
+            "sourceEdges": 320,
+            "targetEdges": 171,
+            "edgeBias": 1.58083,
+            "edgeThreshold": 9.43837,
+            "colors": 12,
+            "beads": 2320,
+            "singles": 96,
+            "singleRate": 0.04138,
+            "physicalSingles": 101,
+            "physicalSingleShare": 0.043534482758620686,
+            "horizontalRuns": 688,
+            "verticalRuns": 987,
+            "rowColorGroups": 460
+          },
+          "quality": {
+            "delta": {
+              "far": 0.005390000000000228,
+              "near": 0.02395999999999887,
+              "edge": -0.0022199999999999998,
+              "singles": -18
+            },
+            "needReduction": 12,
+            "qualified": true,
+            "material": false
+          },
+          "deltas": {
+            "horizontalRuns": -73,
+            "verticalRuns": 52,
+            "rowColorGroups": -12
+          },
+          "horizNeed": 8,
+          "horizonQualified": true,
+          "verticalNeed": 10,
+          "verticalQualified": false,
+          "joinedQualified": false,
+          "refinementMs": [
+            24.548858,
+            27.954287,
+            25.172412
+          ],
+          "stockExact": true,
+          "swaps": 125
+        },
+        "both-strict": {
+          "after": {
+            "nearDE": 11.18933,
+            "nearP95": 19.39914,
+            "farDE": 5.91558,
+            "farP95": 12.68807,
+            "edgeF1": 0.87084,
+            "edgeRecall": 0.77812,
+            "edgePrecision": 0.98864,
+            "sourceEdges": 320,
+            "targetEdges": 176,
+            "edgeBias": 1.59404,
+            "edgeThreshold": 9.43837,
+            "colors": 12,
+            "beads": 2320,
+            "singles": 92,
+            "singleRate": 0.03966,
+            "physicalSingles": 97,
+            "physicalSingleShare": 0.04181034482758621,
+            "horizontalRuns": 731,
+            "verticalRuns": 906,
+            "rowColorGroups": 470
+          },
+          "quality": {
+            "delta": {
+              "far": 0.012980000000000658,
+              "near": 0.000009999999999621423,
+              "edge": -0.00041000000000002146,
+              "singles": -22
+            },
+            "needReduction": 12,
+            "qualified": true,
+            "material": false
+          },
+          "deltas": {
+            "horizontalRuns": -30,
+            "verticalRuns": -29,
+            "rowColorGroups": -2
+          },
+          "horizNeed": 8,
+          "horizonQualified": true,
+          "verticalNeed": 10,
+          "verticalQualified": true,
+          "joinedQualified": true,
+          "refinementMs": [
+            25.158707,
+            24.78554,
+            21.421639
+          ],
+          "stockExact": true,
+          "swaps": 91
+        },
+        "both-ledger": {
+          "after": {
+            "nearDE": 11.20363,
+            "nearP95": 19.47115,
+            "farDE": 5.90388,
+            "farP95": 12.67384,
+            "edgeF1": 0.86908,
+            "edgeRecall": 0.77187,
+            "edgePrecision": 0.99429,
+            "sourceEdges": 320,
+            "targetEdges": 175,
+            "edgeBias": 1.57814,
+            "edgeThreshold": 9.43837,
+            "colors": 12,
+            "beads": 2320,
+            "singles": 88,
+            "singleRate": 0.03793,
+            "physicalSingles": 91,
+            "physicalSingleShare": 0.039224137931034485,
+            "horizontalRuns": 701,
+            "verticalRuns": 911,
+            "rowColorGroups": 467
+          },
+          "quality": {
+            "delta": {
+              "far": 0.001280000000000392,
+              "near": 0.014310000000000045,
+              "edge": -0.0021700000000000053,
+              "singles": -28
+            },
+            "needReduction": 12,
+            "qualified": true,
+            "material": false
+          },
+          "deltas": {
+            "horizontalRuns": -60,
+            "verticalRuns": -24,
+            "rowColorGroups": -5
+          },
+          "horizNeed": 8,
+          "horizonQualified": true,
+          "verticalNeed": 10,
+          "verticalQualified": true,
+          "joinedQualified": true,
+          "refinementMs": [
+            22.844804,
+            25.194153,
+            20.491264
+          ],
+          "stockExact": true,
+          "swaps": 145
+        }
+      }
+    },
+    {
+      "photo": "produce",
+      "w": 40,
+      "h": 58,
+      "boardCap": 4,
+      "colorCap": 24,
+      "boards": 4,
+      "before": {
+        "nearDE": 10.82955,
+        "nearP95": 19.42357,
+        "farDE": 4.53376,
+        "farP95": 11.81399,
+        "edgeF1": 0.87916,
+        "edgeRecall": 0.78438,
+        "edgePrecision": 1,
+        "sourceEdges": 320,
+        "targetEdges": 156,
+        "edgeBias": 1.52436,
+        "edgeThreshold": 9.43837,
+        "colors": 24,
+        "beads": 2320,
+        "singles": 314,
+        "singleRate": 0.13534,
+        "physicalSingles": 323,
+        "physicalSingleShare": 0.13922413793103447,
+        "horizontalRuns": 1033,
+        "verticalRuns": 1228,
+        "rowColorGroups": 644
+      },
+      "methods": {
+        "guarded": {
+          "after": {
+            "nearDE": 10.95089,
+            "nearP95": 19.55407,
+            "farDE": 4.53258,
+            "farP95": 11.76996,
+            "edgeF1": 0.87719,
+            "edgeRecall": 0.78125,
+            "edgePrecision": 1,
+            "sourceEdges": 320,
+            "targetEdges": 162,
+            "edgeBias": 1.40192,
+            "edgeThreshold": 9.43837,
+            "colors": 24,
+            "beads": 2320,
+            "singles": 224,
+            "singleRate": 0.09655,
+            "physicalSingles": 228,
+            "physicalSingleShare": 0.09827586206896552,
+            "horizontalRuns": 1049,
+            "verticalRuns": 1223,
+            "rowColorGroups": 650
+          },
+          "quality": {
+            "delta": {
+              "far": -0.0011799999999997368,
+              "near": 0.12134,
+              "edge": -0.0019700000000000273,
+              "singles": -95
+            },
+            "needReduction": 33,
+            "qualified": false,
+            "material": false
+          },
+          "deltas": {
+            "horizontalRuns": 16,
+            "verticalRuns": -5,
+            "rowColorGroups": 6
+          },
+          "horizNeed": 11,
+          "horizonQualified": false,
+          "verticalNeed": 13,
+          "verticalQualified": false,
+          "joinedQualified": false,
+          "refinementMs": [
+            24.840577,
+            28.071179,
+            27.321262
+          ],
+          "stockExact": true,
+          "swaps": 470
+        },
+        "horizontal+groups": {
+          "after": {
+            "nearDE": 10.85489,
+            "nearP95": 19.04881,
+            "farDE": 4.5384,
+            "farP95": 11.75944,
+            "edgeF1": 0.88502,
+            "edgeRecall": 0.79375,
+            "edgePrecision": 1,
+            "sourceEdges": 320,
+            "targetEdges": 162,
+            "edgeBias": 1.45044,
+            "edgeThreshold": 9.43837,
+            "colors": 24,
+            "beads": 2320,
+            "singles": 255,
+            "singleRate": 0.10991,
+            "physicalSingles": 260,
+            "physicalSingleShare": 0.11206896551724138,
+            "horizontalRuns": 890,
+            "verticalRuns": 1315,
+            "rowColorGroups": 607
+          },
+          "quality": {
+            "delta": {
+              "far": 0.0046400000000001995,
+              "near": 0.025339999999999918,
+              "edge": 0.005859999999999976,
+              "singles": -63
+            },
+            "needReduction": 33,
+            "qualified": true,
+            "material": false
+          },
+          "deltas": {
+            "horizontalRuns": -143,
+            "verticalRuns": 87,
+            "rowColorGroups": -37
+          },
+          "horizNeed": 11,
+          "horizonQualified": true,
+          "verticalNeed": 13,
+          "verticalQualified": false,
+          "joinedQualified": false,
+          "refinementMs": [
+            32.538915,
+            28.128216,
+            32.389791
+          ],
+          "stockExact": true,
+          "swaps": 211
+        },
+        "both-strict": {
+          "after": {
+            "nearDE": 10.88229,
+            "nearP95": 19.13482,
+            "farDE": 4.51746,
+            "farP95": 11.74952,
+            "edgeF1": 0.87719,
+            "edgeRecall": 0.78125,
+            "edgePrecision": 1,
+            "sourceEdges": 320,
+            "targetEdges": 156,
+            "edgeBias": 1.46947,
+            "edgeThreshold": 9.43837,
+            "colors": 24,
+            "beads": 2320,
+            "singles": 254,
+            "singleRate": 0.10948,
+            "physicalSingles": 259,
+            "physicalSingleShare": 0.11163793103448276,
+            "horizontalRuns": 968,
+            "verticalRuns": 1173,
+            "rowColorGroups": 642
+          },
+          "quality": {
+            "delta": {
+              "far": -0.016300000000000203,
+              "near": 0.05274000000000001,
+              "edge": -0.0019700000000000273,
+              "singles": -64
+            },
+            "needReduction": 33,
+            "qualified": true,
+            "material": false
+          },
+          "deltas": {
+            "horizontalRuns": -65,
+            "verticalRuns": -55,
+            "rowColorGroups": -2
+          },
+          "horizNeed": 11,
+          "horizonQualified": true,
+          "verticalNeed": 13,
+          "verticalQualified": true,
+          "joinedQualified": true,
+          "refinementMs": [
+            26.133912,
+            24.070462,
+            26.290677
+          ],
+          "stockExact": true,
+          "swaps": 157
+        },
+        "both-ledger": {
+          "after": {
+            "nearDE": 10.86606,
+            "nearP95": 18.94893,
+            "farDE": 4.51247,
+            "farP95": 11.74892,
+            "edgeF1": 0.87719,
+            "edgeRecall": 0.78125,
+            "edgePrecision": 1,
+            "sourceEdges": 320,
+            "targetEdges": 161,
+            "edgeBias": 1.43677,
+            "edgeThreshold": 9.43837,
+            "colors": 24,
+            "beads": 2320,
+            "singles": 225,
+            "singleRate": 0.09698,
+            "physicalSingles": 229,
+            "physicalSingleShare": 0.09870689655172414,
+            "horizontalRuns": 936,
+            "verticalRuns": 1162,
+            "rowColorGroups": 634
+          },
+          "quality": {
+            "delta": {
+              "far": -0.021289999999999587,
+              "near": 0.03650999999999982,
+              "edge": -0.0019700000000000273,
+              "singles": -94
+            },
+            "needReduction": 33,
+            "qualified": true,
+            "material": false
+          },
+          "deltas": {
+            "horizontalRuns": -97,
+            "verticalRuns": -66,
+            "rowColorGroups": -10
+          },
+          "horizNeed": 11,
+          "horizonQualified": true,
+          "verticalNeed": 13,
+          "verticalQualified": true,
+          "joinedQualified": true,
+          "refinementMs": [
+            25.480879,
+            24.867732,
+            24.122926
+          ],
+          "stockExact": true,
+          "swaps": 254
+        }
+      }
+    },
+    {
+      "photo": "williams",
+      "w": 23,
+      "h": 29,
+      "boardCap": 1,
+      "colorCap": 12,
+      "boards": 1,
+      "before": {
+        "nearDE": 8.87979,
+        "nearP95": 17.59077,
+        "farDE": 1.48091,
+        "farP95": 3.1029,
+        "edgeF1": 0.88779,
+        "edgeRecall": 0.88372,
+        "edgePrecision": 0.89189,
+        "sourceEdges": 86,
+        "targetEdges": 74,
+        "edgeBias": 1.03128,
+        "edgeThreshold": 9.81454,
+        "colors": 12,
+        "beads": 667,
+        "singles": 121,
+        "singleRate": 0.18141,
+        "physicalSingles": 121,
+        "physicalSingleShare": 0.18140929535232383,
+        "horizontalRuns": 384,
+        "verticalRuns": 391,
+        "rowColorGroups": 209
+      },
+      "methods": {
+        "guarded": {
+          "after": {
+            "nearDE": 9.03935,
+            "nearP95": 18.44672,
+            "farDE": 1.471,
+            "farP95": 3.21094,
+            "edgeF1": 0.90698,
+            "edgeRecall": 0.88372,
+            "edgePrecision": 0.93151,
+            "sourceEdges": 86,
+            "targetEdges": 73,
+            "edgeBias": 0.92473,
+            "edgeThreshold": 9.81454,
+            "colors": 12,
+            "beads": 667,
+            "singles": 91,
+            "singleRate": 0.13643,
+            "physicalSingles": 91,
+            "physicalSingleShare": 0.136431784107946,
+            "horizontalRuns": 383,
+            "verticalRuns": 383,
+            "rowColorGroups": 205
+          },
+          "quality": {
+            "delta": {
+              "far": -0.009909999999999863,
+              "near": 0.1595600000000008,
+              "edge": 0.01919000000000004,
+              "singles": -30
+            },
+            "needReduction": 13,
+            "qualified": false,
+            "material": false
+          },
+          "deltas": {
+            "horizontalRuns": -1,
+            "verticalRuns": -8,
+            "rowColorGroups": -4
+          },
+          "horizNeed": 4,
+          "horizonQualified": false,
+          "verticalNeed": 4,
+          "verticalQualified": true,
+          "joinedQualified": false,
+          "refinementMs": [
+            8.432536,
+            7.31776,
+            8.138966
+          ],
+          "stockExact": true,
+          "swaps": 88
+        },
+        "horizontal+groups": {
+          "after": {
+            "nearDE": 8.92893,
+            "nearP95": 17.58127,
+            "farDE": 1.48307,
+            "farP95": 3.16295,
+            "edgeF1": 0.90698,
+            "edgeRecall": 0.88372,
+            "edgePrecision": 0.93151,
+            "sourceEdges": 86,
+            "targetEdges": 73,
+            "edgeBias": 0.95779,
+            "edgeThreshold": 9.81454,
+            "colors": 12,
+            "beads": 667,
+            "singles": 97,
+            "singleRate": 0.14543,
+            "physicalSingles": 97,
+            "physicalSingleShare": 0.1454272863568216,
+            "horizontalRuns": 349,
+            "verticalRuns": 406,
+            "rowColorGroups": 200
+          },
+          "quality": {
+            "delta": {
+              "far": 0.002160000000000162,
+              "near": 0.04913999999999952,
+              "edge": 0.01919000000000004,
+              "singles": -24
+            },
+            "needReduction": 13,
+            "qualified": true,
+            "material": false
+          },
+          "deltas": {
+            "horizontalRuns": -35,
+            "verticalRuns": 15,
+            "rowColorGroups": -9
+          },
+          "horizNeed": 4,
+          "horizonQualified": true,
+          "verticalNeed": 4,
+          "verticalQualified": false,
+          "joinedQualified": false,
+          "refinementMs": [
+            8.761222,
+            9.046771,
+            8.503361
+          ],
+          "stockExact": true,
+          "swaps": 52
+        },
+        "both-strict": {
+          "after": {
+            "nearDE": 8.89764,
+            "nearP95": 17.40353,
+            "farDE": 1.49255,
+            "farP95": 3.26899,
+            "edgeF1": 0.89362,
+            "edgeRecall": 0.89535,
+            "edgePrecision": 0.89189,
+            "sourceEdges": 86,
+            "targetEdges": 74,
+            "edgeBias": 0.97568,
+            "edgeThreshold": 9.81454,
+            "colors": 12,
+            "beads": 667,
+            "singles": 102,
+            "singleRate": 0.15292,
+            "physicalSingles": 102,
+            "physicalSingleShare": 0.15292353823088456,
+            "horizontalRuns": 367,
+            "verticalRuns": 383,
+            "rowColorGroups": 203
+          },
+          "quality": {
+            "delta": {
+              "far": 0.011640000000000095,
+              "near": 0.01785000000000103,
+              "edge": 0.005830000000000002,
+              "singles": -19
+            },
+            "needReduction": 13,
+            "qualified": true,
+            "material": false
+          },
+          "deltas": {
+            "horizontalRuns": -17,
+            "verticalRuns": -8,
+            "rowColorGroups": -6
+          },
+          "horizNeed": 4,
+          "horizonQualified": true,
+          "verticalNeed": 4,
+          "verticalQualified": true,
+          "joinedQualified": true,
+          "refinementMs": [
+            7.415618,
+            12.301478,
+            7.756733
+          ],
+          "stockExact": true,
+          "swaps": 39
+        },
+        "both-ledger": {
+          "after": {
+            "nearDE": 8.96057,
+            "nearP95": 18.12895,
+            "farDE": 1.49105,
+            "farP95": 3.24314,
+            "edgeF1": 0.90742,
+            "edgeRecall": 0.88372,
+            "edgePrecision": 0.93243,
+            "sourceEdges": 86,
+            "targetEdges": 74,
+            "edgeBias": 0.95101,
+            "edgeThreshold": 9.81454,
+            "colors": 12,
+            "beads": 667,
+            "singles": 92,
+            "singleRate": 0.13793,
+            "physicalSingles": 92,
+            "physicalSingleShare": 0.13793103448275862,
+            "horizontalRuns": 367,
+            "verticalRuns": 377,
+            "rowColorGroups": 205
+          },
+          "quality": {
+            "delta": {
+              "far": 0.010140000000000038,
+              "near": 0.08078000000000074,
+              "edge": 0.019630000000000036,
+              "singles": -29
+            },
+            "needReduction": 13,
+            "qualified": true,
+            "material": false
+          },
+          "deltas": {
+            "horizontalRuns": -17,
+            "verticalRuns": -14,
+            "rowColorGroups": -4
+          },
+          "horizNeed": 4,
+          "horizonQualified": true,
+          "verticalNeed": 4,
+          "verticalQualified": true,
+          "joinedQualified": true,
+          "refinementMs": [
+            7.709022,
+            10.502213,
+            7.832568
+          ],
+          "stockExact": true,
+          "swaps": 60
+        }
+      }
+    },
+    {
+      "photo": "williams",
+      "w": 23,
+      "h": 29,
+      "boardCap": 1,
+      "colorCap": 24,
+      "boards": 1,
+      "before": {
+        "nearDE": 7.77928,
+        "nearP95": 17.07768,
+        "farDE": 0.86158,
+        "farP95": 2.09393,
+        "edgeF1": 0.90899,
+        "edgeRecall": 0.87209,
+        "edgePrecision": 0.94915,
+        "sourceEdges": 86,
+        "targetEdges": 59,
+        "edgeBias": 0.78451,
+        "edgeThreshold": 9.81454,
+        "colors": 24,
+        "beads": 667,
+        "singles": 214,
+        "singleRate": 0.32084,
+        "physicalSingles": 214,
+        "physicalSingleShare": 0.32083958020989506,
+        "horizontalRuns": 448,
+        "verticalRuns": 448,
+        "rowColorGroups": 305
+      },
+      "methods": {
+        "guarded": {
+          "after": {
+            "nearDE": 7.94854,
+            "nearP95": 17.30607,
+            "farDE": 0.90596,
+            "farP95": 2.52749,
+            "edgeF1": 0.9374,
+            "edgeRecall": 0.89535,
+            "edgePrecision": 0.98361,
+            "sourceEdges": 86,
+            "targetEdges": 61,
+            "edgeBias": 0.7379,
+            "edgeThreshold": 9.81454,
+            "colors": 24,
+            "beads": 667,
+            "singles": 186,
+            "singleRate": 0.27886,
+            "physicalSingles": 186,
+            "physicalSingleShare": 0.27886056971514245,
+            "horizontalRuns": 451,
+            "verticalRuns": 434,
+            "rowColorGroups": 299
+          },
+          "quality": {
+            "delta": {
+              "far": 0.044379999999999975,
+              "near": 0.1692600000000004,
+              "edge": 0.028410000000000046,
+              "singles": -28
+            },
+            "needReduction": 22,
+            "qualified": false,
+            "material": false
+          },
+          "deltas": {
+            "horizontalRuns": 3,
+            "verticalRuns": -14,
+            "rowColorGroups": -6
+          },
+          "horizNeed": 5,
+          "horizonQualified": false,
+          "verticalNeed": 5,
+          "verticalQualified": true,
+          "joinedQualified": false,
+          "refinementMs": [
+            8.492584,
+            9.039771,
+            19.317783
+          ],
+          "stockExact": true,
+          "swaps": 88
+        },
+        "horizontal+groups": {
+          "after": {
+            "nearDE": 7.87029,
+            "nearP95": 17.0824,
+            "farDE": 0.90056,
+            "farP95": 2.41814,
+            "edgeF1": 0.94374,
+            "edgeRecall": 0.90698,
+            "edgePrecision": 0.98361,
+            "sourceEdges": 86,
+            "targetEdges": 61,
+            "edgeBias": 0.75613,
+            "edgeThreshold": 9.81454,
+            "colors": 24,
+            "beads": 667,
+            "singles": 186,
+            "singleRate": 0.27886,
+            "physicalSingles": 186,
+            "physicalSingleShare": 0.27886056971514245,
+            "horizontalRuns": 425,
+            "verticalRuns": 454,
+            "rowColorGroups": 293
+          },
+          "quality": {
+            "delta": {
+              "far": 0.038980000000000015,
+              "near": 0.09100999999999981,
+              "edge": 0.03475000000000006,
+              "singles": -28
+            },
+            "needReduction": 22,
+            "qualified": true,
+            "material": false
+          },
+          "deltas": {
+            "horizontalRuns": -23,
+            "verticalRuns": 6,
+            "rowColorGroups": -12
+          },
+          "horizNeed": 5,
+          "horizonQualified": true,
+          "verticalNeed": 5,
+          "verticalQualified": false,
+          "joinedQualified": false,
+          "refinementMs": [
+            9.735653,
+            13.465566,
+            14.111254
+          ],
+          "stockExact": true,
+          "swaps": 40
+        },
+        "both-strict": {
+          "after": {
+            "nearDE": 7.85338,
+            "nearP95": 16.91548,
+            "farDE": 0.87856,
+            "farP95": 2.42432,
+            "edgeF1": 0.90837,
+            "edgeRecall": 0.88372,
+            "edgePrecision": 0.93443,
+            "sourceEdges": 86,
+            "targetEdges": 61,
+            "edgeBias": 0.76475,
+            "edgeThreshold": 9.81454,
+            "colors": 24,
+            "beads": 667,
+            "singles": 193,
+            "singleRate": 0.28936,
+            "physicalSingles": 193,
+            "physicalSingleShare": 0.2893553223388306,
+            "horizontalRuns": 436,
+            "verticalRuns": 440,
+            "rowColorGroups": 299
+          },
+          "quality": {
+            "delta": {
+              "far": 0.016979999999999995,
+              "near": 0.07409999999999961,
+              "edge": -0.0006199999999999539,
+              "singles": -21
+            },
+            "needReduction": 22,
+            "qualified": false,
+            "material": false
+          },
+          "deltas": {
+            "horizontalRuns": -12,
+            "verticalRuns": -8,
+            "rowColorGroups": -6
+          },
+          "horizNeed": 5,
+          "horizonQualified": true,
+          "verticalNeed": 5,
+          "verticalQualified": true,
+          "joinedQualified": false,
+          "refinementMs": [
+            8.959102,
+            9.670951,
+            10.185391
+          ],
+          "stockExact": true,
+          "swaps": 35
+        },
+        "both-ledger": {
+          "after": {
+            "nearDE": 7.90848,
+            "nearP95": 17.0824,
+            "farDE": 0.89721,
+            "farP95": 2.43067,
+            "edgeF1": 0.93752,
+            "edgeRecall": 0.89535,
+            "edgePrecision": 0.98387,
+            "sourceEdges": 86,
+            "targetEdges": 62,
+            "edgeBias": 0.75147,
+            "edgeThreshold": 9.81454,
+            "colors": 24,
+            "beads": 667,
+            "singles": 184,
+            "singleRate": 0.27586,
+            "physicalSingles": 184,
+            "physicalSingleShare": 0.27586206896551724,
+            "horizontalRuns": 441,
+            "verticalRuns": 427,
+            "rowColorGroups": 297
+          },
+          "quality": {
+            "delta": {
+              "far": 0.03562999999999994,
+              "near": 0.12919999999999998,
+              "edge": 0.028530000000000055,
+              "singles": -30
+            },
+            "needReduction": 22,
+            "qualified": false,
+            "material": false
+          },
+          "deltas": {
+            "horizontalRuns": -7,
+            "verticalRuns": -21,
+            "rowColorGroups": -8
+          },
+          "horizNeed": 5,
+          "horizonQualified": true,
+          "verticalNeed": 5,
+          "verticalQualified": true,
+          "joinedQualified": false,
+          "refinementMs": [
+            8.469246,
+            10.172095,
+            9.315713
+          ],
+          "stockExact": true,
+          "swaps": 65
+        }
+      }
+    },
+    {
+      "photo": "williams",
+      "w": 46,
+      "h": 58,
+      "boardCap": 4,
+      "colorCap": 12,
+      "boards": 4,
+      "before": {
+        "nearDE": 9.49393,
+        "nearP95": 20.27472,
+        "farDE": 1.84459,
+        "farP95": 4.76833,
+        "edgeF1": 0.86822,
+        "edgeRecall": 0.77568,
+        "edgePrecision": 0.98585,
+        "sourceEdges": 370,
+        "targetEdges": 212,
+        "edgeBias": 1.61539,
+        "edgeThreshold": 10.39273,
+        "colors": 12,
+        "beads": 2668,
+        "singles": 431,
+        "singleRate": 0.16154,
+        "physicalSingles": 458,
+        "physicalSingleShare": 0.17166416791604197,
+        "horizontalRuns": 1406,
+        "verticalRuns": 1380,
+        "rowColorGroups": 734
+      },
+      "methods": {
+        "guarded": {
+          "after": {
+            "nearDE": 9.4878,
+            "nearP95": 20.27783,
+            "farDE": 1.89063,
+            "farP95": 4.80572,
+            "edgeF1": 0.8801,
+            "edgeRecall": 0.79459,
+            "edgePrecision": 0.98624,
+            "sourceEdges": 370,
+            "targetEdges": 218,
+            "edgeBias": 1.46892,
+            "edgeThreshold": 10.39273,
+            "colors": 12,
+            "beads": 2668,
+            "singles": 313,
+            "singleRate": 0.11732,
+            "physicalSingles": 322,
+            "physicalSingleShare": 0.1206896551724138,
+            "horizontalRuns": 1403,
+            "verticalRuns": 1318,
+            "rowColorGroups": 732
+          },
+          "quality": {
+            "delta": {
+              "far": 0.04604000000000008,
+              "near": -0.006130000000000635,
+              "edge": 0.011880000000000002,
+              "singles": -136
+            },
+            "needReduction": 46,
+            "qualified": true,
+            "material": false
+          },
+          "deltas": {
+            "horizontalRuns": -3,
+            "verticalRuns": -62,
+            "rowColorGroups": -2
+          },
+          "horizNeed": 15,
+          "horizonQualified": false,
+          "verticalNeed": 14,
+          "verticalQualified": true,
+          "joinedQualified": false,
+          "refinementMs": [
+            47.72993,
+            46.180785,
+            43.446355
+          ],
+          "stockExact": true,
+          "swaps": 495
+        },
+        "horizontal+groups": {
+          "after": {
+            "nearDE": 9.60488,
+            "nearP95": 21.00003,
+            "farDE": 1.85725,
+            "farP95": 4.70406,
+            "edgeF1": 0.88327,
+            "edgeRecall": 0.8027,
+            "edgePrecision": 0.98182,
+            "sourceEdges": 370,
+            "targetEdges": 220,
+            "edgeBias": 1.50416,
+            "edgeThreshold": 10.39273,
+            "colors": 12,
+            "beads": 2668,
+            "singles": 337,
+            "singleRate": 0.12631,
+            "physicalSingles": 353,
+            "physicalSingleShare": 0.1323088455772114,
+            "horizontalRuns": 1242,
+            "verticalRuns": 1466,
+            "rowColorGroups": 696
+          },
+          "quality": {
+            "delta": {
+              "far": 0.012660000000000116,
+              "near": 0.110949999999999,
+              "edge": 0.015050000000000008,
+              "singles": -105
+            },
+            "needReduction": 46,
+            "qualified": true,
+            "material": false
+          },
+          "deltas": {
+            "horizontalRuns": -164,
+            "verticalRuns": 86,
+            "rowColorGroups": -38
+          },
+          "horizNeed": 15,
+          "horizonQualified": true,
+          "verticalNeed": 14,
+          "verticalQualified": false,
+          "joinedQualified": false,
+          "refinementMs": [
+            53.154698,
+            51.638156,
+            52.016551
+          ],
+          "stockExact": true,
+          "swaps": 267
+        },
+        "both-strict": {
+          "after": {
+            "nearDE": 9.52116,
+            "nearP95": 20.43153,
+            "farDE": 1.85871,
+            "farP95": 4.82362,
+            "edgeF1": 0.87354,
+            "edgeRecall": 0.78108,
+            "edgePrecision": 0.99083,
+            "sourceEdges": 370,
+            "targetEdges": 218,
+            "edgeBias": 1.52134,
+            "edgeThreshold": 10.39273,
+            "colors": 12,
+            "beads": 2668,
+            "singles": 332,
+            "singleRate": 0.12444,
+            "physicalSingles": 347,
+            "physicalSingleShare": 0.1300599700149925,
+            "horizontalRuns": 1343,
+            "verticalRuns": 1311,
+            "rowColorGroups": 723
+          },
+          "quality": {
+            "delta": {
+              "far": 0.014120000000000132,
+              "near": 0.02722999999999942,
+              "edge": 0.005319999999999991,
+              "singles": -111
+            },
+            "needReduction": 46,
+            "qualified": true,
+            "material": false
+          },
+          "deltas": {
+            "horizontalRuns": -63,
+            "verticalRuns": -69,
+            "rowColorGroups": -11
+          },
+          "horizNeed": 15,
+          "horizonQualified": true,
+          "verticalNeed": 14,
+          "verticalQualified": true,
+          "joinedQualified": true,
+          "refinementMs": [
+            46.89264,
+            50.701078,
+            62.136824
+          ],
+          "stockExact": true,
+          "swaps": 200
+        },
+        "both-ledger": {
+          "after": {
+            "nearDE": 9.50181,
+            "nearP95": 20.24934,
+            "farDE": 1.86486,
+            "farP95": 4.74956,
+            "edgeF1": 0.88491,
+            "edgeRecall": 0.80541,
+            "edgePrecision": 0.98182,
+            "sourceEdges": 370,
+            "targetEdges": 220,
+            "edgeBias": 1.50694,
+            "edgeThreshold": 10.39273,
+            "colors": 12,
+            "beads": 2668,
+            "singles": 310,
+            "singleRate": 0.11619,
+            "physicalSingles": 321,
+            "physicalSingleShare": 0.12031484257871064,
+            "horizontalRuns": 1339,
+            "verticalRuns": 1276,
+            "rowColorGroups": 724
+          },
+          "quality": {
+            "delta": {
+              "far": 0.02027000000000001,
+              "near": 0.00788000000000011,
+              "edge": 0.016689999999999983,
+              "singles": -137
+            },
+            "needReduction": 46,
+            "qualified": true,
+            "material": false
+          },
+          "deltas": {
+            "horizontalRuns": -67,
+            "verticalRuns": -104,
+            "rowColorGroups": -10
+          },
+          "horizNeed": 15,
+          "horizonQualified": true,
+          "verticalNeed": 14,
+          "verticalQualified": true,
+          "joinedQualified": true,
+          "refinementMs": [
+            48.848207,
+            46.361352,
+            49.298668
+          ],
+          "stockExact": true,
+          "swaps": 333
+        }
+      }
+    },
+    {
+      "photo": "williams",
+      "w": 46,
+      "h": 58,
+      "boardCap": 4,
+      "colorCap": 24,
+      "boards": 4,
+      "before": {
+        "nearDE": 8.30758,
+        "nearP95": 17.47651,
+        "farDE": 1.50254,
+        "farP95": 4.41856,
+        "edgeF1": 0.8702,
+        "edgeRecall": 0.77568,
+        "edgePrecision": 0.99095,
+        "sourceEdges": 370,
+        "targetEdges": 221,
+        "edgeBias": 1.38736,
+        "edgeThreshold": 10.39273,
+        "colors": 24,
+        "beads": 2668,
+        "singles": 560,
+        "singleRate": 0.2099,
+        "physicalSingles": 577,
+        "physicalSingleShare": 0.21626686656671665,
+        "horizontalRuns": 1564,
+        "verticalRuns": 1504,
+        "rowColorGroups": 897
+      },
+      "methods": {
+        "guarded": {
+          "after": {
+            "nearDE": 8.46151,
+            "nearP95": 18.28092,
+            "farDE": 1.54809,
+            "farP95": 4.41279,
+            "edgeF1": 0.90487,
+            "edgeRecall": 0.83243,
+            "edgePrecision": 0.99111,
+            "sourceEdges": 370,
+            "targetEdges": 225,
+            "edgeBias": 1.2805,
+            "edgeThreshold": 10.39273,
+            "colors": 24,
+            "beads": 2668,
+            "singles": 416,
+            "singleRate": 0.15592,
+            "physicalSingles": 428,
+            "physicalSingleShare": 0.16041979010494753,
+            "horizontalRuns": 1508,
+            "verticalRuns": 1466,
+            "rowColorGroups": 897
+          },
+          "quality": {
+            "delta": {
+              "far": 0.04554999999999998,
+              "near": 0.1539300000000008,
+              "edge": 0.03466999999999998,
+              "singles": -149
+            },
+            "needReduction": 58,
+            "qualified": false,
+            "material": false
+          },
+          "deltas": {
+            "horizontalRuns": -56,
+            "verticalRuns": -38,
+            "rowColorGroups": 0
+          },
+          "horizNeed": 16,
+          "horizonQualified": true,
+          "verticalNeed": 16,
+          "verticalQualified": true,
+          "joinedQualified": false,
+          "refinementMs": [
+            42.412391,
+            31.899748,
+            31.751821
+          ],
+          "stockExact": true,
+          "swaps": 474
+        },
+        "horizontal+groups": {
+          "after": {
+            "nearDE": 8.39491,
+            "nearP95": 18.03283,
+            "farDE": 1.51888,
+            "farP95": 4.36545,
+            "edgeF1": 0.90807,
+            "edgeRecall": 0.83784,
+            "edgePrecision": 0.99115,
+            "sourceEdges": 370,
+            "targetEdges": 226,
+            "edgeBias": 1.3269,
+            "edgeThreshold": 10.39273,
+            "colors": 24,
+            "beads": 2668,
+            "singles": 444,
+            "singleRate": 0.16642,
+            "physicalSingles": 458,
+            "physicalSingleShare": 0.17166416791604197,
+            "horizontalRuns": 1396,
+            "verticalRuns": 1573,
+            "rowColorGroups": 850
+          },
+          "quality": {
+            "delta": {
+              "far": 0.01634000000000002,
+              "near": 0.08732999999999969,
+              "edge": 0.03787000000000007,
+              "singles": -119
+            },
+            "needReduction": 58,
+            "qualified": true,
+            "material": false
+          },
+          "deltas": {
+            "horizontalRuns": -168,
+            "verticalRuns": 69,
+            "rowColorGroups": -47
+          },
+          "horizNeed": 16,
+          "horizonQualified": true,
+          "verticalNeed": 16,
+          "verticalQualified": false,
+          "joinedQualified": false,
+          "refinementMs": [
+            34.712007,
+            35.283619,
+            33.936731
+          ],
+          "stockExact": true,
+          "swaps": 257
+        },
+        "both-strict": {
+          "after": {
+            "nearDE": 8.39674,
+            "nearP95": 18.00015,
+            "farDE": 1.52291,
+            "farP95": 4.48416,
+            "edgeF1": 0.8837,
+            "edgeRecall": 0.7973,
+            "edgePrecision": 0.99111,
+            "sourceEdges": 370,
+            "targetEdges": 225,
+            "edgeBias": 1.34467,
+            "edgeThreshold": 10.39273,
+            "colors": 24,
+            "beads": 2668,
+            "singles": 456,
+            "singleRate": 0.17091,
+            "physicalSingles": 471,
+            "physicalSingleShare": 0.1765367316341829,
+            "horizontalRuns": 1502,
+            "verticalRuns": 1440,
+            "rowColorGroups": 900
+          },
+          "quality": {
+            "delta": {
+              "far": 0.02037,
+              "near": 0.08915999999999968,
+              "edge": 0.013500000000000068,
+              "singles": -106
+            },
+            "needReduction": 58,
+            "qualified": true,
+            "material": false
+          },
+          "deltas": {
+            "horizontalRuns": -62,
+            "verticalRuns": -64,
+            "rowColorGroups": 3
+          },
+          "horizNeed": 16,
+          "horizonQualified": true,
+          "verticalNeed": 16,
+          "verticalQualified": true,
+          "joinedQualified": true,
+          "refinementMs": [
+            32.961831,
+            33.132755,
+            34.963803
+          ],
+          "stockExact": true,
+          "swaps": 181
+        },
+        "both-ledger": {
+          "after": {
+            "nearDE": 8.41393,
+            "nearP95": 18.16885,
+            "farDE": 1.51578,
+            "farP95": 4.42547,
+            "edgeF1": 0.9017,
+            "edgeRecall": 0.82703,
+            "edgePrecision": 0.99119,
+            "sourceEdges": 370,
+            "targetEdges": 227,
+            "edgeBias": 1.30074,
+            "edgeThreshold": 10.39273,
+            "colors": 24,
+            "beads": 2668,
+            "singles": 425,
+            "singleRate": 0.1593,
+            "physicalSingles": 439,
+            "physicalSingleShare": 0.16454272863568217,
+            "horizontalRuns": 1475,
+            "verticalRuns": 1428,
+            "rowColorGroups": 895
+          },
+          "quality": {
+            "delta": {
+              "far": 0.013239999999999919,
+              "near": 0.10635000000000083,
+              "edge": 0.03149999999999997,
+              "singles": -138
+            },
+            "needReduction": 58,
+            "qualified": true,
+            "material": false
+          },
+          "deltas": {
+            "horizontalRuns": -89,
+            "verticalRuns": -76,
+            "rowColorGroups": -2
+          },
+          "horizNeed": 16,
+          "horizonQualified": true,
+          "verticalNeed": 16,
+          "verticalQualified": true,
+          "joinedQualified": true,
+          "refinementMs": [
+            49.954892,
+            30.470315,
+            37.478652
+          ],
+          "stockExact": true,
+          "swaps": 311
+        }
+      }
+    }
+  ]
+}

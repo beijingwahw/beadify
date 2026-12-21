@@ -1,0 +1,56 @@
+[
+  {
+    "id": "gourami",
+    "file": "gourami.png",
+    "matte": "author",
+    "sha256": "f7ff0865c88bb3a18a23aa31fd2d4af8f85e8cb8784b12940f0359ea0efcd572",
+    "by": "Gourami Watcher",
+    "source": "https://commons.wikimedia.org/wiki/File:Trichogaster_trichopterus_female_transparent_background.png",
+    "license": "https://creativecommons.org/publicdomain/zero/1.0/"
+  },
+  {
+    "id": "handset",
+    "file": "handset.png",
+    "matte": "author",
+    "sha256": "1fb6a7130f2b9e0f02c91732d11017ef923226dbfd0371c6a3a77985e19a9164",
+    "by": "Drummyfish",
+    "source": "https://commons.wikimedia.org/wiki/File:Nokia_6600_transparent.png",
+    "license": "https://creativecommons.org/publicdomain/zero/1.0/"
+  },
+  {
+    "id": "leaf",
+    "file": "leaf-skeleton.png",
+    "matte": "author",
+    "sha256": "fddb21e1cc5f80ab2143481852602375b0e57fa9f79b36ee16ed32d7e67a2d64",
+    "by": "Ganesh Mohan T",
+    "source": "https://commons.wikimedia.org/wiki/File:Dried_leaf_skeleton.png",
+    "license": "https://creativecommons.org/licenses/by-sa/4.0/"
+  },
+  {
+    "id": "bulb",
+    "file": "spiral-bulb.png",
+    "matte": "author",
+    "sha256": "68d67f27227ffeee3c5d74032f6e58a9acfe3728a2f409ee10ea4abce5b2f20b",
+    "by": "Sun Ladder",
+    "source": "https://commons.wikimedia.org/wiki/File:01_Spiral_CFL_Bulb_2010-03-08_(transparent_back).png",
+    "license": "https://creativecommons.org/licenses/by-sa/3.0/"
+  },
+  {
+    "id": "camera",
+    "file": "news-camera.png",
+    "matte": "author",
+    "sha256": "85c4360eac688b252d304dd6e1acb93d2774f4bae9b753c1937b71cd4117c2cd",
+    "by": "MatthewHoobin",
+    "source": "https://commons.wikimedia.org/wiki/File:News_camera_(with_transparent_background).png",
+    "license": "https://creativecommons.org/licenses/by-sa/4.0/"
+  },
+  {
+    "id": "iss",
+    "file": "nasa-iss.jpg",
+    "matte": "estimated",
+    "sha256": "5273a2d6bf17333d175cb16a3eba357a89e6fce8a385e9befe37aad9023ff9a3",
+    "by": "NASA",
+    "source": "https://science.nasa.gov/image-detail/amf-0201587/",
+    "license": "https://www.nasa.gov/nasa-brand-center/images-and-media/"
+  }
+]

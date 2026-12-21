@@ -1,0 +1,1129 @@
+{
+  "report": [
+    {
+      "file": "canid-a4-mono-2.6.pdf",
+      "pitch": 2.6,
+      "minimumRingClearanceMm": 0.11047571993649279,
+      "analytic": {
+        "2": {
+          "unchanged": 0,
+          "changed": 1554
+        },
+        "1": {
+          "unchanged": 0,
+          "changed": 302
+        }
+      },
+      "rendering": {
+        "mupdf-300": {
+          "changedRasterPixels": 208874,
+          "byDigits": {
+            "2": {
+              "cells": 1554,
+              "medianBefore": 29.0,
+              "medianAfter": 58.0,
+              "relative": 1.0
+            },
+            "1": {
+              "cells": 302,
+              "medianBefore": 17.0,
+              "medianAfter": 36.0,
+              "relative": 1.1176470588235294
+            }
+          },
+          "counterSeen": 270,
+          "counterLost": 0,
+          "emptied": 0
+        },
+        "poppler-300": {
+          "changedRasterPixels": 182334,
+          "byDigits": {
+            "2": {
+              "cells": 1554,
+              "medianBefore": 10.0,
+              "medianAfter": 42.0,
+              "relative": 3.2
+            },
+            "1": {
+              "cells": 302,
+              "medianBefore": 8.0,
+              "medianAfter": 25.0,
+              "relative": 2.125
+            }
+          },
+          "counterSeen": 270,
+          "counterLost": 0,
+          "emptied": 0
+        },
+        "mupdf-600": {
+          "changedRasterPixels": 527872,
+          "byDigits": {
+            "2": {
+              "cells": 1554,
+              "medianBefore": 150.0,
+              "medianAfter": 259.0,
+              "relative": 0.7266666666666667
+            },
+            "1": {
+              "cells": 302,
+              "medianBefore": 97.0,
+              "medianAfter": 158.0,
+              "relative": 0.6288659793814433
+            }
+          },
+          "counterSeen": 270,
+          "counterLost": 0,
+          "emptied": 0
+        },
+        "poppler-600": {
+          "changedRasterPixels": 472458,
+          "byDigits": {
+            "2": {
+              "cells": 1554,
+              "medianBefore": 78.0,
+              "medianAfter": 195.0,
+              "relative": 1.5
+            },
+            "1": {
+              "cells": 302,
+              "medianBefore": 53.0,
+              "medianAfter": 117.0,
+              "relative": 1.2075471698113207
+            }
+          },
+          "counterSeen": 270,
+          "counterLost": 0,
+          "emptied": 0
+        }
+      }
+    },
+    {
+      "file": "canid-a4-mono-2.pdf",
+      "pitch": 2.0,
+      "minimumRingClearanceMm": 0.24478564612510945,
+      "analytic": {
+        "2": {
+          "unchanged": 1554,
+          "changed": 0
+        },
+        "1": {
+          "unchanged": 0,
+          "changed": 302
+        }
+      },
+      "rendering": {
+        "mupdf-300": {
+          "changedRasterPixels": 15711,
+          "byDigits": {
+            "1": {
+              "cells": 302,
+              "medianBefore": 9.0,
+              "medianAfter": 21.0,
+              "relative": 1.3333333333333333
+            }
+          },
+          "counterSeen": 98,
+          "counterLost": 0,
+          "emptied": 0
+        },
+        "poppler-300": {
+          "changedRasterPixels": 13259,
+          "byDigits": {
+            "1": {
+              "cells": 302,
+              "medianBefore": 1.0,
+              "medianAfter": 17.0,
+              "relative": 16.0
+            }
+          },
+          "counterSeen": 98,
+          "counterLost": 1,
+          "emptied": 0
+        },
+        "mupdf-600": {
+          "changedRasterPixels": 40778,
+          "byDigits": {
+            "1": {
+              "cells": 302,
+              "medianBefore": 54.0,
+              "medianAfter": 100.0,
+              "relative": 0.8518518518518519
+            }
+          },
+          "counterSeen": 98,
+          "counterLost": 0,
+          "emptied": 0
+        },
+        "poppler-600": {
+          "changedRasterPixels": 37898,
+          "byDigits": {
+            "1": {
+              "cells": 302,
+              "medianBefore": 27.0,
+              "medianAfter": 77.0,
+              "relative": 1.8518518518518519
+            }
+          },
+          "counterSeen": 98,
+          "counterLost": 0,
+          "emptied": 0
+        }
+      }
+    },
+    {
+      "file": "canid-a4-mono-3.pdf",
+      "pitch": 3.0,
+      "minimumRingClearanceMm": 0.1473543756970562,
+      "analytic": {
+        "2": {
+          "unchanged": 0,
+          "changed": 1554
+        },
+        "1": {
+          "unchanged": 0,
+          "changed": 302
+        }
+      },
+      "rendering": {
+        "mupdf-300": {
+          "changedRasterPixels": 236235,
+          "byDigits": {
+            "2": {
+              "cells": 1554,
+              "medianBefore": 40.0,
+              "medianAfter": 75.0,
+              "relative": 0.875
+            },
+            "1": {
+              "cells": 302,
+              "medianBefore": 26.0,
+              "medianAfter": 47.0,
+              "relative": 0.8076923076923077
+            }
+          },
+          "counterSeen": 270,
+          "counterLost": 0,
+          "emptied": 0
+        },
+        "poppler-300": {
+          "changedRasterPixels": 212455,
+          "byDigits": {
+            "2": {
+              "cells": 1554,
+              "medianBefore": 17.0,
+              "medianAfter": 53.0,
+              "relative": 2.1176470588235294
+            },
+            "1": {
+              "cells": 302,
+              "medianBefore": 14.0,
+              "medianAfter": 33.0,
+              "relative": 1.3571428571428572
+            }
+          },
+          "counterSeen": 270,
+          "counterLost": 0,
+          "emptied": 0
+        },
+        "mupdf-600": {
+          "changedRasterPixels": 600511,
+          "byDigits": {
+            "2": {
+              "cells": 1554,
+              "medianBefore": 198.0,
+              "medianAfter": 329.0,
+              "relative": 0.6616161616161617
+            },
+            "1": {
+              "cells": 302,
+              "medianBefore": 135.0,
+              "medianAfter": 202.0,
+              "relative": 0.4962962962962963
+            }
+          },
+          "counterSeen": 270,
+          "counterLost": 0,
+          "emptied": 0
+        },
+        "poppler-600": {
+          "changedRasterPixels": 535048,
+          "byDigits": {
+            "2": {
+              "cells": 1554,
+              "medianBefore": 102.0,
+              "medianAfter": 239.0,
+              "relative": 1.3431372549019607
+            },
+            "1": {
+              "cells": 302,
+              "medianBefore": 75.0,
+              "medianAfter": 146.0,
+              "relative": 0.9466666666666667
+            }
+          },
+          "counterSeen": 270,
+          "counterLost": 0,
+          "emptied": 0
+        }
+      }
+    },
+    {
+      "file": "canid-letter-mono-2.6.pdf",
+      "pitch": 2.6,
+      "minimumRingClearanceMm": 0.11047571993649279,
+      "analytic": {
+        "2": {
+          "unchanged": 0,
+          "changed": 1554
+        },
+        "1": {
+          "unchanged": 0,
+          "changed": 302
+        }
+      },
+      "rendering": {
+        "mupdf-300": {
+          "changedRasterPixels": 207708,
+          "byDigits": {
+            "2": {
+              "cells": 1554,
+              "medianBefore": 29.0,
+              "medianAfter": 58.0,
+              "relative": 1.0
+            },
+            "1": {
+              "cells": 302,
+              "medianBefore": 17.0,
+              "medianAfter": 36.0,
+              "relative": 1.1176470588235294
+            }
+          },
+          "counterSeen": 270,
+          "counterLost": 0,
+          "emptied": 0
+        },
+        "poppler-300": {
+          "changedRasterPixels": 183019,
+          "byDigits": {
+            "2": {
+              "cells": 1554,
+              "medianBefore": 10.0,
+              "medianAfter": 42.0,
+              "relative": 3.2
+            },
+            "1": {
+              "cells": 302,
+              "medianBefore": 8.0,
+              "medianAfter": 26.0,
+              "relative": 2.25
+            }
+          },
+          "counterSeen": 270,
+          "counterLost": 0,
+          "emptied": 0
+        },
+        "mupdf-600": {
+          "changedRasterPixels": 526434,
+          "byDigits": {
+            "2": {
+              "cells": 1554,
+              "medianBefore": 150.0,
+              "medianAfter": 259.0,
+              "relative": 0.7266666666666667
+            },
+            "1": {
+              "cells": 302,
+              "medianBefore": 97.0,
+              "medianAfter": 158.0,
+              "relative": 0.6288659793814433
+            }
+          },
+          "counterSeen": 270,
+          "counterLost": 0,
+          "emptied": 0
+        },
+        "poppler-600": {
+          "changedRasterPixels": 472906,
+          "byDigits": {
+            "2": {
+              "cells": 1554,
+              "medianBefore": 78.0,
+              "medianAfter": 195.0,
+              "relative": 1.5
+            },
+            "1": {
+              "cells": 302,
+              "medianBefore": 53.0,
+              "medianAfter": 117.0,
+              "relative": 1.2075471698113207
+            }
+          },
+          "counterSeen": 270,
+          "counterLost": 0,
+          "emptied": 0
+        }
+      }
+    },
+    {
+      "file": "heron-a4-mono-2.6.pdf",
+      "pitch": 2.6,
+      "minimumRingClearanceMm": 0.11049166025769899,
+      "analytic": {
+        "1": {
+          "unchanged": 0,
+          "changed": 2087
+        },
+        "2": {
+          "unchanged": 0,
+          "changed": 175
+        }
+      },
+      "rendering": {
+        "mupdf-300": {
+          "changedRasterPixels": 173307,
+          "byDigits": {
+            "1": {
+              "cells": 2087,
+              "medianBefore": 18,
+              "medianAfter": 38,
+              "relative": 1.1111111111111112
+            },
+            "2": {
+              "cells": 175,
+              "medianBefore": 22,
+              "medianAfter": 49,
+              "relative": 1.2272727272727273
+            }
+          },
+          "counterSeen": 1704,
+          "counterLost": 0,
+          "emptied": 0
+        },
+        "poppler-300": {
+          "changedRasterPixels": 159708,
+          "byDigits": {
+            "1": {
+              "cells": 2087,
+              "medianBefore": 7,
+              "medianAfter": 31,
+              "relative": 3.4285714285714284
+            },
+            "2": {
+              "cells": 175,
+              "medianBefore": 8,
+              "medianAfter": 30,
+              "relative": 2.75
+            }
+          },
+          "counterSeen": 1704,
+          "counterLost": 0,
+          "emptied": 0
+        },
+        "mupdf-600": {
+          "changedRasterPixels": 447078,
+          "byDigits": {
+            "1": {
+              "cells": 2087,
+              "medianBefore": 105,
+              "medianAfter": 182,
+              "relative": 0.7333333333333333
+            },
+            "2": {
+              "cells": 175,
+              "medianBefore": 102,
+              "medianAfter": 178,
+              "relative": 0.7450980392156863
+            }
+          },
+          "counterSeen": 1704,
+          "counterLost": 0,
+          "emptied": 0
+        },
+        "poppler-600": {
+          "changedRasterPixels": 415799,
+          "byDigits": {
+            "1": {
+              "cells": 2087,
+              "medianBefore": 58,
+              "medianAfter": 141,
+              "relative": 1.4310344827586208
+            },
+            "2": {
+              "cells": 175,
+              "medianBefore": 48,
+              "medianAfter": 146,
+              "relative": 2.0416666666666665
+            }
+          },
+          "counterSeen": 1704,
+          "counterLost": 0,
+          "emptied": 0
+        }
+      }
+    },
+    {
+      "file": "heron-a4-mono-2.pdf",
+      "pitch": 2.0,
+      "minimumRingClearanceMm": 0.24476309534581264,
+      "analytic": {
+        "1": {
+          "unchanged": 0,
+          "changed": 2087
+        },
+        "2": {
+          "unchanged": 175,
+          "changed": 0
+        }
+      },
+      "rendering": {
+        "mupdf-300": {
+          "changedRasterPixels": 117089,
+          "byDigits": {
+            "1": {
+              "cells": 2087,
+              "medianBefore": 9,
+              "medianAfter": 25,
+              "relative": 1.7777777777777777
+            }
+          },
+          "counterSeen": 1700,
+          "counterLost": 0,
+          "emptied": 0
+        },
+        "poppler-300": {
+          "changedRasterPixels": 100483,
+          "byDigits": {
+            "1": {
+              "cells": 2087,
+              "medianBefore": 1,
+              "medianAfter": 21,
+              "relative": 20.0
+            }
+          },
+          "counterSeen": 1700,
+          "counterLost": 0,
+          "emptied": 0
+        },
+        "mupdf-600": {
+          "changedRasterPixels": 305843,
+          "byDigits": {
+            "1": {
+              "cells": 2087,
+              "medianBefore": 54,
+              "medianAfter": 115,
+              "relative": 1.1296296296296295
+            }
+          },
+          "counterSeen": 1700,
+          "counterLost": 0,
+          "emptied": 0
+        },
+        "poppler-600": {
+          "changedRasterPixels": 293030,
+          "byDigits": {
+            "1": {
+              "cells": 2087,
+              "medianBefore": 29,
+              "medianAfter": 93,
+              "relative": 2.206896551724138
+            }
+          },
+          "counterSeen": 1700,
+          "counterLost": 0,
+          "emptied": 0
+        }
+      }
+    },
+    {
+      "file": "heron-a4-mono-3.pdf",
+      "pitch": 3.0,
+      "minimumRingClearanceMm": 0.1473543756970562,
+      "analytic": {
+        "1": {
+          "unchanged": 0,
+          "changed": 2087
+        },
+        "2": {
+          "unchanged": 0,
+          "changed": 175
+        }
+      },
+      "rendering": {
+        "mupdf-300": {
+          "changedRasterPixels": 198546,
+          "byDigits": {
+            "1": {
+              "cells": 2087,
+              "medianBefore": 26,
+              "medianAfter": 48,
+              "relative": 0.8461538461538461
+            },
+            "2": {
+              "cells": 175,
+              "medianBefore": 30,
+              "medianAfter": 55,
+              "relative": 0.8333333333333334
+            }
+          },
+          "counterSeen": 1704,
+          "counterLost": 0,
+          "emptied": 0
+        },
+        "poppler-300": {
+          "changedRasterPixels": 188377,
+          "byDigits": {
+            "1": {
+              "cells": 2087,
+              "medianBefore": 16,
+              "medianAfter": 40,
+              "relative": 1.5
+            },
+            "2": {
+              "cells": 175,
+              "medianBefore": 16,
+              "medianAfter": 44,
+              "relative": 1.75
+            }
+          },
+          "counterSeen": 1704,
+          "counterLost": 0,
+          "emptied": 0
+        },
+        "mupdf-600": {
+          "changedRasterPixels": 509808,
+          "byDigits": {
+            "1": {
+              "cells": 2087,
+              "medianBefore": 141,
+              "medianAfter": 236,
+              "relative": 0.6737588652482269
+            },
+            "2": {
+              "cells": 175,
+              "medianBefore": 126,
+              "medianAfter": 234,
+              "relative": 0.8571428571428571
+            }
+          },
+          "counterSeen": 1704,
+          "counterLost": 0,
+          "emptied": 0
+        },
+        "poppler-600": {
+          "changedRasterPixels": 491923,
+          "byDigits": {
+            "1": {
+              "cells": 2087,
+              "medianBefore": 87,
+              "medianAfter": 178,
+              "relative": 1.0459770114942528
+            },
+            "2": {
+              "cells": 175,
+              "medianBefore": 54,
+              "medianAfter": 181,
+              "relative": 2.3518518518518516
+            }
+          },
+          "counterSeen": 1704,
+          "counterLost": 0,
+          "emptied": 0
+        }
+      }
+    },
+    {
+      "file": "heron-letter-mono-2.6.pdf",
+      "pitch": 2.6,
+      "minimumRingClearanceMm": 0.11049166025769899,
+      "analytic": {
+        "1": {
+          "unchanged": 0,
+          "changed": 2087
+        },
+        "2": {
+          "unchanged": 0,
+          "changed": 175
+        }
+      },
+      "rendering": {
+        "mupdf-300": {
+          "changedRasterPixels": 173118,
+          "byDigits": {
+            "1": {
+              "cells": 2087,
+              "medianBefore": 18,
+              "medianAfter": 38,
+              "relative": 1.1111111111111112
+            },
+            "2": {
+              "cells": 175,
+              "medianBefore": 22,
+              "medianAfter": 49,
+              "relative": 1.2272727272727273
+            }
+          },
+          "counterSeen": 1704,
+          "counterLost": 0,
+          "emptied": 0
+        },
+        "poppler-300": {
+          "changedRasterPixels": 159645,
+          "byDigits": {
+            "1": {
+              "cells": 2087,
+              "medianBefore": 7,
+              "medianAfter": 31,
+              "relative": 3.4285714285714284
+            },
+            "2": {
+              "cells": 175,
+              "medianBefore": 8,
+              "medianAfter": 30,
+              "relative": 2.75
+            }
+          },
+          "counterSeen": 1704,
+          "counterLost": 0,
+          "emptied": 0
+        },
+        "mupdf-600": {
+          "changedRasterPixels": 447167,
+          "byDigits": {
+            "1": {
+              "cells": 2087,
+              "medianBefore": 105,
+              "medianAfter": 182,
+              "relative": 0.7333333333333333
+            },
+            "2": {
+              "cells": 175,
+              "medianBefore": 106,
+              "medianAfter": 196,
+              "relative": 0.8490566037735849
+            }
+          },
+          "counterSeen": 1704,
+          "counterLost": 0,
+          "emptied": 0
+        },
+        "poppler-600": {
+          "changedRasterPixels": 416205,
+          "byDigits": {
+            "1": {
+              "cells": 2087,
+              "medianBefore": 58,
+              "medianAfter": 140,
+              "relative": 1.4137931034482758
+            },
+            "2": {
+              "cells": 175,
+              "medianBefore": 48,
+              "medianAfter": 147,
+              "relative": 2.0625
+            }
+          },
+          "counterSeen": 1704,
+          "counterLost": 0,
+          "emptied": 0
+        }
+      }
+    },
+    {
+      "file": "synthetic-a4-mono-2.6.pdf",
+      "pitch": 2.6,
+      "minimumRingClearanceMm": 0.11053947756468231,
+      "analytic": {
+        "1": {
+          "unchanged": 0,
+          "changed": 27
+        },
+        "2": {
+          "unchanged": 0,
+          "changed": 270
+        },
+        "3": {
+          "unchanged": 544,
+          "changed": 0
+        }
+      },
+      "rendering": {
+        "mupdf-300": {
+          "changedRasterPixels": 38903,
+          "byDigits": {
+            "1": {
+              "cells": 27,
+              "medianBefore": 17,
+              "medianAfter": 38,
+              "relative": 1.2352941176470589
+            },
+            "2": {
+              "cells": 270,
+              "medianBefore": 33.0,
+              "medianAfter": 70.5,
+              "relative": 1.1363636363636365
+            }
+          },
+          "counterSeen": 267,
+          "counterLost": 0,
+          "emptied": 0
+        },
+        "poppler-300": {
+          "changedRasterPixels": 35907,
+          "byDigits": {
+            "1": {
+              "cells": 27,
+              "medianBefore": 6,
+              "medianAfter": 26,
+              "relative": 3.3333333333333335
+            },
+            "2": {
+              "cells": 270,
+              "medianBefore": 14.0,
+              "medianAfter": 55.0,
+              "relative": 2.9285714285714284
+            }
+          },
+          "counterSeen": 267,
+          "counterLost": 0,
+          "emptied": 0
+        },
+        "mupdf-600": {
+          "changedRasterPixels": 99873,
+          "byDigits": {
+            "1": {
+              "cells": 27,
+              "medianBefore": 96,
+              "medianAfter": 163,
+              "relative": 0.6979166666666666
+            },
+            "2": {
+              "cells": 270,
+              "medianBefore": 185.0,
+              "medianAfter": 324.0,
+              "relative": 0.7513513513513513
+            }
+          },
+          "counterSeen": 267,
+          "counterLost": 0,
+          "emptied": 0
+        },
+        "poppler-600": {
+          "changedRasterPixels": 92586,
+          "byDigits": {
+            "1": {
+              "cells": 27,
+              "medianBefore": 49,
+              "medianAfter": 123,
+              "relative": 1.510204081632653
+            },
+            "2": {
+              "cells": 270,
+              "medianBefore": 100.0,
+              "medianAfter": 247.0,
+              "relative": 1.47
+            }
+          },
+          "counterSeen": 267,
+          "counterLost": 0,
+          "emptied": 0
+        }
+      }
+    },
+    {
+      "file": "synthetic-a4-mono-2.pdf",
+      "pitch": 2.0,
+      "minimumRingClearanceMm": 0.2454105426236577,
+      "analytic": {
+        "1": {
+          "unchanged": 0,
+          "changed": 27
+        },
+        "2": {
+          "unchanged": 270,
+          "changed": 0
+        },
+        "3": {
+          "unchanged": 544,
+          "changed": 0
+        }
+      },
+      "rendering": {
+        "mupdf-300": {
+          "changedRasterPixels": 1400,
+          "byDigits": {
+            "1": {
+              "cells": 27,
+              "medianBefore": 8,
+              "medianAfter": 21,
+              "relative": 1.625
+            }
+          },
+          "counterSeen": 12,
+          "counterLost": 0,
+          "emptied": 0
+        },
+        "poppler-300": {
+          "changedRasterPixels": 1145,
+          "byDigits": {
+            "1": {
+              "cells": 27,
+              "medianBefore": 1,
+              "medianAfter": 17,
+              "relative": 16.0
+            }
+          },
+          "counterSeen": 12,
+          "counterLost": 0,
+          "emptied": 0
+        },
+        "mupdf-600": {
+          "changedRasterPixels": 3586,
+          "byDigits": {
+            "1": {
+              "cells": 27,
+              "medianBefore": 52,
+              "medianAfter": 102,
+              "relative": 0.9615384615384616
+            }
+          },
+          "counterSeen": 12,
+          "counterLost": 0,
+          "emptied": 0
+        },
+        "poppler-600": {
+          "changedRasterPixels": 3334,
+          "byDigits": {
+            "1": {
+              "cells": 27,
+              "medianBefore": 27,
+              "medianAfter": 80,
+              "relative": 1.962962962962963
+            }
+          },
+          "counterSeen": 12,
+          "counterLost": 0,
+          "emptied": 0
+        }
+      }
+    },
+    {
+      "file": "synthetic-a4-mono-3.pdf",
+      "pitch": 3.0,
+      "minimumRingClearanceMm": 0.14757292705101036,
+      "analytic": {
+        "1": {
+          "unchanged": 0,
+          "changed": 27
+        },
+        "2": {
+          "unchanged": 0,
+          "changed": 270
+        },
+        "3": {
+          "unchanged": 544,
+          "changed": 0
+        }
+      },
+      "rendering": {
+        "mupdf-300": {
+          "changedRasterPixels": 44229,
+          "byDigits": {
+            "1": {
+              "cells": 27,
+              "medianBefore": 26,
+              "medianAfter": 47,
+              "relative": 0.8076923076923077
+            },
+            "2": {
+              "cells": 270,
+              "medianBefore": 49.0,
+              "medianAfter": 91.0,
+              "relative": 0.8571428571428571
+            }
+          },
+          "counterSeen": 267,
+          "counterLost": 0,
+          "emptied": 0
+        },
+        "poppler-300": {
+          "changedRasterPixels": 42199,
+          "byDigits": {
+            "1": {
+              "cells": 27,
+              "medianBefore": 14,
+              "medianAfter": 34,
+              "relative": 1.4285714285714286
+            },
+            "2": {
+              "cells": 270,
+              "medianBefore": 27.0,
+              "medianAfter": 70.0,
+              "relative": 1.5925925925925926
+            }
+          },
+          "counterSeen": 267,
+          "counterLost": 0,
+          "emptied": 0
+        },
+        "mupdf-600": {
+          "changedRasterPixels": 114034,
+          "byDigits": {
+            "1": {
+              "cells": 27,
+              "medianBefore": 139,
+              "medianAfter": 213,
+              "relative": 0.5323741007194245
+            },
+            "2": {
+              "cells": 270,
+              "medianBefore": 263.0,
+              "medianAfter": 418.0,
+              "relative": 0.5893536121673004
+            }
+          },
+          "counterSeen": 267,
+          "counterLost": 0,
+          "emptied": 0
+        },
+        "poppler-600": {
+          "changedRasterPixels": 108006,
+          "byDigits": {
+            "1": {
+              "cells": 27,
+              "medianBefore": 74,
+              "medianAfter": 154,
+              "relative": 1.0810810810810811
+            },
+            "2": {
+              "cells": 270,
+              "medianBefore": 140.5,
+              "medianAfter": 310.0,
+              "relative": 1.206405693950178
+            }
+          },
+          "counterSeen": 267,
+          "counterLost": 0,
+          "emptied": 0
+        }
+      }
+    }
+  ],
+  "unchanged": [
+    "canid-a4-color-2.6.pdf",
+    "canid-a4-mono-3.01.pdf",
+    "canid-a4-mono-fit.pdf",
+    "canid-letter-mono-5.pdf",
+    "canid-letter-mono-6.pdf",
+    "canid-ordinary.pdf",
+    "heron-a4-color-2.6.pdf",
+    "heron-a4-mono-3.01.pdf",
+    "heron-a4-mono-fit.pdf",
+    "heron-letter-mono-5.pdf",
+    "heron-letter-mono-6.pdf",
+    "heron-ordinary.pdf",
+    "synthetic-a4-mono-3.01.pdf",
+    "synthetic-a4-mono-6.pdf"
+  ],
+  "summary": {
+    "gates": [
+      {
+        "file": "canid-a4-mono-2.6.pdf",
+        "engine": "mupdf-300",
+        "gain": 1.0,
+        "passGain": true
+      },
+      {
+        "file": "canid-a4-mono-2.6.pdf",
+        "engine": "poppler-300",
+        "gain": 3.2,
+        "passGain": true
+      },
+      {
+        "file": "canid-a4-mono-2.6.pdf",
+        "engine": "mupdf-600",
+        "gain": 0.7266666666666667,
+        "passGain": true
+      },
+      {
+        "file": "canid-a4-mono-2.6.pdf",
+        "engine": "poppler-600",
+        "gain": 1.5,
+        "passGain": true
+      },
+      {
+        "file": "canid-letter-mono-2.6.pdf",
+        "engine": "mupdf-300",
+        "gain": 1.0,
+        "passGain": true
+      },
+      {
+        "file": "canid-letter-mono-2.6.pdf",
+        "engine": "poppler-300",
+        "gain": 3.2,
+        "passGain": true
+      },
+      {
+        "file": "canid-letter-mono-2.6.pdf",
+        "engine": "mupdf-600",
+        "gain": 0.7266666666666667,
+        "passGain": true
+      },
+      {
+        "file": "canid-letter-mono-2.6.pdf",
+        "engine": "poppler-600",
+        "gain": 1.5,
+        "passGain": true
+      },
+      {
+        "file": "heron-a4-mono-2.6.pdf",
+        "engine": "mupdf-300",
+        "gain": 1.2272727272727273,
+        "passGain": true
+      },
+      {
+        "file": "heron-a4-mono-2.6.pdf",
+        "engine": "poppler-300",
+        "gain": 2.75,
+        "passGain": true
+      },
+      {
+        "file": "heron-a4-mono-2.6.pdf",
+        "engine": "mupdf-600",
+        "gain": 0.7450980392156863,
+        "passGain": true
+      },
+      {
+        "file": "heron-a4-mono-2.6.pdf",
+        "engine": "poppler-600",
+        "gain": 2.0416666666666665,
+        "passGain": true
+      },
+      {
+        "file": "heron-letter-mono-2.6.pdf",
+        "engine": "mupdf-300",
+        "gain": 1.2272727272727273,
+        "passGain": true
+      },
+      {
+        "file": "heron-letter-mono-2.6.pdf",
+        "engine": "poppler-300",
+        "gain": 2.75,
+        "passGain": true
+      },
+      {
+        "file": "heron-letter-mono-2.6.pdf",
+        "engine": "mupdf-600",
+        "gain": 0.8490566037735849,
+        "passGain": true
+      },
+      {
+        "file": "heron-letter-mono-2.6.pdf",
+        "engine": "poppler-600",
+        "gain": 2.0625,
+        "passGain": true
+      }
+    ],
+    "allCountersAndGlyphsKept": false,
+    "passOptical": false
+  }
+}

@@ -1,0 +1,33 @@
+{
+  "name": "beadify",
+  "version": "3.2.0",
+  "description": "Beadify · 拼豆图纸生成器 — 全栈版（云端保存/分享/画廊）",
+  "private": true,
+  "type": "commonjs",
+  "main": "server.js",
+  "engines": {
+    "node": ">=22.13"
+  },
+  "packageManager": "npm@11.17.0",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node dev-server.js",
+    "test": "node test/run.js",
+    "test:one": "node test/run.js",
+    "test:golden": "node test/golden-image.test.js --golden",
+    "coverage": "c8 --include=lib --include=public/js --include=server.js --include=db.js --include=dev-server.js --reporter=text node test/run.js",
+    "lint": "eslint public/js public/sw.js lib server.js db.js dev-server.js test tools",
+    "version:bump": "node tools/bump-version.js",
+    "preheat": "node tools/preheat-urls.js",
+    "preheat:warm": "node tools/preheat-urls.js --warm",
+    "icons": "node tools/gen-icons.js"
+  },
+  "dependencies": {
+    "@supabase/supabase-js": "^2.119.0",
+    "pg": "^8.23.1"
+  },
+  "devDependencies": {
+    "c8": "^12.0.0",
+    "eslint": "^10.14.0"
+  }
+}

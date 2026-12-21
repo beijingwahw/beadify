@@ -1,0 +1,54 @@
+[
+  {
+    "file": "YellowFlower-sRGB.jpg",
+    "expected": "sRGB assignment",
+    "embeddedICC": "untagged; publisher labels sRGB",
+    "classification": "control",
+    "dimensions": [
+      600,
+      400
+    ],
+    "fileURL": "https://webkit.org/blog-files/color-gamut/YellowFlower-sRGB.jpg",
+    "source": "https://webkit.org/blog-files/color-gamut/",
+    "sha256": "70e8454322e76f3dbf41f205d6f4f8bb484d574b94252e2f7a6b8260ae98fc09"
+  },
+  {
+    "file": "YellowFlower-P3.jpg",
+    "expected": "Display P3",
+    "embeddedICC": "Display P3",
+    "classification": "wide",
+    "dimensions": [
+      600,
+      400
+    ],
+    "fileURL": "https://webkit.org/blog-files/color-gamut/YellowFlower-P3.jpg",
+    "source": "https://webkit.org/blog-files/color-gamut/",
+    "sha256": "59a31408f7997a79ad57e67dd9ee64aa1719f3aa5ebe2d51304e2c2cdbbff59f"
+  },
+  {
+    "file": "Flowers-ProPhoto.jpg",
+    "expected": "ProPhoto RGB",
+    "embeddedICC": "ProPhoto RGB",
+    "classification": "wide",
+    "dimensions": [
+      1200,
+      795
+    ],
+    "fileURL": "https://webkit.org/blog-files/color-gamut/Flowers-ProPhoto.jpg",
+    "source": "https://webkit.org/blog-files/color-gamut/",
+    "sha256": "37fcbf81abe112b92ad8b26be3ec0b7346048f31888183547ad48ba07f36f88e"
+  },
+  {
+    "file": "Iceland-P3.jpg",
+    "expected": "Display P3",
+    "embeddedICC": "Display P3",
+    "classification": "wide",
+    "dimensions": [
+      600,
+      400
+    ],
+    "fileURL": "https://webkit.org/blog-files/color-gamut/Iceland-P3.jpg",
+    "source": "https://webkit.org/blog-files/color-gamut/",
+    "sha256": "e614b9963660ad1f614a50077d44cdd7159432adfe9998f7ede32068ef516a07"
+  }
+]

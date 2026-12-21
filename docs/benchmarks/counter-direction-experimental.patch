@@ -1,0 +1,128 @@
+diff --git a/public/js/pipeline.js b/public/js/pipeline.js
+index 39919d2..0d51508 100644
+--- a/public/js/pipeline.js
++++ b/public/js/pipeline.js
+@@ -1223,6 +1223,17 @@ import {cleanCraft,CRAFT_BLOCK_SLACK} from './craft-clean.js';
+     // target. Default off → bit-identical.
+     let CROWN=null;
+     if(o.crown){
++      // Study-only admission after the adaptive pool is already fixed.
++      // Do not ship/read this experimental flag from the public workbench.
++      if(o.counterScan===true&&PHYS&&mode==='perfect'&&gridW*gridH<=3364&&!src.some((v,i)=>i%4===3&&v!==255)){
++        const mirrored=new Uint8ClampedArray(src.length);
++        for(let i=0,j=src.length-4;j>=0;i+=4,j-=4){
++          mirrored[i]=src[j];mirrored[i+1]=src[j+1];mirrored[i+2]=src[j+2];mirrored[i+3]=src[j+3];
++        }
++        const shifted=process({src:mirrored,gridW,gridH,mode,maxColors,stock:o.stock,metric,pal,dither:'fs',
++          lutCache,lutKey:RAWKEY,onPhase},allowedColors).result.reverse();
++        if(acceptable(shifted))POOL['counter-fs']=internGrid(shifted);
++      }
+       if(onPhase&&o.adaptive)onPhase('crown');
+       const co=typeof o.crown==='object'?o.crown:{};
+       const apexPhase=onPhase?phase=>{onPhase(phase);if(co.onPhase!==onPhase)co.onPhase?.(phase)}:co.onPhase;
+diff --git a/tools/bench-crown-counter-direction.js b/tools/bench-crown-counter-direction.js
+new file mode 100644
+index 0000000..8a55e38
+--- /dev/null
++++ b/tools/bench-crown-counter-direction.js
+@@ -0,0 +1,100 @@
++'use strict';
++const assert=require('node:assert/strict'),fs=require('node:fs'),path=require('node:path'),{createHash}=require('node:crypto');
++const {loadPhoto}=require('./bench-craft.js');
++const {prepare,pal,eff}=require('./bench-board-motif-reconstruction.js');
++const {measure}=require('./photo-bench-metrics.js');
++const {physicalSingles}=require('./pair-contrast.js');
++const {physicalRuns,stockForUnchangedMaterials}=require('../public/js/guarded-beads-proof.js');
++const {largestGridWithinBoards}=require('../public/js/board-plan.js');
++const {process:convert}=require('../public/js/pipeline.js');
++const {localSignedAudit}=require('./local-signed-contours.js');
++const groups={development:require('./symmetric-assembly-photos.json'),confirmation:require('./coarse-motif-confirmation-photos.json')};
++const sha=a=>createHash('sha256').update(a).digest('hex');
++const threshold={gainFar:.10,gainEdges:.025,near:.12,p95:.30,far:.12,edgeLoss:.015,additionalSingles:.05,
++ severeColor:.30,severeEdge:.04,perGroup:8,subjectsPerGroup:4};
++function options(src,w,h,cap){
++ return {src,gridW:w,gridH:h,pal,phys:true,maxColors:cap,mode:'perfect',metric:'hellwig',crown:true,adaptive:true,
++   dither:'fs',clean:false,lutKey:'physical-motifs:mard-96'};
++}
++function bounds(output,w,h,stock,materials,cap){
++ const g=output.result;
++ assert.equal(g.length,w*h);
++ assert.ok(g.every(v=>v>=0&&materials.includes(v)),'exact occupied mask and physical catalog');
++ assert.ok(new Set(g).size<=cap&&stockForUnchangedMaterials(g,stock,pal.LAB.length/3));
++ assert.equal(output.out,0);
++}
++function controls(){
++ const w=7,h=3,n=w*h,src=new Uint8ClampedArray(4*n).fill(255),colors=[0,7,27,37];
++ for(let i=0;i<n;i++){
++   src[4*i]=i*11;src[4*i+1]=192-i*8;src[4*i+2]=(i*51)%255;
++ }
++ const opt=options(src,w,h,4),baseline=convert(opt,colors),unselected=convert({...opt,counterScan:false},colors);
++ assert.deepEqual(baseline,unselected);
++ const photo=src.slice(),solver=convert({...opt,counterScan:true},colors);
++ assert.deepEqual(src,photo);assert.ok(solver.result.every(v=>colors.includes(v)));
++ assert.deepEqual(solver.adaptive,baseline.adaptive);
++ assert.ok(solver.crown.crown<=baseline.crown.crown+1e-12);
++ const continued=src.slice();continued[4*8+3]=64;
++ const mask=options(continued,w,h,4);
++ assert.deepEqual(convert({...mask,counterScan:true},colors),convert(mask,colors),'masked source explicitly keeps current path');
++ assert.deepEqual(convert({...opt,counterScan:true,mode:'medium'},colors),convert({...opt,mode:'medium'},colors));
++ assert.deepEqual(convert({...opt,counterScan:true,crown:false},colors),convert({...opt,crown:false},colors));
++ return {sameDisabled:true,noSourceMutation:true,adaptiveUnchanged:true,maskDeclines:true,lowTierDeclines:true,outsideCrownDeclines:true};
++}
++function evaluate(g,h,before,after,near){
++ const diff=Object.fromEntries(['nearDE','nearP95','farDE','edgeF1','physicalSingles'].map(k=>[k,+(after[k]-before[k]).toFixed(9)]));
++ const acceptable=diff.nearDE<=threshold.near&&diff.nearP95<=threshold.p95&&diff.farDE<=threshold.far
++    &&diff.edgeF1>=-threshold.edgeLoss&&diff.physicalSingles<=Math.max(3,threshold.additionalSingles*before.physicalSingles)&&!near.candidates.length;
++ const noticeable=diff.farDE<=-threshold.gainFar||diff.edgeF1>=threshold.gainEdges;
++ const severe=diff.nearDE>threshold.severeColor||diff.farDE>threshold.severeColor||diff.edgeF1<-threshold.severeEdge;
++ assert.ok(g.length===h.length);
++ return {diff,noticeable,acceptable,severe,pass:noticeable&&acceptable&&!severe};
++}
++function cohort(group,dir){
++ const rows=[];
++ for(const scene of groups[group]){
++   const p=path.join(dir,scene.file);
++   assert.equal(sha(fs.readFileSync(p)),scene.sha256,scene.id);
++   const image=loadPhoto(scene.id,p);
++   for(const budget of [1,4])for(const colorCap of [12,24]){
++     const {gridW:w,gridH:h,boards}=largestGridWithinBoards(image.w,image.h,budget,12,128);
++     const {src,ref,stock,before,materials}=prepare(image,w,h,colorCap),frozen=src.slice();
++     const limits=[...stock],saved=limits.slice();
++     const settings={...options(src,w,h,colorCap),stock:limits};
++     const base=convert(settings,materials),trial=convert({...settings,counterScan:true},materials);
++     assert.deepEqual(src,frozen);assert.deepEqual(limits,saved);
++     assert.deepEqual(base.result,before,'release settings align with the registered frozen baseline');
++     bounds(base,w,h,stock,materials,colorCap);bounds(trial,w,h,stock,materials,colorCap);
++     assert.deepEqual(base.adaptive,trial.adaptive,'new raw candidate must not participate in patchwork stage');
++     assert.ok(trial.crown.crown<=base.crown.crown+1e-12,'crown includes unchanged incumbent scoring');
++     const selected=trial.crown.name.startsWith('counter-fs'),changed=base.result.some((v,i)=>v!==trial.result[i]);
++     if(!selected)assert.deepEqual(base,trial,'non-winner leaves the old chart and all associated receipts exactly equal');
++     if(selected)assert.ok(changed,'identical output must keep earlier candidate');
++     const metrics=g=>({...measure(ref,g,eff,colorCap),...physicalSingles(g,w,h),boardRuns:physicalRuns(g,w,h)});
++     const a=metrics(base.result),b=metrics(trial.result),local=localSignedAudit(src,base.result,trial.result,eff.LIN,w,h);
++     const result=evaluate(base.result,trial.result,a,b,local);
++     const row={id:scene.id,w,h,boardCap:budget,boards,colorCap,materialCodes:materials.length,
++       stock:[...stock],base:base.crown,trial:trial.crown,selected,changed,a,b,local,...result};
++     rows.push(row);
++     console.log(JSON.stringify({group,id:scene.id,w,h,cap:colorCap,selected,changed,pass:result.pass,severe:result.severe,
++        far:result.diff.farDE,edge:result.diff.edgeF1,local:local.candidates.length}));
++   }
++ }
++ const distinct=list=>[...new Set(list.map(d=>d.id))],passes=rows.filter(d=>d.pass),severe=rows.filter(d=>d.severe);
++ const summary={cases:rows.length,selected:rows.filter(d=>d.selected).length,unchanged:rows.filter(d=>!d.changed).length,
++   passed:passes.length,passedSubjects:distinct(passes),severe:severe.length,severeSubjects:distinct(severe),
++   worstFar:Math.max(...rows.map(d=>d.diff.farDE)),worstF1:Math.min(...rows.map(d=>d.diff.edgeF1))};
++ return {rows,summary};
++}
++function main(){
++ const witness=controls(),[a,b,out]=process.argv.slice(2);
++ if(!a&&!b&&!out){console.log(JSON.stringify(witness));return;}
++ assert.ok(a&&b&&out,'usage: node tools/bench-crown-counter-direction.js DEVELOPMENT CONFIRMATION OUTPUT');
++ assert.ok(new Set(Object.values(groups).flat().map(x=>x.sha256)).size===12);
++ const development=cohort('development',a),confirmation=cohort('confirmation',b);
++ const advance=[development,confirmation].every(({summary:g})=>g.passed>=threshold.perGroup&&g.passedSubjects.length>=threshold.subjectsPerGroup&&!g.severe);
++ fs.mkdirSync(out,{recursive:true});
++ fs.writeFileSync(path.join(out,'stock-counter-direction.json'),JSON.stringify({witness,threshold,development,confirmation,advance},null,2)+'\n');
++ console.log(JSON.stringify({development:development.summary,confirmation:confirmation.summary,advance}));
++}
++main();

@@ -1,0 +1,12 @@
+# Keep exact output when the proposed speedup does not generalize
+
+These are independent, same-input experiments on the local Linux test machine, not physical handset performance. A correctness match permits a timing comparison; it is not evidence that an implementation is faster everywhere. Failed experiments do not change the existing writer, renderer or default conversion.
+
+| Tested path | Control and measured caveat | Decision |
+|---|---|---|
+| Worker for large batches of replacement PDF boards | 24 actual downloads, exact PDF/board agreement within each engine. WebKit's unthrottled median took 622.4→753.5 ms, beyond the prior allowance, even though some other arms improved. See [full focus and timing note](replacement-paper-focus.md). | Keep the keyboard-focus fix on the original writer. |
+| Reuse each native bead-drawing path in a raster document | Four actual photos in three real engines; all twelve A/B rows kept exact image output except the already known native ancillary behavior. On Chromium, Earth took 1,905→2,267 ms and Apollo 728→902 ms; WebKit's Zinnia took 3,251→4,184 ms. No synthetic CPU-throttle trial was run under the registered rule. | Retain the native renderer. Earlier row batching also altered actual decoded bead pixels and was rejected on correctness. |
+| Fuse linear foreground alpha blur across dark and light backing proofs | 22 author-cutout inputs spanning 4 and 9 boards preserved the decision; maximum measured delta between computed reports was 6.22×10⁻¹⁵. None of the eleven 9-board cases cleared the registered substantial timing threshold; the central savings were about 2.23 ms. | Keep the existing matte calculation, not a claim that every algebraic rewrite speeds up the workbench. |
+| Evaluate the paired Lab reductions and cache the used near-view materials | Both Node 22.24 and 24.24 matched every Float64 value and verdict across 22 actual inputs, plus 160 controls and the threshold cases. None of the 11 nine-board cases passed the paired timing gate, and two had measurable regressions: leaf 29.86→35.38 ms and Cactus 36.61→42.54 ms. | Leave the original reduction alone. |
+
+The portable test commands used for the kept behavior are in [replacement focus](replacement-paper-focus-check.md), [raster holdout](large-raster-holdout.md), and [matte repair](matte-rim-reconstruction.md). Figures describe the rejected implementation as tested, not an upgrade in these functions' shipped throughput. The local comparison cohorts are not a representative distribution of real device performance.

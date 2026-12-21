@@ -1,0 +1,1295 @@
+{
+  "scope": "Chromium calibrated independently; Firefox/WebKit latency and exact outputs only",
+  "calibrated": [
+    {
+      "engine": "chromium",
+      "name": "tall",
+      "round": 0,
+      "side": "raw baseline",
+      "prep": 1225.5,
+      "total": 1883.0999999977648,
+      "maxLong": 295,
+      "longTasks": [
+        295,
+        157
+      ],
+      "rssBase": 564031488,
+      "rssPeak": 624574464,
+      "rssDelta": 60542976,
+      "rssSamples": 31,
+      "rssMembers": 4,
+      "sourceW": 2731,
+      "sourceH": 4096,
+      "route": [
+        "raw"
+      ],
+      "pdf": "31ffbb3876d8bd0b3c156876326a598611cfe8a15f425a0b5d92288025b780ff"
+    },
+    {
+      "engine": "chromium",
+      "name": "tall",
+      "round": 0,
+      "side": "bitmap candidate",
+      "prep": 739.8000000007451,
+      "total": 2025.699999999255,
+      "maxLong": 153,
+      "longTasks": [
+        153
+      ],
+      "rssBase": 567144448,
+      "rssPeak": 650051584,
+      "rssDelta": 82907136,
+      "rssSamples": 19,
+      "rssMembers": 4,
+      "sourceW": 2731,
+      "sourceH": 4096,
+      "route": [
+        "bitmap"
+      ],
+      "pdf": "31ffbb3876d8bd0b3c156876326a598611cfe8a15f425a0b5d92288025b780ff"
+    },
+    {
+      "engine": "chromium",
+      "name": "tall",
+      "round": 1,
+      "side": "bitmap candidate",
+      "prep": 1105.1000000014901,
+      "total": 1817.800000000745,
+      "maxLong": 193,
+      "longTasks": [
+        193
+      ],
+      "rssBase": 560300032,
+      "rssPeak": 651083776,
+      "rssDelta": 90783744,
+      "rssSamples": 29,
+      "rssMembers": 4,
+      "sourceW": 2731,
+      "sourceH": 4096,
+      "route": [
+        "bitmap"
+      ],
+      "pdf": "31ffbb3876d8bd0b3c156876326a598611cfe8a15f425a0b5d92288025b780ff"
+    },
+    {
+      "engine": "chromium",
+      "name": "tall",
+      "round": 1,
+      "side": "raw baseline",
+      "prep": 1206.699999999255,
+      "total": 2048.099999997765,
+      "maxLong": 333,
+      "longTasks": [
+        333,
+        245
+      ],
+      "rssBase": 563343360,
+      "rssPeak": 619851776,
+      "rssDelta": 56508416,
+      "rssSamples": 33,
+      "rssMembers": 4,
+      "sourceW": 2731,
+      "sourceH": 4096,
+      "route": [
+        "raw"
+      ],
+      "pdf": "31ffbb3876d8bd0b3c156876326a598611cfe8a15f425a0b5d92288025b780ff"
+    },
+    {
+      "engine": "chromium",
+      "name": "tall",
+      "round": 2,
+      "side": "raw baseline",
+      "prep": 1238.300000000745,
+      "total": 2332.10000000149,
+      "maxLong": 487,
+      "longTasks": [
+        487,
+        332
+      ],
+      "rssBase": 558817280,
+      "rssPeak": 622747648,
+      "rssDelta": 63930368,
+      "rssSamples": 33,
+      "rssMembers": 4,
+      "sourceW": 2731,
+      "sourceH": 4096,
+      "route": [
+        "raw"
+      ],
+      "pdf": "31ffbb3876d8bd0b3c156876326a598611cfe8a15f425a0b5d92288025b780ff"
+    },
+    {
+      "engine": "chromium",
+      "name": "tall",
+      "round": 2,
+      "side": "bitmap candidate",
+      "prep": 1223.5,
+      "total": 2323.699999999255,
+      "maxLong": 481,
+      "longTasks": [
+        481
+      ],
+      "rssBase": 561848320,
+      "rssPeak": 648396800,
+      "rssDelta": 86548480,
+      "rssSamples": 32,
+      "rssMembers": 4,
+      "sourceW": 2731,
+      "sourceH": 4096,
+      "route": [
+        "bitmap"
+      ],
+      "pdf": "31ffbb3876d8bd0b3c156876326a598611cfe8a15f425a0b5d92288025b780ff"
+    },
+    {
+      "engine": "chromium",
+      "name": "tall",
+      "round": 3,
+      "side": "bitmap candidate",
+      "prep": 925.6999999992549,
+      "total": 1464.6000000014901,
+      "maxLong": 211,
+      "longTasks": [
+        211
+      ],
+      "rssBase": 560398336,
+      "rssPeak": 653905920,
+      "rssDelta": 93507584,
+      "rssSamples": 25,
+      "rssMembers": 4,
+      "sourceW": 2731,
+      "sourceH": 4096,
+      "route": [
+        "bitmap"
+      ],
+      "pdf": "31ffbb3876d8bd0b3c156876326a598611cfe8a15f425a0b5d92288025b780ff"
+    },
+    {
+      "engine": "chromium",
+      "name": "tall",
+      "round": 3,
+      "side": "raw baseline",
+      "prep": 1531.5999999977648,
+      "total": 2237.89999999851,
+      "maxLong": 625,
+      "longTasks": [
+        625,
+        428
+      ],
+      "rssBase": 558436352,
+      "rssPeak": 617132032,
+      "rssDelta": 58695680,
+      "rssSamples": 41,
+      "rssMembers": 4,
+      "sourceW": 2731,
+      "sourceH": 4096,
+      "route": [
+        "raw"
+      ],
+      "pdf": "31ffbb3876d8bd0b3c156876326a598611cfe8a15f425a0b5d92288025b780ff"
+    },
+    {
+      "engine": "chromium",
+      "name": "tall",
+      "rate": 4,
+      "pairs": 4,
+      "raw": {
+        "prep": 1231.9000000003725,
+        "total": 2142.9999999981374,
+        "maxLong": 410,
+        "rssDelta": 59619328
+      },
+      "bitmap": {
+        "prep": 1015.4000000003725,
+        "total": 1921.75,
+        "maxLong": 202,
+        "rssDelta": 88666112
+      },
+      "rssDeltaDifferenceMiB": 27.701171875,
+      "gate": true
+    },
+    {
+      "engine": "chromium",
+      "name": "wide",
+      "round": 0,
+      "side": "raw baseline",
+      "prep": 1283.6000000014901,
+      "total": 2536,
+      "maxLong": 612,
+      "longTasks": [
+        612,
+        290
+      ],
+      "rssBase": 594743296,
+      "rssPeak": 657940480,
+      "rssDelta": 63197184,
+      "rssSamples": 33,
+      "rssMembers": 4,
+      "sourceW": 4096,
+      "sourceH": 2731,
+      "route": [
+        "raw"
+      ],
+      "pdf": "4c5322423bb0ca0b7375089d7d9fd9ecdfbf504d59dfd55967d533855135d7fb"
+    },
+    {
+      "engine": "chromium",
+      "name": "wide",
+      "round": 0,
+      "side": "bitmap candidate",
+      "prep": 921.3999999985099,
+      "total": 2424.199999999255,
+      "maxLong": 216,
+      "longTasks": [
+        216
+      ],
+      "rssBase": 604774400,
+      "rssPeak": 692092928,
+      "rssDelta": 87318528,
+      "rssSamples": 24,
+      "rssMembers": 4,
+      "sourceW": 4096,
+      "sourceH": 2731,
+      "route": [
+        "bitmap"
+      ],
+      "pdf": "4c5322423bb0ca0b7375089d7d9fd9ecdfbf504d59dfd55967d533855135d7fb"
+    },
+    {
+      "engine": "chromium",
+      "name": "wide",
+      "round": 1,
+      "side": "bitmap candidate",
+      "prep": 1271.5,
+      "total": 2631.199999999255,
+      "maxLong": 170,
+      "longTasks": [
+        170
+      ],
+      "rssBase": 604184576,
+      "rssPeak": 684597248,
+      "rssDelta": 80412672,
+      "rssSamples": 34,
+      "rssMembers": 4,
+      "sourceW": 4096,
+      "sourceH": 2731,
+      "route": [
+        "bitmap"
+      ],
+      "pdf": "4c5322423bb0ca0b7375089d7d9fd9ecdfbf504d59dfd55967d533855135d7fb"
+    },
+    {
+      "engine": "chromium",
+      "name": "wide",
+      "round": 1,
+      "side": "raw baseline",
+      "prep": 1386.9000000022352,
+      "total": 3509.400000002235,
+      "maxLong": 244,
+      "longTasks": [
+        151,
+        244
+      ],
+      "rssBase": 596496384,
+      "rssPeak": 662327296,
+      "rssDelta": 65830912,
+      "rssSamples": 35,
+      "rssMembers": 4,
+      "sourceW": 4096,
+      "sourceH": 2731,
+      "route": [
+        "raw"
+      ],
+      "pdf": "4c5322423bb0ca0b7375089d7d9fd9ecdfbf504d59dfd55967d533855135d7fb"
+    },
+    {
+      "engine": "chromium",
+      "name": "wide",
+      "round": 2,
+      "side": "raw baseline",
+      "prep": 1349.300000000745,
+      "total": 2308.300000000745,
+      "maxLong": 474,
+      "longTasks": [
+        474,
+        202
+      ],
+      "rssBase": 621633536,
+      "rssPeak": 679710720,
+      "rssDelta": 58077184,
+      "rssSamples": 35,
+      "rssMembers": 4,
+      "sourceW": 4096,
+      "sourceH": 2731,
+      "route": [
+        "raw"
+      ],
+      "pdf": "4c5322423bb0ca0b7375089d7d9fd9ecdfbf504d59dfd55967d533855135d7fb"
+    },
+    {
+      "engine": "chromium",
+      "name": "wide",
+      "round": 2,
+      "side": "bitmap candidate",
+      "prep": 1333,
+      "total": 2979.699999999255,
+      "maxLong": 223,
+      "longTasks": [
+        223
+      ],
+      "rssBase": 598228992,
+      "rssPeak": 687484928,
+      "rssDelta": 89255936,
+      "rssSamples": 36,
+      "rssMembers": 4,
+      "sourceW": 4096,
+      "sourceH": 2731,
+      "route": [
+        "bitmap"
+      ],
+      "pdf": "4c5322423bb0ca0b7375089d7d9fd9ecdfbf504d59dfd55967d533855135d7fb"
+    },
+    {
+      "engine": "chromium",
+      "name": "wide",
+      "round": 3,
+      "side": "bitmap candidate",
+      "prep": 1183.300000000745,
+      "total": 2998.800000000745,
+      "maxLong": 162,
+      "longTasks": [
+        162
+      ],
+      "rssBase": 598073344,
+      "rssPeak": 683773952,
+      "rssDelta": 85700608,
+      "rssSamples": 32,
+      "rssMembers": 4,
+      "sourceW": 4096,
+      "sourceH": 2731,
+      "route": [
+        "bitmap"
+      ],
+      "pdf": "4c5322423bb0ca0b7375089d7d9fd9ecdfbf504d59dfd55967d533855135d7fb"
+    },
+    {
+      "engine": "chromium",
+      "name": "wide",
+      "round": 3,
+      "side": "raw baseline",
+      "prep": 870.6999999992549,
+      "total": 2211.699999999255,
+      "maxLong": 282,
+      "longTasks": [
+        282,
+        178
+      ],
+      "rssBase": 595689472,
+      "rssPeak": 659152896,
+      "rssDelta": 63463424,
+      "rssSamples": 23,
+      "rssMembers": 4,
+      "sourceW": 4096,
+      "sourceH": 2731,
+      "route": [
+        "raw"
+      ],
+      "pdf": "4c5322423bb0ca0b7375089d7d9fd9ecdfbf504d59dfd55967d533855135d7fb"
+    },
+    {
+      "engine": "chromium",
+      "name": "wide",
+      "rate": 4,
+      "pairs": 4,
+      "raw": {
+        "prep": 1316.4500000011176,
+        "total": 2422.1500000003725,
+        "maxLong": 378,
+        "rssDelta": 63330304
+      },
+      "bitmap": {
+        "prep": 1227.4000000003725,
+        "total": 2805.449999999255,
+        "maxLong": 193,
+        "rssDelta": 86509568
+      },
+      "rssDeltaDifferenceMiB": 22.10546875,
+      "gate": true
+    },
+    {
+      "engine": "chromium",
+      "name": "control",
+      "round": 0,
+      "side": "raw baseline",
+      "prep": 1295.3999999985099,
+      "total": 3895,
+      "maxLong": 314,
+      "longTasks": [
+        98,
+        314
+      ],
+      "rssBase": 482344960,
+      "rssPeak": 523943936,
+      "rssDelta": 41598976,
+      "rssSamples": 34,
+      "rssMembers": 4,
+      "sourceW": 2707,
+      "sourceH": 1800,
+      "route": [
+        "raw"
+      ],
+      "pdf": "1f2aa79c750a3a4272e4f21b5691b14ab47bd3ff4776512b1338d7f87f495faf"
+    },
+    {
+      "engine": "chromium",
+      "name": "control",
+      "round": 0,
+      "side": "bitmap candidate",
+      "prep": 833.9000000022352,
+      "total": 2486.5,
+      "maxLong": 174,
+      "longTasks": [
+        70,
+        174
+      ],
+      "rssBase": 489558016,
+      "rssPeak": 530726912,
+      "rssDelta": 41168896,
+      "rssSamples": 23,
+      "rssMembers": 4,
+      "sourceW": 2707,
+      "sourceH": 1800,
+      "route": [
+        "raw"
+      ],
+      "pdf": "1f2aa79c750a3a4272e4f21b5691b14ab47bd3ff4776512b1338d7f87f495faf"
+    },
+    {
+      "engine": "chromium",
+      "name": "control",
+      "rate": 4,
+      "pairs": 1,
+      "raw": {
+        "prep": 1295.3999999985099,
+        "total": 3895,
+        "maxLong": 314,
+        "rssDelta": 41598976
+      },
+      "bitmap": {
+        "prep": 833.9000000022352,
+        "total": 2486.5,
+        "maxLong": 174,
+        "rssDelta": 41168896
+      },
+      "rssDeltaDifferenceMiB": -0.41015625,
+      "gate": true
+    },
+    {
+      "engine": "firefox",
+      "name": "tall",
+      "round": 0,
+      "side": "raw baseline",
+      "prep": 1110,
+      "total": 1477,
+      "maxLong": 0,
+      "longTasks": [],
+      "rssBase": null,
+      "rssPeak": null,
+      "rssDelta": null,
+      "rssSamples": 0,
+      "rssMembers": null,
+      "sourceW": 2731,
+      "sourceH": 4096,
+      "route": [
+        "raw"
+      ],
+      "pdf": "ad90e2b290f8b280d7331740e97ffd3a8a648fd68cf19b013903abc6a89c063e"
+    },
+    {
+      "engine": "firefox",
+      "name": "tall",
+      "round": 0,
+      "side": "bitmap candidate",
+      "prep": 1607,
+      "total": 1866,
+      "maxLong": 0,
+      "longTasks": [],
+      "rssBase": null,
+      "rssPeak": null,
+      "rssDelta": null,
+      "rssSamples": 0,
+      "rssMembers": null,
+      "sourceW": 2731,
+      "sourceH": 4096,
+      "route": [
+        "bitmap"
+      ],
+      "pdf": "ad90e2b290f8b280d7331740e97ffd3a8a648fd68cf19b013903abc6a89c063e"
+    },
+    {
+      "engine": "firefox",
+      "name": "tall",
+      "round": 1,
+      "side": "bitmap candidate",
+      "prep": 1586,
+      "total": 1936,
+      "maxLong": 0,
+      "longTasks": [],
+      "rssBase": null,
+      "rssPeak": null,
+      "rssDelta": null,
+      "rssSamples": 0,
+      "rssMembers": null,
+      "sourceW": 2731,
+      "sourceH": 4096,
+      "route": [
+        "bitmap"
+      ],
+      "pdf": "ad90e2b290f8b280d7331740e97ffd3a8a648fd68cf19b013903abc6a89c063e"
+    },
+    {
+      "engine": "firefox",
+      "name": "tall",
+      "round": 1,
+      "side": "raw baseline",
+      "prep": 737,
+      "total": 1065,
+      "maxLong": 0,
+      "longTasks": [],
+      "rssBase": null,
+      "rssPeak": null,
+      "rssDelta": null,
+      "rssSamples": 0,
+      "rssMembers": null,
+      "sourceW": 2731,
+      "sourceH": 4096,
+      "route": [
+        "raw"
+      ],
+      "pdf": "ad90e2b290f8b280d7331740e97ffd3a8a648fd68cf19b013903abc6a89c063e"
+    },
+    {
+      "engine": "firefox",
+      "name": "tall",
+      "rate": 1,
+      "pairs": 2,
+      "raw": {
+        "prep": 923.5,
+        "total": 1271
+      },
+      "bitmap": {
+        "prep": 1596.5,
+        "total": 1901
+      },
+      "rssDeltaDifferenceMiB": null,
+      "gate": false
+    },
+    {
+      "engine": "firefox",
+      "name": "wide",
+      "round": 0,
+      "side": "raw baseline",
+      "prep": 1230,
+      "total": 1996,
+      "maxLong": 0,
+      "longTasks": [],
+      "rssBase": null,
+      "rssPeak": null,
+      "rssDelta": null,
+      "rssSamples": 0,
+      "rssMembers": null,
+      "sourceW": 4096,
+      "sourceH": 2731,
+      "route": [
+        "raw"
+      ],
+      "pdf": "8b180d42d3cdc9373c06332ebf6ec857496a1a958e78e5cdd4d07c6c8406b9e8"
+    },
+    {
+      "engine": "firefox",
+      "name": "wide",
+      "round": 0,
+      "side": "bitmap candidate",
+      "prep": 859,
+      "total": 1795,
+      "maxLong": 0,
+      "longTasks": [],
+      "rssBase": null,
+      "rssPeak": null,
+      "rssDelta": null,
+      "rssSamples": 0,
+      "rssMembers": null,
+      "sourceW": 4096,
+      "sourceH": 2731,
+      "route": [
+        "bitmap"
+      ],
+      "pdf": "8b180d42d3cdc9373c06332ebf6ec857496a1a958e78e5cdd4d07c6c8406b9e8"
+    },
+    {
+      "engine": "firefox",
+      "name": "wide",
+      "round": 1,
+      "side": "bitmap candidate",
+      "prep": 1034,
+      "total": 1712,
+      "maxLong": 0,
+      "longTasks": [],
+      "rssBase": null,
+      "rssPeak": null,
+      "rssDelta": null,
+      "rssSamples": 0,
+      "rssMembers": null,
+      "sourceW": 4096,
+      "sourceH": 2731,
+      "route": [
+        "bitmap"
+      ],
+      "pdf": "8b180d42d3cdc9373c06332ebf6ec857496a1a958e78e5cdd4d07c6c8406b9e8"
+    },
+    {
+      "engine": "firefox",
+      "name": "wide",
+      "round": 1,
+      "side": "raw baseline",
+      "prep": 1047,
+      "total": 1849,
+      "maxLong": 0,
+      "longTasks": [],
+      "rssBase": null,
+      "rssPeak": null,
+      "rssDelta": null,
+      "rssSamples": 0,
+      "rssMembers": null,
+      "sourceW": 4096,
+      "sourceH": 2731,
+      "route": [
+        "raw"
+      ],
+      "pdf": "8b180d42d3cdc9373c06332ebf6ec857496a1a958e78e5cdd4d07c6c8406b9e8"
+    },
+    {
+      "engine": "firefox",
+      "name": "wide",
+      "rate": 1,
+      "pairs": 2,
+      "raw": {
+        "prep": 1138.5,
+        "total": 1922.5
+      },
+      "bitmap": {
+        "prep": 946.5,
+        "total": 1753.5
+      },
+      "rssDeltaDifferenceMiB": null,
+      "gate": true
+    },
+    {
+      "engine": "webkit",
+      "name": "tall",
+      "round": 0,
+      "side": "raw baseline",
+      "prep": 995,
+      "total": 1576,
+      "maxLong": 0,
+      "longTasks": [],
+      "rssBase": null,
+      "rssPeak": null,
+      "rssDelta": null,
+      "rssSamples": 0,
+      "rssMembers": null,
+      "sourceW": 2731,
+      "sourceH": 4096,
+      "route": [
+        "raw"
+      ],
+      "pdf": "7a55783fcdaccb8d45fe98142ff4e02ec5b216d3277ab16a6949009891455e9c"
+    },
+    {
+      "engine": "webkit",
+      "name": "tall",
+      "round": 0,
+      "side": "bitmap candidate",
+      "prep": 1350,
+      "total": 1912,
+      "maxLong": 0,
+      "longTasks": [],
+      "rssBase": null,
+      "rssPeak": null,
+      "rssDelta": null,
+      "rssSamples": 0,
+      "rssMembers": null,
+      "sourceW": 2731,
+      "sourceH": 4096,
+      "route": [
+        "bitmap"
+      ],
+      "pdf": "7a55783fcdaccb8d45fe98142ff4e02ec5b216d3277ab16a6949009891455e9c"
+    },
+    {
+      "engine": "webkit",
+      "name": "tall",
+      "round": 1,
+      "side": "bitmap candidate",
+      "prep": 2293,
+      "total": 2884,
+      "maxLong": 0,
+      "longTasks": [],
+      "rssBase": null,
+      "rssPeak": null,
+      "rssDelta": null,
+      "rssSamples": 0,
+      "rssMembers": null,
+      "sourceW": 2731,
+      "sourceH": 4096,
+      "route": [
+        "bitmap"
+      ],
+      "pdf": "7a55783fcdaccb8d45fe98142ff4e02ec5b216d3277ab16a6949009891455e9c"
+    },
+    {
+      "engine": "webkit",
+      "name": "tall",
+      "round": 1,
+      "side": "raw baseline",
+      "prep": 439,
+      "total": 1070,
+      "maxLong": 0,
+      "longTasks": [],
+      "rssBase": null,
+      "rssPeak": null,
+      "rssDelta": null,
+      "rssSamples": 0,
+      "rssMembers": null,
+      "sourceW": 2731,
+      "sourceH": 4096,
+      "route": [
+        "raw"
+      ],
+      "pdf": "7a55783fcdaccb8d45fe98142ff4e02ec5b216d3277ab16a6949009891455e9c"
+    },
+    {
+      "engine": "webkit",
+      "name": "tall",
+      "rate": 1,
+      "pairs": 2,
+      "raw": {
+        "prep": 717,
+        "total": 1323
+      },
+      "bitmap": {
+        "prep": 1821.5,
+        "total": 2398
+      },
+      "rssDeltaDifferenceMiB": null,
+      "gate": false
+    },
+    {
+      "engine": "webkit",
+      "name": "wide",
+      "round": 0,
+      "side": "raw baseline",
+      "prep": 1162,
+      "total": 3454,
+      "maxLong": 0,
+      "longTasks": [],
+      "rssBase": null,
+      "rssPeak": null,
+      "rssDelta": null,
+      "rssSamples": 0,
+      "rssMembers": null,
+      "sourceW": 4096,
+      "sourceH": 2731,
+      "route": [
+        "raw"
+      ],
+      "pdf": "67c4efb80c158c834af6d3215143ec560681da909be63e71b5a5c354e1800580"
+    },
+    {
+      "engine": "webkit",
+      "name": "wide",
+      "round": 0,
+      "side": "bitmap candidate",
+      "prep": 2522,
+      "total": 3663,
+      "maxLong": 0,
+      "longTasks": [],
+      "rssBase": null,
+      "rssPeak": null,
+      "rssDelta": null,
+      "rssSamples": 0,
+      "rssMembers": null,
+      "sourceW": 4096,
+      "sourceH": 2731,
+      "route": [
+        "bitmap"
+      ],
+      "pdf": "67c4efb80c158c834af6d3215143ec560681da909be63e71b5a5c354e1800580"
+    },
+    {
+      "engine": "webkit",
+      "name": "wide",
+      "round": 1,
+      "side": "bitmap candidate",
+      "prep": 3689,
+      "total": 5052,
+      "maxLong": 0,
+      "longTasks": [],
+      "rssBase": null,
+      "rssPeak": null,
+      "rssDelta": null,
+      "rssSamples": 0,
+      "rssMembers": null,
+      "sourceW": 4096,
+      "sourceH": 2731,
+      "route": [
+        "bitmap"
+      ],
+      "pdf": "67c4efb80c158c834af6d3215143ec560681da909be63e71b5a5c354e1800580"
+    },
+    {
+      "engine": "webkit",
+      "name": "wide",
+      "round": 1,
+      "side": "raw baseline",
+      "prep": 777,
+      "total": 1668,
+      "maxLong": 0,
+      "longTasks": [],
+      "rssBase": null,
+      "rssPeak": null,
+      "rssDelta": null,
+      "rssSamples": 0,
+      "rssMembers": null,
+      "sourceW": 4096,
+      "sourceH": 2731,
+      "route": [
+        "raw"
+      ],
+      "pdf": "67c4efb80c158c834af6d3215143ec560681da909be63e71b5a5c354e1800580"
+    },
+    {
+      "engine": "webkit",
+      "name": "wide",
+      "rate": 1,
+      "pairs": 2,
+      "raw": {
+        "prep": 969.5,
+        "total": 2561
+      },
+      "bitmap": {
+        "prep": 3105.5,
+        "total": 4357.5
+      },
+      "rssDeltaDifferenceMiB": null,
+      "gate": false
+    }
+  ],
+  "invalidInitialCalibration": {
+    "excludedFromGate": true,
+    "reason": "Only browser parent RSS, not renderer. Initial CPU latency also showed a tall-image miss.",
+    "rows": [
+      {
+        "engine": "chromium",
+        "name": "wide",
+        "round": 0,
+        "side": "raw baseline",
+        "prep": 1489.1000000014901,
+        "total": 2712.199999999255,
+        "maxLong": 661,
+        "longTasks": [
+          661,
+          186
+        ],
+        "rssBase": 103534592,
+        "rssPeak": 103866368,
+        "rssDelta": 331776,
+        "rssSamples": 53,
+        "sourceW": 4096,
+        "sourceH": 2731,
+        "route": [
+          "raw"
+        ],
+        "pdf": "4c5322423bb0ca0b7375089d7d9fd9ecdfbf504d59dfd55967d533855135d7fb"
+      },
+      {
+        "engine": "chromium",
+        "name": "wide",
+        "round": 0,
+        "side": "bitmap candidate",
+        "prep": 1144.8999999985099,
+        "total": 2994.199999999255,
+        "maxLong": 488,
+        "longTasks": [
+          488
+        ],
+        "rssBase": 100933632,
+        "rssPeak": 101294080,
+        "rssDelta": 360448,
+        "rssSamples": 42,
+        "sourceW": 4096,
+        "sourceH": 2731,
+        "route": [
+          "bitmap"
+        ],
+        "pdf": "4c5322423bb0ca0b7375089d7d9fd9ecdfbf504d59dfd55967d533855135d7fb"
+      },
+      {
+        "engine": "chromium",
+        "name": "wide",
+        "round": 1,
+        "side": "bitmap candidate",
+        "prep": 1129.199999999255,
+        "total": 2331.599999997765,
+        "maxLong": 165,
+        "longTasks": [
+          165
+        ],
+        "rssBase": 104574976,
+        "rssPeak": 104865792,
+        "rssDelta": 290816,
+        "rssSamples": 41,
+        "sourceW": 4096,
+        "sourceH": 2731,
+        "route": [
+          "bitmap"
+        ],
+        "pdf": "4c5322423bb0ca0b7375089d7d9fd9ecdfbf504d59dfd55967d533855135d7fb"
+      },
+      {
+        "engine": "chromium",
+        "name": "wide",
+        "round": 1,
+        "side": "raw baseline",
+        "prep": 1101,
+        "total": 2495.599999997765,
+        "maxLong": 381,
+        "longTasks": [
+          381,
+          345
+        ],
+        "rssBase": 104857600,
+        "rssPeak": 105144320,
+        "rssDelta": 286720,
+        "rssSamples": 41,
+        "sourceW": 4096,
+        "sourceH": 2731,
+        "route": [
+          "raw"
+        ],
+        "pdf": "4c5322423bb0ca0b7375089d7d9fd9ecdfbf504d59dfd55967d533855135d7fb"
+      },
+      {
+        "engine": "chromium",
+        "name": "wide",
+        "round": 2,
+        "side": "raw baseline",
+        "prep": 1191.5,
+        "total": 2291.800000000745,
+        "maxLong": 559,
+        "longTasks": [
+          559,
+          256
+        ],
+        "rssBase": 103911424,
+        "rssPeak": 104214528,
+        "rssDelta": 303104,
+        "rssSamples": 44,
+        "sourceW": 4096,
+        "sourceH": 2731,
+        "route": [
+          "raw"
+        ],
+        "pdf": "4c5322423bb0ca0b7375089d7d9fd9ecdfbf504d59dfd55967d533855135d7fb"
+      },
+      {
+        "engine": "chromium",
+        "name": "wide",
+        "round": 2,
+        "side": "bitmap candidate",
+        "prep": 799.2000000029802,
+        "total": 1715.1000000014901,
+        "maxLong": 180,
+        "longTasks": [
+          180
+        ],
+        "rssBase": 104226816,
+        "rssPeak": 104505344,
+        "rssDelta": 278528,
+        "rssSamples": 29,
+        "sourceW": 4096,
+        "sourceH": 2731,
+        "route": [
+          "bitmap"
+        ],
+        "pdf": "4c5322423bb0ca0b7375089d7d9fd9ecdfbf504d59dfd55967d533855135d7fb"
+      },
+      {
+        "engine": "chromium",
+        "name": "wide",
+        "round": 3,
+        "side": "bitmap candidate",
+        "prep": 852.6999999992549,
+        "total": 2462.800000000745,
+        "maxLong": 263,
+        "longTasks": [
+          263
+        ],
+        "rssBase": 104251392,
+        "rssPeak": 104554496,
+        "rssDelta": 303104,
+        "rssSamples": 31,
+        "sourceW": 4096,
+        "sourceH": 2731,
+        "route": [
+          "bitmap"
+        ],
+        "pdf": "4c5322423bb0ca0b7375089d7d9fd9ecdfbf504d59dfd55967d533855135d7fb"
+      },
+      {
+        "engine": "chromium",
+        "name": "wide",
+        "round": 3,
+        "side": "raw baseline",
+        "prep": 934,
+        "total": 3021.300000000745,
+        "maxLong": 173,
+        "longTasks": [
+          151,
+          173
+        ],
+        "rssBase": 101249024,
+        "rssPeak": 101531648,
+        "rssDelta": 282624,
+        "rssSamples": 34,
+        "sourceW": 4096,
+        "sourceH": 2731,
+        "route": [
+          "raw"
+        ],
+        "pdf": "4c5322423bb0ca0b7375089d7d9fd9ecdfbf504d59dfd55967d533855135d7fb"
+      },
+      {
+        "engine": "chromium",
+        "name": "wide",
+        "rate": 4,
+        "pairs": 4,
+        "raw": {
+          "prep": 1146.25,
+          "total": 2603.89999999851,
+          "maxLong": 470,
+          "rssDelta": 294912
+        },
+        "bitmap": {
+          "prep": 990.9499999992549,
+          "total": 2397.199999999255,
+          "maxLong": 221.5,
+          "rssDelta": 296960
+        },
+        "rssDeltaDifferenceMiB": 0.001953125,
+        "gate": true
+      },
+      {
+        "engine": "chromium",
+        "name": "tall",
+        "round": 0,
+        "side": "raw baseline",
+        "prep": 1010.3000000007451,
+        "total": 1770.800000000745,
+        "maxLong": 223,
+        "longTasks": [
+          159,
+          223
+        ],
+        "rssBase": 97935360,
+        "rssPeak": 98172928,
+        "rssDelta": 237568,
+        "rssSamples": 36,
+        "sourceW": 2731,
+        "sourceH": 4096,
+        "route": [
+          "raw"
+        ],
+        "pdf": "31ffbb3876d8bd0b3c156876326a598611cfe8a15f425a0b5d92288025b780ff"
+      },
+      {
+        "engine": "chromium",
+        "name": "tall",
+        "round": 0,
+        "side": "bitmap candidate",
+        "prep": 788.6999999992549,
+        "total": 1606.699999999255,
+        "maxLong": 204,
+        "longTasks": [
+          204
+        ],
+        "rssBase": 98861056,
+        "rssPeak": 99082240,
+        "rssDelta": 221184,
+        "rssSamples": 27,
+        "sourceW": 2731,
+        "sourceH": 4096,
+        "route": [
+          "bitmap"
+        ],
+        "pdf": "31ffbb3876d8bd0b3c156876326a598611cfe8a15f425a0b5d92288025b780ff"
+      },
+      {
+        "engine": "chromium",
+        "name": "tall",
+        "round": 1,
+        "side": "bitmap candidate",
+        "prep": 843.6000000014901,
+        "total": 1404.6000000014901,
+        "maxLong": 210,
+        "longTasks": [
+          210
+        ],
+        "rssBase": 98566144,
+        "rssPeak": 98799616,
+        "rssDelta": 233472,
+        "rssSamples": 31,
+        "sourceW": 2731,
+        "sourceH": 4096,
+        "route": [
+          "bitmap"
+        ],
+        "pdf": "31ffbb3876d8bd0b3c156876326a598611cfe8a15f425a0b5d92288025b780ff"
+      },
+      {
+        "engine": "chromium",
+        "name": "tall",
+        "round": 1,
+        "side": "raw baseline",
+        "prep": 899.5,
+        "total": 1704.1000000014901,
+        "maxLong": 176,
+        "longTasks": [
+          158,
+          176
+        ],
+        "rssBase": 97628160,
+        "rssPeak": 97849344,
+        "rssDelta": 221184,
+        "rssSamples": 34,
+        "sourceW": 2731,
+        "sourceH": 4096,
+        "route": [
+          "raw"
+        ],
+        "pdf": "31ffbb3876d8bd0b3c156876326a598611cfe8a15f425a0b5d92288025b780ff"
+      },
+      {
+        "engine": "chromium",
+        "name": "tall",
+        "round": 2,
+        "side": "raw baseline",
+        "prep": 910.5,
+        "total": 1604,
+        "maxLong": 261,
+        "longTasks": [
+          237,
+          261
+        ],
+        "rssBase": 97767424,
+        "rssPeak": 97984512,
+        "rssDelta": 217088,
+        "rssSamples": 33,
+        "sourceW": 2731,
+        "sourceH": 4096,
+        "route": [
+          "raw"
+        ],
+        "pdf": "31ffbb3876d8bd0b3c156876326a598611cfe8a15f425a0b5d92288025b780ff"
+      },
+      {
+        "engine": "chromium",
+        "name": "tall",
+        "round": 2,
+        "side": "bitmap candidate",
+        "prep": 1572.8999999985099,
+        "total": 2452.5,
+        "maxLong": 376,
+        "longTasks": [
+          376
+        ],
+        "rssBase": 98295808,
+        "rssPeak": 98521088,
+        "rssDelta": 225280,
+        "rssSamples": 55,
+        "sourceW": 2731,
+        "sourceH": 4096,
+        "route": [
+          "bitmap"
+        ],
+        "pdf": "31ffbb3876d8bd0b3c156876326a598611cfe8a15f425a0b5d92288025b780ff"
+      },
+      {
+        "engine": "chromium",
+        "name": "tall",
+        "round": 3,
+        "side": "bitmap candidate",
+        "prep": 854.6000000014901,
+        "total": 1565.6000000014901,
+        "maxLong": 224,
+        "longTasks": [
+          224
+        ],
+        "rssBase": 98893824,
+        "rssPeak": 99123200,
+        "rssDelta": 229376,
+        "rssSamples": 31,
+        "sourceW": 2731,
+        "sourceH": 4096,
+        "route": [
+          "bitmap"
+        ],
+        "pdf": "31ffbb3876d8bd0b3c156876326a598611cfe8a15f425a0b5d92288025b780ff"
+      },
+      {
+        "engine": "chromium",
+        "name": "tall",
+        "round": 3,
+        "side": "raw baseline",
+        "prep": 1429.300000000745,
+        "total": 2509.5,
+        "maxLong": 436,
+        "longTasks": [
+          436,
+          169
+        ],
+        "rssBase": 97902592,
+        "rssPeak": 98144256,
+        "rssDelta": 241664,
+        "rssSamples": 51,
+        "sourceW": 2731,
+        "sourceH": 4096,
+        "route": [
+          "raw"
+        ],
+        "pdf": "31ffbb3876d8bd0b3c156876326a598611cfe8a15f425a0b5d92288025b780ff"
+      },
+      {
+        "engine": "chromium",
+        "name": "tall",
+        "rate": 4,
+        "pairs": 4,
+        "raw": {
+          "prep": 960.4000000003725,
+          "total": 1737.4500000011176,
+          "maxLong": 242,
+          "rssDelta": 229376
+        },
+        "bitmap": {
+          "prep": 849.1000000014901,
+          "total": 1586.1500000003725,
+          "maxLong": 217,
+          "rssDelta": 227328
+        },
+        "rssDeltaDifferenceMiB": -0.001953125,
+        "gate": false
+      }
+    ]
+  }
+}

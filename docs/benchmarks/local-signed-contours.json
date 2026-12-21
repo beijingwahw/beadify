@@ -1,0 +1,4435 @@
+{
+  "tests": {
+    "lostStroke": {
+      "x": 9,
+      "y": 26,
+      "w": 8,
+      "h": 3
+    },
+    "same": {
+      "sourceNodes": 851,
+      "limit": 0.375000037,
+      "eligibleWindows": 698,
+      "old": {
+        "any": 851,
+        "exclusive": 851,
+        "reused": 0
+      },
+      "next": {
+        "any": 851,
+        "exclusive": 851,
+        "reused": 0
+      },
+      "worst": {
+        "x": 16,
+        "y": 0,
+        "size": 7,
+        "known": 10,
+        "held": 10,
+        "found": 10,
+        "lost": 0,
+        "net": 0
+      },
+      "candidates": []
+    },
+    "move": {
+      "sourceNodes": 851,
+      "limit": 0.375000037,
+      "eligibleWindows": 698,
+      "old": {
+        "any": 851,
+        "exclusive": 851,
+        "reused": 0
+      },
+      "next": {
+        "any": 851,
+        "exclusive": 851,
+        "reused": 0
+      },
+      "worst": {
+        "x": 16,
+        "y": 0,
+        "size": 7,
+        "known": 10,
+        "held": 10,
+        "found": 10,
+        "lost": 0,
+        "net": 0
+      },
+      "candidates": []
+    },
+    "lost": {
+      "sourceNodes": 851,
+      "limit": 0.375000037,
+      "eligibleWindows": 698,
+      "old": {
+        "any": 851,
+        "exclusive": 851,
+        "reused": 0
+      },
+      "next": {
+        "any": 833,
+        "exclusive": 833,
+        "reused": 0
+      },
+      "worst": {
+        "x": 10,
+        "y": 22,
+        "size": 7,
+        "known": 15,
+        "held": 15,
+        "found": 0,
+        "lost": 15,
+        "net": 15
+      },
+      "candidates": [
+        {
+          "x": 10,
+          "y": 20,
+          "size": 7,
+          "known": 7,
+          "held": 7,
+          "found": 0,
+          "lost": 7,
+          "net": 7
+        },
+        {
+          "x": 6,
+          "y": 22,
+          "size": 7,
+          "known": 9,
+          "held": 9,
+          "found": 0,
+          "lost": 9,
+          "net": 9
+        },
+        {
+          "x": 8,
+          "y": 22,
+          "size": 7,
+          "known": 13,
+          "held": 13,
+          "found": 0,
+          "lost": 13,
+          "net": 13
+        },
+        {
+          "x": 10,
+          "y": 22,
+          "size": 7,
+          "known": 15,
+          "held": 15,
+          "found": 0,
+          "lost": 15,
+          "net": 15
+        },
+        {
+          "x": 12,
+          "y": 22,
+          "size": 7,
+          "known": 11,
+          "held": 11,
+          "found": 0,
+          "lost": 11,
+          "net": 11
+        },
+        {
+          "x": 14,
+          "y": 22,
+          "size": 7,
+          "known": 14,
+          "held": 14,
+          "found": 7,
+          "lost": 7,
+          "net": 7
+        },
+        {
+          "x": 6,
+          "y": 24,
+          "size": 7,
+          "known": 9,
+          "held": 9,
+          "found": 0,
+          "lost": 9,
+          "net": 9
+        },
+        {
+          "x": 8,
+          "y": 24,
+          "size": 7,
+          "known": 13,
+          "held": 13,
+          "found": 0,
+          "lost": 13,
+          "net": 13
+        },
+        {
+          "x": 10,
+          "y": 24,
+          "size": 7,
+          "known": 15,
+          "held": 15,
+          "found": 0,
+          "lost": 15,
+          "net": 15
+        },
+        {
+          "x": 12,
+          "y": 24,
+          "size": 7,
+          "known": 11,
+          "held": 11,
+          "found": 0,
+          "lost": 11,
+          "net": 11
+        },
+        {
+          "x": 14,
+          "y": 24,
+          "size": 7,
+          "known": 14,
+          "held": 14,
+          "found": 7,
+          "lost": 7,
+          "net": 7
+        },
+        {
+          "x": 6,
+          "y": 26,
+          "size": 7,
+          "known": 7,
+          "held": 7,
+          "found": 0,
+          "lost": 7,
+          "net": 7
+        },
+        {
+          "x": 8,
+          "y": 26,
+          "size": 7,
+          "known": 9,
+          "held": 9,
+          "found": 0,
+          "lost": 9,
+          "net": 9
+        },
+        {
+          "x": 10,
+          "y": 26,
+          "size": 7,
+          "known": 11,
+          "held": 11,
+          "found": 0,
+          "lost": 11,
+          "net": 11
+        },
+        {
+          "x": 12,
+          "y": 26,
+          "size": 7,
+          "known": 8,
+          "held": 8,
+          "found": 0,
+          "lost": 8,
+          "net": 8
+        },
+        {
+          "x": 14,
+          "y": 26,
+          "size": 7,
+          "known": 13,
+          "held": 13,
+          "found": 7,
+          "lost": 6,
+          "net": 6
+        },
+        {
+          "x": 10,
+          "y": 28,
+          "size": 7,
+          "known": 7,
+          "held": 7,
+          "found": 0,
+          "lost": 7,
+          "net": 7
+        }
+      ]
+    },
+    "existingGlobal": {
+      "before": 1,
+      "after": 0.9973118279569892,
+      "referenceEdges": 746,
+      "block": false
+    }
+  },
+  "thresholds": {
+    "percentile": 0.85,
+    "absolute": 0.012,
+    "minEvidence": 7,
+    "minBefore": 0.75,
+    "minLoss": 5,
+    "minLostShare": 0.4
+  },
+  "development": {
+    "rows": [
+      {
+        "photo": "cabin",
+        "hash": "53e4d3db0bb096d8af98b186da14056453c636688b2fad9c95363c9f7d5c88eb",
+        "dimensions": [
+          22,
+          29
+        ],
+        "boardCap": 1,
+        "boards": 1,
+        "colorCap": 12,
+        "locked": 22,
+        "legacy": {
+          "eligible": true,
+          "reason": null,
+          "global": {
+            "before": 0,
+            "after": 0,
+            "referenceEdges": 82,
+            "block": false
+          },
+          "proof": {
+            "before": 70,
+            "after": 37,
+            "touched": 151
+          },
+          "local": {
+            "sourceNodes": 54,
+            "limit": 0.046474629,
+            "eligibleWindows": 1,
+            "old": {
+              "any": 7,
+              "exclusive": 4,
+              "reused": 3
+            },
+            "next": {
+              "any": 14,
+              "exclusive": 7,
+              "reused": 7
+            },
+            "worst": {
+              "x": 12,
+              "y": 12,
+              "size": 7,
+              "known": 9,
+              "held": 7,
+              "found": 7,
+              "lost": 0,
+              "net": 0
+            },
+            "candidates": []
+          }
+        },
+        "current": {
+          "eligible": false,
+          "reason": "no-gain"
+        }
+      },
+      {
+        "photo": "cabin",
+        "hash": "53e4d3db0bb096d8af98b186da14056453c636688b2fad9c95363c9f7d5c88eb",
+        "dimensions": [
+          22,
+          29
+        ],
+        "boardCap": 1,
+        "boards": 1,
+        "colorCap": 24,
+        "locked": 22,
+        "legacy": {
+          "eligible": true,
+          "reason": null,
+          "global": {
+            "before": 0,
+            "after": 0,
+            "referenceEdges": 82,
+            "block": false
+          },
+          "proof": {
+            "before": 76,
+            "after": 40,
+            "touched": 152
+          },
+          "local": {
+            "sourceNodes": 54,
+            "limit": 0.046474629,
+            "eligibleWindows": 0,
+            "old": {
+              "any": 5,
+              "exclusive": 2,
+              "reused": 3
+            },
+            "next": {
+              "any": 8,
+              "exclusive": 3,
+              "reused": 5
+            },
+            "worst": null,
+            "candidates": []
+          }
+        },
+        "current": {
+          "eligible": false,
+          "reason": "no-gain"
+        }
+      },
+      {
+        "photo": "cabin",
+        "hash": "53e4d3db0bb096d8af98b186da14056453c636688b2fad9c95363c9f7d5c88eb",
+        "dimensions": [
+          43,
+          57
+        ],
+        "boardCap": 4,
+        "boards": 4,
+        "colorCap": 12,
+        "locked": 58,
+        "legacy": {
+          "eligible": true,
+          "reason": null,
+          "global": {
+            "before": 0.29648241206030157,
+            "after": 0.3259259259259259,
+            "referenceEdges": 339,
+            "block": false
+          },
+          "proof": {
+            "before": 167,
+            "after": 95,
+            "touched": 531
+          },
+          "local": {
+            "sourceNodes": 178,
+            "limit": 0.038780917,
+            "eligibleWindows": 29,
+            "old": {
+              "any": 73,
+              "exclusive": 63,
+              "reused": 10
+            },
+            "next": {
+              "any": 63,
+              "exclusive": 50,
+              "reused": 13
+            },
+            "worst": {
+              "x": 20,
+              "y": 42,
+              "size": 7,
+              "known": 10,
+              "held": 8,
+              "found": 0,
+              "lost": 8,
+              "net": 8
+            },
+            "candidates": [
+              {
+                "x": 20,
+                "y": 42,
+                "size": 7,
+                "known": 10,
+                "held": 8,
+                "found": 0,
+                "lost": 8,
+                "net": 8
+              },
+              {
+                "x": 32,
+                "y": 42,
+                "size": 7,
+                "known": 9,
+                "held": 7,
+                "found": 0,
+                "lost": 7,
+                "net": 7
+              },
+              {
+                "x": 34,
+                "y": 42,
+                "size": 7,
+                "known": 9,
+                "held": 7,
+                "found": 0,
+                "lost": 7,
+                "net": 7
+              },
+              {
+                "x": 32,
+                "y": 44,
+                "size": 7,
+                "known": 7,
+                "held": 6,
+                "found": 0,
+                "lost": 6,
+                "net": 6
+              }
+            ]
+          }
+        },
+        "current": {
+          "eligible": true,
+          "reason": null,
+          "global": {
+            "before": 0.29648241206030157,
+            "after": 0.30500000000000005,
+            "referenceEdges": 339,
+            "block": false
+          },
+          "proof": {
+            "before": 167,
+            "after": 125,
+            "touched": 151
+          },
+          "local": {
+            "sourceNodes": 178,
+            "limit": 0.038780917,
+            "eligibleWindows": 29,
+            "old": {
+              "any": 73,
+              "exclusive": 63,
+              "reused": 10
+            },
+            "next": {
+              "any": 74,
+              "exclusive": 63,
+              "reused": 11
+            },
+            "worst": {
+              "x": 34,
+              "y": 42,
+              "size": 7,
+              "known": 9,
+              "held": 7,
+              "found": 6,
+              "lost": 1,
+              "net": 1
+            },
+            "candidates": []
+          }
+        }
+      },
+      {
+        "photo": "cabin",
+        "hash": "53e4d3db0bb096d8af98b186da14056453c636688b2fad9c95363c9f7d5c88eb",
+        "dimensions": [
+          43,
+          57
+        ],
+        "boardCap": 4,
+        "boards": 4,
+        "colorCap": 24,
+        "locked": 58,
+        "legacy": {
+          "eligible": true,
+          "reason": null,
+          "global": {
+            "before": 0.20634920634920637,
+            "after": 0.3007518796992481,
+            "referenceEdges": 339,
+            "block": false
+          },
+          "proof": {
+            "before": 175,
+            "after": 110,
+            "touched": 508
+          },
+          "local": {
+            "sourceNodes": 178,
+            "limit": 0.038780917,
+            "eligibleWindows": 33,
+            "old": {
+              "any": 66,
+              "exclusive": 54,
+              "reused": 12
+            },
+            "next": {
+              "any": 59,
+              "exclusive": 52,
+              "reused": 7
+            },
+            "worst": {
+              "x": 28,
+              "y": 18,
+              "size": 7,
+              "known": 8,
+              "held": 8,
+              "found": 8,
+              "lost": 0,
+              "net": 0
+            },
+            "candidates": []
+          }
+        },
+        "current": {
+          "eligible": true,
+          "reason": null,
+          "global": {
+            "before": 0.20634920634920637,
+            "after": 0.2157894736842105,
+            "referenceEdges": 339,
+            "block": false
+          },
+          "proof": {
+            "before": 175,
+            "after": 129,
+            "touched": 179
+          },
+          "local": {
+            "sourceNodes": 178,
+            "limit": 0.038780917,
+            "eligibleWindows": 33,
+            "old": {
+              "any": 66,
+              "exclusive": 54,
+              "reused": 12
+            },
+            "next": {
+              "any": 64,
+              "exclusive": 55,
+              "reused": 9
+            },
+            "worst": {
+              "x": 28,
+              "y": 18,
+              "size": 7,
+              "known": 8,
+              "held": 8,
+              "found": 8,
+              "lost": 0,
+              "net": 0
+            },
+            "candidates": []
+          }
+        }
+      },
+      {
+        "photo": "canid",
+        "hash": "04d02f30cbdcea90342ffb93c1e91e0f726737f680ee6641f9d41efec74de2b0",
+        "dimensions": [
+          29,
+          16
+        ],
+        "boardCap": 1,
+        "boards": 1,
+        "colorCap": 12,
+        "locked": 29,
+        "legacy": {
+          "eligible": true,
+          "reason": null,
+          "global": {
+            "before": 0.6945812807881773,
+            "after": 0.8278497839813892,
+            "referenceEdges": 57,
+            "block": false
+          },
+          "proof": {
+            "before": 137,
+            "after": 62,
+            "touched": 174
+          },
+          "local": {
+            "sourceNodes": 38,
+            "limit": 0.039815922,
+            "eligibleWindows": 23,
+            "old": {
+              "any": 33,
+              "exclusive": 28,
+              "reused": 5
+            },
+            "next": {
+              "any": 38,
+              "exclusive": 35,
+              "reused": 3
+            },
+            "worst": {
+              "x": 4,
+              "y": 0,
+              "size": 7,
+              "known": 7,
+              "held": 7,
+              "found": 7,
+              "lost": 0,
+              "net": 0
+            },
+            "candidates": []
+          }
+        },
+        "current": {
+          "eligible": true,
+          "reason": null,
+          "global": {
+            "before": 0.6945812807881773,
+            "after": 0.770056854074542,
+            "referenceEdges": 57,
+            "block": false
+          },
+          "proof": {
+            "before": 137,
+            "after": 52,
+            "touched": 109
+          },
+          "local": {
+            "sourceNodes": 38,
+            "limit": 0.039815922,
+            "eligibleWindows": 23,
+            "old": {
+              "any": 33,
+              "exclusive": 28,
+              "reused": 5
+            },
+            "next": {
+              "any": 38,
+              "exclusive": 34,
+              "reused": 4
+            },
+            "worst": {
+              "x": 4,
+              "y": 0,
+              "size": 7,
+              "known": 7,
+              "held": 7,
+              "found": 7,
+              "lost": 0,
+              "net": 0
+            },
+            "candidates": []
+          }
+        }
+      },
+      {
+        "photo": "canid",
+        "hash": "04d02f30cbdcea90342ffb93c1e91e0f726737f680ee6641f9d41efec74de2b0",
+        "dimensions": [
+          29,
+          16
+        ],
+        "boardCap": 1,
+        "boards": 1,
+        "colorCap": 24,
+        "locked": 29,
+        "legacy": {
+          "eligible": true,
+          "reason": null,
+          "global": {
+            "before": 0.643560744253922,
+            "after": 0.786096256684492,
+            "referenceEdges": 57,
+            "block": false
+          },
+          "proof": {
+            "before": 147,
+            "after": 77,
+            "touched": 148
+          },
+          "local": {
+            "sourceNodes": 38,
+            "limit": 0.039815922,
+            "eligibleWindows": 27,
+            "old": {
+              "any": 35,
+              "exclusive": 29,
+              "reused": 6
+            },
+            "next": {
+              "any": 36,
+              "exclusive": 30,
+              "reused": 6
+            },
+            "worst": {
+              "x": 14,
+              "y": 0,
+              "size": 7,
+              "known": 10,
+              "held": 10,
+              "found": 9,
+              "lost": 1,
+              "net": 1
+            },
+            "candidates": []
+          }
+        },
+        "current": {
+          "eligible": true,
+          "reason": null,
+          "global": {
+            "before": 0.643560744253922,
+            "after": 0.7038711500423849,
+            "referenceEdges": 57,
+            "block": false
+          },
+          "proof": {
+            "before": 147,
+            "after": 83,
+            "touched": 80
+          },
+          "local": {
+            "sourceNodes": 38,
+            "limit": 0.039815922,
+            "eligibleWindows": 27,
+            "old": {
+              "any": 35,
+              "exclusive": 29,
+              "reused": 6
+            },
+            "next": {
+              "any": 37,
+              "exclusive": 31,
+              "reused": 6
+            },
+            "worst": {
+              "x": 4,
+              "y": 0,
+              "size": 7,
+              "known": 7,
+              "held": 7,
+              "found": 7,
+              "lost": 0,
+              "net": 0
+            },
+            "candidates": []
+          }
+        }
+      },
+      {
+        "photo": "canid",
+        "hash": "04d02f30cbdcea90342ffb93c1e91e0f726737f680ee6641f9d41efec74de2b0",
+        "dimensions": [
+          58,
+          32
+        ],
+        "boardCap": 4,
+        "boards": 4,
+        "colorCap": 12,
+        "locked": 58,
+        "legacy": {
+          "eligible": true,
+          "reason": null,
+          "global": {
+            "before": 0.9650103455730212,
+            "after": 0.973408590142163,
+            "referenceEdges": 253,
+            "block": false
+          },
+          "proof": {
+            "before": 923,
+            "after": 680,
+            "touched": 490
+          },
+          "local": {
+            "sourceNodes": 168,
+            "limit": 0.040946067,
+            "eligibleWindows": 135,
+            "old": {
+              "any": 164,
+              "exclusive": 151,
+              "reused": 13
+            },
+            "next": {
+              "any": 167,
+              "exclusive": 153,
+              "reused": 14
+            },
+            "worst": {
+              "x": 22,
+              "y": 0,
+              "size": 7,
+              "known": 7,
+              "held": 7,
+              "found": 7,
+              "lost": 0,
+              "net": 0
+            },
+            "candidates": []
+          }
+        },
+        "current": {
+          "eligible": true,
+          "reason": null,
+          "global": {
+            "before": 0.9650103455730212,
+            "after": 0.961626636714723,
+            "referenceEdges": 253,
+            "block": false
+          },
+          "proof": {
+            "before": 923,
+            "after": 593,
+            "touched": 499
+          },
+          "local": {
+            "sourceNodes": 168,
+            "limit": 0.040946067,
+            "eligibleWindows": 135,
+            "old": {
+              "any": 164,
+              "exclusive": 151,
+              "reused": 13
+            },
+            "next": {
+              "any": 167,
+              "exclusive": 153,
+              "reused": 14
+            },
+            "worst": {
+              "x": 2,
+              "y": 10,
+              "size": 7,
+              "known": 10,
+              "held": 10,
+              "found": 9,
+              "lost": 1,
+              "net": 1
+            },
+            "candidates": []
+          }
+        }
+      },
+      {
+        "photo": "canid",
+        "hash": "04d02f30cbdcea90342ffb93c1e91e0f726737f680ee6641f9d41efec74de2b0",
+        "dimensions": [
+          58,
+          32
+        ],
+        "boardCap": 4,
+        "boards": 4,
+        "colorCap": 24,
+        "locked": 58,
+        "legacy": {
+          "eligible": true,
+          "reason": null,
+          "global": {
+            "before": 0.9766308957767522,
+            "after": 0.9685219011568624,
+            "referenceEdges": 253,
+            "block": false
+          },
+          "proof": {
+            "before": 843,
+            "after": 616,
+            "touched": 443
+          },
+          "local": {
+            "sourceNodes": 168,
+            "limit": 0.040946067,
+            "eligibleWindows": 136,
+            "old": {
+              "any": 165,
+              "exclusive": 154,
+              "reused": 11
+            },
+            "next": {
+              "any": 168,
+              "exclusive": 155,
+              "reused": 13
+            },
+            "worst": {
+              "x": 22,
+              "y": 0,
+              "size": 7,
+              "known": 7,
+              "held": 7,
+              "found": 7,
+              "lost": 0,
+              "net": 0
+            },
+            "candidates": []
+          }
+        },
+        "current": {
+          "eligible": true,
+          "reason": null,
+          "global": {
+            "before": 0.9766308957767522,
+            "after": 0.970200458908506,
+            "referenceEdges": 253,
+            "block": false
+          },
+          "proof": {
+            "before": 843,
+            "after": 557,
+            "touched": 440
+          },
+          "local": {
+            "sourceNodes": 168,
+            "limit": 0.040946067,
+            "eligibleWindows": 136,
+            "old": {
+              "any": 165,
+              "exclusive": 154,
+              "reused": 11
+            },
+            "next": {
+              "any": 166,
+              "exclusive": 155,
+              "reused": 11
+            },
+            "worst": {
+              "x": 24,
+              "y": 12,
+              "size": 7,
+              "known": 18,
+              "held": 18,
+              "found": 17,
+              "lost": 1,
+              "net": 1
+            },
+            "candidates": []
+          }
+        }
+      },
+      {
+        "photo": "canyon",
+        "hash": "a36aae477bfe78c49a8b733e3797465615f35b0914e507698ae75c837327cf09",
+        "dimensions": [
+          29,
+          22
+        ],
+        "boardCap": 1,
+        "boards": 1,
+        "colorCap": 12,
+        "locked": 29,
+        "legacy": {
+          "eligible": true,
+          "reason": null,
+          "global": {
+            "before": 0.9374382614422128,
+            "after": 0.9683485853412812,
+            "referenceEdges": 82,
+            "block": false
+          },
+          "proof": {
+            "before": 124,
+            "after": 69,
+            "touched": 136
+          },
+          "local": {
+            "sourceNodes": 39,
+            "limit": 0.074566503,
+            "eligibleWindows": 26,
+            "old": {
+              "any": 35,
+              "exclusive": 35,
+              "reused": 0
+            },
+            "next": {
+              "any": 35,
+              "exclusive": 34,
+              "reused": 1
+            },
+            "worst": {
+              "x": 0,
+              "y": 0,
+              "size": 7,
+              "known": 11,
+              "held": 9,
+              "found": 9,
+              "lost": 0,
+              "net": 0
+            },
+            "candidates": []
+          }
+        },
+        "current": {
+          "eligible": true,
+          "reason": null,
+          "global": {
+            "before": 0.9374382614422128,
+            "after": 0.9170812603648425,
+            "referenceEdges": 82,
+            "block": false
+          },
+          "proof": {
+            "before": 124,
+            "after": 59,
+            "touched": 106
+          },
+          "local": {
+            "sourceNodes": 39,
+            "limit": 0.074566503,
+            "eligibleWindows": 26,
+            "old": {
+              "any": 35,
+              "exclusive": 35,
+              "reused": 0
+            },
+            "next": {
+              "any": 35,
+              "exclusive": 35,
+              "reused": 0
+            },
+            "worst": {
+              "x": 0,
+              "y": 0,
+              "size": 7,
+              "known": 11,
+              "held": 9,
+              "found": 9,
+              "lost": 0,
+              "net": 0
+            },
+            "candidates": []
+          }
+        }
+      },
+      {
+        "photo": "canyon",
+        "hash": "a36aae477bfe78c49a8b733e3797465615f35b0914e507698ae75c837327cf09",
+        "dimensions": [
+          29,
+          22
+        ],
+        "boardCap": 1,
+        "boards": 1,
+        "colorCap": 24,
+        "locked": 29,
+        "legacy": {
+          "eligible": true,
+          "reason": null,
+          "global": {
+            "before": 0.9876543209876543,
+            "after": 0.9482930363125961,
+            "referenceEdges": 82,
+            "block": false
+          },
+          "proof": {
+            "before": 192,
+            "after": 113,
+            "touched": 230
+          },
+          "local": {
+            "sourceNodes": 39,
+            "limit": 0.074566503,
+            "eligibleWindows": 27,
+            "old": {
+              "any": 36,
+              "exclusive": 33,
+              "reused": 3
+            },
+            "next": {
+              "any": 38,
+              "exclusive": 37,
+              "reused": 1
+            },
+            "worst": {
+              "x": 0,
+              "y": 0,
+              "size": 7,
+              "known": 11,
+              "held": 11,
+              "found": 11,
+              "lost": 0,
+              "net": 0
+            },
+            "candidates": []
+          }
+        },
+        "current": {
+          "eligible": false,
+          "reason": "contour"
+        }
+      },
+      {
+        "photo": "canyon",
+        "hash": "a36aae477bfe78c49a8b733e3797465615f35b0914e507698ae75c837327cf09",
+        "dimensions": [
+          58,
+          44
+        ],
+        "boardCap": 4,
+        "boards": 4,
+        "colorCap": 12,
+        "locked": 58,
+        "legacy": {
+          "eligible": true,
+          "reason": null,
+          "global": {
+            "before": 0.935220073357786,
+            "after": 0.9465207945779291,
+            "referenceEdges": 353,
+            "block": false
+          },
+          "proof": {
+            "before": 436,
+            "after": 208,
+            "touched": 645
+          },
+          "local": {
+            "sourceNodes": 169,
+            "limit": 0.055062908,
+            "eligibleWindows": 102,
+            "old": {
+              "any": 148,
+              "exclusive": 138,
+              "reused": 10
+            },
+            "next": {
+              "any": 147,
+              "exclusive": 141,
+              "reused": 6
+            },
+            "worst": {
+              "x": 10,
+              "y": 4,
+              "size": 7,
+              "known": 14,
+              "held": 11,
+              "found": 10,
+              "lost": 2,
+              "net": 1
+            },
+            "candidates": []
+          }
+        },
+        "current": {
+          "eligible": true,
+          "reason": null,
+          "global": {
+            "before": 0.935220073357786,
+            "after": 0.924606183135372,
+            "referenceEdges": 353,
+            "block": false
+          },
+          "proof": {
+            "before": 436,
+            "after": 194,
+            "touched": 447
+          },
+          "local": {
+            "sourceNodes": 169,
+            "limit": 0.055062908,
+            "eligibleWindows": 102,
+            "old": {
+              "any": 148,
+              "exclusive": 138,
+              "reused": 10
+            },
+            "next": {
+              "any": 151,
+              "exclusive": 142,
+              "reused": 9
+            },
+            "worst": {
+              "x": 12,
+              "y": 8,
+              "size": 7,
+              "known": 20,
+              "held": 15,
+              "found": 14,
+              "lost": 1,
+              "net": 1
+            },
+            "candidates": []
+          }
+        }
+      },
+      {
+        "photo": "canyon",
+        "hash": "a36aae477bfe78c49a8b733e3797465615f35b0914e507698ae75c837327cf09",
+        "dimensions": [
+          58,
+          44
+        ],
+        "boardCap": 4,
+        "boards": 4,
+        "colorCap": 24,
+        "locked": 58,
+        "legacy": {
+          "eligible": true,
+          "reason": null,
+          "global": {
+            "before": 0.9762312652267112,
+            "after": 0.9912189056874207,
+            "referenceEdges": 353,
+            "block": false
+          },
+          "proof": {
+            "before": 785,
+            "after": 410,
+            "touched": 863
+          },
+          "local": {
+            "sourceNodes": 169,
+            "limit": 0.055062908,
+            "eligibleWindows": 126,
+            "old": {
+              "any": 159,
+              "exclusive": 153,
+              "reused": 6
+            },
+            "next": {
+              "any": 165,
+              "exclusive": 155,
+              "reused": 10
+            },
+            "worst": {
+              "x": 2,
+              "y": 0,
+              "size": 7,
+              "known": 9,
+              "held": 9,
+              "found": 9,
+              "lost": 0,
+              "net": 0
+            },
+            "candidates": []
+          }
+        },
+        "current": {
+          "eligible": true,
+          "reason": null,
+          "global": {
+            "before": 0.9762312652267112,
+            "after": 0.973553314898496,
+            "referenceEdges": 353,
+            "block": false
+          },
+          "proof": {
+            "before": 785,
+            "after": 382,
+            "touched": 602
+          },
+          "local": {
+            "sourceNodes": 169,
+            "limit": 0.055062908,
+            "eligibleWindows": 126,
+            "old": {
+              "any": 159,
+              "exclusive": 153,
+              "reused": 6
+            },
+            "next": {
+              "any": 161,
+              "exclusive": 154,
+              "reused": 7
+            },
+            "worst": {
+              "x": 10,
+              "y": 6,
+              "size": 7,
+              "known": 16,
+              "held": 16,
+              "found": 15,
+              "lost": 1,
+              "net": 1
+            },
+            "candidates": []
+          }
+        }
+      },
+      {
+        "photo": "chicago",
+        "hash": "407af1d5544c118f42ae76e741aed6f52c5e33bbaadc0634d43555ca6b3536fa",
+        "dimensions": [
+          29,
+          13
+        ],
+        "boardCap": 1,
+        "boards": 1,
+        "colorCap": 12,
+        "locked": 29,
+        "legacy": {
+          "eligible": true,
+          "reason": null,
+          "global": {
+            "before": 0.6630236794171219,
+            "after": 0.7671232876712328,
+            "referenceEdges": 45,
+            "block": false
+          },
+          "proof": {
+            "before": 79,
+            "after": 63,
+            "touched": 80
+          },
+          "local": {
+            "sourceNodes": 26,
+            "limit": 0.096811721,
+            "eligibleWindows": 12,
+            "old": {
+              "any": 22,
+              "exclusive": 19,
+              "reused": 3
+            },
+            "next": {
+              "any": 23,
+              "exclusive": 21,
+              "reused": 2
+            },
+            "worst": {
+              "x": 12,
+              "y": 4,
+              "size": 7,
+              "known": 12,
+              "held": 12,
+              "found": 12,
+              "lost": 0,
+              "net": 0
+            },
+            "candidates": []
+          }
+        },
+        "current": {
+          "eligible": true,
+          "reason": null,
+          "global": {
+            "before": 0.6630236794171219,
+            "after": 0.711087420042644,
+            "referenceEdges": 45,
+            "block": false
+          },
+          "proof": {
+            "before": 79,
+            "after": 64,
+            "touched": 41
+          },
+          "local": {
+            "sourceNodes": 26,
+            "limit": 0.096811721,
+            "eligibleWindows": 12,
+            "old": {
+              "any": 22,
+              "exclusive": 19,
+              "reused": 3
+            },
+            "next": {
+              "any": 22,
+              "exclusive": 19,
+              "reused": 3
+            },
+            "worst": {
+              "x": 8,
+              "y": 2,
+              "size": 7,
+              "known": 9,
+              "held": 8,
+              "found": 8,
+              "lost": 0,
+              "net": 0
+            },
+            "candidates": []
+          }
+        }
+      },
+      {
+        "photo": "chicago",
+        "hash": "407af1d5544c118f42ae76e741aed6f52c5e33bbaadc0634d43555ca6b3536fa",
+        "dimensions": [
+          29,
+          13
+        ],
+        "boardCap": 1,
+        "boards": 1,
+        "colorCap": 24,
+        "locked": 29,
+        "legacy": {
+          "eligible": true,
+          "reason": null,
+          "global": {
+            "before": 0.6195899772209567,
+            "after": 0.6567164179104478,
+            "referenceEdges": 45,
+            "block": false
+          },
+          "proof": {
+            "before": 110,
+            "after": 97,
+            "touched": 90
+          },
+          "local": {
+            "sourceNodes": 26,
+            "limit": 0.096811721,
+            "eligibleWindows": 11,
+            "old": {
+              "any": 21,
+              "exclusive": 18,
+              "reused": 3
+            },
+            "next": {
+              "any": 21,
+              "exclusive": 19,
+              "reused": 2
+            },
+            "worst": {
+              "x": 8,
+              "y": 2,
+              "size": 7,
+              "known": 9,
+              "held": 8,
+              "found": 8,
+              "lost": 0,
+              "net": 0
+            },
+            "candidates": []
+          }
+        },
+        "current": {
+          "eligible": true,
+          "reason": null,
+          "global": {
+            "before": 0.6195899772209567,
+            "after": 0.6003898635477584,
+            "referenceEdges": 45,
+            "block": false
+          },
+          "proof": {
+            "before": 110,
+            "after": 89,
+            "touched": 56
+          },
+          "local": {
+            "sourceNodes": 26,
+            "limit": 0.096811721,
+            "eligibleWindows": 11,
+            "old": {
+              "any": 21,
+              "exclusive": 18,
+              "reused": 3
+            },
+            "next": {
+              "any": 23,
+              "exclusive": 19,
+              "reused": 4
+            },
+            "worst": {
+              "x": 12,
+              "y": 4,
+              "size": 7,
+              "known": 12,
+              "held": 12,
+              "found": 12,
+              "lost": 0,
+              "net": 0
+            },
+            "candidates": []
+          }
+        }
+      },
+      {
+        "photo": "chicago",
+        "hash": "407af1d5544c118f42ae76e741aed6f52c5e33bbaadc0634d43555ca6b3536fa",
+        "dimensions": [
+          64,
+          29
+        ],
+        "boardCap": 4,
+        "boards": 3,
+        "colorCap": 12,
+        "locked": 35,
+        "legacy": {
+          "eligible": true,
+          "reason": null,
+          "global": {
+            "before": 0.6840731070496084,
+            "after": 0.6976744186046512,
+            "referenceEdges": 252,
+            "block": false
+          },
+          "proof": {
+            "before": 304,
+            "after": 207,
+            "touched": 442
+          },
+          "local": {
+            "sourceNodes": 162,
+            "limit": 0.102458198,
+            "eligibleWindows": 95,
+            "old": {
+              "any": 129,
+              "exclusive": 114,
+              "reused": 15
+            },
+            "next": {
+              "any": 128,
+              "exclusive": 112,
+              "reused": 16
+            },
+            "worst": {
+              "x": 32,
+              "y": 18,
+              "size": 7,
+              "known": 11,
+              "held": 10,
+              "found": 8,
+              "lost": 2,
+              "net": 2
+            },
+            "candidates": []
+          }
+        },
+        "current": {
+          "eligible": true,
+          "reason": null,
+          "global": {
+            "before": 0.6840731070496084,
+            "after": 0.7142857142857143,
+            "referenceEdges": 252,
+            "block": false
+          },
+          "proof": {
+            "before": 304,
+            "after": 224,
+            "touched": 168
+          },
+          "local": {
+            "sourceNodes": 162,
+            "limit": 0.102458198,
+            "eligibleWindows": 95,
+            "old": {
+              "any": 129,
+              "exclusive": 114,
+              "reused": 15
+            },
+            "next": {
+              "any": 130,
+              "exclusive": 113,
+              "reused": 17
+            },
+            "worst": {
+              "x": 22,
+              "y": 14,
+              "size": 7,
+              "known": 15,
+              "held": 15,
+              "found": 14,
+              "lost": 1,
+              "net": 1
+            },
+            "candidates": []
+          }
+        }
+      },
+      {
+        "photo": "chicago",
+        "hash": "407af1d5544c118f42ae76e741aed6f52c5e33bbaadc0634d43555ca6b3536fa",
+        "dimensions": [
+          64,
+          29
+        ],
+        "boardCap": 4,
+        "boards": 3,
+        "colorCap": 24,
+        "locked": 35,
+        "legacy": {
+          "eligible": false,
+          "reason": null,
+          "global": {
+            "before": 0.7240506329113924,
+            "after": 0.6736842105263158,
+            "referenceEdges": 252,
+            "block": true
+          },
+          "proof": {
+            "before": 495,
+            "after": 368,
+            "touched": 499
+          },
+          "local": {
+            "sourceNodes": 162,
+            "limit": 0.102458198,
+            "eligibleWindows": 84,
+            "old": {
+              "any": 121,
+              "exclusive": 107,
+              "reused": 14
+            },
+            "next": {
+              "any": 123,
+              "exclusive": 113,
+              "reused": 10
+            },
+            "worst": {
+              "x": 36,
+              "y": 18,
+              "size": 7,
+              "known": 13,
+              "held": 10,
+              "found": 9,
+              "lost": 1,
+              "net": 1
+            },
+            "candidates": []
+          }
+        },
+        "current": {
+          "eligible": true,
+          "reason": null,
+          "global": {
+            "before": 0.7240506329113924,
+            "after": 0.7272727272727273,
+            "referenceEdges": 252,
+            "block": false
+          },
+          "proof": {
+            "before": 495,
+            "after": 376,
+            "touched": 264
+          },
+          "local": {
+            "sourceNodes": 162,
+            "limit": 0.102458198,
+            "eligibleWindows": 84,
+            "old": {
+              "any": 121,
+              "exclusive": 107,
+              "reused": 14
+            },
+            "next": {
+              "any": 124,
+              "exclusive": 109,
+              "reused": 15
+            },
+            "worst": {
+              "x": 2,
+              "y": 4,
+              "size": 7,
+              "known": 7,
+              "held": 7,
+              "found": 7,
+              "lost": 0,
+              "net": 0
+            },
+            "candidates": []
+          }
+        }
+      },
+      {
+        "photo": "ranger",
+        "hash": "628ebd2597f33ee5ddd7540c5dc2496971007692fb78d01688b70be3914f7281",
+        "dimensions": [
+          29,
+          19
+        ],
+        "boardCap": 1,
+        "boards": 1,
+        "colorCap": 12,
+        "locked": 29,
+        "legacy": {
+          "eligible": true,
+          "reason": null,
+          "global": {
+            "before": 0.7894736842105263,
+            "after": 0.7567567567567568,
+            "referenceEdges": 69,
+            "block": false
+          },
+          "proof": {
+            "before": 105,
+            "after": 79,
+            "touched": 86
+          },
+          "local": {
+            "sourceNodes": 43,
+            "limit": 0.103834703,
+            "eligibleWindows": 29,
+            "old": {
+              "any": 40,
+              "exclusive": 33,
+              "reused": 7
+            },
+            "next": {
+              "any": 40,
+              "exclusive": 35,
+              "reused": 5
+            },
+            "worst": {
+              "x": 12,
+              "y": 0,
+              "size": 7,
+              "known": 7,
+              "held": 7,
+              "found": 7,
+              "lost": 0,
+              "net": 0
+            },
+            "candidates": []
+          }
+        },
+        "current": {
+          "eligible": true,
+          "reason": null,
+          "global": {
+            "before": 0.7894736842105263,
+            "after": 0.810344827586207,
+            "referenceEdges": 69,
+            "block": false
+          },
+          "proof": {
+            "before": 105,
+            "after": 89,
+            "touched": 31
+          },
+          "local": {
+            "sourceNodes": 43,
+            "limit": 0.103834703,
+            "eligibleWindows": 29,
+            "old": {
+              "any": 40,
+              "exclusive": 33,
+              "reused": 7
+            },
+            "next": {
+              "any": 40,
+              "exclusive": 34,
+              "reused": 6
+            },
+            "worst": {
+              "x": 12,
+              "y": 0,
+              "size": 7,
+              "known": 7,
+              "held": 7,
+              "found": 7,
+              "lost": 0,
+              "net": 0
+            },
+            "candidates": []
+          }
+        }
+      },
+      {
+        "photo": "ranger",
+        "hash": "628ebd2597f33ee5ddd7540c5dc2496971007692fb78d01688b70be3914f7281",
+        "dimensions": [
+          29,
+          19
+        ],
+        "boardCap": 1,
+        "boards": 1,
+        "colorCap": 24,
+        "locked": 29,
+        "legacy": {
+          "eligible": true,
+          "reason": null,
+          "global": {
+            "before": 0.7454545454545455,
+            "after": 0.7222222222222222,
+            "referenceEdges": 69,
+            "block": false
+          },
+          "proof": {
+            "before": 153,
+            "after": 121,
+            "touched": 125
+          },
+          "local": {
+            "sourceNodes": 43,
+            "limit": 0.103834703,
+            "eligibleWindows": 29,
+            "old": {
+              "any": 40,
+              "exclusive": 32,
+              "reused": 8
+            },
+            "next": {
+              "any": 42,
+              "exclusive": 38,
+              "reused": 4
+            },
+            "worst": {
+              "x": 12,
+              "y": 0,
+              "size": 7,
+              "known": 7,
+              "held": 7,
+              "found": 7,
+              "lost": 0,
+              "net": 0
+            },
+            "candidates": []
+          }
+        },
+        "current": {
+          "eligible": true,
+          "reason": null,
+          "global": {
+            "before": 0.7454545454545455,
+            "after": 0.7454545454545455,
+            "referenceEdges": 69,
+            "block": false
+          },
+          "proof": {
+            "before": 153,
+            "after": 134,
+            "touched": 67
+          },
+          "local": {
+            "sourceNodes": 43,
+            "limit": 0.103834703,
+            "eligibleWindows": 29,
+            "old": {
+              "any": 40,
+              "exclusive": 32,
+              "reused": 8
+            },
+            "next": {
+              "any": 40,
+              "exclusive": 36,
+              "reused": 4
+            },
+            "worst": {
+              "x": 12,
+              "y": 0,
+              "size": 7,
+              "known": 7,
+              "held": 7,
+              "found": 7,
+              "lost": 0,
+              "net": 0
+            },
+            "candidates": []
+          }
+        }
+      },
+      {
+        "photo": "ranger",
+        "hash": "628ebd2597f33ee5ddd7540c5dc2496971007692fb78d01688b70be3914f7281",
+        "dimensions": [
+          58,
+          39
+        ],
+        "boardCap": 4,
+        "boards": 4,
+        "colorCap": 12,
+        "locked": 58,
+        "legacy": {
+          "eligible": false,
+          "reason": null,
+          "global": {
+            "before": 0.9045880267707536,
+            "after": 0.9029982363315696,
+            "referenceEdges": 311,
+            "block": false
+          },
+          "proof": null,
+          "local": {
+            "sourceNodes": 175,
+            "limit": 0.126036273,
+            "eligibleWindows": 122,
+            "old": {
+              "any": 162,
+              "exclusive": 143,
+              "reused": 19
+            },
+            "next": {
+              "any": 162,
+              "exclusive": 144,
+              "reused": 18
+            },
+            "worst": {
+              "x": 40,
+              "y": 0,
+              "size": 7,
+              "known": 10,
+              "held": 10,
+              "found": 10,
+              "lost": 0,
+              "net": 0
+            },
+            "candidates": []
+          }
+        },
+        "current": {
+          "eligible": false,
+          "reason": "no-gain"
+        }
+      },
+      {
+        "photo": "ranger",
+        "hash": "628ebd2597f33ee5ddd7540c5dc2496971007692fb78d01688b70be3914f7281",
+        "dimensions": [
+          58,
+          39
+        ],
+        "boardCap": 4,
+        "boards": 4,
+        "colorCap": 24,
+        "locked": 58,
+        "legacy": {
+          "eligible": true,
+          "reason": null,
+          "global": {
+            "before": 0.8566176470588236,
+            "after": 0.85239852398524,
+            "referenceEdges": 311,
+            "block": false
+          },
+          "proof": {
+            "before": 489,
+            "after": 352,
+            "touched": 557
+          },
+          "local": {
+            "sourceNodes": 175,
+            "limit": 0.126036273,
+            "eligibleWindows": 115,
+            "old": {
+              "any": 150,
+              "exclusive": 135,
+              "reused": 15
+            },
+            "next": {
+              "any": 147,
+              "exclusive": 130,
+              "reused": 17
+            },
+            "worst": {
+              "x": 42,
+              "y": 8,
+              "size": 7,
+              "known": 16,
+              "held": 16,
+              "found": 14,
+              "lost": 2,
+              "net": 2
+            },
+            "candidates": []
+          }
+        },
+        "current": {
+          "eligible": true,
+          "reason": null,
+          "global": {
+            "before": 0.8566176470588236,
+            "after": 0.8545119705340699,
+            "referenceEdges": 311,
+            "block": false
+          },
+          "proof": {
+            "before": 489,
+            "after": 375,
+            "touched": 246
+          },
+          "local": {
+            "sourceNodes": 175,
+            "limit": 0.126036273,
+            "eligibleWindows": 115,
+            "old": {
+              "any": 150,
+              "exclusive": 135,
+              "reused": 15
+            },
+            "next": {
+              "any": 147,
+              "exclusive": 132,
+              "reused": 15
+            },
+            "worst": {
+              "x": 36,
+              "y": 26,
+              "size": 7,
+              "known": 12,
+              "held": 9,
+              "found": 8,
+              "lost": 1,
+              "net": 1
+            },
+            "candidates": []
+          }
+        }
+      },
+      {
+        "photo": "sunflower",
+        "hash": "536cd61cb196558060cafb992a8d78892559e2e589a7eca3a083fd0be0e8e860",
+        "dimensions": [
+          29,
+          19
+        ],
+        "boardCap": 1,
+        "boards": 1,
+        "colorCap": 12,
+        "locked": 29,
+        "legacy": {
+          "eligible": false,
+          "reason": null,
+          "global": {
+            "before": 0.9302325581395349,
+            "after": 0.878048780487805,
+            "referenceEdges": 69,
+            "block": true
+          },
+          "proof": {
+            "before": 56,
+            "after": 32,
+            "touched": 123
+          },
+          "local": {
+            "sourceNodes": 45,
+            "limit": 0.114341657,
+            "eligibleWindows": 13,
+            "old": {
+              "any": 26,
+              "exclusive": 23,
+              "reused": 3
+            },
+            "next": {
+              "any": 26,
+              "exclusive": 24,
+              "reused": 2
+            },
+            "worst": {
+              "x": 4,
+              "y": 8,
+              "size": 7,
+              "known": 9,
+              "held": 7,
+              "found": 7,
+              "lost": 0,
+              "net": 0
+            },
+            "candidates": []
+          }
+        },
+        "current": {
+          "eligible": true,
+          "reason": null,
+          "global": {
+            "before": 0.9302325581395349,
+            "after": 0.9302325581395349,
+            "referenceEdges": 69,
+            "block": false
+          },
+          "proof": {
+            "before": 56,
+            "after": 50,
+            "touched": 18
+          },
+          "local": {
+            "sourceNodes": 45,
+            "limit": 0.114341657,
+            "eligibleWindows": 13,
+            "old": {
+              "any": 26,
+              "exclusive": 23,
+              "reused": 3
+            },
+            "next": {
+              "any": 26,
+              "exclusive": 23,
+              "reused": 3
+            },
+            "worst": {
+              "x": 4,
+              "y": 8,
+              "size": 7,
+              "known": 9,
+              "held": 7,
+              "found": 7,
+              "lost": 0,
+              "net": 0
+            },
+            "candidates": []
+          }
+        }
+      },
+      {
+        "photo": "sunflower",
+        "hash": "536cd61cb196558060cafb992a8d78892559e2e589a7eca3a083fd0be0e8e860",
+        "dimensions": [
+          29,
+          19
+        ],
+        "boardCap": 1,
+        "boards": 1,
+        "colorCap": 24,
+        "locked": 29,
+        "legacy": {
+          "eligible": true,
+          "reason": null,
+          "global": {
+            "before": 0.896,
+            "after": 0.896,
+            "referenceEdges": 69,
+            "block": false
+          },
+          "proof": {
+            "before": 78,
+            "after": 68,
+            "touched": 91
+          },
+          "local": {
+            "sourceNodes": 45,
+            "limit": 0.114341657,
+            "eligibleWindows": 17,
+            "old": {
+              "any": 30,
+              "exclusive": 26,
+              "reused": 4
+            },
+            "next": {
+              "any": 30,
+              "exclusive": 25,
+              "reused": 5
+            },
+            "worst": {
+              "x": 20,
+              "y": 6,
+              "size": 7,
+              "known": 9,
+              "held": 8,
+              "found": 8,
+              "lost": 0,
+              "net": 0
+            },
+            "candidates": []
+          }
+        },
+        "current": {
+          "eligible": false,
+          "reason": "no-gain"
+        }
+      },
+      {
+        "photo": "sunflower",
+        "hash": "536cd61cb196558060cafb992a8d78892559e2e589a7eca3a083fd0be0e8e860",
+        "dimensions": [
+          58,
+          38
+        ],
+        "boardCap": 4,
+        "boards": 4,
+        "colorCap": 12,
+        "locked": 58,
+        "legacy": {
+          "eligible": true,
+          "reason": null,
+          "global": {
+            "before": 0.9091487746958161,
+            "after": 0.9530748313341842,
+            "referenceEdges": 303,
+            "block": false
+          },
+          "proof": {
+            "before": 185,
+            "after": 144,
+            "touched": 243
+          },
+          "local": {
+            "sourceNodes": 188,
+            "limit": 0.09734826,
+            "eligibleWindows": 88,
+            "old": {
+              "any": 123,
+              "exclusive": 112,
+              "reused": 11
+            },
+            "next": {
+              "any": 126,
+              "exclusive": 111,
+              "reused": 15
+            },
+            "worst": {
+              "x": 14,
+              "y": 14,
+              "size": 7,
+              "known": 8,
+              "held": 8,
+              "found": 8,
+              "lost": 0,
+              "net": 0
+            },
+            "candidates": []
+          }
+        },
+        "current": {
+          "eligible": true,
+          "reason": null,
+          "global": {
+            "before": 0.9091487746958161,
+            "after": 0.9076497576945095,
+            "referenceEdges": 303,
+            "block": false
+          },
+          "proof": {
+            "before": 185,
+            "after": 162,
+            "touched": 58
+          },
+          "local": {
+            "sourceNodes": 188,
+            "limit": 0.09734826,
+            "eligibleWindows": 88,
+            "old": {
+              "any": 123,
+              "exclusive": 112,
+              "reused": 11
+            },
+            "next": {
+              "any": 123,
+              "exclusive": 113,
+              "reused": 10
+            },
+            "worst": {
+              "x": 14,
+              "y": 14,
+              "size": 7,
+              "known": 8,
+              "held": 8,
+              "found": 8,
+              "lost": 0,
+              "net": 0
+            },
+            "candidates": []
+          }
+        }
+      },
+      {
+        "photo": "sunflower",
+        "hash": "536cd61cb196558060cafb992a8d78892559e2e589a7eca3a083fd0be0e8e860",
+        "dimensions": [
+          58,
+          38
+        ],
+        "boardCap": 4,
+        "boards": 4,
+        "colorCap": 24,
+        "locked": 58,
+        "legacy": {
+          "eligible": false,
+          "reason": null,
+          "global": {
+            "before": 0.9081081081081082,
+            "after": 0.8609022556390978,
+            "referenceEdges": 303,
+            "block": true
+          },
+          "proof": {
+            "before": 298,
+            "after": 177,
+            "touched": 507
+          },
+          "local": {
+            "sourceNodes": 188,
+            "limit": 0.09734826,
+            "eligibleWindows": 110,
+            "old": {
+              "any": 139,
+              "exclusive": 114,
+              "reused": 25
+            },
+            "next": {
+              "any": 135,
+              "exclusive": 105,
+              "reused": 30
+            },
+            "worst": {
+              "x": 48,
+              "y": 14,
+              "size": 7,
+              "known": 7,
+              "held": 7,
+              "found": 1,
+              "lost": 6,
+              "net": 6
+            },
+            "candidates": [
+              {
+                "x": 46,
+                "y": 14,
+                "size": 7,
+                "known": 7,
+                "held": 7,
+                "found": 2,
+                "lost": 5,
+                "net": 5
+              },
+              {
+                "x": 48,
+                "y": 14,
+                "size": 7,
+                "known": 7,
+                "held": 7,
+                "found": 1,
+                "lost": 6,
+                "net": 6
+              },
+              {
+                "x": 46,
+                "y": 16,
+                "size": 7,
+                "known": 12,
+                "held": 12,
+                "found": 7,
+                "lost": 5,
+                "net": 5
+              },
+              {
+                "x": 48,
+                "y": 16,
+                "size": 7,
+                "known": 14,
+                "held": 13,
+                "found": 8,
+                "lost": 6,
+                "net": 5
+              }
+            ]
+          }
+        },
+        "current": {
+          "eligible": true,
+          "reason": null,
+          "global": {
+            "before": 0.9081081081081082,
+            "after": 0.9213358989502562,
+            "referenceEdges": 303,
+            "block": false
+          },
+          "proof": {
+            "before": 298,
+            "after": 177,
+            "touched": 177
+          },
+          "local": {
+            "sourceNodes": 188,
+            "limit": 0.09734826,
+            "eligibleWindows": 110,
+            "old": {
+              "any": 139,
+              "exclusive": 114,
+              "reused": 25
+            },
+            "next": {
+              "any": 136,
+              "exclusive": 111,
+              "reused": 25
+            },
+            "worst": {
+              "x": 44,
+              "y": 14,
+              "size": 7,
+              "known": 9,
+              "held": 7,
+              "found": 5,
+              "lost": 2,
+              "net": 2
+            },
+            "candidates": []
+          }
+        }
+      }
+    ],
+    "summary": {
+      "cases": 24,
+      "legacy": {
+        "eligible": 20,
+        "flagged": 1,
+        "scenes": [
+          "cabin"
+        ]
+      },
+      "current": {
+        "eligible": 19,
+        "flagged": 0,
+        "scenes": []
+      }
+    }
+  },
+  "confirmation": {
+    "rows": [
+      {
+        "photo": "apollo-moonwalker",
+        "hash": "5faf379bb46f48ef253ce0d8f2db0a4a716d833932b8c8d2362a4ab9631edcd3",
+        "dimensions": [
+          28,
+          29
+        ],
+        "boardCap": 1,
+        "boards": 1,
+        "colorCap": 12,
+        "locked": 28,
+        "legacy": {
+          "eligible": true,
+          "reason": null,
+          "global": {
+            "before": 0.5707196029776676,
+            "after": 0.6051240341602278,
+            "referenceEdges": 106,
+            "block": false
+          },
+          "proof": {
+            "before": 62,
+            "after": 33,
+            "touched": 142
+          },
+          "local": {
+            "sourceNodes": 58,
+            "limit": 0.097499534,
+            "eligibleWindows": 29,
+            "old": {
+              "any": 39,
+              "exclusive": 26,
+              "reused": 13
+            },
+            "next": {
+              "any": 38,
+              "exclusive": 26,
+              "reused": 12
+            },
+            "worst": {
+              "x": 14,
+              "y": 8,
+              "size": 7,
+              "known": 14,
+              "held": 11,
+              "found": 9,
+              "lost": 2,
+              "net": 2
+            },
+            "candidates": []
+          }
+        },
+        "current": {
+          "eligible": true,
+          "reason": null,
+          "global": {
+            "before": 0.5707196029776676,
+            "after": 0.5707196029776676,
+            "referenceEdges": 106,
+            "block": false
+          },
+          "proof": {
+            "before": 62,
+            "after": 51,
+            "touched": 18
+          },
+          "local": {
+            "sourceNodes": 58,
+            "limit": 0.097499534,
+            "eligibleWindows": 29,
+            "old": {
+              "any": 39,
+              "exclusive": 26,
+              "reused": 13
+            },
+            "next": {
+              "any": 39,
+              "exclusive": 26,
+              "reused": 13
+            },
+            "worst": {
+              "x": 10,
+              "y": 0,
+              "size": 7,
+              "known": 8,
+              "held": 8,
+              "found": 8,
+              "lost": 0,
+              "net": 0
+            },
+            "candidates": []
+          }
+        }
+      },
+      {
+        "photo": "apollo-moonwalker",
+        "hash": "5faf379bb46f48ef253ce0d8f2db0a4a716d833932b8c8d2362a4ab9631edcd3",
+        "dimensions": [
+          28,
+          29
+        ],
+        "boardCap": 1,
+        "boards": 1,
+        "colorCap": 24,
+        "locked": 28,
+        "legacy": {
+          "eligible": true,
+          "reason": null,
+          "global": {
+            "before": 0.588628762541806,
+            "after": 0.7124439461883407,
+            "referenceEdges": 106,
+            "block": false
+          },
+          "proof": {
+            "before": 154,
+            "after": 105,
+            "touched": 186
+          },
+          "local": {
+            "sourceNodes": 58,
+            "limit": 0.097499534,
+            "eligibleWindows": 53,
+            "old": {
+              "any": 57,
+              "exclusive": 51,
+              "reused": 6
+            },
+            "next": {
+              "any": 58,
+              "exclusive": 55,
+              "reused": 3
+            },
+            "worst": {
+              "x": 10,
+              "y": 0,
+              "size": 7,
+              "known": 8,
+              "held": 8,
+              "found": 8,
+              "lost": 0,
+              "net": 0
+            },
+            "candidates": []
+          }
+        },
+        "current": {
+          "eligible": true,
+          "reason": null,
+          "global": {
+            "before": 0.588628762541806,
+            "after": 0.6046717395151301,
+            "referenceEdges": 106,
+            "block": false
+          },
+          "proof": {
+            "before": 154,
+            "after": 117,
+            "touched": 72
+          },
+          "local": {
+            "sourceNodes": 58,
+            "limit": 0.097499534,
+            "eligibleWindows": 53,
+            "old": {
+              "any": 57,
+              "exclusive": 51,
+              "reused": 6
+            },
+            "next": {
+              "any": 58,
+              "exclusive": 56,
+              "reused": 2
+            },
+            "worst": {
+              "x": 10,
+              "y": 0,
+              "size": 7,
+              "known": 8,
+              "held": 8,
+              "found": 8,
+              "lost": 0,
+              "net": 0
+            },
+            "candidates": []
+          }
+        }
+      },
+      {
+        "photo": "apollo-moonwalker",
+        "hash": "5faf379bb46f48ef253ce0d8f2db0a4a716d833932b8c8d2362a4ab9631edcd3",
+        "dimensions": [
+          55,
+          58
+        ],
+        "boardCap": 4,
+        "boards": 4,
+        "colorCap": 12,
+        "locked": 58,
+        "legacy": {
+          "eligible": true,
+          "reason": null,
+          "global": {
+            "before": 0.7008636482596179,
+            "after": 0.8070989233375399,
+            "referenceEdges": 446,
+            "block": false
+          },
+          "proof": {
+            "before": 348,
+            "after": 266,
+            "touched": 388
+          },
+          "local": {
+            "sourceNodes": 258,
+            "limit": 0.088505252,
+            "eligibleWindows": 205,
+            "old": {
+              "any": 246,
+              "exclusive": 234,
+              "reused": 12
+            },
+            "next": {
+              "any": 248,
+              "exclusive": 238,
+              "reused": 10
+            },
+            "worst": {
+              "x": 26,
+              "y": 2,
+              "size": 7,
+              "known": 10,
+              "held": 10,
+              "found": 10,
+              "lost": 0,
+              "net": 0
+            },
+            "candidates": []
+          }
+        },
+        "current": {
+          "eligible": true,
+          "reason": null,
+          "global": {
+            "before": 0.7008636482596179,
+            "after": 0.6996383033838303,
+            "referenceEdges": 446,
+            "block": false
+          },
+          "proof": {
+            "before": 348,
+            "after": 284,
+            "touched": 126
+          },
+          "local": {
+            "sourceNodes": 258,
+            "limit": 0.088505252,
+            "eligibleWindows": 205,
+            "old": {
+              "any": 246,
+              "exclusive": 234,
+              "reused": 12
+            },
+            "next": {
+              "any": 246,
+              "exclusive": 234,
+              "reused": 12
+            },
+            "worst": {
+              "x": 26,
+              "y": 2,
+              "size": 7,
+              "known": 10,
+              "held": 10,
+              "found": 10,
+              "lost": 0,
+              "net": 0
+            },
+            "candidates": []
+          }
+        }
+      },
+      {
+        "photo": "apollo-moonwalker",
+        "hash": "5faf379bb46f48ef253ce0d8f2db0a4a716d833932b8c8d2362a4ab9631edcd3",
+        "dimensions": [
+          55,
+          58
+        ],
+        "boardCap": 4,
+        "boards": 4,
+        "colorCap": 24,
+        "locked": 58,
+        "legacy": {
+          "eligible": true,
+          "reason": null,
+          "global": {
+            "before": 0.7654911852973801,
+            "after": 0.7702140325242849,
+            "referenceEdges": 446,
+            "block": false
+          },
+          "proof": {
+            "before": 660,
+            "after": 488,
+            "touched": 750
+          },
+          "local": {
+            "sourceNodes": 258,
+            "limit": 0.088505252,
+            "eligibleWindows": 209,
+            "old": {
+              "any": 244,
+              "exclusive": 230,
+              "reused": 14
+            },
+            "next": {
+              "any": 245,
+              "exclusive": 232,
+              "reused": 13
+            },
+            "worst": {
+              "x": 10,
+              "y": 34,
+              "size": 7,
+              "known": 7,
+              "held": 7,
+              "found": 5,
+              "lost": 2,
+              "net": 2
+            },
+            "candidates": []
+          }
+        },
+        "current": {
+          "eligible": true,
+          "reason": null,
+          "global": {
+            "before": 0.7654911852973801,
+            "after": 0.7647920075790198,
+            "referenceEdges": 446,
+            "block": false
+          },
+          "proof": {
+            "before": 660,
+            "after": 487,
+            "touched": 314
+          },
+          "local": {
+            "sourceNodes": 258,
+            "limit": 0.088505252,
+            "eligibleWindows": 209,
+            "old": {
+              "any": 244,
+              "exclusive": 230,
+              "reused": 14
+            },
+            "next": {
+              "any": 244,
+              "exclusive": 232,
+              "reused": 12
+            },
+            "worst": {
+              "x": 24,
+              "y": 24,
+              "size": 7,
+              "known": 15,
+              "held": 13,
+              "found": 12,
+              "lost": 1,
+              "net": 1
+            },
+            "candidates": []
+          }
+        }
+      },
+      {
+        "photo": "artemis-earthrise",
+        "hash": "baa407f00962fa70cf5eeb35f7139a352a0f9d637ca529ed6f491aac93baa778",
+        "dimensions": [
+          19,
+          28
+        ],
+        "boardCap": 1,
+        "boards": 1,
+        "colorCap": 12,
+        "locked": 19,
+        "legacy": {
+          "eligible": false,
+          "reason": "no-gain"
+        },
+        "current": {
+          "eligible": false,
+          "reason": "no-gain"
+        }
+      },
+      {
+        "photo": "artemis-earthrise",
+        "hash": "baa407f00962fa70cf5eeb35f7139a352a0f9d637ca529ed6f491aac93baa778",
+        "dimensions": [
+          19,
+          28
+        ],
+        "boardCap": 1,
+        "boards": 1,
+        "colorCap": 24,
+        "locked": 19,
+        "legacy": {
+          "eligible": false,
+          "reason": "no-gain"
+        },
+        "current": {
+          "eligible": false,
+          "reason": "no-gain"
+        }
+      },
+      {
+        "photo": "artemis-earthrise",
+        "hash": "baa407f00962fa70cf5eeb35f7139a352a0f9d637ca529ed6f491aac93baa778",
+        "dimensions": [
+          39,
+          58
+        ],
+        "boardCap": 4,
+        "boards": 4,
+        "colorCap": 12,
+        "locked": 58,
+        "legacy": {
+          "eligible": false,
+          "reason": null,
+          "global": {
+            "before": 0.3762669303135255,
+            "after": 0.33963806378839645,
+            "referenceEdges": 223,
+            "block": false
+          },
+          "proof": null,
+          "local": {
+            "sourceNodes": 37,
+            "limit": 0.012,
+            "eligibleWindows": 22,
+            "old": {
+              "any": 30,
+              "exclusive": 26,
+              "reused": 4
+            },
+            "next": {
+              "any": 30,
+              "exclusive": 26,
+              "reused": 4
+            },
+            "worst": {
+              "x": 14,
+              "y": 14,
+              "size": 7,
+              "known": 9,
+              "held": 9,
+              "found": 9,
+              "lost": 0,
+              "net": 0
+            },
+            "candidates": []
+          }
+        },
+        "current": {
+          "eligible": false,
+          "reason": "no-gain"
+        }
+      },
+      {
+        "photo": "artemis-earthrise",
+        "hash": "baa407f00962fa70cf5eeb35f7139a352a0f9d637ca529ed6f491aac93baa778",
+        "dimensions": [
+          39,
+          58
+        ],
+        "boardCap": 4,
+        "boards": 4,
+        "colorCap": 24,
+        "locked": 58,
+        "legacy": {
+          "eligible": false,
+          "reason": null,
+          "global": {
+            "before": 0.3762669303135255,
+            "after": 0.33963806378839645,
+            "referenceEdges": 223,
+            "block": false
+          },
+          "proof": null,
+          "local": {
+            "sourceNodes": 37,
+            "limit": 0.012,
+            "eligibleWindows": 22,
+            "old": {
+              "any": 30,
+              "exclusive": 26,
+              "reused": 4
+            },
+            "next": {
+              "any": 30,
+              "exclusive": 26,
+              "reused": 4
+            },
+            "worst": {
+              "x": 14,
+              "y": 14,
+              "size": 7,
+              "known": 9,
+              "held": 9,
+              "found": 9,
+              "lost": 0,
+              "net": 0
+            },
+            "candidates": []
+          }
+        },
+        "current": {
+          "eligible": false,
+          "reason": "no-gain"
+        }
+      },
+      {
+        "photo": "ocean-city-heron",
+        "hash": "71cad446afee0e846f3acd93d0582f016dd22d3d77c64c93b2b88b3978d974c5",
+        "dimensions": [
+          29,
+          19
+        ],
+        "boardCap": 1,
+        "boards": 1,
+        "colorCap": 12,
+        "locked": 29,
+        "legacy": {
+          "eligible": true,
+          "reason": null,
+          "global": {
+            "before": 0.6111630807608357,
+            "after": 0.6817001503348367,
+            "referenceEdges": 69,
+            "block": false
+          },
+          "proof": {
+            "before": 27,
+            "after": 8,
+            "touched": 139
+          },
+          "local": {
+            "sourceNodes": 22,
+            "limit": 0.012,
+            "eligibleWindows": 18,
+            "old": {
+              "any": 20,
+              "exclusive": 20,
+              "reused": 0
+            },
+            "next": {
+              "any": 20,
+              "exclusive": 17,
+              "reused": 3
+            },
+            "worst": {
+              "x": 8,
+              "y": 2,
+              "size": 7,
+              "known": 9,
+              "held": 9,
+              "found": 9,
+              "lost": 0,
+              "net": 0
+            },
+            "candidates": []
+          }
+        },
+        "current": {
+          "eligible": true,
+          "reason": null,
+          "global": {
+            "before": 0.6111630807608357,
+            "after": 0.631137140068326,
+            "referenceEdges": 69,
+            "block": false
+          },
+          "proof": {
+            "before": 27,
+            "after": 13,
+            "touched": 32
+          },
+          "local": {
+            "sourceNodes": 22,
+            "limit": 0.012,
+            "eligibleWindows": 18,
+            "old": {
+              "any": 20,
+              "exclusive": 20,
+              "reused": 0
+            },
+            "next": {
+              "any": 20,
+              "exclusive": 20,
+              "reused": 0
+            },
+            "worst": {
+              "x": 8,
+              "y": 2,
+              "size": 7,
+              "known": 9,
+              "held": 9,
+              "found": 9,
+              "lost": 0,
+              "net": 0
+            },
+            "candidates": []
+          }
+        }
+      },
+      {
+        "photo": "ocean-city-heron",
+        "hash": "71cad446afee0e846f3acd93d0582f016dd22d3d77c64c93b2b88b3978d974c5",
+        "dimensions": [
+          29,
+          19
+        ],
+        "boardCap": 1,
+        "boards": 1,
+        "colorCap": 24,
+        "locked": 29,
+        "legacy": {
+          "eligible": true,
+          "reason": null,
+          "global": {
+            "before": 0.7394426189606912,
+            "after": 0.7263826409102937,
+            "referenceEdges": 69,
+            "block": false
+          },
+          "proof": {
+            "before": 43,
+            "after": 12,
+            "touched": 133
+          },
+          "local": {
+            "sourceNodes": 22,
+            "limit": 0.012,
+            "eligibleWindows": 18,
+            "old": {
+              "any": 20,
+              "exclusive": 19,
+              "reused": 1
+            },
+            "next": {
+              "any": 20,
+              "exclusive": 18,
+              "reused": 2
+            },
+            "worst": {
+              "x": 8,
+              "y": 2,
+              "size": 7,
+              "known": 9,
+              "held": 9,
+              "found": 9,
+              "lost": 0,
+              "net": 0
+            },
+            "candidates": []
+          }
+        },
+        "current": {
+          "eligible": true,
+          "reason": null,
+          "global": {
+            "before": 0.7394426189606912,
+            "after": 0.7458426701261941,
+            "referenceEdges": 69,
+            "block": false
+          },
+          "proof": {
+            "before": 43,
+            "after": 20,
+            "touched": 49
+          },
+          "local": {
+            "sourceNodes": 22,
+            "limit": 0.012,
+            "eligibleWindows": 18,
+            "old": {
+              "any": 20,
+              "exclusive": 19,
+              "reused": 1
+            },
+            "next": {
+              "any": 20,
+              "exclusive": 20,
+              "reused": 0
+            },
+            "worst": {
+              "x": 8,
+              "y": 2,
+              "size": 7,
+              "known": 9,
+              "held": 9,
+              "found": 9,
+              "lost": 0,
+              "net": 0
+            },
+            "candidates": []
+          }
+        }
+      },
+      {
+        "photo": "ocean-city-heron",
+        "hash": "71cad446afee0e846f3acd93d0582f016dd22d3d77c64c93b2b88b3978d974c5",
+        "dimensions": [
+          58,
+          39
+        ],
+        "boardCap": 4,
+        "boards": 4,
+        "colorCap": 12,
+        "locked": 58,
+        "legacy": {
+          "eligible": true,
+          "reason": null,
+          "global": {
+            "before": 0.4735661724593583,
+            "after": 0.5713078677259853,
+            "referenceEdges": 311,
+            "block": false
+          },
+          "proof": {
+            "before": 148,
+            "after": 85,
+            "touched": 492
+          },
+          "local": {
+            "sourceNodes": 57,
+            "limit": 0.012,
+            "eligibleWindows": 34,
+            "old": {
+              "any": 51,
+              "exclusive": 46,
+              "reused": 5
+            },
+            "next": {
+              "any": 56,
+              "exclusive": 55,
+              "reused": 1
+            },
+            "worst": {
+              "x": 18,
+              "y": 14,
+              "size": 7,
+              "known": 13,
+              "held": 13,
+              "found": 12,
+              "lost": 1,
+              "net": 1
+            },
+            "candidates": []
+          }
+        },
+        "current": {
+          "eligible": true,
+          "reason": null,
+          "global": {
+            "before": 0.4735661724593583,
+            "after": 0.5130957120847542,
+            "referenceEdges": 311,
+            "block": false
+          },
+          "proof": {
+            "before": 148,
+            "after": 113,
+            "touched": 93
+          },
+          "local": {
+            "sourceNodes": 57,
+            "limit": 0.012,
+            "eligibleWindows": 34,
+            "old": {
+              "any": 51,
+              "exclusive": 46,
+              "reused": 5
+            },
+            "next": {
+              "any": 54,
+              "exclusive": 52,
+              "reused": 2
+            },
+            "worst": {
+              "x": 22,
+              "y": 8,
+              "size": 7,
+              "known": 10,
+              "held": 10,
+              "found": 10,
+              "lost": 0,
+              "net": 0
+            },
+            "candidates": []
+          }
+        }
+      },
+      {
+        "photo": "ocean-city-heron",
+        "hash": "71cad446afee0e846f3acd93d0582f016dd22d3d77c64c93b2b88b3978d974c5",
+        "dimensions": [
+          58,
+          39
+        ],
+        "boardCap": 4,
+        "boards": 4,
+        "colorCap": 24,
+        "locked": 58,
+        "legacy": {
+          "eligible": false,
+          "reason": null,
+          "global": {
+            "before": 0.4421067177972396,
+            "after": 0.5153120433250237,
+            "referenceEdges": 311,
+            "block": false
+          },
+          "proof": null,
+          "local": {
+            "sourceNodes": 57,
+            "limit": 0.012,
+            "eligibleWindows": 29,
+            "old": {
+              "any": 44,
+              "exclusive": 40,
+              "reused": 4
+            },
+            "next": {
+              "any": 53,
+              "exclusive": 52,
+              "reused": 1
+            },
+            "worst": {
+              "x": 14,
+              "y": 16,
+              "size": 7,
+              "known": 7,
+              "held": 7,
+              "found": 7,
+              "lost": 0,
+              "net": 0
+            },
+            "candidates": []
+          }
+        },
+        "current": {
+          "eligible": false,
+          "reason": "no-gain"
+        }
+      },
+      {
+        "photo": "himalaya-snow",
+        "hash": "e8ce1035c7e6764f6bcdaafae60b92ab6ea668d7a44d0a74c11b015462aceb03",
+        "dimensions": [
+          29,
+          19
+        ],
+        "boardCap": 1,
+        "boards": 1,
+        "colorCap": 12,
+        "locked": 29,
+        "legacy": {
+          "eligible": true,
+          "reason": null,
+          "global": {
+            "before": 0.5931094635848233,
+            "after": 0.6980609418282548,
+            "referenceEdges": 69,
+            "block": false
+          },
+          "proof": {
+            "before": 90,
+            "after": 39,
+            "touched": 170
+          },
+          "local": {
+            "sourceNodes": 32,
+            "limit": 0.013217403,
+            "eligibleWindows": 18,
+            "old": {
+              "any": 25,
+              "exclusive": 20,
+              "reused": 5
+            },
+            "next": {
+              "any": 26,
+              "exclusive": 21,
+              "reused": 5
+            },
+            "worst": {
+              "x": 12,
+              "y": 2,
+              "size": 7,
+              "known": 7,
+              "held": 7,
+              "found": 7,
+              "lost": 0,
+              "net": 0
+            },
+            "candidates": []
+          }
+        },
+        "current": {
+          "eligible": true,
+          "reason": null,
+          "global": {
+            "before": 0.5931094635848233,
+            "after": 0.576725025746653,
+            "referenceEdges": 69,
+            "block": false
+          },
+          "proof": {
+            "before": 90,
+            "after": 36,
+            "touched": 99
+          },
+          "local": {
+            "sourceNodes": 32,
+            "limit": 0.013217403,
+            "eligibleWindows": 18,
+            "old": {
+              "any": 25,
+              "exclusive": 20,
+              "reused": 5
+            },
+            "next": {
+              "any": 25,
+              "exclusive": 21,
+              "reused": 4
+            },
+            "worst": {
+              "x": 12,
+              "y": 2,
+              "size": 7,
+              "known": 7,
+              "held": 7,
+              "found": 7,
+              "lost": 0,
+              "net": 0
+            },
+            "candidates": []
+          }
+        }
+      },
+      {
+        "photo": "himalaya-snow",
+        "hash": "e8ce1035c7e6764f6bcdaafae60b92ab6ea668d7a44d0a74c11b015462aceb03",
+        "dimensions": [
+          29,
+          19
+        ],
+        "boardCap": 1,
+        "boards": 1,
+        "colorCap": 24,
+        "locked": 29,
+        "legacy": {
+          "eligible": true,
+          "reason": null,
+          "global": {
+            "before": 0.6090461262875057,
+            "after": 0.683969465648855,
+            "referenceEdges": 69,
+            "block": false
+          },
+          "proof": {
+            "before": 86,
+            "after": 32,
+            "touched": 166
+          },
+          "local": {
+            "sourceNodes": 32,
+            "limit": 0.013217403,
+            "eligibleWindows": 16,
+            "old": {
+              "any": 19,
+              "exclusive": 18,
+              "reused": 1
+            },
+            "next": {
+              "any": 19,
+              "exclusive": 18,
+              "reused": 1
+            },
+            "worst": {
+              "x": 12,
+              "y": 2,
+              "size": 7,
+              "known": 7,
+              "held": 7,
+              "found": 7,
+              "lost": 0,
+              "net": 0
+            },
+            "candidates": []
+          }
+        },
+        "current": {
+          "eligible": true,
+          "reason": null,
+          "global": {
+            "before": 0.6090461262875057,
+            "after": 0.625544899738448,
+            "referenceEdges": 69,
+            "block": false
+          },
+          "proof": {
+            "before": 86,
+            "after": 35,
+            "touched": 87
+          },
+          "local": {
+            "sourceNodes": 32,
+            "limit": 0.013217403,
+            "eligibleWindows": 16,
+            "old": {
+              "any": 19,
+              "exclusive": 18,
+              "reused": 1
+            },
+            "next": {
+              "any": 20,
+              "exclusive": 19,
+              "reused": 1
+            },
+            "worst": {
+              "x": 12,
+              "y": 2,
+              "size": 7,
+              "known": 7,
+              "held": 7,
+              "found": 7,
+              "lost": 0,
+              "net": 0
+            },
+            "candidates": []
+          }
+        }
+      },
+      {
+        "photo": "himalaya-snow",
+        "hash": "e8ce1035c7e6764f6bcdaafae60b92ab6ea668d7a44d0a74c11b015462aceb03",
+        "dimensions": [
+          58,
+          39
+        ],
+        "boardCap": 4,
+        "boards": 4,
+        "colorCap": 12,
+        "locked": 58,
+        "legacy": {
+          "eligible": true,
+          "reason": null,
+          "global": {
+            "before": 0.46358839384008,
+            "after": 0.5033631216317621,
+            "referenceEdges": 311,
+            "block": false
+          },
+          "proof": {
+            "before": 285,
+            "after": 144,
+            "touched": 671
+          },
+          "local": {
+            "sourceNodes": 148,
+            "limit": 0.012204636,
+            "eligibleWindows": 46,
+            "old": {
+              "any": 86,
+              "exclusive": 70,
+              "reused": 16
+            },
+            "next": {
+              "any": 90,
+              "exclusive": 66,
+              "reused": 24
+            },
+            "worst": {
+              "x": 12,
+              "y": 30,
+              "size": 7,
+              "known": 9,
+              "held": 7,
+              "found": 4,
+              "lost": 3,
+              "net": 3
+            },
+            "candidates": []
+          }
+        },
+        "current": {
+          "eligible": true,
+          "reason": null,
+          "global": {
+            "before": 0.46358839384008,
+            "after": 0.47198921705903135,
+            "referenceEdges": 311,
+            "block": false
+          },
+          "proof": {
+            "before": 285,
+            "after": 149,
+            "touched": 333
+          },
+          "local": {
+            "sourceNodes": 148,
+            "limit": 0.012204636,
+            "eligibleWindows": 46,
+            "old": {
+              "any": 86,
+              "exclusive": 70,
+              "reused": 16
+            },
+            "next": {
+              "any": 90,
+              "exclusive": 75,
+              "reused": 15
+            },
+            "worst": {
+              "x": 12,
+              "y": 28,
+              "size": 7,
+              "known": 8,
+              "held": 6,
+              "found": 5,
+              "lost": 1,
+              "net": 1
+            },
+            "candidates": []
+          }
+        }
+      },
+      {
+        "photo": "himalaya-snow",
+        "hash": "e8ce1035c7e6764f6bcdaafae60b92ab6ea668d7a44d0a74c11b015462aceb03",
+        "dimensions": [
+          58,
+          39
+        ],
+        "boardCap": 4,
+        "boards": 4,
+        "colorCap": 24,
+        "locked": 58,
+        "legacy": {
+          "eligible": true,
+          "reason": null,
+          "global": {
+            "before": 0.7421399945492645,
+            "after": 0.8081694657777028,
+            "referenceEdges": 311,
+            "block": false
+          },
+          "proof": {
+            "before": 177,
+            "after": 94,
+            "touched": 614
+          },
+          "local": {
+            "sourceNodes": 148,
+            "limit": 0.012204636,
+            "eligibleWindows": 124,
+            "old": {
+              "any": 135,
+              "exclusive": 125,
+              "reused": 10
+            },
+            "next": {
+              "any": 143,
+              "exclusive": 138,
+              "reused": 5
+            },
+            "worst": {
+              "x": 36,
+              "y": 14,
+              "size": 7,
+              "known": 15,
+              "held": 15,
+              "found": 14,
+              "lost": 1,
+              "net": 1
+            },
+            "candidates": []
+          }
+        },
+        "current": {
+          "eligible": true,
+          "reason": null,
+          "global": {
+            "before": 0.7421399945492645,
+            "after": 0.7573892213282942,
+            "referenceEdges": 311,
+            "block": false
+          },
+          "proof": {
+            "before": 177,
+            "after": 90,
+            "touched": 156
+          },
+          "local": {
+            "sourceNodes": 148,
+            "limit": 0.012204636,
+            "eligibleWindows": 124,
+            "old": {
+              "any": 135,
+              "exclusive": 125,
+              "reused": 10
+            },
+            "next": {
+              "any": 133,
+              "exclusive": 123,
+              "reused": 10
+            },
+            "worst": {
+              "x": 16,
+              "y": 22,
+              "size": 7,
+              "known": 8,
+              "held": 7,
+              "found": 3,
+              "lost": 4,
+              "net": 4
+            },
+            "candidates": []
+          }
+        }
+      },
+      {
+        "photo": "arches-milkyway",
+        "hash": "0aae150c15f46e80046f00b37df405f7c82b307e8a6b94db07c90ee99a09156e",
+        "dimensions": [
+          29,
+          19
+        ],
+        "boardCap": 1,
+        "boards": 1,
+        "colorCap": 12,
+        "locked": 29,
+        "legacy": {
+          "eligible": true,
+          "reason": null,
+          "global": {
+            "before": 0.10050251256281408,
+            "after": 0.1842105263157895,
+            "referenceEdges": 69,
+            "block": false
+          },
+          "proof": {
+            "before": 39,
+            "after": 20,
+            "touched": 130
+          },
+          "local": {
+            "sourceNodes": 38,
+            "limit": 0.064655553,
+            "eligibleWindows": 33,
+            "old": {
+              "any": 35,
+              "exclusive": 31,
+              "reused": 4
+            },
+            "next": {
+              "any": 37,
+              "exclusive": 27,
+              "reused": 10
+            },
+            "worst": {
+              "x": 12,
+              "y": 8,
+              "size": 7,
+              "known": 15,
+              "held": 14,
+              "found": 14,
+              "lost": 1,
+              "net": 0
+            },
+            "candidates": []
+          }
+        },
+        "current": {
+          "eligible": true,
+          "reason": null,
+          "global": {
+            "before": 0.10050251256281408,
+            "after": 0.10050251256281408,
+            "referenceEdges": 69,
+            "block": false
+          },
+          "proof": {
+            "before": 39,
+            "after": 30,
+            "touched": 26
+          },
+          "local": {
+            "sourceNodes": 38,
+            "limit": 0.064655553,
+            "eligibleWindows": 33,
+            "old": {
+              "any": 35,
+              "exclusive": 31,
+              "reused": 4
+            },
+            "next": {
+              "any": 35,
+              "exclusive": 31,
+              "reused": 4
+            },
+            "worst": {
+              "x": 6,
+              "y": 0,
+              "size": 7,
+              "known": 7,
+              "held": 7,
+              "found": 7,
+              "lost": 0,
+              "net": 0
+            },
+            "candidates": []
+          }
+        }
+      },
+      {
+        "photo": "arches-milkyway",
+        "hash": "0aae150c15f46e80046f00b37df405f7c82b307e8a6b94db07c90ee99a09156e",
+        "dimensions": [
+          29,
+          19
+        ],
+        "boardCap": 1,
+        "boards": 1,
+        "colorCap": 24,
+        "locked": 29,
+        "legacy": {
+          "eligible": true,
+          "reason": null,
+          "global": {
+            "before": 0.08928571428571429,
+            "after": 0.25316455696202533,
+            "referenceEdges": 69,
+            "block": false
+          },
+          "proof": {
+            "before": 30,
+            "after": 16,
+            "touched": 130
+          },
+          "local": {
+            "sourceNodes": 38,
+            "limit": 0.064655553,
+            "eligibleWindows": 32,
+            "old": {
+              "any": 35,
+              "exclusive": 29,
+              "reused": 6
+            },
+            "next": {
+              "any": 32,
+              "exclusive": 24,
+              "reused": 8
+            },
+            "worst": {
+              "x": 20,
+              "y": 6,
+              "size": 7,
+              "known": 11,
+              "held": 11,
+              "found": 8,
+              "lost": 3,
+              "net": 3
+            },
+            "candidates": []
+          }
+        },
+        "current": {
+          "eligible": true,
+          "reason": null,
+          "global": {
+            "before": 0.08928571428571429,
+            "after": 0.08928571428571429,
+            "referenceEdges": 69,
+            "block": false
+          },
+          "proof": {
+            "before": 30,
+            "after": 24,
+            "touched": 26
+          },
+          "local": {
+            "sourceNodes": 38,
+            "limit": 0.064655553,
+            "eligibleWindows": 32,
+            "old": {
+              "any": 35,
+              "exclusive": 29,
+              "reused": 6
+            },
+            "next": {
+              "any": 35,
+              "exclusive": 30,
+              "reused": 5
+            },
+            "worst": {
+              "x": 6,
+              "y": 2,
+              "size": 7,
+              "known": 8,
+              "held": 6,
+              "found": 6,
+              "lost": 0,
+              "net": 0
+            },
+            "candidates": []
+          }
+        }
+      },
+      {
+        "photo": "arches-milkyway",
+        "hash": "0aae150c15f46e80046f00b37df405f7c82b307e8a6b94db07c90ee99a09156e",
+        "dimensions": [
+          58,
+          39
+        ],
+        "boardCap": 4,
+        "boards": 4,
+        "colorCap": 12,
+        "locked": 58,
+        "legacy": {
+          "eligible": true,
+          "reason": null,
+          "global": {
+            "before": 0.388544761712914,
+            "after": 0.4356127572307475,
+            "referenceEdges": 311,
+            "block": false
+          },
+          "proof": {
+            "before": 168,
+            "after": 61,
+            "touched": 486
+          },
+          "local": {
+            "sourceNodes": 144,
+            "limit": 0.037923391,
+            "eligibleWindows": 114,
+            "old": {
+              "any": 130,
+              "exclusive": 108,
+              "reused": 22
+            },
+            "next": {
+              "any": 136,
+              "exclusive": 115,
+              "reused": 21
+            },
+            "worst": {
+              "x": 18,
+              "y": 18,
+              "size": 7,
+              "known": 7,
+              "held": 7,
+              "found": 5,
+              "lost": 2,
+              "net": 2
+            },
+            "candidates": []
+          }
+        },
+        "current": {
+          "eligible": true,
+          "reason": null,
+          "global": {
+            "before": 0.388544761712914,
+            "after": 0.388544761712914,
+            "referenceEdges": 311,
+            "block": false
+          },
+          "proof": {
+            "before": 168,
+            "after": 70,
+            "touched": 126
+          },
+          "local": {
+            "sourceNodes": 144,
+            "limit": 0.037923391,
+            "eligibleWindows": 114,
+            "old": {
+              "any": 130,
+              "exclusive": 108,
+              "reused": 22
+            },
+            "next": {
+              "any": 127,
+              "exclusive": 103,
+              "reused": 24
+            },
+            "worst": {
+              "x": 18,
+              "y": 18,
+              "size": 7,
+              "known": 7,
+              "held": 7,
+              "found": 4,
+              "lost": 3,
+              "net": 3
+            },
+            "candidates": []
+          }
+        }
+      },
+      {
+        "photo": "arches-milkyway",
+        "hash": "0aae150c15f46e80046f00b37df405f7c82b307e8a6b94db07c90ee99a09156e",
+        "dimensions": [
+          58,
+          39
+        ],
+        "boardCap": 4,
+        "boards": 4,
+        "colorCap": 24,
+        "locked": 58,
+        "legacy": {
+          "eligible": true,
+          "reason": null,
+          "global": {
+            "before": 0.4611370150147581,
+            "after": 0.4808159300631374,
+            "referenceEdges": 311,
+            "block": false
+          },
+          "proof": {
+            "before": 265,
+            "after": 137,
+            "touched": 538
+          },
+          "local": {
+            "sourceNodes": 144,
+            "limit": 0.037923391,
+            "eligibleWindows": 95,
+            "old": {
+              "any": 111,
+              "exclusive": 99,
+              "reused": 12
+            },
+            "next": {
+              "any": 121,
+              "exclusive": 101,
+              "reused": 20
+            },
+            "worst": {
+              "x": 44,
+              "y": 12,
+              "size": 7,
+              "known": 9,
+              "held": 8,
+              "found": 7,
+              "lost": 1,
+              "net": 1
+            },
+            "candidates": []
+          }
+        },
+        "current": {
+          "eligible": true,
+          "reason": null,
+          "global": {
+            "before": 0.4611370150147581,
+            "after": 0.4611370150147581,
+            "referenceEdges": 311,
+            "block": false
+          },
+          "proof": {
+            "before": 265,
+            "after": 167,
+            "touched": 233
+          },
+          "local": {
+            "sourceNodes": 144,
+            "limit": 0.037923391,
+            "eligibleWindows": 95,
+            "old": {
+              "any": 111,
+              "exclusive": 99,
+              "reused": 12
+            },
+            "next": {
+              "any": 111,
+              "exclusive": 95,
+              "reused": 16
+            },
+            "worst": {
+              "x": 14,
+              "y": 2,
+              "size": 7,
+              "known": 8,
+              "held": 6,
+              "found": 5,
+              "lost": 1,
+              "net": 1
+            },
+            "candidates": []
+          }
+        }
+      },
+      {
+        "photo": "zinnia-bee",
+        "hash": "68f0744df31a025c1d62887c579114fe40f5bafa6b8a519002ab21fdcbab98d1",
+        "dimensions": [
+          29,
+          19
+        ],
+        "boardCap": 1,
+        "boards": 1,
+        "colorCap": 12,
+        "locked": 29,
+        "legacy": {
+          "eligible": true,
+          "reason": null,
+          "global": {
+            "before": 0.4318181818181819,
+            "after": 0.5473684210526316,
+            "referenceEdges": 69,
+            "block": false
+          },
+          "proof": {
+            "before": 73,
+            "after": 36,
+            "touched": 94
+          },
+          "local": {
+            "sourceNodes": 41,
+            "limit": 0.063154811,
+            "eligibleWindows": 27,
+            "old": {
+              "any": 33,
+              "exclusive": 29,
+              "reused": 4
+            },
+            "next": {
+              "any": 33,
+              "exclusive": 26,
+              "reused": 7
+            },
+            "worst": {
+              "x": 6,
+              "y": 8,
+              "size": 7,
+              "known": 13,
+              "held": 13,
+              "found": 12,
+              "lost": 1,
+              "net": 1
+            },
+            "candidates": []
+          }
+        },
+        "current": {
+          "eligible": true,
+          "reason": null,
+          "global": {
+            "before": 0.4318181818181819,
+            "after": 0.41379310344827586,
+            "referenceEdges": 69,
+            "block": false
+          },
+          "proof": {
+            "before": 73,
+            "after": 47,
+            "touched": 38
+          },
+          "local": {
+            "sourceNodes": 41,
+            "limit": 0.063154811,
+            "eligibleWindows": 27,
+            "old": {
+              "any": 33,
+              "exclusive": 29,
+              "reused": 4
+            },
+            "next": {
+              "any": 33,
+              "exclusive": 29,
+              "reused": 4
+            },
+            "worst": {
+              "x": 8,
+              "y": 4,
+              "size": 7,
+              "known": 8,
+              "held": 6,
+              "found": 6,
+              "lost": 0,
+              "net": 0
+            },
+            "candidates": []
+          }
+        }
+      },
+      {
+        "photo": "zinnia-bee",
+        "hash": "68f0744df31a025c1d62887c579114fe40f5bafa6b8a519002ab21fdcbab98d1",
+        "dimensions": [
+          29,
+          19
+        ],
+        "boardCap": 1,
+        "boards": 1,
+        "colorCap": 24,
+        "locked": 29,
+        "legacy": {
+          "eligible": true,
+          "reason": null,
+          "global": {
+            "before": 0.4666666666666667,
+            "after": 0.4666666666666667,
+            "referenceEdges": 69,
+            "block": false
+          },
+          "proof": {
+            "before": 102,
+            "after": 77,
+            "touched": 94
+          },
+          "local": {
+            "sourceNodes": 41,
+            "limit": 0.063154811,
+            "eligibleWindows": 27,
+            "old": {
+              "any": 34,
+              "exclusive": 32,
+              "reused": 2
+            },
+            "next": {
+              "any": 34,
+              "exclusive": 32,
+              "reused": 2
+            },
+            "worst": {
+              "x": 8,
+              "y": 4,
+              "size": 7,
+              "known": 8,
+              "held": 6,
+              "found": 6,
+              "lost": 0,
+              "net": 0
+            },
+            "candidates": []
+          }
+        },
+        "current": {
+          "eligible": true,
+          "reason": null,
+          "global": {
+            "before": 0.4666666666666667,
+            "after": 0.4666666666666667,
+            "referenceEdges": 69,
+            "block": false
+          },
+          "proof": {
+            "before": 102,
+            "after": 89,
+            "touched": 22
+          },
+          "local": {
+            "sourceNodes": 41,
+            "limit": 0.063154811,
+            "eligibleWindows": 27,
+            "old": {
+              "any": 34,
+              "exclusive": 32,
+              "reused": 2
+            },
+            "next": {
+              "any": 34,
+              "exclusive": 32,
+              "reused": 2
+            },
+            "worst": {
+              "x": 8,
+              "y": 4,
+              "size": 7,
+              "known": 8,
+              "held": 6,
+              "found": 6,
+              "lost": 0,
+              "net": 0
+            },
+            "candidates": []
+          }
+        }
+      },
+      {
+        "photo": "zinnia-bee",
+        "hash": "68f0744df31a025c1d62887c579114fe40f5bafa6b8a519002ab21fdcbab98d1",
+        "dimensions": [
+          58,
+          39
+        ],
+        "boardCap": 4,
+        "boards": 4,
+        "colorCap": 12,
+        "locked": 58,
+        "legacy": {
+          "eligible": true,
+          "reason": null,
+          "global": {
+            "before": 0.6317813311116096,
+            "after": 0.6572828563403139,
+            "referenceEdges": 311,
+            "block": false
+          },
+          "proof": {
+            "before": 184,
+            "after": 131,
+            "touched": 312
+          },
+          "local": {
+            "sourceNodes": 171,
+            "limit": 0.049481135,
+            "eligibleWindows": 98,
+            "old": {
+              "any": 129,
+              "exclusive": 112,
+              "reused": 17
+            },
+            "next": {
+              "any": 129,
+              "exclusive": 109,
+              "reused": 20
+            },
+            "worst": {
+              "x": 46,
+              "y": 0,
+              "size": 7,
+              "known": 12,
+              "held": 11,
+              "found": 10,
+              "lost": 1,
+              "net": 1
+            },
+            "candidates": []
+          }
+        },
+        "current": {
+          "eligible": true,
+          "reason": null,
+          "global": {
+            "before": 0.6317813311116096,
+            "after": 0.6330917348430647,
+            "referenceEdges": 311,
+            "block": false
+          },
+          "proof": {
+            "before": 184,
+            "after": 155,
+            "touched": 86
+          },
+          "local": {
+            "sourceNodes": 171,
+            "limit": 0.049481135,
+            "eligibleWindows": 98,
+            "old": {
+              "any": 129,
+              "exclusive": 112,
+              "reused": 17
+            },
+            "next": {
+              "any": 128,
+              "exclusive": 111,
+              "reused": 17
+            },
+            "worst": {
+              "x": 46,
+              "y": 0,
+              "size": 7,
+              "known": 12,
+              "held": 11,
+              "found": 10,
+              "lost": 1,
+              "net": 1
+            },
+            "candidates": []
+          }
+        }
+      },
+      {
+        "photo": "zinnia-bee",
+        "hash": "68f0744df31a025c1d62887c579114fe40f5bafa6b8a519002ab21fdcbab98d1",
+        "dimensions": [
+          58,
+          39
+        ],
+        "boardCap": 4,
+        "boards": 4,
+        "colorCap": 24,
+        "locked": 58,
+        "legacy": {
+          "eligible": true,
+          "reason": null,
+          "global": {
+            "before": 0.6879496402877697,
+            "after": 0.7093639969692918,
+            "referenceEdges": 311,
+            "block": false
+          },
+          "proof": {
+            "before": 276,
+            "after": 188,
+            "touched": 386
+          },
+          "local": {
+            "sourceNodes": 171,
+            "limit": 0.049481135,
+            "eligibleWindows": 131,
+            "old": {
+              "any": 159,
+              "exclusive": 144,
+              "reused": 15
+            },
+            "next": {
+              "any": 155,
+              "exclusive": 138,
+              "reused": 17
+            },
+            "worst": {
+              "x": 12,
+              "y": 4,
+              "size": 7,
+              "known": 7,
+              "held": 7,
+              "found": 4,
+              "lost": 3,
+              "net": 3
+            },
+            "candidates": []
+          }
+        },
+        "current": {
+          "eligible": true,
+          "reason": null,
+          "global": {
+            "before": 0.6879496402877697,
+            "after": 0.6881519539156157,
+            "referenceEdges": 311,
+            "block": false
+          },
+          "proof": {
+            "before": 276,
+            "after": 229,
+            "touched": 125
+          },
+          "local": {
+            "sourceNodes": 171,
+            "limit": 0.049481135,
+            "eligibleWindows": 131,
+            "old": {
+              "any": 159,
+              "exclusive": 144,
+              "reused": 15
+            },
+            "next": {
+              "any": 157,
+              "exclusive": 141,
+              "reused": 16
+            },
+            "worst": {
+              "x": 46,
+              "y": 0,
+              "size": 7,
+              "known": 12,
+              "held": 12,
+              "found": 11,
+              "lost": 1,
+              "net": 1
+            },
+            "candidates": []
+          }
+        }
+      }
+    ],
+    "summary": {
+      "cases": 24,
+      "legacy": {
+        "eligible": 19,
+        "flagged": 0,
+        "scenes": []
+      },
+      "current": {
+        "eligible": 19,
+        "flagged": 0,
+        "scenes": []
+      }
+    }
+  },
+  "priority": false
+}

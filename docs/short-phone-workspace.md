@@ -1,0 +1,7 @@
+# Keep the board usable when a phone lies sideways
+
+The existing portrait interface worked at 320×568, but at 568×320 the same real NASA example could open guided assembly with **0 px** for the pegboard. The color chips and navigation still responded, making it easy to confirm a row without seeing it. In short, wide viewports, the board now stays beside a compact, scrollable row/color rail rather than below it. The actual 568×320 regression has 131 px of drawing space with the main confirmation action still visible. The map opens as a non-destructive disclosure over the board instead of squeezing it out. Rotating while working re-fits the same canvas and doesn't move or confirm work. The original portrait layout remains the default.
+
+The short 320×256 stress viewport also exposed an overlap between the starting photo buttons and the fixed footer. Starting actions now sit above that footer and longer introductory material remains scrollable. In the paper dialog, choosing physical pitch brings the field into view without unexpectedly focusing it or opening a keyboard. These changes don't alter a chart's pixels, stock, confirmed rows or PDF settings.
+
+`node test/short-phone.browser.js` exercises the true browser workbench, the phone-width landscape-to-portrait transition, board map/numbering, a real 5.5 mm PDF, and a native photo chooser in the stress viewport. This is a quantified browser layout check, not physical phone or OS keyboard testing.

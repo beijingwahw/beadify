@@ -1,0 +1,64 @@
+diff --git a/public/js/apex.js b/public/js/apex.js
+index cbdd8b6..9c9c9aa 100644
+--- a/public/js/apex.js
++++ b/public/js/apex.js
+@@ -57,5 +57,5 @@ function isSing(S,i){
+-  const x=i%S.W;
+-  if(x>0&&S.labels[i-1]===v)return 0;
+-  if(x<S.W-1&&S.labels[i+1]===v)return 0;
+-  if(i>=S.W&&S.labels[i-S.W]===v)return 0;
+-  if(i<S.total-S.W&&S.labels[i+S.W]===v)return 0;
++  const x=i%S.W,y=(i/S.W)|0,B=S.singletonBoard;
++  if(x>0&&(!B||x%B)&&S.labels[i-1]===v)return 0;
++  if(x<S.W-1&&(!B||(x+1)%B)&&S.labels[i+1]===v)return 0;
++  if(i>=S.W&&(!B||y%B)&&S.labels[i-S.W]===v)return 0;
++  if(i<S.total-S.W&&(!B||(y+1)%B)&&S.labels[i+S.W]===v)return 0;
+@@ -131 +131 @@ function cellDeltaE(S,i,v){
+-function prepare(src,labels,pal,W,H,k,available,costs=null){
++function prepare(src,labels,pal,W,H,k,available,costs=null,stock=null,singletonBoard=0){
+@@ -150 +150,9 @@ function prepare(src,labels,pal,W,H,k,available,costs=null){
+-  const S={P,labels,valid,Tlab,FLAB,n,W,H,total,nValid,costs,middleIndependent,coarsestAliased,
++  let remaining=null;
++  if(stock!==null){
++    if(stock.length!==n||!Array.from(stock).every(v=>Number.isSafeInteger(v)&&v>=-1))throw new RangeError('experimental stock length or amount is invalid');
++    remaining=Float64Array.from(stock);
++    for(let i=0;i<total;i++)if(valid[i]&&stock[labels[i]]>=0){
++      if(--remaining[labels[i]]<0)throw new RangeError('experimental seed exceeds material stock');
++    }
++  }
++  const S={P,labels,valid,Tlab,FLAB,n,W,H,total,nValid,costs,middleIndependent,coarsestAliased,remaining,singletonBoard,
+@@ -250,0 +259,4 @@ function commitSingle(S,e){
++  if(S.remaining){
++    if(S.remaining[e.cur]>=0)S.remaining[e.cur]++;
++    if(S.remaining[e.c]>=0)S.remaining[e.c]--;
++  }
+@@ -339 +351 @@ function cpds(S,o){
+-      if(!S.valid[i])continue;
++      if(!S.valid[i]||S.experimentalLocked?.[i])continue;
+@@ -354 +366 @@ function cpds(S,o){
+-        if(c<0||c>=S.n)continue;
++        if(c<0||c>=S.n||S.remaining?.[c]===0)continue;
+@@ -364 +376 @@ function cpds(S,o){
+-      if(!S.valid[i])continue;
++      if(!S.valid[i]||S.experimentalLocked?.[i])continue;
+@@ -368 +380 @@ function cpds(S,o){
+-        if(j<0||!S.valid[j]||S.labels[i]===S.labels[j])continue;
++        if(j<0||!S.valid[j]||S.experimentalLocked?.[j]||S.labels[i]===S.labels[j])continue;
+@@ -401 +413 @@ function hpr(S,o){
+-      if(!S.valid[i]||!nearSing[i])continue;
++      if(!S.valid[i]||!nearSing[i]||S.experimentalLocked?.[i])continue;
+@@ -407 +419 @@ function hpr(S,o){
+-          const j=yy*W+xx;if(j<=i||!S.valid[j]||S.labels[i]===S.labels[j])continue;
++          const j=yy*W+xx;if(j<=i||!S.valid[j]||S.experimentalLocked?.[j]||S.labels[i]===S.labels[j])continue;
+@@ -433 +445 @@ function cellPolish(S,o){
+-      if(!S.valid[i])continue;
++      if(!S.valid[i]||S.experimentalLocked?.[i])continue;
+@@ -448 +460 @@ function cellPolish(S,o){
+-        if(c<0||c>=S.n)continue;
++        if(c<0||c>=S.n||S.remaining?.[c]===0)continue;
+@@ -472 +484,4 @@ function apex(result,src,pal,W,H,opts){
+-  const S=prepare(src,labels,pal,W,H,o.k==null?8:o.k|0,o.colors||null,o.cellCosts);
++  const S=prepare(src,labels,pal,W,H,o.k==null?8:o.k|0,o.colors||null,o.cellCosts,o.experimentalStock??null,o.experimentalBoard===29?29:0);
++  const locked=o.experimentalLocked;
++  if(locked&&locked.length!==total)throw new RangeError('experimental locking mask size mismatch');
++  S.experimentalLocked=locked||null;

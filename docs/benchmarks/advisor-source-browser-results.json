@@ -1,0 +1,673 @@
+{
+  "source": "actual local browser flows at 390x844; Chromium timing is simulated CPU, deep/offline runs functional; no hardware timings",
+  "arms": "0 prior verified 1f8750c; 1 prototype in tree 3aab9c04d8feea6cdab5dcfe4be29200b61de2f0",
+  "tests": {
+    "paired-wide-prep": [
+      {
+        "id": "wide",
+        "mode": "cold",
+        "engine": "chromium",
+        "arm": 0,
+        "i": 0,
+        "proof": "054d2cfff2b8643065c6d424fa9c31dd754fdf2875b03adab8f063f9f26796fc",
+        "scans": 1,
+        "prepRaw": 0,
+        "prepBands": 0,
+        "advisorRaw": 0,
+        "prepareTime": 3319.2000000029802,
+        "timing": 3319.2000000029802,
+        "tasks": [
+          2649,
+          135,
+          127,
+          145,
+          125
+        ],
+        "longest": 2649
+      },
+      {
+        "id": "wide",
+        "mode": "cold",
+        "engine": "chromium",
+        "arm": 1,
+        "i": 0,
+        "proof": "054d2cfff2b8643065c6d424fa9c31dd754fdf2875b03adab8f063f9f26796fc",
+        "scans": 1,
+        "prepRaw": 0,
+        "prepBands": 0,
+        "advisorRaw": 1,
+        "prepareTime": 1747.5,
+        "timing": 1747.5,
+        "tasks": [
+          750
+        ],
+        "longest": 750
+      },
+      {
+        "id": "wide",
+        "mode": "cold",
+        "engine": "chromium",
+        "arm": 1,
+        "i": 1,
+        "proof": "054d2cfff2b8643065c6d424fa9c31dd754fdf2875b03adab8f063f9f26796fc",
+        "scans": 1,
+        "prepRaw": 0,
+        "prepBands": 0,
+        "advisorRaw": 1,
+        "prepareTime": 2552.7999999970198,
+        "timing": 2552.7999999970198,
+        "tasks": [
+          1437
+        ],
+        "longest": 1437
+      },
+      {
+        "id": "wide",
+        "mode": "cold",
+        "engine": "chromium",
+        "arm": 0,
+        "i": 1,
+        "proof": "054d2cfff2b8643065c6d424fa9c31dd754fdf2875b03adab8f063f9f26796fc",
+        "scans": 1,
+        "prepRaw": 0,
+        "prepBands": 0,
+        "advisorRaw": 0,
+        "prepareTime": 3140.6999999955297,
+        "timing": 3140.6999999955297,
+        "tasks": [
+          2516,
+          124,
+          129,
+          137,
+          112
+        ],
+        "longest": 2516
+      },
+      {
+        "id": "wide",
+        "mode": "cold",
+        "engine": "chromium",
+        "pairs": 2,
+        "prior": {
+          "longest": 2582.5,
+          "timing": 3229.949999999255
+        },
+        "after": {
+          "longest": 1093.5,
+          "timing": 2150.14999999851
+        },
+        "gate": true
+      }
+    ],
+    "paired-tall-prep": [
+      {
+        "id": "tall",
+        "mode": "cold",
+        "engine": "chromium",
+        "arm": 0,
+        "i": 0,
+        "proof": "4f4cecf151e70f1f52b4b92be6323fa2488588b0b726970184744a905e2c730c",
+        "scans": 1,
+        "prepRaw": 0,
+        "prepBands": 0,
+        "advisorRaw": 0,
+        "prepareTime": 3577.7000000029802,
+        "timing": 3577.7000000029802,
+        "tasks": [
+          2840,
+          132,
+          141,
+          191,
+          181
+        ],
+        "longest": 2840
+      },
+      {
+        "id": "tall",
+        "mode": "cold",
+        "engine": "chromium",
+        "arm": 1,
+        "i": 0,
+        "proof": "4f4cecf151e70f1f52b4b92be6323fa2488588b0b726970184744a905e2c730c",
+        "scans": 1,
+        "prepRaw": 0,
+        "prepBands": 0,
+        "advisorRaw": 1,
+        "prepareTime": 1277.7000000029802,
+        "timing": 1277.7000000029802,
+        "tasks": [
+          544
+        ],
+        "longest": 544
+      },
+      {
+        "id": "tall",
+        "mode": "cold",
+        "engine": "chromium",
+        "arm": 1,
+        "i": 1,
+        "proof": "4f4cecf151e70f1f52b4b92be6323fa2488588b0b726970184744a905e2c730c",
+        "scans": 1,
+        "prepRaw": 0,
+        "prepBands": 0,
+        "advisorRaw": 1,
+        "prepareTime": 1633.3999999985099,
+        "timing": 1633.3999999985099,
+        "tasks": [
+          801
+        ],
+        "longest": 801
+      },
+      {
+        "id": "tall",
+        "mode": "cold",
+        "engine": "chromium",
+        "arm": 0,
+        "i": 1,
+        "proof": "4f4cecf151e70f1f52b4b92be6323fa2488588b0b726970184744a905e2c730c",
+        "scans": 1,
+        "prepRaw": 0,
+        "prepBands": 0,
+        "advisorRaw": 0,
+        "prepareTime": 3421.5,
+        "timing": 3421.5,
+        "tasks": [
+          2846,
+          116,
+          155,
+          87,
+          98
+        ],
+        "longest": 2846
+      },
+      {
+        "id": "tall",
+        "mode": "cold",
+        "engine": "chromium",
+        "pairs": 2,
+        "prior": {
+          "longest": 2843,
+          "timing": 3499.60000000149
+        },
+        "after": {
+          "longest": 672.5,
+          "timing": 1455.550000000745
+        },
+        "gate": true
+      }
+    ],
+    "paired-wide-full": [
+      {
+        "id": "wide",
+        "mode": "cold",
+        "engine": "chromium",
+        "arm": 0,
+        "i": 0,
+        "proof": "bcde887dbc4eda5166dd29ed4f11297e022a39d72023613d02b5e34886b5bc44",
+        "prepRaw": 0,
+        "prepBands": 0,
+        "advisorRaw": 0,
+        "scans": 1,
+        "prepareTime": 3761.0999999940395,
+        "timing": 4808.5,
+        "tasks": [
+          3160,
+          140,
+          82,
+          139,
+          101
+        ],
+        "longest": 3160
+      },
+      {
+        "id": "wide",
+        "mode": "cold",
+        "engine": "chromium",
+        "arm": 1,
+        "i": 0,
+        "proof": "bcde887dbc4eda5166dd29ed4f11297e022a39d72023613d02b5e34886b5bc44",
+        "prepRaw": 0,
+        "prepBands": 0,
+        "advisorRaw": 1,
+        "scans": 1,
+        "prepareTime": 1372.5,
+        "timing": 2481.6999999955297,
+        "tasks": [
+          456
+        ],
+        "longest": 456
+      },
+      {
+        "id": "wide",
+        "mode": "cold",
+        "engine": "chromium",
+        "arm": 1,
+        "i": 1,
+        "proof": "bcde887dbc4eda5166dd29ed4f11297e022a39d72023613d02b5e34886b5bc44",
+        "prepRaw": 0,
+        "prepBands": 0,
+        "advisorRaw": 1,
+        "scans": 1,
+        "prepareTime": 1361.9000000059605,
+        "timing": 2240.5,
+        "tasks": [
+          595,
+          63
+        ],
+        "longest": 595
+      },
+      {
+        "id": "wide",
+        "mode": "cold",
+        "engine": "chromium",
+        "arm": 0,
+        "i": 1,
+        "proof": "bcde887dbc4eda5166dd29ed4f11297e022a39d72023613d02b5e34886b5bc44",
+        "prepRaw": 0,
+        "prepBands": 0,
+        "advisorRaw": 0,
+        "scans": 1,
+        "prepareTime": 3389,
+        "timing": 4271.20000000298,
+        "tasks": [
+          2837,
+          116,
+          111,
+          57,
+          114
+        ],
+        "longest": 2837
+      },
+      {
+        "id": "wide",
+        "mode": "cold",
+        "engine": "chromium",
+        "pairs": 2,
+        "prior": {
+          "longest": 2998.5,
+          "timing": 4539.85000000149
+        },
+        "after": {
+          "longest": 525.5,
+          "timing": 2361.099999997765
+        },
+        "gate": true
+      }
+    ],
+    "paired-tall-full": [
+      {
+        "id": "tall",
+        "mode": "cold",
+        "engine": "chromium",
+        "arm": 0,
+        "i": 0,
+        "proof": "fcc5c9bb478fa0c8790f6b40aa5e3d1c134fef638eb79269b219cd91a418daff",
+        "prepRaw": 0,
+        "prepBands": 0,
+        "advisorRaw": 0,
+        "scans": 1,
+        "prepareTime": 2558.8000000044703,
+        "timing": 4489,
+        "tasks": [
+          1811,
+          125,
+          148,
+          131,
+          208
+        ],
+        "longest": 1811
+      },
+      {
+        "id": "tall",
+        "mode": "cold",
+        "engine": "chromium",
+        "arm": 1,
+        "i": 0,
+        "proof": "fcc5c9bb478fa0c8790f6b40aa5e3d1c134fef638eb79269b219cd91a418daff",
+        "prepRaw": 0,
+        "prepBands": 0,
+        "advisorRaw": 1,
+        "scans": 1,
+        "prepareTime": 1703.0999999940395,
+        "timing": 2911.6999999955297,
+        "tasks": [
+          880
+        ],
+        "longest": 880
+      },
+      {
+        "id": "tall",
+        "mode": "cold",
+        "engine": "chromium",
+        "arm": 1,
+        "i": 1,
+        "proof": "fcc5c9bb478fa0c8790f6b40aa5e3d1c134fef638eb79269b219cd91a418daff",
+        "prepRaw": 0,
+        "prepBands": 0,
+        "advisorRaw": 1,
+        "scans": 1,
+        "prepareTime": 1519.1999999955297,
+        "timing": 3218.89999999851,
+        "tasks": [
+          634
+        ],
+        "longest": 634
+      },
+      {
+        "id": "tall",
+        "mode": "cold",
+        "engine": "chromium",
+        "arm": 0,
+        "i": 1,
+        "proof": "fcc5c9bb478fa0c8790f6b40aa5e3d1c134fef638eb79269b219cd91a418daff",
+        "prepRaw": 0,
+        "prepBands": 0,
+        "advisorRaw": 0,
+        "scans": 1,
+        "prepareTime": 3085.5,
+        "timing": 5111.20000000298,
+        "tasks": [
+          2385,
+          132,
+          152,
+          159,
+          158
+        ],
+        "longest": 2385
+      },
+      {
+        "id": "tall",
+        "mode": "cold",
+        "engine": "chromium",
+        "pairs": 2,
+        "prior": {
+          "longest": 2098,
+          "timing": 4800.10000000149
+        },
+        "after": {
+          "longest": 757,
+          "timing": 3065.2999999970198
+        },
+        "gate": true
+      }
+    ],
+    "paired-small-cold-guard": [
+      {
+        "id": "small",
+        "mode": "cold",
+        "engine": "chromium",
+        "arm": 0,
+        "i": 0,
+        "proof": "7fdf6b0f20618011ab5b9df68fe74663d6129dcbb869fe3140f85cc2db3a7d4e",
+        "prepRaw": 0,
+        "prepBands": 0,
+        "advisorRaw": 0,
+        "scans": 1,
+        "prepareTime": 315.5,
+        "timing": 1819.7999999970198,
+        "tasks": [
+          71,
+          87
+        ],
+        "longest": 87
+      },
+      {
+        "id": "small",
+        "mode": "cold",
+        "engine": "chromium",
+        "arm": 1,
+        "i": 0,
+        "proof": "7fdf6b0f20618011ab5b9df68fe74663d6129dcbb869fe3140f85cc2db3a7d4e",
+        "prepRaw": 0,
+        "prepBands": 0,
+        "advisorRaw": 0,
+        "scans": 1,
+        "prepareTime": 415,
+        "timing": 1853.2000000029802,
+        "tasks": [
+          82,
+          62
+        ],
+        "longest": 82
+      },
+      {
+        "id": "small",
+        "mode": "cold",
+        "engine": "chromium",
+        "pairs": 1,
+        "prior": {
+          "longest": 87,
+          "timing": 1819.7999999970198
+        },
+        "after": {
+          "longest": 82,
+          "timing": 1853.2000000029802
+        },
+        "gate": false
+      }
+    ],
+    "paired-wide-warm-guard": [
+      {
+        "id": "wide",
+        "mode": "warm",
+        "engine": "chromium",
+        "arm": 0,
+        "i": 0,
+        "proof": "bcde887dbc4eda5166dd29ed4f11297e022a39d72023613d02b5e34886b5bc44",
+        "prepRaw": 0,
+        "prepBands": 0,
+        "advisorRaw": 0,
+        "scans": 1,
+        "prepareTime": 2978.60000000149,
+        "timing": 6207.69999999553,
+        "tasks": [
+          503,
+          354,
+          601,
+          280,
+          236,
+          78
+        ],
+        "longest": 601
+      },
+      {
+        "id": "wide",
+        "mode": "warm",
+        "engine": "chromium",
+        "arm": 1,
+        "i": 0,
+        "proof": "bcde887dbc4eda5166dd29ed4f11297e022a39d72023613d02b5e34886b5bc44",
+        "prepRaw": 0,
+        "prepBands": 0,
+        "advisorRaw": 0,
+        "scans": 1,
+        "prepareTime": 927.0999999940395,
+        "timing": 1838.8999999985099,
+        "tasks": [
+          121,
+          92,
+          99,
+          102,
+          356,
+          51
+        ],
+        "longest": 356
+      },
+      {
+        "id": "wide",
+        "mode": "warm",
+        "engine": "chromium",
+        "pairs": 1,
+        "prior": {
+          "longest": 601,
+          "timing": 6207.69999999553
+        },
+        "after": {
+          "longest": 356,
+          "timing": 1838.8999999985099
+        },
+        "gate": true
+      }
+    ],
+    "paired-wide-deep-offline": [
+      {
+        "id": "wide",
+        "mode": "cold",
+        "engine": "chromium",
+        "arm": 0,
+        "i": 0,
+        "proof": "9a66e91f511217774fbc696b48271dc9adfeb161a233871826874a075d627ccc",
+        "prepRaw": 0,
+        "prepBands": 0,
+        "advisorRaw": 0,
+        "scans": 1,
+        "prepareTime": 3592.8000000044703,
+        "timing": 4623.89999999851,
+        "tasks": [
+          3012,
+          80,
+          102,
+          136,
+          115,
+          63
+        ],
+        "longest": 3012
+      },
+      {
+        "id": "wide",
+        "mode": "cold",
+        "engine": "chromium",
+        "arm": 1,
+        "i": 0,
+        "proof": "9a66e91f511217774fbc696b48271dc9adfeb161a233871826874a075d627ccc",
+        "prepRaw": 0,
+        "prepBands": 0,
+        "advisorRaw": 1,
+        "scans": 1,
+        "prepareTime": 1403,
+        "timing": 2614.89999999851,
+        "tasks": [
+          794
+        ],
+        "longest": 794
+      },
+      {
+        "id": "wide",
+        "mode": "cold",
+        "engine": "chromium",
+        "pairs": 1,
+        "prior": {
+          "longest": 3012,
+          "timing": 4623.89999999851
+        },
+        "after": {
+          "longest": 794,
+          "timing": 2614.89999999851
+        },
+        "gate": true
+      }
+    ],
+    "firefox-wide-full": [
+      {
+        "id": "wide",
+        "mode": "cold",
+        "engine": "firefox",
+        "arm": 0,
+        "i": 0,
+        "proof": "33e392dc42816ca7d3527b09527884b1e6097f7f38e7bccd23f27ce7af9dd448",
+        "prepRaw": 0,
+        "prepBands": 0,
+        "advisorRaw": 0,
+        "scans": 1,
+        "prepareTime": 803,
+        "timing": 1596,
+        "tasks": [],
+        "longest": 0
+      },
+      {
+        "id": "wide",
+        "mode": "cold",
+        "engine": "firefox",
+        "arm": 1,
+        "i": 0,
+        "proof": "33e392dc42816ca7d3527b09527884b1e6097f7f38e7bccd23f27ce7af9dd448",
+        "prepRaw": 0,
+        "prepBands": 0,
+        "advisorRaw": 1,
+        "scans": 1,
+        "prepareTime": 739,
+        "timing": 1504,
+        "tasks": [],
+        "longest": 0
+      },
+      {
+        "id": "wide",
+        "mode": "cold",
+        "engine": "firefox",
+        "pairs": 1,
+        "prior": {
+          "longest": 0,
+          "timing": 1596
+        },
+        "after": {
+          "longest": 0,
+          "timing": 1504
+        },
+        "gate": true
+      }
+    ],
+    "webkit-wide-full": [
+      {
+        "id": "wide",
+        "mode": "cold",
+        "engine": "webkit",
+        "arm": 0,
+        "i": 0,
+        "proof": "5095714d247614ee7960e3835aa028e3bda253faba0cf82120767edf4b0994bb",
+        "prepRaw": 0,
+        "prepBands": 0,
+        "advisorRaw": 0,
+        "scans": 1,
+        "prepareTime": 905,
+        "timing": 2273,
+        "tasks": [],
+        "longest": 0
+      },
+      {
+        "id": "wide",
+        "mode": "cold",
+        "engine": "webkit",
+        "arm": 1,
+        "i": 0,
+        "proof": "5095714d247614ee7960e3835aa028e3bda253faba0cf82120767edf4b0994bb",
+        "prepRaw": 0,
+        "prepBands": 0,
+        "advisorRaw": 1,
+        "scans": 1,
+        "prepareTime": 753,
+        "timing": 1742,
+        "tasks": [],
+        "longest": 0
+      },
+      {
+        "id": "wide",
+        "mode": "cold",
+        "engine": "webkit",
+        "pairs": 1,
+        "prior": {
+          "longest": 0,
+          "timing": 2273
+        },
+        "after": {
+          "longest": 0,
+          "timing": 1742
+        },
+        "gate": true
+      }
+    ]
+  },
+  "recovery": [
+    "chromium cancel per-size rows, photo identity, completed default grid, and PDF all match reference after recovery",
+    "chromium blocked per-size rows, photo identity, completed default grid, and PDF all match reference after recovery"
+  ]
+}

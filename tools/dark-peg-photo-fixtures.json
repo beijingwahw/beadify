@@ -1,0 +1,20 @@
+[
+  {
+    "id": "handset",
+    "file": "handset.png",
+    "matte": "author",
+    "sha256": "1fb6a7130f2b9e0f02c91732d11017ef923226dbfd0371c6a3a77985e19a9164",
+    "by": "Drummyfish",
+    "source": "https://commons.wikimedia.org/wiki/File:Nokia_6600_transparent.png",
+    "license": "https://creativecommons.org/publicdomain/zero/1.0/"
+  },
+  {
+    "id": "camera",
+    "file": "news-camera.png",
+    "matte": "author",
+    "sha256": "85c4360eac688b252d304dd6e1acb93d2774f4bae9b753c1937b71cd4117c2cd",
+    "by": "MatthewHoobin",
+    "source": "https://commons.wikimedia.org/wiki/File:News_camera_(with_transparent_background).png",
+    "license": "https://creativecommons.org/licenses/by-sa/4.0/"
+  }
+]

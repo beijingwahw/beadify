@@ -1,0 +1,12 @@
+'use strict';
+const assert=require('node:assert/strict');
+const {reference,lateSrgb,effectiveXyz,patternScore,earlySrgbError,direct}=require('../tools/wide-profile-metrics.js');
+const white=new Uint8ClampedArray(16).fill(255),ref=reference(white,2,2),valid=effectiveXyz([[1,1,1],[0,0,0]]);
+assert.ok(patternScore(ref,Int32Array.of(0,0,0,0),valid).near<1e-10);
+assert.ok(earlySrgbError(ref,white)<1e-10);
+assert.deepEqual(lateSrgb(white).rgba,white);
+assert.deepEqual(direct(ref,Int32Array.of(1,0,1,0),valid),Int32Array.of(0,0,0,0));
+const green=Uint8ClampedArray.of(0,255,0,255);
+assert.equal(lateSrgb(green).outside,1);
+assert.ok(earlySrgbError(reference(green,1,1),lateSrgb(green).rgba)>0,'actual P3 green is not the same as the clipped sRGB primary');
+console.log('wide color oracle: D65 white point agrees, clipped P3 green distinguishable, direct matches stay in original subset');

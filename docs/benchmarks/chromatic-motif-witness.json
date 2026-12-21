@@ -1,0 +1,2834 @@
+{
+  "fixtures": [
+    {
+      "id": "apollo-moonwalker",
+      "sha256": "5faf379bb46f48ef253ce0d8f2db0a4a716d833932b8c8d2362a4ab9631edcd3"
+    },
+    {
+      "id": "artemis-earthrise",
+      "sha256": "baa407f00962fa70cf5eeb35f7139a352a0f9d637ca529ed6f491aac93baa778"
+    },
+    {
+      "id": "ocean-city-heron",
+      "sha256": "71cad446afee0e846f3acd93d0582f016dd22d3d77c64c93b2b88b3978d974c5"
+    },
+    {
+      "id": "himalaya-snow",
+      "sha256": "e8ce1035c7e6764f6bcdaafae60b92ab6ea668d7a44d0a74c11b015462aceb03"
+    },
+    {
+      "id": "arches-milkyway",
+      "sha256": "0aae150c15f46e80046f00b37df405f7c82b307e8a6b94db07c90ee99a09156e"
+    },
+    {
+      "id": "zinnia-bee",
+      "sha256": "68f0744df31a025c1d62887c579114fe40f5bafa6b8a519002ab21fdcbab98d1"
+    }
+  ],
+  "cases": [
+    {
+      "photo": "apollo-moonwalker",
+      "w": 28,
+      "h": 29,
+      "boardCap": 1,
+      "boards": 1,
+      "k": 12,
+      "rejected": null,
+      "singlesSaved": 11,
+      "signedLChange": 0,
+      "hue": [
+        {
+          "stride": 1,
+          "min": 5,
+          "axes": [
+            {
+              "axis": "horizontal",
+              "marked": 0,
+              "retained": 0,
+              "earlier": 0,
+              "lost": 0,
+              "gained": 0,
+              "turned": 0,
+              "faded": 0,
+              "coherentLosses": 0,
+              "longestLoss": 0,
+              "examples": []
+            },
+            {
+              "axis": "vertical",
+              "marked": 0,
+              "retained": 0,
+              "earlier": 0,
+              "lost": 0,
+              "gained": 0,
+              "turned": 0,
+              "faded": 0,
+              "coherentLosses": 0,
+              "longestLoss": 0,
+              "examples": []
+            }
+          ]
+        },
+        {
+          "stride": 1,
+          "min": 3,
+          "axes": [
+            {
+              "axis": "horizontal",
+              "marked": 2,
+              "retained": 2,
+              "earlier": 2,
+              "lost": 0,
+              "gained": 0,
+              "turned": 0,
+              "faded": 0,
+              "coherentLosses": 0,
+              "longestLoss": 0,
+              "examples": []
+            },
+            {
+              "axis": "vertical",
+              "marked": 0,
+              "retained": 0,
+              "earlier": 0,
+              "lost": 0,
+              "gained": 0,
+              "turned": 0,
+              "faded": 0,
+              "coherentLosses": 0,
+              "longestLoss": 0,
+              "examples": []
+            }
+          ]
+        },
+        {
+          "stride": 1,
+          "min": 8,
+          "axes": [
+            {
+              "axis": "horizontal",
+              "marked": 0,
+              "retained": 0,
+              "earlier": 0,
+              "lost": 0,
+              "gained": 0,
+              "turned": 0,
+              "faded": 0,
+              "coherentLosses": 0,
+              "longestLoss": 0,
+              "examples": []
+            },
+            {
+              "axis": "vertical",
+              "marked": 0,
+              "retained": 0,
+              "earlier": 0,
+              "lost": 0,
+              "gained": 0,
+              "turned": 0,
+              "faded": 0,
+              "coherentLosses": 0,
+              "longestLoss": 0,
+              "examples": []
+            }
+          ]
+        },
+        {
+          "stride": 2,
+          "min": 5,
+          "axes": [
+            {
+              "axis": "horizontal",
+              "marked": 0,
+              "retained": 0,
+              "earlier": 0,
+              "lost": 0,
+              "gained": 0,
+              "turned": 0,
+              "faded": 0,
+              "coherentLosses": 0,
+              "longestLoss": 0,
+              "examples": []
+            },
+            {
+              "axis": "vertical",
+              "marked": 0,
+              "retained": 0,
+              "earlier": 0,
+              "lost": 0,
+              "gained": 0,
+              "turned": 0,
+              "faded": 0,
+              "coherentLosses": 0,
+              "longestLoss": 0,
+              "examples": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "photo": "apollo-moonwalker",
+      "w": 28,
+      "h": 29,
+      "boardCap": 1,
+      "boards": 1,
+      "k": 24,
+      "rejected": null,
+      "singlesSaved": 37,
+      "signedLChange": 0.016043,
+      "hue": [
+        {
+          "stride": 1,
+          "min": 5,
+          "axes": [
+            {
+              "axis": "horizontal",
+              "marked": 0,
+              "retained": 0,
+              "earlier": 0,
+              "lost": 0,
+              "gained": 0,
+              "turned": 0,
+              "faded": 0,
+              "coherentLosses": 0,
+              "longestLoss": 0,
+              "examples": []
+            },
+            {
+              "axis": "vertical",
+              "marked": 0,
+              "retained": 0,
+              "earlier": 0,
+              "lost": 0,
+              "gained": 0,
+              "turned": 0,
+              "faded": 0,
+              "coherentLosses": 0,
+              "longestLoss": 0,
+              "examples": []
+            }
+          ]
+        },
+        {
+          "stride": 1,
+          "min": 3,
+          "axes": [
+            {
+              "axis": "horizontal",
+              "marked": 2,
+              "retained": 0,
+              "earlier": 0,
+              "lost": 0,
+              "gained": 0,
+              "turned": 0,
+              "faded": 0,
+              "coherentLosses": 0,
+              "longestLoss": 0,
+              "examples": []
+            },
+            {
+              "axis": "vertical",
+              "marked": 0,
+              "retained": 0,
+              "earlier": 0,
+              "lost": 0,
+              "gained": 0,
+              "turned": 0,
+              "faded": 0,
+              "coherentLosses": 0,
+              "longestLoss": 0,
+              "examples": []
+            }
+          ]
+        },
+        {
+          "stride": 1,
+          "min": 8,
+          "axes": [
+            {
+              "axis": "horizontal",
+              "marked": 0,
+              "retained": 0,
+              "earlier": 0,
+              "lost": 0,
+              "gained": 0,
+              "turned": 0,
+              "faded": 0,
+              "coherentLosses": 0,
+              "longestLoss": 0,
+              "examples": []
+            },
+            {
+              "axis": "vertical",
+              "marked": 0,
+              "retained": 0,
+              "earlier": 0,
+              "lost": 0,
+              "gained": 0,
+              "turned": 0,
+              "faded": 0,
+              "coherentLosses": 0,
+              "longestLoss": 0,
+              "examples": []
+            }
+          ]
+        },
+        {
+          "stride": 2,
+          "min": 5,
+          "axes": [
+            {
+              "axis": "horizontal",
+              "marked": 0,
+              "retained": 0,
+              "earlier": 0,
+              "lost": 0,
+              "gained": 0,
+              "turned": 0,
+              "faded": 0,
+              "coherentLosses": 0,
+              "longestLoss": 0,
+              "examples": []
+            },
+            {
+              "axis": "vertical",
+              "marked": 0,
+              "retained": 0,
+              "earlier": 0,
+              "lost": 0,
+              "gained": 0,
+              "turned": 0,
+              "faded": 0,
+              "coherentLosses": 0,
+              "longestLoss": 0,
+              "examples": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "photo": "apollo-moonwalker",
+      "w": 55,
+      "h": 58,
+      "boardCap": 4,
+      "boards": 4,
+      "k": 12,
+      "rejected": null,
+      "singlesSaved": 64,
+      "signedLChange": -0.001225,
+      "hue": [
+        {
+          "stride": 1,
+          "min": 5,
+          "axes": [
+            {
+              "axis": "horizontal",
+              "marked": 4,
+              "retained": 1,
+              "earlier": 1,
+              "lost": 0,
+              "gained": 0,
+              "turned": 0,
+              "faded": 0,
+              "coherentLosses": 0,
+              "longestLoss": 0,
+              "examples": []
+            },
+            {
+              "axis": "vertical",
+              "marked": 4,
+              "retained": 0,
+              "earlier": 0,
+              "lost": 0,
+              "gained": 0,
+              "turned": 0,
+              "faded": 0,
+              "coherentLosses": 0,
+              "longestLoss": 0,
+              "examples": []
+            }
+          ]
+        },
+        {
+          "stride": 1,
+          "min": 3,
+          "axes": [
+            {
+              "axis": "horizontal",
+              "marked": 15,
+              "retained": 9,
+              "earlier": 9,
+              "lost": 0,
+              "gained": 0,
+              "turned": 0,
+              "faded": 0,
+              "coherentLosses": 0,
+              "longestLoss": 0,
+              "examples": []
+            },
+            {
+              "axis": "vertical",
+              "marked": 13,
+              "retained": 5,
+              "earlier": 5,
+              "lost": 0,
+              "gained": 0,
+              "turned": 0,
+              "faded": 0,
+              "coherentLosses": 0,
+              "longestLoss": 0,
+              "examples": []
+            }
+          ]
+        },
+        {
+          "stride": 1,
+          "min": 8,
+          "axes": [
+            {
+              "axis": "horizontal",
+              "marked": 0,
+              "retained": 0,
+              "earlier": 0,
+              "lost": 0,
+              "gained": 0,
+              "turned": 0,
+              "faded": 0,
+              "coherentLosses": 0,
+              "longestLoss": 0,
+              "examples": []
+            },
+            {
+              "axis": "vertical",
+              "marked": 1,
+              "retained": 0,
+              "earlier": 0,
+              "lost": 0,
+              "gained": 0,
+              "turned": 0,
+              "faded": 0,
+              "coherentLosses": 0,
+              "longestLoss": 0,
+              "examples": []
+            }
+          ]
+        },
+        {
+          "stride": 2,
+          "min": 5,
+          "axes": [
+            {
+              "axis": "horizontal",
+              "marked": 0,
+              "retained": 0,
+              "earlier": 0,
+              "lost": 0,
+              "gained": 0,
+              "turned": 0,
+              "faded": 0,
+              "coherentLosses": 0,
+              "longestLoss": 0,
+              "examples": []
+            },
+            {
+              "axis": "vertical",
+              "marked": 3,
+              "retained": 1,
+              "earlier": 1,
+              "lost": 0,
+              "gained": 0,
+              "turned": 0,
+              "faded": 0,
+              "coherentLosses": 0,
+              "longestLoss": 0,
+              "examples": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "photo": "apollo-moonwalker",
+      "w": 55,
+      "h": 58,
+      "boardCap": 4,
+      "boards": 4,
+      "k": 24,
+      "rejected": null,
+      "singlesSaved": 180,
+      "signedLChange": -0.000699,
+      "hue": [
+        {
+          "stride": 1,
+          "min": 5,
+          "axes": [
+            {
+              "axis": "horizontal",
+              "marked": 4,
+              "retained": 4,
+              "earlier": 4,
+              "lost": 0,
+              "gained": 0,
+              "turned": 0,
+              "faded": 0,
+              "coherentLosses": 0,
+              "longestLoss": 0,
+              "examples": []
+            },
+            {
+              "axis": "vertical",
+              "marked": 4,
+              "retained": 0,
+              "earlier": 0,
+              "lost": 0,
+              "gained": 0,
+              "turned": 0,
+              "faded": 0,
+              "coherentLosses": 0,
+              "longestLoss": 0,
+              "examples": []
+            }
+          ]
+        },
+        {
+          "stride": 1,
+          "min": 3,
+          "axes": [
+            {
+              "axis": "horizontal",
+              "marked": 15,
+              "retained": 13,
+              "earlier": 13,
+              "lost": 0,
+              "gained": 0,
+              "turned": 0,
+              "faded": 0,
+              "coherentLosses": 0,
+              "longestLoss": 0,
+              "examples": []
+            },
+            {
+              "axis": "vertical",
+              "marked": 13,
+              "retained": 6,
+              "earlier": 7,
+              "lost": 1,
+              "gained": 0,
+              "turned": 0,
+              "faded": 1,
+              "coherentLosses": 0,
+              "longestLoss": 0,
+              "examples": []
+            }
+          ]
+        },
+        {
+          "stride": 1,
+          "min": 8,
+          "axes": [
+            {
+              "axis": "horizontal",
+              "marked": 0,
+              "retained": 0,
+              "earlier": 0,
+              "lost": 0,
+              "gained": 0,
+              "turned": 0,
+              "faded": 0,
+              "coherentLosses": 0,
+              "longestLoss": 0,
+              "examples": []
+            },
+            {
+              "axis": "vertical",
+              "marked": 1,
+              "retained": 0,
+              "earlier": 0,
+              "lost": 0,
+              "gained": 0,
+              "turned": 0,
+              "faded": 0,
+              "coherentLosses": 0,
+              "longestLoss": 0,
+              "examples": []
+            }
+          ]
+        },
+        {
+          "stride": 2,
+          "min": 5,
+          "axes": [
+            {
+              "axis": "horizontal",
+              "marked": 0,
+              "retained": 0,
+              "earlier": 0,
+              "lost": 0,
+              "gained": 0,
+              "turned": 0,
+              "faded": 0,
+              "coherentLosses": 0,
+              "longestLoss": 0,
+              "examples": []
+            },
+            {
+              "axis": "vertical",
+              "marked": 3,
+              "retained": 0,
+              "earlier": 0,
+              "lost": 0,
+              "gained": 0,
+              "turned": 0,
+              "faded": 0,
+              "coherentLosses": 0,
+              "longestLoss": 0,
+              "examples": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "photo": "artemis-earthrise",
+      "w": 19,
+      "h": 28,
+      "boardCap": 1,
+      "boards": 1,
+      "k": 12,
+      "rejected": "no-gain"
+    },
+    {
+      "photo": "artemis-earthrise",
+      "w": 19,
+      "h": 28,
+      "boardCap": 1,
+      "boards": 1,
+      "k": 24,
+      "rejected": "no-gain"
+    },
+    {
+      "photo": "artemis-earthrise",
+      "w": 39,
+      "h": 58,
+      "boardCap": 4,
+      "boards": 4,
+      "k": 12,
+      "rejected": "no-gain"
+    },
+    {
+      "photo": "artemis-earthrise",
+      "w": 39,
+      "h": 58,
+      "boardCap": 4,
+      "boards": 4,
+      "k": 24,
+      "rejected": "no-gain"
+    },
+    {
+      "photo": "ocean-city-heron",
+      "w": 29,
+      "h": 19,
+      "boardCap": 1,
+      "boards": 1,
+      "k": 12,
+      "rejected": null,
+      "singlesSaved": 14,
+      "signedLChange": 0.019974,
+      "hue": [
+        {
+          "stride": 1,
+          "min": 5,
+          "axes": [
+            {
+              "axis": "horizontal",
+              "marked": 0,
+              "retained": 0,
+              "earlier": 0,
+              "lost": 0,
+              "gained": 0,
+              "turned": 0,
+              "faded": 0,
+              "coherentLosses": 0,
+              "longestLoss": 0,
+              "examples": []
+            },
+            {
+              "axis": "vertical",
+              "marked": 1,
+              "retained": 0,
+              "earlier": 0,
+              "lost": 0,
+              "gained": 0,
+              "turned": 0,
+              "faded": 0,
+              "coherentLosses": 0,
+              "longestLoss": 0,
+              "examples": []
+            }
+          ]
+        },
+        {
+          "stride": 1,
+          "min": 3,
+          "axes": [
+            {
+              "axis": "horizontal",
+              "marked": 6,
+              "retained": 0,
+              "earlier": 0,
+              "lost": 0,
+              "gained": 0,
+              "turned": 0,
+              "faded": 0,
+              "coherentLosses": 0,
+              "longestLoss": 0,
+              "examples": []
+            },
+            {
+              "axis": "vertical",
+              "marked": 4,
+              "retained": 0,
+              "earlier": 0,
+              "lost": 0,
+              "gained": 0,
+              "turned": 0,
+              "faded": 0,
+              "coherentLosses": 0,
+              "longestLoss": 0,
+              "examples": []
+            }
+          ]
+        },
+        {
+          "stride": 1,
+          "min": 8,
+          "axes": [
+            {
+              "axis": "horizontal",
+              "marked": 0,
+              "retained": 0,
+              "earlier": 0,
+              "lost": 0,
+              "gained": 0,
+              "turned": 0,
+              "faded": 0,
+              "coherentLosses": 0,
+              "longestLoss": 0,
+              "examples": []
+            },
+            {
+              "axis": "vertical",
+              "marked": 0,
+              "retained": 0,
+              "earlier": 0,
+              "lost": 0,
+              "gained": 0,
+              "turned": 0,
+              "faded": 0,
+              "coherentLosses": 0,
+              "longestLoss": 0,
+              "examples": []
+            }
+          ]
+        },
+        {
+          "stride": 2,
+          "min": 5,
+          "axes": [
+            {
+              "axis": "horizontal",
+              "marked": 0,
+              "retained": 0,
+              "earlier": 0,
+              "lost": 0,
+              "gained": 0,
+              "turned": 0,
+              "faded": 0,
+              "coherentLosses": 0,
+              "longestLoss": 0,
+              "examples": []
+            },
+            {
+              "axis": "vertical",
+              "marked": 0,
+              "retained": 0,
+              "earlier": 0,
+              "lost": 0,
+              "gained": 0,
+              "turned": 0,
+              "faded": 0,
+              "coherentLosses": 0,
+              "longestLoss": 0,
+              "examples": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "photo": "ocean-city-heron",
+      "w": 29,
+      "h": 19,
+      "boardCap": 1,
+      "boards": 1,
+      "k": 24,
+      "rejected": null,
+      "singlesSaved": 23,
+      "signedLChange": 0.0064,
+      "hue": [
+        {
+          "stride": 1,
+          "min": 5,
+          "axes": [
+            {
+              "axis": "horizontal",
+              "marked": 0,
+              "retained": 0,
+              "earlier": 0,
+              "lost": 0,
+              "gained": 0,
+              "turned": 0,
+              "faded": 0,
+              "coherentLosses": 0,
+              "longestLoss": 0,
+              "examples": []
+            },
+            {
+              "axis": "vertical",
+              "marked": 1,
+              "retained": 0,
+              "earlier": 0,
+              "lost": 0,
+              "gained": 0,
+              "turned": 0,
+              "faded": 0,
+              "coherentLosses": 0,
+              "longestLoss": 0,
+              "examples": []
+            }
+          ]
+        },
+        {
+          "stride": 1,
+          "min": 3,
+          "axes": [
+            {
+              "axis": "horizontal",
+              "marked": 6,
+              "retained": 0,
+              "earlier": 0,
+              "lost": 0,
+              "gained": 0,
+              "turned": 0,
+              "faded": 0,
+              "coherentLosses": 0,
+              "longestLoss": 0,
+              "examples": []
+            },
+            {
+              "axis": "vertical",
+              "marked": 4,
+              "retained": 1,
+              "earlier": 1,
+              "lost": 0,
+              "gained": 0,
+              "turned": 0,
+              "faded": 0,
+              "coherentLosses": 0,
+              "longestLoss": 0,
+              "examples": []
+            }
+          ]
+        },
+        {
+          "stride": 1,
+          "min": 8,
+          "axes": [
+            {
+              "axis": "horizontal",
+              "marked": 0,
+              "retained": 0,
+              "earlier": 0,
+              "lost": 0,
+              "gained": 0,
+              "turned": 0,
+              "faded": 0,
+              "coherentLosses": 0,
+              "longestLoss": 0,
+              "examples": []
+            },
+            {
+              "axis": "vertical",
+              "marked": 0,
+              "retained": 0,
+              "earlier": 0,
+              "lost": 0,
+              "gained": 0,
+              "turned": 0,
+              "faded": 0,
+              "coherentLosses": 0,
+              "longestLoss": 0,
+              "examples": []
+            }
+          ]
+        },
+        {
+          "stride": 2,
+          "min": 5,
+          "axes": [
+            {
+              "axis": "horizontal",
+              "marked": 0,
+              "retained": 0,
+              "earlier": 0,
+              "lost": 0,
+              "gained": 0,
+              "turned": 0,
+              "faded": 0,
+              "coherentLosses": 0,
+              "longestLoss": 0,
+              "examples": []
+            },
+            {
+              "axis": "vertical",
+              "marked": 0,
+              "retained": 0,
+              "earlier": 0,
+              "lost": 0,
+              "gained": 0,
+              "turned": 0,
+              "faded": 0,
+              "coherentLosses": 0,
+              "longestLoss": 0,
+              "examples": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "photo": "ocean-city-heron",
+      "w": 58,
+      "h": 39,
+      "boardCap": 4,
+      "boards": 4,
+      "k": 12,
+      "rejected": null,
+      "singlesSaved": 35,
+      "signedLChange": 0.038377,
+      "hue": [
+        {
+          "stride": 1,
+          "min": 5,
+          "axes": [
+            {
+              "axis": "horizontal",
+              "marked": 15,
+              "retained": 0,
+              "earlier": 2,
+              "lost": 2,
+              "gained": 0,
+              "turned": 0,
+              "faded": 2,
+              "coherentLosses": 0,
+              "longestLoss": 0,
+              "examples": []
+            },
+            {
+              "axis": "vertical",
+              "marked": 14,
+              "retained": 1,
+              "earlier": 2,
+              "lost": 1,
+              "gained": 0,
+              "turned": 0,
+              "faded": 1,
+              "coherentLosses": 0,
+              "longestLoss": 0,
+              "examples": []
+            }
+          ]
+        },
+        {
+          "stride": 1,
+          "min": 3,
+          "axes": [
+            {
+              "axis": "horizontal",
+              "marked": 34,
+              "retained": 4,
+              "earlier": 4,
+              "lost": 4,
+              "gained": 4,
+              "turned": 0,
+              "faded": 4,
+              "coherentLosses": 1,
+              "longestLoss": 3,
+              "examples": [
+                {
+                  "col": 17,
+                  "row": 33,
+                  "length": 3
+                }
+              ]
+            },
+            {
+              "axis": "vertical",
+              "marked": 31,
+              "retained": 7,
+              "earlier": 7,
+              "lost": 2,
+              "gained": 2,
+              "turned": 0,
+              "faded": 2,
+              "coherentLosses": 0,
+              "longestLoss": 0,
+              "examples": []
+            }
+          ]
+        },
+        {
+          "stride": 1,
+          "min": 8,
+          "axes": [
+            {
+              "axis": "horizontal",
+              "marked": 1,
+              "retained": 0,
+              "earlier": 0,
+              "lost": 0,
+              "gained": 0,
+              "turned": 0,
+              "faded": 0,
+              "coherentLosses": 0,
+              "longestLoss": 0,
+              "examples": []
+            },
+            {
+              "axis": "vertical",
+              "marked": 3,
+              "retained": 0,
+              "earlier": 0,
+              "lost": 0,
+              "gained": 0,
+              "turned": 0,
+              "faded": 0,
+              "coherentLosses": 0,
+              "longestLoss": 0,
+              "examples": []
+            }
+          ]
+        },
+        {
+          "stride": 2,
+          "min": 5,
+          "axes": [
+            {
+              "axis": "horizontal",
+              "marked": 0,
+              "retained": 0,
+              "earlier": 0,
+              "lost": 0,
+              "gained": 0,
+              "turned": 0,
+              "faded": 0,
+              "coherentLosses": 0,
+              "longestLoss": 0,
+              "examples": []
+            },
+            {
+              "axis": "vertical",
+              "marked": 2,
+              "retained": 0,
+              "earlier": 1,
+              "lost": 1,
+              "gained": 0,
+              "turned": 1,
+              "faded": 0,
+              "coherentLosses": 0,
+              "longestLoss": 0,
+              "examples": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "photo": "ocean-city-heron",
+      "w": 58,
+      "h": 39,
+      "boardCap": 4,
+      "boards": 4,
+      "k": 24,
+      "rejected": "no-gain"
+    },
+    {
+      "photo": "himalaya-snow",
+      "w": 29,
+      "h": 19,
+      "boardCap": 1,
+      "boards": 1,
+      "k": 12,
+      "rejected": null,
+      "singlesSaved": 54,
+      "signedLChange": -0.016384,
+      "hue": [
+        {
+          "stride": 1,
+          "min": 5,
+          "axes": [
+            {
+              "axis": "horizontal",
+              "marked": 0,
+              "retained": 0,
+              "earlier": 0,
+              "lost": 0,
+              "gained": 0,
+              "turned": 0,
+              "faded": 0,
+              "coherentLosses": 0,
+              "longestLoss": 0,
+              "examples": []
+            },
+            {
+              "axis": "vertical",
+              "marked": 7,
+              "retained": 1,
+              "earlier": 1,
+              "lost": 0,
+              "gained": 0,
+              "turned": 0,
+              "faded": 0,
+              "coherentLosses": 0,
+              "longestLoss": 0,
+              "examples": []
+            }
+          ]
+        },
+        {
+          "stride": 1,
+          "min": 3,
+          "axes": [
+            {
+              "axis": "horizontal",
+              "marked": 7,
+              "retained": 5,
+              "earlier": 1,
+              "lost": 0,
+              "gained": 4,
+              "turned": 0,
+              "faded": 0,
+              "coherentLosses": 0,
+              "longestLoss": 0,
+              "examples": []
+            },
+            {
+              "axis": "vertical",
+              "marked": 18,
+              "retained": 1,
+              "earlier": 1,
+              "lost": 0,
+              "gained": 0,
+              "turned": 0,
+              "faded": 0,
+              "coherentLosses": 0,
+              "longestLoss": 0,
+              "examples": []
+            }
+          ]
+        },
+        {
+          "stride": 1,
+          "min": 8,
+          "axes": [
+            {
+              "axis": "horizontal",
+              "marked": 0,
+              "retained": 0,
+              "earlier": 0,
+              "lost": 0,
+              "gained": 0,
+              "turned": 0,
+              "faded": 0,
+              "coherentLosses": 0,
+              "longestLoss": 0,
+              "examples": []
+            },
+            {
+              "axis": "vertical",
+              "marked": 1,
+              "retained": 0,
+              "earlier": 0,
+              "lost": 0,
+              "gained": 0,
+              "turned": 0,
+              "faded": 0,
+              "coherentLosses": 0,
+              "longestLoss": 0,
+              "examples": []
+            }
+          ]
+        },
+        {
+          "stride": 2,
+          "min": 5,
+          "axes": [
+            {
+              "axis": "horizontal",
+              "marked": 7,
+              "retained": 4,
+              "earlier": 0,
+              "lost": 0,
+              "gained": 4,
+              "turned": 0,
+              "faded": 0,
+              "coherentLosses": 0,
+              "longestLoss": 0,
+              "examples": []
+            },
+            {
+              "axis": "vertical",
+              "marked": 10,
+              "retained": 1,
+              "earlier": 2,
+              "lost": 2,
+              "gained": 1,
+              "turned": 2,
+              "faded": 0,
+              "coherentLosses": 0,
+              "longestLoss": 0,
+              "examples": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "photo": "himalaya-snow",
+      "w": 29,
+      "h": 19,
+      "boardCap": 1,
+      "boards": 1,
+      "k": 24,
+      "rejected": null,
+      "singlesSaved": 51,
+      "signedLChange": 0.016499,
+      "hue": [
+        {
+          "stride": 1,
+          "min": 5,
+          "axes": [
+            {
+              "axis": "horizontal",
+              "marked": 0,
+              "retained": 0,
+              "earlier": 0,
+              "lost": 0,
+              "gained": 0,
+              "turned": 0,
+              "faded": 0,
+              "coherentLosses": 0,
+              "longestLoss": 0,
+              "examples": []
+            },
+            {
+              "axis": "vertical",
+              "marked": 7,
+              "retained": 1,
+              "earlier": 0,
+              "lost": 0,
+              "gained": 1,
+              "turned": 0,
+              "faded": 0,
+              "coherentLosses": 0,
+              "longestLoss": 0,
+              "examples": []
+            }
+          ]
+        },
+        {
+          "stride": 1,
+          "min": 3,
+          "axes": [
+            {
+              "axis": "horizontal",
+              "marked": 7,
+              "retained": 1,
+              "earlier": 1,
+              "lost": 0,
+              "gained": 0,
+              "turned": 0,
+              "faded": 0,
+              "coherentLosses": 0,
+              "longestLoss": 0,
+              "examples": []
+            },
+            {
+              "axis": "vertical",
+              "marked": 18,
+              "retained": 2,
+              "earlier": 0,
+              "lost": 0,
+              "gained": 2,
+              "turned": 0,
+              "faded": 0,
+              "coherentLosses": 0,
+              "longestLoss": 0,
+              "examples": []
+            }
+          ]
+        },
+        {
+          "stride": 1,
+          "min": 8,
+          "axes": [
+            {
+              "axis": "horizontal",
+              "marked": 0,
+              "retained": 0,
+              "earlier": 0,
+              "lost": 0,
+              "gained": 0,
+              "turned": 0,
+              "faded": 0,
+              "coherentLosses": 0,
+              "longestLoss": 0,
+              "examples": []
+            },
+            {
+              "axis": "vertical",
+              "marked": 1,
+              "retained": 0,
+              "earlier": 0,
+              "lost": 0,
+              "gained": 0,
+              "turned": 0,
+              "faded": 0,
+              "coherentLosses": 0,
+              "longestLoss": 0,
+              "examples": []
+            }
+          ]
+        },
+        {
+          "stride": 2,
+          "min": 5,
+          "axes": [
+            {
+              "axis": "horizontal",
+              "marked": 7,
+              "retained": 5,
+              "earlier": 1,
+              "lost": 0,
+              "gained": 4,
+              "turned": 0,
+              "faded": 0,
+              "coherentLosses": 0,
+              "longestLoss": 0,
+              "examples": []
+            },
+            {
+              "axis": "vertical",
+              "marked": 10,
+              "retained": 2,
+              "earlier": 3,
+              "lost": 2,
+              "gained": 1,
+              "turned": 2,
+              "faded": 0,
+              "coherentLosses": 0,
+              "longestLoss": 0,
+              "examples": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "photo": "himalaya-snow",
+      "w": 58,
+      "h": 39,
+      "boardCap": 4,
+      "boards": 4,
+      "k": 12,
+      "rejected": null,
+      "singlesSaved": 145,
+      "signedLChange": 0.007428,
+      "hue": [
+        {
+          "stride": 1,
+          "min": 5,
+          "axes": [
+            {
+              "axis": "horizontal",
+              "marked": 13,
+              "retained": 4,
+              "earlier": 1,
+              "lost": 0,
+              "gained": 3,
+              "turned": 0,
+              "faded": 0,
+              "coherentLosses": 0,
+              "longestLoss": 0,
+              "examples": []
+            },
+            {
+              "axis": "vertical",
+              "marked": 21,
+              "retained": 2,
+              "earlier": 1,
+              "lost": 0,
+              "gained": 1,
+              "turned": 0,
+              "faded": 0,
+              "coherentLosses": 0,
+              "longestLoss": 0,
+              "examples": []
+            }
+          ]
+        },
+        {
+          "stride": 1,
+          "min": 3,
+          "axes": [
+            {
+              "axis": "horizontal",
+              "marked": 43,
+              "retained": 10,
+              "earlier": 6,
+              "lost": 2,
+              "gained": 6,
+              "turned": 0,
+              "faded": 2,
+              "coherentLosses": 0,
+              "longestLoss": 0,
+              "examples": []
+            },
+            {
+              "axis": "vertical",
+              "marked": 63,
+              "retained": 7,
+              "earlier": 9,
+              "lost": 5,
+              "gained": 3,
+              "turned": 2,
+              "faded": 3,
+              "coherentLosses": 1,
+              "longestLoss": 3,
+              "examples": [
+                {
+                  "col": 13,
+                  "row": 31,
+                  "length": 3
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "stride": 1,
+          "min": 8,
+          "axes": [
+            {
+              "axis": "horizontal",
+              "marked": 0,
+              "retained": 0,
+              "earlier": 0,
+              "lost": 0,
+              "gained": 0,
+              "turned": 0,
+              "faded": 0,
+              "coherentLosses": 0,
+              "longestLoss": 0,
+              "examples": []
+            },
+            {
+              "axis": "vertical",
+              "marked": 0,
+              "retained": 0,
+              "earlier": 0,
+              "lost": 0,
+              "gained": 0,
+              "turned": 0,
+              "faded": 0,
+              "coherentLosses": 0,
+              "longestLoss": 0,
+              "examples": []
+            }
+          ]
+        },
+        {
+          "stride": 2,
+          "min": 5,
+          "axes": [
+            {
+              "axis": "horizontal",
+              "marked": 38,
+              "retained": 10,
+              "earlier": 7,
+              "lost": 4,
+              "gained": 7,
+              "turned": 1,
+              "faded": 3,
+              "coherentLosses": 0,
+              "longestLoss": 0,
+              "examples": []
+            },
+            {
+              "axis": "vertical",
+              "marked": 26,
+              "retained": 0,
+              "earlier": 4,
+              "lost": 4,
+              "gained": 0,
+              "turned": 2,
+              "faded": 2,
+              "coherentLosses": 0,
+              "longestLoss": 0,
+              "examples": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "photo": "himalaya-snow",
+      "w": 58,
+      "h": 39,
+      "boardCap": 4,
+      "boards": 4,
+      "k": 24,
+      "rejected": null,
+      "singlesSaved": 92,
+      "signedLChange": 0.016713,
+      "hue": [
+        {
+          "stride": 1,
+          "min": 5,
+          "axes": [
+            {
+              "axis": "horizontal",
+              "marked": 13,
+              "retained": 6,
+              "earlier": 6,
+              "lost": 0,
+              "gained": 0,
+              "turned": 0,
+              "faded": 0,
+              "coherentLosses": 0,
+              "longestLoss": 0,
+              "examples": []
+            },
+            {
+              "axis": "vertical",
+              "marked": 21,
+              "retained": 8,
+              "earlier": 8,
+              "lost": 2,
+              "gained": 2,
+              "turned": 2,
+              "faded": 0,
+              "coherentLosses": 0,
+              "longestLoss": 0,
+              "examples": []
+            }
+          ]
+        },
+        {
+          "stride": 1,
+          "min": 3,
+          "axes": [
+            {
+              "axis": "horizontal",
+              "marked": 43,
+              "retained": 26,
+              "earlier": 25,
+              "lost": 0,
+              "gained": 1,
+              "turned": 0,
+              "faded": 0,
+              "coherentLosses": 0,
+              "longestLoss": 0,
+              "examples": []
+            },
+            {
+              "axis": "vertical",
+              "marked": 63,
+              "retained": 30,
+              "earlier": 28,
+              "lost": 6,
+              "gained": 8,
+              "turned": 3,
+              "faded": 3,
+              "coherentLosses": 0,
+              "longestLoss": 0,
+              "examples": []
+            }
+          ]
+        },
+        {
+          "stride": 1,
+          "min": 8,
+          "axes": [
+            {
+              "axis": "horizontal",
+              "marked": 0,
+              "retained": 0,
+              "earlier": 0,
+              "lost": 0,
+              "gained": 0,
+              "turned": 0,
+              "faded": 0,
+              "coherentLosses": 0,
+              "longestLoss": 0,
+              "examples": []
+            },
+            {
+              "axis": "vertical",
+              "marked": 0,
+              "retained": 0,
+              "earlier": 0,
+              "lost": 0,
+              "gained": 0,
+              "turned": 0,
+              "faded": 0,
+              "coherentLosses": 0,
+              "longestLoss": 0,
+              "examples": []
+            }
+          ]
+        },
+        {
+          "stride": 2,
+          "min": 5,
+          "axes": [
+            {
+              "axis": "horizontal",
+              "marked": 38,
+              "retained": 11,
+              "earlier": 15,
+              "lost": 8,
+              "gained": 4,
+              "turned": 0,
+              "faded": 8,
+              "coherentLosses": 0,
+              "longestLoss": 0,
+              "examples": []
+            },
+            {
+              "axis": "vertical",
+              "marked": 26,
+              "retained": 6,
+              "earlier": 8,
+              "lost": 3,
+              "gained": 1,
+              "turned": 0,
+              "faded": 3,
+              "coherentLosses": 0,
+              "longestLoss": 0,
+              "examples": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "photo": "arches-milkyway",
+      "w": 29,
+      "h": 19,
+      "boardCap": 1,
+      "boards": 1,
+      "k": 12,
+      "rejected": null,
+      "singlesSaved": 9,
+      "signedLChange": 0,
+      "hue": [
+        {
+          "stride": 1,
+          "min": 5,
+          "axes": [
+            {
+              "axis": "horizontal",
+              "marked": 8,
+              "retained": 0,
+              "earlier": 0,
+              "lost": 0,
+              "gained": 0,
+              "turned": 0,
+              "faded": 0,
+              "coherentLosses": 0,
+              "longestLoss": 0,
+              "examples": []
+            },
+            {
+              "axis": "vertical",
+              "marked": 4,
+              "retained": 2,
+              "earlier": 2,
+              "lost": 0,
+              "gained": 0,
+              "turned": 0,
+              "faded": 0,
+              "coherentLosses": 0,
+              "longestLoss": 0,
+              "examples": []
+            }
+          ]
+        },
+        {
+          "stride": 1,
+          "min": 3,
+          "axes": [
+            {
+              "axis": "horizontal",
+              "marked": 17,
+              "retained": 0,
+              "earlier": 0,
+              "lost": 0,
+              "gained": 0,
+              "turned": 0,
+              "faded": 0,
+              "coherentLosses": 0,
+              "longestLoss": 0,
+              "examples": []
+            },
+            {
+              "axis": "vertical",
+              "marked": 9,
+              "retained": 2,
+              "earlier": 2,
+              "lost": 0,
+              "gained": 0,
+              "turned": 0,
+              "faded": 0,
+              "coherentLosses": 0,
+              "longestLoss": 0,
+              "examples": []
+            }
+          ]
+        },
+        {
+          "stride": 1,
+          "min": 8,
+          "axes": [
+            {
+              "axis": "horizontal",
+              "marked": 0,
+              "retained": 0,
+              "earlier": 0,
+              "lost": 0,
+              "gained": 0,
+              "turned": 0,
+              "faded": 0,
+              "coherentLosses": 0,
+              "longestLoss": 0,
+              "examples": []
+            },
+            {
+              "axis": "vertical",
+              "marked": 2,
+              "retained": 1,
+              "earlier": 1,
+              "lost": 0,
+              "gained": 0,
+              "turned": 0,
+              "faded": 0,
+              "coherentLosses": 0,
+              "longestLoss": 0,
+              "examples": []
+            }
+          ]
+        },
+        {
+          "stride": 2,
+          "min": 5,
+          "axes": [
+            {
+              "axis": "horizontal",
+              "marked": 2,
+              "retained": 0,
+              "earlier": 0,
+              "lost": 0,
+              "gained": 0,
+              "turned": 0,
+              "faded": 0,
+              "coherentLosses": 0,
+              "longestLoss": 0,
+              "examples": []
+            },
+            {
+              "axis": "vertical",
+              "marked": 5,
+              "retained": 0,
+              "earlier": 0,
+              "lost": 0,
+              "gained": 0,
+              "turned": 0,
+              "faded": 0,
+              "coherentLosses": 0,
+              "longestLoss": 0,
+              "examples": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "photo": "arches-milkyway",
+      "w": 29,
+      "h": 19,
+      "boardCap": 1,
+      "boards": 1,
+      "k": 24,
+      "rejected": null,
+      "singlesSaved": 6,
+      "signedLChange": 0,
+      "hue": [
+        {
+          "stride": 1,
+          "min": 5,
+          "axes": [
+            {
+              "axis": "horizontal",
+              "marked": 8,
+              "retained": 0,
+              "earlier": 0,
+              "lost": 0,
+              "gained": 0,
+              "turned": 0,
+              "faded": 0,
+              "coherentLosses": 0,
+              "longestLoss": 0,
+              "examples": []
+            },
+            {
+              "axis": "vertical",
+              "marked": 4,
+              "retained": 2,
+              "earlier": 2,
+              "lost": 0,
+              "gained": 0,
+              "turned": 0,
+              "faded": 0,
+              "coherentLosses": 0,
+              "longestLoss": 0,
+              "examples": []
+            }
+          ]
+        },
+        {
+          "stride": 1,
+          "min": 3,
+          "axes": [
+            {
+              "axis": "horizontal",
+              "marked": 17,
+              "retained": 0,
+              "earlier": 0,
+              "lost": 0,
+              "gained": 0,
+              "turned": 0,
+              "faded": 0,
+              "coherentLosses": 0,
+              "longestLoss": 0,
+              "examples": []
+            },
+            {
+              "axis": "vertical",
+              "marked": 9,
+              "retained": 2,
+              "earlier": 2,
+              "lost": 0,
+              "gained": 0,
+              "turned": 0,
+              "faded": 0,
+              "coherentLosses": 0,
+              "longestLoss": 0,
+              "examples": []
+            }
+          ]
+        },
+        {
+          "stride": 1,
+          "min": 8,
+          "axes": [
+            {
+              "axis": "horizontal",
+              "marked": 0,
+              "retained": 0,
+              "earlier": 0,
+              "lost": 0,
+              "gained": 0,
+              "turned": 0,
+              "faded": 0,
+              "coherentLosses": 0,
+              "longestLoss": 0,
+              "examples": []
+            },
+            {
+              "axis": "vertical",
+              "marked": 2,
+              "retained": 1,
+              "earlier": 1,
+              "lost": 0,
+              "gained": 0,
+              "turned": 0,
+              "faded": 0,
+              "coherentLosses": 0,
+              "longestLoss": 0,
+              "examples": []
+            }
+          ]
+        },
+        {
+          "stride": 2,
+          "min": 5,
+          "axes": [
+            {
+              "axis": "horizontal",
+              "marked": 2,
+              "retained": 0,
+              "earlier": 0,
+              "lost": 0,
+              "gained": 0,
+              "turned": 0,
+              "faded": 0,
+              "coherentLosses": 0,
+              "longestLoss": 0,
+              "examples": []
+            },
+            {
+              "axis": "vertical",
+              "marked": 5,
+              "retained": 2,
+              "earlier": 2,
+              "lost": 0,
+              "gained": 0,
+              "turned": 0,
+              "faded": 0,
+              "coherentLosses": 0,
+              "longestLoss": 0,
+              "examples": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "photo": "arches-milkyway",
+      "w": 58,
+      "h": 39,
+      "boardCap": 4,
+      "boards": 4,
+      "k": 12,
+      "rejected": null,
+      "singlesSaved": 102,
+      "signedLChange": 0,
+      "hue": [
+        {
+          "stride": 1,
+          "min": 5,
+          "axes": [
+            {
+              "axis": "horizontal",
+              "marked": 11,
+              "retained": 1,
+              "earlier": 1,
+              "lost": 0,
+              "gained": 0,
+              "turned": 0,
+              "faded": 0,
+              "coherentLosses": 0,
+              "longestLoss": 0,
+              "examples": []
+            },
+            {
+              "axis": "vertical",
+              "marked": 12,
+              "retained": 2,
+              "earlier": 2,
+              "lost": 0,
+              "gained": 0,
+              "turned": 0,
+              "faded": 0,
+              "coherentLosses": 0,
+              "longestLoss": 0,
+              "examples": []
+            }
+          ]
+        },
+        {
+          "stride": 1,
+          "min": 3,
+          "axes": [
+            {
+              "axis": "horizontal",
+              "marked": 36,
+              "retained": 7,
+              "earlier": 8,
+              "lost": 2,
+              "gained": 1,
+              "turned": 0,
+              "faded": 2,
+              "coherentLosses": 0,
+              "longestLoss": 0,
+              "examples": []
+            },
+            {
+              "axis": "vertical",
+              "marked": 24,
+              "retained": 4,
+              "earlier": 4,
+              "lost": 0,
+              "gained": 0,
+              "turned": 0,
+              "faded": 0,
+              "coherentLosses": 0,
+              "longestLoss": 0,
+              "examples": []
+            }
+          ]
+        },
+        {
+          "stride": 1,
+          "min": 8,
+          "axes": [
+            {
+              "axis": "horizontal",
+              "marked": 0,
+              "retained": 0,
+              "earlier": 0,
+              "lost": 0,
+              "gained": 0,
+              "turned": 0,
+              "faded": 0,
+              "coherentLosses": 0,
+              "longestLoss": 0,
+              "examples": []
+            },
+            {
+              "axis": "vertical",
+              "marked": 3,
+              "retained": 0,
+              "earlier": 0,
+              "lost": 0,
+              "gained": 0,
+              "turned": 0,
+              "faded": 0,
+              "coherentLosses": 0,
+              "longestLoss": 0,
+              "examples": []
+            }
+          ]
+        },
+        {
+          "stride": 2,
+          "min": 5,
+          "axes": [
+            {
+              "axis": "horizontal",
+              "marked": 0,
+              "retained": 0,
+              "earlier": 0,
+              "lost": 0,
+              "gained": 0,
+              "turned": 0,
+              "faded": 0,
+              "coherentLosses": 0,
+              "longestLoss": 0,
+              "examples": []
+            },
+            {
+              "axis": "vertical",
+              "marked": 19,
+              "retained": 3,
+              "earlier": 2,
+              "lost": 0,
+              "gained": 1,
+              "turned": 0,
+              "faded": 0,
+              "coherentLosses": 0,
+              "longestLoss": 0,
+              "examples": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "photo": "arches-milkyway",
+      "w": 58,
+      "h": 39,
+      "boardCap": 4,
+      "boards": 4,
+      "k": 24,
+      "rejected": null,
+      "singlesSaved": 97,
+      "signedLChange": 0,
+      "hue": [
+        {
+          "stride": 1,
+          "min": 5,
+          "axes": [
+            {
+              "axis": "horizontal",
+              "marked": 11,
+              "retained": 3,
+              "earlier": 6,
+              "lost": 3,
+              "gained": 0,
+              "turned": 0,
+              "faded": 3,
+              "coherentLosses": 0,
+              "longestLoss": 0,
+              "examples": []
+            },
+            {
+              "axis": "vertical",
+              "marked": 12,
+              "retained": 4,
+              "earlier": 6,
+              "lost": 2,
+              "gained": 0,
+              "turned": 0,
+              "faded": 2,
+              "coherentLosses": 0,
+              "longestLoss": 0,
+              "examples": []
+            }
+          ]
+        },
+        {
+          "stride": 1,
+          "min": 3,
+          "axes": [
+            {
+              "axis": "horizontal",
+              "marked": 36,
+              "retained": 12,
+              "earlier": 16,
+              "lost": 4,
+              "gained": 0,
+              "turned": 0,
+              "faded": 4,
+              "coherentLosses": 0,
+              "longestLoss": 0,
+              "examples": []
+            },
+            {
+              "axis": "vertical",
+              "marked": 24,
+              "retained": 7,
+              "earlier": 10,
+              "lost": 3,
+              "gained": 0,
+              "turned": 0,
+              "faded": 3,
+              "coherentLosses": 0,
+              "longestLoss": 0,
+              "examples": []
+            }
+          ]
+        },
+        {
+          "stride": 1,
+          "min": 8,
+          "axes": [
+            {
+              "axis": "horizontal",
+              "marked": 0,
+              "retained": 0,
+              "earlier": 0,
+              "lost": 0,
+              "gained": 0,
+              "turned": 0,
+              "faded": 0,
+              "coherentLosses": 0,
+              "longestLoss": 0,
+              "examples": []
+            },
+            {
+              "axis": "vertical",
+              "marked": 3,
+              "retained": 0,
+              "earlier": 0,
+              "lost": 0,
+              "gained": 0,
+              "turned": 0,
+              "faded": 0,
+              "coherentLosses": 0,
+              "longestLoss": 0,
+              "examples": []
+            }
+          ]
+        },
+        {
+          "stride": 2,
+          "min": 5,
+          "axes": [
+            {
+              "axis": "horizontal",
+              "marked": 0,
+              "retained": 0,
+              "earlier": 0,
+              "lost": 0,
+              "gained": 0,
+              "turned": 0,
+              "faded": 0,
+              "coherentLosses": 0,
+              "longestLoss": 0,
+              "examples": []
+            },
+            {
+              "axis": "vertical",
+              "marked": 19,
+              "retained": 5,
+              "earlier": 3,
+              "lost": 0,
+              "gained": 2,
+              "turned": 0,
+              "faded": 0,
+              "coherentLosses": 0,
+              "longestLoss": 0,
+              "examples": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "photo": "zinnia-bee",
+      "w": 29,
+      "h": 19,
+      "boardCap": 1,
+      "boards": 1,
+      "k": 12,
+      "rejected": null,
+      "singlesSaved": 29,
+      "signedLChange": -0.018025,
+      "hue": [
+        {
+          "stride": 1,
+          "min": 5,
+          "axes": [
+            {
+              "axis": "horizontal",
+              "marked": 111,
+              "retained": 76,
+              "earlier": 75,
+              "lost": 3,
+              "gained": 4,
+              "turned": 0,
+              "faded": 3,
+              "coherentLosses": 0,
+              "longestLoss": 0,
+              "examples": []
+            },
+            {
+              "axis": "vertical",
+              "marked": 127,
+              "retained": 95,
+              "earlier": 91,
+              "lost": 0,
+              "gained": 4,
+              "turned": 0,
+              "faded": 0,
+              "coherentLosses": 0,
+              "longestLoss": 0,
+              "examples": []
+            }
+          ]
+        },
+        {
+          "stride": 1,
+          "min": 3,
+          "axes": [
+            {
+              "axis": "horizontal",
+              "marked": 150,
+              "retained": 99,
+              "earlier": 94,
+              "lost": 4,
+              "gained": 9,
+              "turned": 0,
+              "faded": 4,
+              "coherentLosses": 0,
+              "longestLoss": 0,
+              "examples": []
+            },
+            {
+              "axis": "vertical",
+              "marked": 170,
+              "retained": 118,
+              "earlier": 110,
+              "lost": 1,
+              "gained": 9,
+              "turned": 0,
+              "faded": 1,
+              "coherentLosses": 0,
+              "longestLoss": 0,
+              "examples": []
+            }
+          ]
+        },
+        {
+          "stride": 1,
+          "min": 8,
+          "axes": [
+            {
+              "axis": "horizontal",
+              "marked": 65,
+              "retained": 47,
+              "earlier": 45,
+              "lost": 1,
+              "gained": 3,
+              "turned": 0,
+              "faded": 1,
+              "coherentLosses": 0,
+              "longestLoss": 0,
+              "examples": []
+            },
+            {
+              "axis": "vertical",
+              "marked": 74,
+              "retained": 56,
+              "earlier": 55,
+              "lost": 0,
+              "gained": 1,
+              "turned": 0,
+              "faded": 0,
+              "coherentLosses": 0,
+              "longestLoss": 0,
+              "examples": []
+            }
+          ]
+        },
+        {
+          "stride": 2,
+          "min": 5,
+          "axes": [
+            {
+              "axis": "horizontal",
+              "marked": 95,
+              "retained": 43,
+              "earlier": 52,
+              "lost": 17,
+              "gained": 8,
+              "turned": 1,
+              "faded": 16,
+              "coherentLosses": 0,
+              "longestLoss": 0,
+              "examples": []
+            },
+            {
+              "axis": "vertical",
+              "marked": 120,
+              "retained": 69,
+              "earlier": 69,
+              "lost": 4,
+              "gained": 4,
+              "turned": 0,
+              "faded": 4,
+              "coherentLosses": 0,
+              "longestLoss": 0,
+              "examples": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "photo": "zinnia-bee",
+      "w": 29,
+      "h": 19,
+      "boardCap": 1,
+      "boards": 1,
+      "k": 24,
+      "rejected": null,
+      "singlesSaved": 13,
+      "signedLChange": 0,
+      "hue": [
+        {
+          "stride": 1,
+          "min": 5,
+          "axes": [
+            {
+              "axis": "horizontal",
+              "marked": 111,
+              "retained": 75,
+              "earlier": 75,
+              "lost": 0,
+              "gained": 0,
+              "turned": 0,
+              "faded": 0,
+              "coherentLosses": 0,
+              "longestLoss": 0,
+              "examples": []
+            },
+            {
+              "axis": "vertical",
+              "marked": 127,
+              "retained": 90,
+              "earlier": 90,
+              "lost": 0,
+              "gained": 0,
+              "turned": 0,
+              "faded": 0,
+              "coherentLosses": 0,
+              "longestLoss": 0,
+              "examples": []
+            }
+          ]
+        },
+        {
+          "stride": 1,
+          "min": 3,
+          "axes": [
+            {
+              "axis": "horizontal",
+              "marked": 150,
+              "retained": 88,
+              "earlier": 88,
+              "lost": 1,
+              "gained": 1,
+              "turned": 1,
+              "faded": 0,
+              "coherentLosses": 0,
+              "longestLoss": 0,
+              "examples": []
+            },
+            {
+              "axis": "vertical",
+              "marked": 170,
+              "retained": 105,
+              "earlier": 105,
+              "lost": 0,
+              "gained": 0,
+              "turned": 0,
+              "faded": 0,
+              "coherentLosses": 0,
+              "longestLoss": 0,
+              "examples": []
+            }
+          ]
+        },
+        {
+          "stride": 1,
+          "min": 8,
+          "axes": [
+            {
+              "axis": "horizontal",
+              "marked": 65,
+              "retained": 46,
+              "earlier": 46,
+              "lost": 0,
+              "gained": 0,
+              "turned": 0,
+              "faded": 0,
+              "coherentLosses": 0,
+              "longestLoss": 0,
+              "examples": []
+            },
+            {
+              "axis": "vertical",
+              "marked": 74,
+              "retained": 59,
+              "earlier": 59,
+              "lost": 0,
+              "gained": 0,
+              "turned": 0,
+              "faded": 0,
+              "coherentLosses": 0,
+              "longestLoss": 0,
+              "examples": []
+            }
+          ]
+        },
+        {
+          "stride": 2,
+          "min": 5,
+          "axes": [
+            {
+              "axis": "horizontal",
+              "marked": 95,
+              "retained": 64,
+              "earlier": 65,
+              "lost": 5,
+              "gained": 4,
+              "turned": 0,
+              "faded": 5,
+              "coherentLosses": 0,
+              "longestLoss": 0,
+              "examples": []
+            },
+            {
+              "axis": "vertical",
+              "marked": 120,
+              "retained": 100,
+              "earlier": 99,
+              "lost": 3,
+              "gained": 4,
+              "turned": 2,
+              "faded": 1,
+              "coherentLosses": 0,
+              "longestLoss": 0,
+              "examples": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "photo": "zinnia-bee",
+      "w": 58,
+      "h": 39,
+      "boardCap": 4,
+      "boards": 4,
+      "k": 12,
+      "rejected": null,
+      "singlesSaved": 29,
+      "signedLChange": 0.00131,
+      "hue": [
+        {
+          "stride": 1,
+          "min": 5,
+          "axes": [
+            {
+              "axis": "horizontal",
+              "marked": 281,
+              "retained": 173,
+              "earlier": 177,
+              "lost": 8,
+              "gained": 4,
+              "turned": 0,
+              "faded": 8,
+              "coherentLosses": 0,
+              "longestLoss": 0,
+              "examples": []
+            },
+            {
+              "axis": "vertical",
+              "marked": 328,
+              "retained": 205,
+              "earlier": 209,
+              "lost": 6,
+              "gained": 2,
+              "turned": 0,
+              "faded": 6,
+              "coherentLosses": 0,
+              "longestLoss": 0,
+              "examples": []
+            }
+          ]
+        },
+        {
+          "stride": 1,
+          "min": 3,
+          "axes": [
+            {
+              "axis": "horizontal",
+              "marked": 405,
+              "retained": 224,
+              "earlier": 226,
+              "lost": 10,
+              "gained": 8,
+              "turned": 0,
+              "faded": 10,
+              "coherentLosses": 0,
+              "longestLoss": 0,
+              "examples": []
+            },
+            {
+              "axis": "vertical",
+              "marked": 472,
+              "retained": 260,
+              "earlier": 266,
+              "lost": 8,
+              "gained": 2,
+              "turned": 0,
+              "faded": 8,
+              "coherentLosses": 0,
+              "longestLoss": 0,
+              "examples": []
+            }
+          ]
+        },
+        {
+          "stride": 1,
+          "min": 8,
+          "axes": [
+            {
+              "axis": "horizontal",
+              "marked": 171,
+              "retained": 125,
+              "earlier": 123,
+              "lost": 0,
+              "gained": 2,
+              "turned": 0,
+              "faded": 0,
+              "coherentLosses": 0,
+              "longestLoss": 0,
+              "examples": []
+            },
+            {
+              "axis": "vertical",
+              "marked": 235,
+              "retained": 167,
+              "earlier": 169,
+              "lost": 4,
+              "gained": 2,
+              "turned": 0,
+              "faded": 4,
+              "coherentLosses": 0,
+              "longestLoss": 0,
+              "examples": []
+            }
+          ]
+        },
+        {
+          "stride": 2,
+          "min": 5,
+          "axes": [
+            {
+              "axis": "horizontal",
+              "marked": 238,
+              "retained": 123,
+              "earlier": 128,
+              "lost": 12,
+              "gained": 7,
+              "turned": 0,
+              "faded": 12,
+              "coherentLosses": 0,
+              "longestLoss": 0,
+              "examples": []
+            },
+            {
+              "axis": "vertical",
+              "marked": 303,
+              "retained": 197,
+              "earlier": 198,
+              "lost": 20,
+              "gained": 19,
+              "turned": 3,
+              "faded": 17,
+              "coherentLosses": 0,
+              "longestLoss": 0,
+              "examples": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "photo": "zinnia-bee",
+      "w": 58,
+      "h": 39,
+      "boardCap": 4,
+      "boards": 4,
+      "k": 24,
+      "rejected": null,
+      "singlesSaved": 49,
+      "signedLChange": 0.000202,
+      "hue": [
+        {
+          "stride": 1,
+          "min": 5,
+          "axes": [
+            {
+              "axis": "horizontal",
+              "marked": 281,
+              "retained": 153,
+              "earlier": 159,
+              "lost": 8,
+              "gained": 2,
+              "turned": 1,
+              "faded": 7,
+              "coherentLosses": 0,
+              "longestLoss": 0,
+              "examples": []
+            },
+            {
+              "axis": "vertical",
+              "marked": 328,
+              "retained": 199,
+              "earlier": 210,
+              "lost": 12,
+              "gained": 1,
+              "turned": 0,
+              "faded": 12,
+              "coherentLosses": 1,
+              "longestLoss": 3,
+              "examples": [
+                {
+                  "col": 56,
+                  "row": 23,
+                  "length": 3
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "stride": 1,
+          "min": 3,
+          "axes": [
+            {
+              "axis": "horizontal",
+              "marked": 405,
+              "retained": 205,
+              "earlier": 213,
+              "lost": 12,
+              "gained": 4,
+              "turned": 1,
+              "faded": 11,
+              "coherentLosses": 0,
+              "longestLoss": 0,
+              "examples": []
+            },
+            {
+              "axis": "vertical",
+              "marked": 472,
+              "retained": 250,
+              "earlier": 262,
+              "lost": 17,
+              "gained": 5,
+              "turned": 0,
+              "faded": 17,
+              "coherentLosses": 2,
+              "longestLoss": 3,
+              "examples": [
+                {
+                  "col": 21,
+                  "row": 19,
+                  "length": 3
+                },
+                {
+                  "col": 56,
+                  "row": 23,
+                  "length": 3
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "stride": 1,
+          "min": 8,
+          "axes": [
+            {
+              "axis": "horizontal",
+              "marked": 171,
+              "retained": 113,
+              "earlier": 115,
+              "lost": 3,
+              "gained": 1,
+              "turned": 0,
+              "faded": 3,
+              "coherentLosses": 0,
+              "longestLoss": 0,
+              "examples": []
+            },
+            {
+              "axis": "vertical",
+              "marked": 235,
+              "retained": 156,
+              "earlier": 161,
+              "lost": 6,
+              "gained": 1,
+              "turned": 0,
+              "faded": 6,
+              "coherentLosses": 0,
+              "longestLoss": 0,
+              "examples": []
+            }
+          ]
+        },
+        {
+          "stride": 2,
+          "min": 5,
+          "axes": [
+            {
+              "axis": "horizontal",
+              "marked": 238,
+              "retained": 120,
+              "earlier": 119,
+              "lost": 8,
+              "gained": 9,
+              "turned": 1,
+              "faded": 7,
+              "coherentLosses": 0,
+              "longestLoss": 0,
+              "examples": []
+            },
+            {
+              "axis": "vertical",
+              "marked": 303,
+              "retained": 196,
+              "earlier": 187,
+              "lost": 10,
+              "gained": 19,
+              "turned": 3,
+              "faded": 7,
+              "coherentLosses": 0,
+              "longestLoss": 0,
+              "examples": []
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "eligible": 19,
+  "primary": {
+    "marked": 1893,
+    "earlier": 1131,
+    "retained": 1108,
+    "lost": 47,
+    "gained": 24,
+    "coherentLosses": 1,
+    "setsWithCoherentLosses": 1,
+    "distinct": [
+      "zinnia-bee"
+    ],
+    "nextGate": false
+  },
+  "weak": {
+    "marked": 2973,
+    "earlier": 1525,
+    "retained": 1512,
+    "lost": 82,
+    "gained": 69,
+    "coherentLosses": 4,
+    "setsWithCoherentLosses": 3,
+    "distinct": [
+      "ocean-city-heron",
+      "himalaya-snow",
+      "zinnia-bee"
+    ],
+    "nextGate": true
+  },
+  "strong": {
+    "marked": 1108,
+    "earlier": 775,
+    "retained": 771,
+    "lost": 14,
+    "gained": 10,
+    "coherentLosses": 0,
+    "setsWithCoherentLosses": 0,
+    "distinct": [],
+    "nextGate": false
+  },
+  "wide": {
+    "marked": 1734,
+    "earlier": 966,
+    "retained": 962,
+    "lost": 103,
+    "gained": 99,
+    "coherentLosses": 0,
+    "setsWithCoherentLosses": 0,
+    "distinct": [],
+    "nextGate": false
+  }
+}

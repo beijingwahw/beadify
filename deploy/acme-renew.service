@@ -1,0 +1,57 @@
+# Beadify · acme.sh 证书自动续期（oneshot，由 acme-renew.timer 每日触发）
+# 拷到 /etc/systemd/system/，与 acme-renew.timer 成对启用：
+#   sudo cp deploy/acme-renew.* /etc/systemd/system/
+#   sudo systemctl daemon-reload && sudo systemctl enable --now acme-renew.timer
+#
+# 路径假设（与 README「国内部署」/ nginx.conf 一致，按实际修改）：
+#   - acme.sh 以默认方式安装在 /root/.acme.sh（--install 未改 home），故本
+#     单元需 root 运行；若装在别处，改 --home 与 ExecStart 路径
+#   - 域名 doutu.design（裸域）；www 若用同一张证书签发时一并 -d，或复制
+#     本单元成第二个 service
+#   - 首次签发建议直接用 acme.sh 的 --install-cert 流程把证书落到
+#     /etc/nginx/certs/ 并带 --reloadcmd "nginx -s reload"，此后 --renew
+#     续期成功时会自动执行记忆的 reloadcmd——那时下面的 ExecStartPost 就
+#     是双保险，删掉也可
+#   - 防双轨续期：acme.sh 默认 --install 会在 root crontab 里自装一条
+#     每日 `acme.sh --cron` 的定时任务，与本 systemd timer 并存就是每天
+#     两次续期检查（竞态 reload、journal 割裂、白名单排障两处日志）。
+#     只保留 systemd 这一条轨（有沙箱、SuccessExitStatus 语义、--failed
+#     可见性）。处置：新装时用 `acme.sh --install --nocron`；已装的可
+#     `crontab -l | grep -v acme.sh | crontab -` 删掉自装行，然后
+#     `crontab -l` 确认为空/无 acme 行
+[Unit]
+Description=acme.sh 证书续期检查（doutu.design）
+After=network-online.target
+Wants=network-online.target
+# 主动通知未接入（续期失败仅 systemctl --failed 被动可见）：OnFailure 钩子位与
+# 最小接入方案见 deploy/DEPLOY-2026-11-06.md「主动通知」一节
+#OnFailure=beadify-notify@%n.service
+
+[Service]
+Type=oneshot
+# 沙箱：与 beadify.service 同一套加固——每日联网的 root 任务不能裸奔。
+# strict 之下全文件系统只读，仅放开 acme.sh 自身目录（账户/证书暂存）、
+# 证书落地目录与 webroot——HTTP-01 续期要把 challenge token 写进
+# /var/www/certbot/.well-known/acme-challenge/，漏掉它续期必失败；
+# /var/log/nginx 供下方 ExecStartPost 的 nginx -s reload 使用：nginx CLI
+# 在发出信号前必须先打开配置声明的 error_log（本仓库 nginx.conf 未设
+# 全局 error_log，走 Ubuntu 默认 /var/log/nginx/error.log）——strict 之下
+# 该 open 得到 EROFS、exit 1，reload 永不送达：续期后 nginx 持旧证书服务，
+# 而 beadify-healthcheck.sh 的证书哨兵读磁盘文件（新日期）被蒙蔽。
+# PrivateTmp 隔离临时文件
+NoNewPrivileges=true
+ProtectSystem=strict
+ReadWritePaths=/root/.acme.sh /etc/nginx/certs /var/www/certbot /var/log/nginx
+PrivateTmp=true
+# -w 指定 webroot：nginx 80 vhost 已把 /.well-known/acme-challenge/ 短路到
+# /var/www/certbot——不带 -w 时 acme.sh 走 standalone 模式抢 80 端口，与
+# nginx 冲突直接失败，那条短路路径等于摆设
+# --renew 只在续期窗口内（acme.sh 按 ARI/60 天口径）真正续期，未到窗口
+# 跳过——acme.sh v3.x 跳过时退出码为 2 而非 0，SuccessExitStatus=2 把
+# 「正常跳过」计为成功（否则 systemd 每天把 no-op 标红成 failed）；真正的
+# 签发/续期失败退出 1，单元照常进 failed 状态告警
+ExecStart=/root/.acme.sh/acme.sh --renew -d doutu.design --home /root/.acme.sh -w /var/www/certbot
+SuccessExitStatus=2
+# 续期成功（或跳过）后平滑重载 nginx 加载新证书；续期失败时本单元进入
+# failed 状态（systemctl list-timers / FAILED 可见），不会静默过期
+ExecStartPost=/usr/sbin/nginx -s reload

@@ -1,0 +1,1274 @@
+{
+  "crossEngine": {
+    "earth-sdr16": [
+      {
+        "engines": [
+          "chromium",
+          "firefox"
+        ],
+        "meanAbsRgbCode": 0.0,
+        "fractionChangedGrid": 0.0,
+        "samePhysicalPdf": false
+      },
+      {
+        "engines": [
+          "chromium",
+          "webkit"
+        ],
+        "meanAbsRgbCode": 0.0,
+        "fractionChangedGrid": 0.0,
+        "samePhysicalPdf": false
+      },
+      {
+        "engines": [
+          "firefox",
+          "webkit"
+        ],
+        "meanAbsRgbCode": 0.0,
+        "fractionChangedGrid": 0.0,
+        "samePhysicalPdf": false
+      }
+    ],
+    "earth-pq16": [
+      {
+        "engines": [
+          "chromium",
+          "firefox"
+        ],
+        "meanAbsRgbCode": 16.038267,
+        "fractionChangedGrid": 0.469679,
+        "samePhysicalPdf": false
+      },
+      {
+        "engines": [
+          "chromium",
+          "webkit"
+        ],
+        "meanAbsRgbCode": 15.929859,
+        "fractionChangedGrid": 0.458977,
+        "samePhysicalPdf": false
+      },
+      {
+        "engines": [
+          "firefox",
+          "webkit"
+        ],
+        "meanAbsRgbCode": 0.109167,
+        "fractionChangedGrid": 0.216409,
+        "samePhysicalPdf": false
+      }
+    ],
+    "earth-pq-retagged-control": [
+      {
+        "engines": [
+          "chromium",
+          "firefox"
+        ],
+        "meanAbsRgbCode": 0.109167,
+        "fractionChangedGrid": 0.216409,
+        "samePhysicalPdf": false
+      },
+      {
+        "engines": [
+          "chromium",
+          "webkit"
+        ],
+        "meanAbsRgbCode": 0.0,
+        "fractionChangedGrid": 0.0,
+        "samePhysicalPdf": false
+      },
+      {
+        "engines": [
+          "firefox",
+          "webkit"
+        ],
+        "meanAbsRgbCode": 0.109167,
+        "fractionChangedGrid": 0.216409,
+        "samePhysicalPdf": false
+      }
+    ],
+    "canid-sdr16": [
+      {
+        "engines": [
+          "chromium",
+          "firefox"
+        ],
+        "meanAbsRgbCode": 0.0,
+        "fractionChangedGrid": 0.0,
+        "samePhysicalPdf": false
+      },
+      {
+        "engines": [
+          "chromium",
+          "webkit"
+        ],
+        "meanAbsRgbCode": 0.0,
+        "fractionChangedGrid": 0.0,
+        "samePhysicalPdf": false
+      },
+      {
+        "engines": [
+          "firefox",
+          "webkit"
+        ],
+        "meanAbsRgbCode": 0.0,
+        "fractionChangedGrid": 0.0,
+        "samePhysicalPdf": false
+      }
+    ],
+    "canid-pq16": [
+      {
+        "engines": [
+          "chromium",
+          "firefox"
+        ],
+        "meanAbsRgbCode": 19.41221,
+        "fractionChangedGrid": 0.918103,
+        "samePhysicalPdf": false
+      },
+      {
+        "engines": [
+          "chromium",
+          "webkit"
+        ],
+        "meanAbsRgbCode": 19.316223,
+        "fractionChangedGrid": 0.911638,
+        "samePhysicalPdf": false
+      },
+      {
+        "engines": [
+          "firefox",
+          "webkit"
+        ],
+        "meanAbsRgbCode": 0.097022,
+        "fractionChangedGrid": 0.357759,
+        "samePhysicalPdf": false
+      }
+    ],
+    "canid-pq-retagged-control": [
+      {
+        "engines": [
+          "chromium",
+          "firefox"
+        ],
+        "meanAbsRgbCode": 0.097022,
+        "fractionChangedGrid": 0.357759,
+        "samePhysicalPdf": false
+      },
+      {
+        "engines": [
+          "chromium",
+          "webkit"
+        ],
+        "meanAbsRgbCode": 0.0,
+        "fractionChangedGrid": 0.0,
+        "samePhysicalPdf": false
+      },
+      {
+        "engines": [
+          "firefox",
+          "webkit"
+        ],
+        "meanAbsRgbCode": 0.097022,
+        "fractionChangedGrid": 0.357759,
+        "samePhysicalPdf": false
+      }
+    ],
+    "official-p3": [
+      {
+        "engines": [
+          "chromium",
+          "firefox"
+        ],
+        "meanAbsRgbCode": 10.0,
+        "fractionChangedGrid": 1.0,
+        "samePhysicalPdf": false
+      },
+      {
+        "engines": [
+          "chromium",
+          "webkit"
+        ],
+        "meanAbsRgbCode": 10.0,
+        "fractionChangedGrid": 1.0,
+        "samePhysicalPdf": false
+      },
+      {
+        "engines": [
+          "firefox",
+          "webkit"
+        ],
+        "meanAbsRgbCode": 0.0,
+        "fractionChangedGrid": 0.0,
+        "samePhysicalPdf": false
+      }
+    ],
+    "official-pq": [
+      {
+        "engines": [
+          "chromium",
+          "firefox"
+        ],
+        "meanAbsRgbCode": 55.5,
+        "fractionChangedGrid": 0.758621,
+        "samePhysicalPdf": false
+      },
+      {
+        "engines": [
+          "chromium",
+          "webkit"
+        ],
+        "meanAbsRgbCode": 13.75,
+        "fractionChangedGrid": 0.280788,
+        "samePhysicalPdf": false
+      },
+      {
+        "engines": [
+          "firefox",
+          "webkit"
+        ],
+        "meanAbsRgbCode": 41.75,
+        "fractionChangedGrid": 0.758621,
+        "samePhysicalPdf": false
+      }
+    ]
+  },
+  "exactWithDeliberatelyWrongRetag": {
+    "chromium": {
+      "earth": false,
+      "canid": false
+    },
+    "firefox": {
+      "earth": true,
+      "canid": true
+    },
+    "webkit": {
+      "earth": true,
+      "canid": true
+    }
+  },
+  "acrossEngineSdrSourceAndGridExact": true,
+  "ownThreshold": {
+    "earth-pq16": true,
+    "canid-pq16": true
+  },
+  "investigateBoundedNotice": true,
+  "manifest": [
+    {
+      "id": "earth-sdr16",
+      "file": "earth-sdr16.png",
+      "size": [
+        192,
+        192
+      ],
+      "sample": [
+        [
+          1,
+          13,
+          0,
+          1
+        ]
+      ],
+      "sha256": "8946ffdaacd0cd09f7292c44adacdbedc478c0738b3a33b32d50cfe5aca1acd7",
+      "source": "5ecbad1ca2345d352573bc216baed958dfc64c2e1ae612d2a789f2a0b5713087",
+      "credit": "NASA Apollo 17 AS17-148-22727 existing bundled copy",
+      "real": true,
+      "mode": "sdr16"
+    },
+    {
+      "id": "earth-pq16",
+      "file": "earth-pq16.png",
+      "size": [
+        192,
+        192
+      ],
+      "sample": [
+        [
+          9,
+          16,
+          0,
+          1
+        ]
+      ],
+      "sha256": "7859dfaf2688260fa6684b782ed41db962139cd52533f92b58f0693da7a1b698",
+      "source": "5ecbad1ca2345d352573bc216baed958dfc64c2e1ae612d2a789f2a0b5713087",
+      "credit": "NASA Apollo 17 AS17-148-22727 existing bundled copy",
+      "real": true,
+      "mode": "pq16"
+    },
+    {
+      "id": "earth-pq-retagged-control",
+      "file": "earth-pq-retagged-control.png",
+      "size": [
+        192,
+        192
+      ],
+      "sample": [
+        [
+          1,
+          13,
+          0,
+          1
+        ]
+      ],
+      "sha256": "8cc91295dad50dc71b7ab63249c2c810d21592cf16d96fe2e44325f163887f1b",
+      "source": "5ecbad1ca2345d352573bc216baed958dfc64c2e1ae612d2a789f2a0b5713087",
+      "credit": "NASA Apollo 17 AS17-148-22727 existing bundled copy",
+      "real": true,
+      "mode": "pq-retagged-control"
+    },
+    {
+      "id": "canid-sdr16",
+      "file": "canid-sdr16.png",
+      "size": [
+        192,
+        104
+      ],
+      "sample": [
+        [
+          1,
+          13,
+          0,
+          1
+        ]
+      ],
+      "sha256": "c047c7f5ad50ec6d02ab8109c6741c7d7a0a0436b32933d410b773ad3db7d443",
+      "source": "04d02f30cbdcea90342ffb93c1e91e0f726737f680ee6641f9d41efec74de2b0",
+      "credit": "National Park Service public source as in tools/symmetric-assembly-photos.json",
+      "real": true,
+      "mode": "sdr16"
+    },
+    {
+      "id": "canid-pq16",
+      "file": "canid-pq16.png",
+      "size": [
+        192,
+        104
+      ],
+      "sample": [
+        [
+          9,
+          16,
+          0,
+          1
+        ]
+      ],
+      "sha256": "e9023847ab8b57f6ca7812826e302e268961e46abe711a4c62faf2b34e65a280",
+      "source": "04d02f30cbdcea90342ffb93c1e91e0f726737f680ee6641f9d41efec74de2b0",
+      "credit": "National Park Service public source as in tools/symmetric-assembly-photos.json",
+      "real": true,
+      "mode": "pq16"
+    },
+    {
+      "id": "canid-pq-retagged-control",
+      "file": "canid-pq-retagged-control.png",
+      "size": [
+        192,
+        104
+      ],
+      "sample": [
+        [
+          1,
+          13,
+          0,
+          1
+        ]
+      ],
+      "sha256": "ff3483fd7cc393cb41badb075b43e42422292d529a97dc67ada962e62ad1b392",
+      "source": "04d02f30cbdcea90342ffb93c1e91e0f726737f680ee6641f9d41efec74de2b0",
+      "credit": "National Park Service public source as in tools/symmetric-assembly-photos.json",
+      "real": true,
+      "mode": "pq-retagged-control"
+    },
+    {
+      "id": "official-p3",
+      "file": "official/cicp-p3.png",
+      "size": [
+        100,
+        50
+      ],
+      "sha256": "49a7ec0f74fc88cd89e8c7ea90a331bba1c061f70678608a373eb1eef91429c6",
+      "sample": [
+        [
+          12,
+          13,
+          0,
+          1
+        ]
+      ],
+      "signal": "PNG cICP",
+      "credit": "Upstream WPT; test only",
+      "real": false,
+      "mode": "official-p3"
+    },
+    {
+      "id": "official-pq",
+      "file": "official/pq-mastering.png",
+      "size": [
+        40,
+        10
+      ],
+      "sha256": "41950ec189bf40fa355d37947a18e8595c5faa296a3cbc5b0b99d4840319afbf",
+      "sample": [
+        [
+          9,
+          16,
+          0,
+          1
+        ]
+      ],
+      "signal": "ICC cICP plus mastering metadata",
+      "credit": "Upstream WPT; test only",
+      "real": false,
+      "mode": "official-pq"
+    }
+  ],
+  "actualPrintReceipts": {
+    "chromium": {
+      "earth-sdr16": {
+        "engine": "chromium",
+        "id": "earth-sdr16",
+        "real": true,
+        "mode": "sdr16",
+        "transportExact": true,
+        "size": [
+          192,
+          192
+        ],
+        "samples": [
+          [
+            0,
+            0,
+            0,
+            255
+          ],
+          [
+            37,
+            61,
+            100,
+            255
+          ]
+        ],
+        "sourceSha256": "ee25c8d711d5864a4bc23878d5b299688b0995ec4a012cf6f7465b1a7bb639f8",
+        "gridSha256": "ce92197ea444136ac5824b69cb293dbccd598e3c0f40aae4a5ba825d49014980",
+        "pdfSha256": "efebad15fe08f0c690bd47b8240fc902091f8f319404b37c9a255f07211ad124",
+        "name": "beadify-boards-29x29.pdf",
+        "hdr": false,
+        "chart": [
+          29,
+          29
+        ],
+        "pdfBytes": 84342
+      },
+      "earth-pq16": {
+        "engine": "chromium",
+        "id": "earth-pq16",
+        "real": true,
+        "mode": "pq16",
+        "transportExact": true,
+        "size": [
+          192,
+          192
+        ],
+        "samples": [
+          [
+            0,
+            0,
+            0,
+            255
+          ],
+          [
+            24,
+            42,
+            71,
+            255
+          ]
+        ],
+        "sourceSha256": "164f67aabfb040cc93ea3e7e80c17175797969f9f9987dfa9a2089a34e51ef9a",
+        "gridSha256": "0856d7c81b3a023e275537c47e3f8f63520be8443f0a9107f958044cab94ad95",
+        "pdfSha256": "b1b5ced901a9d6e292d882b2f5caf6145e1ba8d317a11f91855f6986bf566b69",
+        "name": "beadify-boards-29x29.pdf",
+        "hdr": false,
+        "chart": [
+          29,
+          29
+        ],
+        "pdfBytes": 82749
+      },
+      "earth-pq-retagged-control": {
+        "engine": "chromium",
+        "id": "earth-pq-retagged-control",
+        "real": true,
+        "mode": "pq-retagged-control",
+        "transportExact": true,
+        "size": [
+          192,
+          192
+        ],
+        "samples": [
+          [
+            0,
+            0,
+            0,
+            255
+          ],
+          [
+            68,
+            75,
+            95,
+            255
+          ]
+        ],
+        "sourceSha256": "9c5e0fe0fe0ca6053182d8f355e8f2d24398cf9ca86f467da1179dfe8ac5db45",
+        "gridSha256": "1de41e6ed0a2134687fbc069bfab8b433989eb7718dfa089d6d7f02d50ae55c7",
+        "pdfSha256": "475f44b1ca51a215867a00b1c9a9795bc85dd9541b2e6528b20ca0f427067d6b",
+        "name": "beadify-boards-29x29.pdf",
+        "hdr": false,
+        "chart": [
+          29,
+          29
+        ],
+        "pdfBytes": 81469
+      },
+      "canid-sdr16": {
+        "engine": "chromium",
+        "id": "canid-sdr16",
+        "real": true,
+        "mode": "sdr16",
+        "transportExact": true,
+        "size": [
+          192,
+          104
+        ],
+        "samples": [
+          [
+            62,
+            52,
+            37,
+            255
+          ],
+          [
+            207,
+            205,
+            177,
+            255
+          ]
+        ],
+        "sourceSha256": "2f209c2ebe5fee10716cef6ab189456484d35db4950dc7c872a5be56a41b072d",
+        "gridSha256": "6d2b623c8c5f8fdd7bac9165727388d8bf94ff086a5ef1de8418ec6dec25e116",
+        "pdfSha256": "36c97ea2493ae37b2de8625b8ff4d042e5095c4c4a6df901a1ac0a09a1938353",
+        "name": "beadify-boards-29x16.pdf",
+        "hdr": false,
+        "chart": [
+          29,
+          16
+        ],
+        "pdfBytes": 64491
+      },
+      "canid-pq16": {
+        "engine": "chromium",
+        "id": "canid-pq16",
+        "real": true,
+        "mode": "pq16",
+        "transportExact": true,
+        "size": [
+          192,
+          104
+        ],
+        "samples": [
+          [
+            43,
+            35,
+            24,
+            255
+          ],
+          [
+            151,
+            150,
+            129,
+            255
+          ]
+        ],
+        "sourceSha256": "96188d3cf325adb37f8fff0badffe7b3ec9817f8192b5daf81465f62eab8cfcb",
+        "gridSha256": "b4a99822126d28dab12ff44d271308a106458022ef6e4b5918f0f2ce8ac18bba",
+        "pdfSha256": "09ccc036b136a245f46f90fa1c58e104b56efbde91f437e8ee73a12f5ad195d7",
+        "name": "beadify-boards-29x16.pdf",
+        "hdr": false,
+        "chart": [
+          29,
+          16
+        ],
+        "pdfBytes": 64385
+      },
+      "canid-pq-retagged-control": {
+        "engine": "chromium",
+        "id": "canid-pq-retagged-control",
+        "real": true,
+        "mode": "pq-retagged-control",
+        "transportExact": true,
+        "size": [
+          192,
+          104
+        ],
+        "samples": [
+          [
+            73,
+            70,
+            60,
+            255
+          ],
+          [
+            135,
+            135,
+            128,
+            255
+          ]
+        ],
+        "sourceSha256": "111d93101b2e085e657ec478cc30664972e1cd346cee1c8f42df28b7dfd48add",
+        "gridSha256": "5bb5b6818f92f05ce4406d8389096312e07f7f7cdd1e17314959bd08f641f2f3",
+        "pdfSha256": "870d925e0c974440b4e74f8e4ce1a80b4ab30e571f70caeb5b91c5254ed386fc",
+        "name": "beadify-boards-29x16.pdf",
+        "hdr": false,
+        "chart": [
+          29,
+          16
+        ],
+        "pdfBytes": 63192
+      },
+      "official-p3": {
+        "engine": "chromium",
+        "id": "official-p3",
+        "real": false,
+        "mode": "official-p3",
+        "transportExact": true,
+        "size": [
+          100,
+          50
+        ],
+        "samples": [
+          [
+            27,
+            104,
+            157,
+            255
+          ],
+          [
+            27,
+            104,
+            157,
+            255
+          ]
+        ],
+        "sourceSha256": "223feb42d55db02fb1e31bf7f3455dfdee4cfa34d8975fbb23ebb9e9ad30a27a",
+        "gridSha256": "2f646c87a0f2ed66aef93d5cd0fbd0b8ebad1e8fa4ece64c20d10f2950c4d87a",
+        "pdfSha256": "f1da8eec60f4ebaf8cb04911f6c66ab87232af06a55c2fe11221a009b63e6db1",
+        "name": "beadify-boards-29x15.pdf",
+        "hdr": false,
+        "chart": [
+          29,
+          15
+        ],
+        "pdfBytes": 58968
+      },
+      "official-pq": {
+        "engine": "chromium",
+        "id": "official-pq",
+        "real": false,
+        "mode": "official-pq",
+        "transportExact": true,
+        "size": [
+          40,
+          10
+        ],
+        "samples": [
+          [
+            188,
+            188,
+            188,
+            255
+          ],
+          [
+            255,
+            255,
+            255,
+            255
+          ]
+        ],
+        "sourceSha256": "731cfa8a27288ac74fa226ba125191ff07032a4ba026bc9338091c2c6c352585",
+        "gridSha256": "329a8f86aef8f7136e043c6c18d6afe44a3f9f71b294af502004b90793e5ce3a",
+        "pdfSha256": "66156b2bc5602eebe9c535f305ff43ce331d17f538277160439672b07743dc0b",
+        "name": "beadify-boards-29x7.pdf",
+        "hdr": false,
+        "chart": [
+          29,
+          7
+        ],
+        "pdfBytes": 50079
+      }
+    },
+    "firefox": {
+      "earth-sdr16": {
+        "engine": "firefox",
+        "id": "earth-sdr16",
+        "real": true,
+        "mode": "sdr16",
+        "transportExact": true,
+        "size": [
+          192,
+          192
+        ],
+        "samples": [
+          [
+            0,
+            0,
+            0,
+            255
+          ],
+          [
+            37,
+            61,
+            100,
+            255
+          ]
+        ],
+        "sourceSha256": "ee25c8d711d5864a4bc23878d5b299688b0995ec4a012cf6f7465b1a7bb639f8",
+        "gridSha256": "ce92197ea444136ac5824b69cb293dbccd598e3c0f40aae4a5ba825d49014980",
+        "pdfSha256": "6e434b1c78bcef1c67ac7bb0fe96577527b509fc76fbd58438c9013b9cd6647a",
+        "name": "beadify-boards-29x29.pdf",
+        "hdr": false,
+        "chart": [
+          29,
+          29
+        ],
+        "pdfBytes": 84071
+      },
+      "earth-pq16": {
+        "engine": "firefox",
+        "id": "earth-pq16",
+        "real": true,
+        "mode": "pq16",
+        "transportExact": true,
+        "size": [
+          192,
+          192
+        ],
+        "samples": [
+          [
+            0,
+            0,
+            0,
+            255
+          ],
+          [
+            68,
+            75,
+            95,
+            255
+          ]
+        ],
+        "sourceSha256": "b3ebb607c05b6aea5a2cc1834a9ff11b787e66fa3b9ec1151039421097e5f89f",
+        "gridSha256": "5f8061688f45491bd148d7381fa73e5cd78b0e57d7f982d5f8b49ceebd063339",
+        "pdfSha256": "d2ac23e679371b06baf6c49cc97f0f550b1ad4b099ca562ab5a86bafe3d565a9",
+        "name": "beadify-boards-29x29.pdf",
+        "hdr": false,
+        "chart": [
+          29,
+          29
+        ],
+        "pdfBytes": 81300
+      },
+      "earth-pq-retagged-control": {
+        "engine": "firefox",
+        "id": "earth-pq-retagged-control",
+        "real": true,
+        "mode": "pq-retagged-control",
+        "transportExact": true,
+        "size": [
+          192,
+          192
+        ],
+        "samples": [
+          [
+            0,
+            0,
+            0,
+            255
+          ],
+          [
+            68,
+            75,
+            95,
+            255
+          ]
+        ],
+        "sourceSha256": "b3ebb607c05b6aea5a2cc1834a9ff11b787e66fa3b9ec1151039421097e5f89f",
+        "gridSha256": "5f8061688f45491bd148d7381fa73e5cd78b0e57d7f982d5f8b49ceebd063339",
+        "pdfSha256": "d2ac23e679371b06baf6c49cc97f0f550b1ad4b099ca562ab5a86bafe3d565a9",
+        "name": "beadify-boards-29x29.pdf",
+        "hdr": false,
+        "chart": [
+          29,
+          29
+        ],
+        "pdfBytes": 81300
+      },
+      "canid-sdr16": {
+        "engine": "firefox",
+        "id": "canid-sdr16",
+        "real": true,
+        "mode": "sdr16",
+        "transportExact": true,
+        "size": [
+          192,
+          104
+        ],
+        "samples": [
+          [
+            62,
+            52,
+            37,
+            255
+          ],
+          [
+            207,
+            205,
+            177,
+            255
+          ]
+        ],
+        "sourceSha256": "2f209c2ebe5fee10716cef6ab189456484d35db4950dc7c872a5be56a41b072d",
+        "gridSha256": "6d2b623c8c5f8fdd7bac9165727388d8bf94ff086a5ef1de8418ec6dec25e116",
+        "pdfSha256": "ceef28a180e364a4bd7bd3b4e13ad70a46b1263b8b3cb4e17c66109d2824c970",
+        "name": "beadify-boards-29x16.pdf",
+        "hdr": false,
+        "chart": [
+          29,
+          16
+        ],
+        "pdfBytes": 64341
+      },
+      "canid-pq16": {
+        "engine": "firefox",
+        "id": "canid-pq16",
+        "real": true,
+        "mode": "pq16",
+        "transportExact": true,
+        "size": [
+          192,
+          104
+        ],
+        "samples": [
+          [
+            73,
+            70,
+            60,
+            255
+          ],
+          [
+            135,
+            135,
+            128,
+            255
+          ]
+        ],
+        "sourceSha256": "1cd8d6ee166beb624a4fdbb8770890d13aa444d931225097f3fe946d511f89f4",
+        "gridSha256": "c278af71702fb17824068f2a488ee3309fab5a43de10d2d986b595005cd6a61c",
+        "pdfSha256": "2e35f3cdf55f737f034fe6b7a7326cb0b95f2ddf2acf7e7af935fe364519a5f2",
+        "name": "beadify-boards-29x16.pdf",
+        "hdr": false,
+        "chart": [
+          29,
+          16
+        ],
+        "pdfBytes": 62776
+      },
+      "canid-pq-retagged-control": {
+        "engine": "firefox",
+        "id": "canid-pq-retagged-control",
+        "real": true,
+        "mode": "pq-retagged-control",
+        "transportExact": true,
+        "size": [
+          192,
+          104
+        ],
+        "samples": [
+          [
+            73,
+            70,
+            60,
+            255
+          ],
+          [
+            135,
+            135,
+            128,
+            255
+          ]
+        ],
+        "sourceSha256": "1cd8d6ee166beb624a4fdbb8770890d13aa444d931225097f3fe946d511f89f4",
+        "gridSha256": "c278af71702fb17824068f2a488ee3309fab5a43de10d2d986b595005cd6a61c",
+        "pdfSha256": "2e35f3cdf55f737f034fe6b7a7326cb0b95f2ddf2acf7e7af935fe364519a5f2",
+        "name": "beadify-boards-29x16.pdf",
+        "hdr": false,
+        "chart": [
+          29,
+          16
+        ],
+        "pdfBytes": 62776
+      },
+      "official-p3": {
+        "engine": "firefox",
+        "id": "official-p3",
+        "real": false,
+        "mode": "official-p3",
+        "transportExact": true,
+        "size": [
+          100,
+          50
+        ],
+        "samples": [
+          [
+            51,
+            102,
+            153,
+            255
+          ],
+          [
+            51,
+            102,
+            153,
+            255
+          ]
+        ],
+        "sourceSha256": "fe329be7bbbd19e5f3f5fc950cbd629d9f10091d6117c4712ae886450658b040",
+        "gridSha256": "9fb75bc021d458df9351fec2f977119779fbd76796d2a361afe2ddb2c44d8340",
+        "pdfSha256": "705b911cc1fb39373b5a23a83ca9864711fdcee4487ce9848de9519fa4e2a759",
+        "name": "beadify-boards-29x15.pdf",
+        "hdr": false,
+        "chart": [
+          29,
+          15
+        ],
+        "pdfBytes": 58695
+      },
+      "official-pq": {
+        "engine": "firefox",
+        "id": "official-pq",
+        "real": false,
+        "mode": "official-pq",
+        "transportExact": true,
+        "size": [
+          40,
+          10
+        ],
+        "samples": [
+          [
+            130,
+            130,
+            130,
+            255
+          ],
+          [
+            192,
+            192,
+            192,
+            255
+          ]
+        ],
+        "sourceSha256": "da87d0f1bd7cb504ee24386d1116ca1c9e5ecceb229e9e2490c69c06df7cebfd",
+        "gridSha256": "96f21439fa3a0eb19c7198e20377dbab614cd536b62f05f6b9f8c9a0717a40ce",
+        "pdfSha256": "be348d022060596b13c8396e77e6d01f75d9d471c4a6ab6ba35852917aae16fd",
+        "name": "beadify-boards-29x7.pdf",
+        "hdr": false,
+        "chart": [
+          29,
+          7
+        ],
+        "pdfBytes": 50808
+      }
+    },
+    "webkit": {
+      "earth-sdr16": {
+        "engine": "webkit",
+        "id": "earth-sdr16",
+        "real": true,
+        "mode": "sdr16",
+        "transportExact": true,
+        "size": [
+          192,
+          192
+        ],
+        "samples": [
+          [
+            0,
+            0,
+            0,
+            255
+          ],
+          [
+            37,
+            61,
+            100,
+            255
+          ]
+        ],
+        "sourceSha256": "ee25c8d711d5864a4bc23878d5b299688b0995ec4a012cf6f7465b1a7bb639f8",
+        "gridSha256": "ce92197ea444136ac5824b69cb293dbccd598e3c0f40aae4a5ba825d49014980",
+        "pdfSha256": "1a20fc005ee0db696a6213dcf6321d44c7726e6b4a320f74dbc1ec2da15a84fa",
+        "name": "beadify-boards-29x29.pdf",
+        "hdr": false,
+        "chart": [
+          29,
+          29
+        ],
+        "pdfBytes": 84651
+      },
+      "earth-pq16": {
+        "engine": "webkit",
+        "id": "earth-pq16",
+        "real": true,
+        "mode": "pq16",
+        "transportExact": true,
+        "size": [
+          192,
+          192
+        ],
+        "samples": [
+          [
+            0,
+            0,
+            0,
+            255
+          ],
+          [
+            68,
+            75,
+            95,
+            255
+          ]
+        ],
+        "sourceSha256": "9c5e0fe0fe0ca6053182d8f355e8f2d24398cf9ca86f467da1179dfe8ac5db45",
+        "gridSha256": "1de41e6ed0a2134687fbc069bfab8b433989eb7718dfa089d6d7f02d50ae55c7",
+        "pdfSha256": "fbb10feadb47aaf10d1494e33d9bd90d6257cb1431e864297f05589053ece312",
+        "name": "beadify-boards-29x29.pdf",
+        "hdr": false,
+        "chart": [
+          29,
+          29
+        ],
+        "pdfBytes": 81621
+      },
+      "earth-pq-retagged-control": {
+        "engine": "webkit",
+        "id": "earth-pq-retagged-control",
+        "real": true,
+        "mode": "pq-retagged-control",
+        "transportExact": true,
+        "size": [
+          192,
+          192
+        ],
+        "samples": [
+          [
+            0,
+            0,
+            0,
+            255
+          ],
+          [
+            68,
+            75,
+            95,
+            255
+          ]
+        ],
+        "sourceSha256": "9c5e0fe0fe0ca6053182d8f355e8f2d24398cf9ca86f467da1179dfe8ac5db45",
+        "gridSha256": "1de41e6ed0a2134687fbc069bfab8b433989eb7718dfa089d6d7f02d50ae55c7",
+        "pdfSha256": "fbb10feadb47aaf10d1494e33d9bd90d6257cb1431e864297f05589053ece312",
+        "name": "beadify-boards-29x29.pdf",
+        "hdr": false,
+        "chart": [
+          29,
+          29
+        ],
+        "pdfBytes": 81621
+      },
+      "canid-sdr16": {
+        "engine": "webkit",
+        "id": "canid-sdr16",
+        "real": true,
+        "mode": "sdr16",
+        "transportExact": true,
+        "size": [
+          192,
+          104
+        ],
+        "samples": [
+          [
+            62,
+            52,
+            37,
+            255
+          ],
+          [
+            207,
+            205,
+            177,
+            255
+          ]
+        ],
+        "sourceSha256": "2f209c2ebe5fee10716cef6ab189456484d35db4950dc7c872a5be56a41b072d",
+        "gridSha256": "6d2b623c8c5f8fdd7bac9165727388d8bf94ff086a5ef1de8418ec6dec25e116",
+        "pdfSha256": "664a1b1dc8d6e388dd193bde603ab3090575d13e0904cb8eea9d20878c903138",
+        "name": "beadify-boards-29x16.pdf",
+        "hdr": false,
+        "chart": [
+          29,
+          16
+        ],
+        "pdfBytes": 64461
+      },
+      "canid-pq16": {
+        "engine": "webkit",
+        "id": "canid-pq16",
+        "real": true,
+        "mode": "pq16",
+        "transportExact": true,
+        "size": [
+          192,
+          104
+        ],
+        "samples": [
+          [
+            73,
+            70,
+            60,
+            255
+          ],
+          [
+            135,
+            135,
+            128,
+            255
+          ]
+        ],
+        "sourceSha256": "111d93101b2e085e657ec478cc30664972e1cd346cee1c8f42df28b7dfd48add",
+        "gridSha256": "5bb5b6818f92f05ce4406d8389096312e07f7f7cdd1e17314959bd08f641f2f3",
+        "pdfSha256": "7129ef26a420c71274ae44fc046244cf38d6c2c11b6f1cf49ea2ad5bc7b3017c",
+        "name": "beadify-boards-29x16.pdf",
+        "hdr": false,
+        "chart": [
+          29,
+          16
+        ],
+        "pdfBytes": 63259
+      },
+      "canid-pq-retagged-control": {
+        "engine": "webkit",
+        "id": "canid-pq-retagged-control",
+        "real": true,
+        "mode": "pq-retagged-control",
+        "transportExact": true,
+        "size": [
+          192,
+          104
+        ],
+        "samples": [
+          [
+            73,
+            70,
+            60,
+            255
+          ],
+          [
+            135,
+            135,
+            128,
+            255
+          ]
+        ],
+        "sourceSha256": "111d93101b2e085e657ec478cc30664972e1cd346cee1c8f42df28b7dfd48add",
+        "gridSha256": "5bb5b6818f92f05ce4406d8389096312e07f7f7cdd1e17314959bd08f641f2f3",
+        "pdfSha256": "7129ef26a420c71274ae44fc046244cf38d6c2c11b6f1cf49ea2ad5bc7b3017c",
+        "name": "beadify-boards-29x16.pdf",
+        "hdr": false,
+        "chart": [
+          29,
+          16
+        ],
+        "pdfBytes": 63259
+      },
+      "official-p3": {
+        "engine": "webkit",
+        "id": "official-p3",
+        "real": false,
+        "mode": "official-p3",
+        "transportExact": true,
+        "size": [
+          100,
+          50
+        ],
+        "samples": [
+          [
+            51,
+            102,
+            153,
+            255
+          ],
+          [
+            51,
+            102,
+            153,
+            255
+          ]
+        ],
+        "sourceSha256": "fe329be7bbbd19e5f3f5fc950cbd629d9f10091d6117c4712ae886450658b040",
+        "gridSha256": "9fb75bc021d458df9351fec2f977119779fbd76796d2a361afe2ddb2c44d8340",
+        "pdfSha256": "6a38eb368389d655c3033c882e90051ec32bf45e19d856c67c0016371aa54982",
+        "name": "beadify-boards-29x15.pdf",
+        "hdr": false,
+        "chart": [
+          29,
+          15
+        ],
+        "pdfBytes": 58864
+      },
+      "official-pq": {
+        "engine": "webkit",
+        "id": "official-pq",
+        "real": false,
+        "mode": "official-pq",
+        "transportExact": true,
+        "size": [
+          40,
+          10
+        ],
+        "samples": [
+          [
+            158,
+            158,
+            158,
+            255
+          ],
+          [
+            255,
+            255,
+            255,
+            255
+          ]
+        ],
+        "sourceSha256": "1798f90d8d2218560a3272c43b17d539c79c7d883fed352b0755ef6df1a9375a",
+        "gridSha256": "054c9b0d22d0a3a452b8a8cf946d550daecf4377b40980f9dc5a9e8c4cf0091d",
+        "pdfSha256": "6ce41418a638eaf84353d18bf67c1a81ba4103202053f42048b82f60462f1ab5",
+        "name": "beadify-boards-29x7.pdf",
+        "hdr": false,
+        "chart": [
+          29,
+          7
+        ],
+        "pdfBytes": 50365
+      }
+    }
+  }
+}

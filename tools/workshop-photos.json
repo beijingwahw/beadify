@@ -1,0 +1,46 @@
+[
+  {
+    "id": "earth",
+    "class": "bright-color-global",
+    "repoFile": "public/assets/sample-earth.jpg",
+    "source": "https://science.nasa.gov/resource/the-blue-marble/",
+    "credit": "NASA / Apollo 17",
+    "sha256": "5ecbad1ca2345d352573bc216baed958dfc64c2e1ae612d2a789f2a0b5713087"
+  },
+  {
+    "id": "himalayas",
+    "class": "natural-landscape",
+    "file": "himalayas.jpg",
+    "url": "https://assets.science.nasa.gov/dynamicimage/assets/science/esd/eo/images/imagerecords/146000/146499/iss061e092131_lrg.jpg?fit=clip&w=1200&h=1200",
+    "source": "https://science.nasa.gov/earth/earth-observatory/sunlit-peaks-in-the-himalayas-146499/",
+    "credit": "NASA / ISS Expedition 61",
+    "sha256": "4f25a1df9228c8dcce60e03c52c7bce3e9bbc9d670343cf1db5bdf187b3bea17"
+  },
+  {
+    "id": "portrait",
+    "class": "portrait",
+    "file": "portrait.jpg",
+    "url": "https://www.nasa.gov/wp-content/uploads/2022/11/sally_ride.jpg?w=1024",
+    "source": "https://www.nasa.gov/former-astronaut-sally-ride/",
+    "credit": "NASA / official portrait of Sally Ride; evaluation only, not product imagery",
+    "sha256": "5040d0d7a3a1b04fe37a124c1ca6e63396b9d5eca453df203e5a3bfd0586d515"
+  },
+  {
+    "id": "zinnia",
+    "class": "saturated-macro",
+    "file": "zinnia.jpg",
+    "url": "https://www.ars.usda.gov/ARSUserFiles/oc/images/photos/300dpi/kesa/D4114-1.jpg",
+    "source": "https://www.ars.usda.gov/oc/images/photos/featuredphoto/jun21/honeybee/",
+    "credit": "Peggy Greb, USDA/ARS; public-domain image identified on the source page",
+    "sha256": "68f0744df31a025c1d62887c579114fe40f5bafa6b8a519002ab21fdcbab98d1"
+  },
+  {
+    "id": "night",
+    "class": "dark-low-contrast-with-small-highlights",
+    "file": "night.jpg",
+    "url": "https://assets.science.nasa.gov/dynamicimage/assets/science/esd/eo/images/imagerecords/154000/154757/iss072e806482_lrg.jpg?fit=clip&w=1200&h=1200",
+    "source": "https://science.nasa.gov/earth/earth-observatory/a-northwest-night-awash-in-light-154757/",
+    "credit": "NASA / ISS Expedition 72",
+    "sha256": "c2936c77c99459fc98a5c2adf2dd0b5e3dcc6149ccf45cc2715944020d85508c"
+  }
+]

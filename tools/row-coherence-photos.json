@@ -1,0 +1,54 @@
+[
+  {
+    "id": "denali",
+    "file": "denali.jpg",
+    "scene": "subdued landscape",
+    "dimensions": [
+      220,
+      146
+    ],
+    "sha256": "bf54daa20940fb6bf54fe1488f5fcf640a1bc5249762a324ba2b91e94b7a127c",
+    "source": "https://www.usgs.gov/media/images/coniferous-mountain-forest-11",
+    "asset": "https://d9-wret.s3.us-west-2.amazonaws.com/assets/palladium/production/s3fs-public/styles/medium/public/Biomes_Forests_ConiferousForests_00031.jpg?itok=sgh28m_8",
+    "credit": "USGS; primary source designates public domain"
+  },
+  {
+    "id": "m16",
+    "file": "m16.jpg",
+    "scene": "dark astronomical stress test",
+    "dimensions": [
+      1024,
+      576
+    ],
+    "sha256": "6308dded350ba561e7b0124f5c24ce434777a74e7f1e33546bce780679458e48",
+    "source": "https://science.nasa.gov/svs/pillars-of-creation-m16/",
+    "asset": "https://assets.science.nasa.gov/content/dam/science/cds/svs/a030000/a031000/a031007/STScI-H-M16_VIS_1920x1080_print.jpg",
+    "credit": "NASA Science/GSFC SVS, Greg Bacon (STScI); test only, not redistributed"
+  },
+  {
+    "id": "produce",
+    "file": "produce.jpg",
+    "scene": "high-chroma produce",
+    "dimensions": [
+      441,
+      640
+    ],
+    "sha256": "67a96bff961b2e97687249875359fb3df89dae870db3caf52d87106b7507bed0",
+    "source": "https://www.ars.usda.gov/oc/images/photos/mar23/d4654-1/",
+    "asset": "https://www.ars.usda.gov/ARSUserFiles/oc/images/photos/mar23/D4654-1.jpg",
+    "credit": "Peggy Greb / USDA ARS, D4654-1"
+  },
+  {
+    "id": "williams",
+    "file": "williams.jpg",
+    "scene": "portrait and skin contrast",
+    "dimensions": [
+      1024,
+      1280
+    ],
+    "sha256": "f07a5fbbd28521391b4c15aa8bcf466904958c3580bb0ed1a31db493826599a5",
+    "source": "https://images.nasa.gov/details/jsc2005e02663",
+    "asset": "https://images-assets.nasa.gov/image/jsc2005e02663/jsc2005e02663~medium.jpg",
+    "credit": "Mark Sowa / NASA JSC, JSC2005-E-02663; test only, not redistributed"
+  }
+]

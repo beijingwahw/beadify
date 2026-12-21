@@ -1,0 +1,727 @@
+{
+  "node": "v24.24.0",
+  "fixtureHashes": [
+    {
+      "id": "houston",
+      "sha256": "d45418e144464dc5cf6baa42d2c5fa0910f4a1c3236f72aa4fefc940764b3f1a"
+    },
+    {
+      "id": "ladybeetle",
+      "sha256": "c549a101b4324d5aa0a4b844bc7a2b1c8c11b591c94b58a5fbc861bdd8bd5e20"
+    },
+    {
+      "id": "larsen",
+      "sha256": "d239d49d4f4d4e4a28135eba09304f99611cc3e84f31a14598952ef43adc7cb8"
+    },
+    {
+      "id": "sally",
+      "sha256": "33306f4147b984657e30654eb2664f95dacbf67b4f1e3e40882a3f2a1ba2f4c5"
+    }
+  ],
+  "summary": {
+    "guarded": {
+      "horizontalRuns": {
+        "lower": 10,
+        "same": 1,
+        "higher": 5,
+        "medianChangePct": -1.1433,
+        "maxIncreasePct": 8.7542
+      },
+      "verticalRuns": {
+        "lower": 16,
+        "same": 0,
+        "higher": 0,
+        "medianChangePct": -3.2419,
+        "maxIncreasePct": -1.1712
+      },
+      "rowColorGroups": {
+        "lower": 9,
+        "same": 1,
+        "higher": 6,
+        "medianChangePct": -0.258,
+        "maxIncreasePct": 6.1069
+      }
+    },
+    "craft-first": {
+      "horizontalRuns": {
+        "lower": 16,
+        "same": 0,
+        "higher": 0,
+        "medianChangePct": -5.3166,
+        "maxIncreasePct": -2.0354
+      },
+      "verticalRuns": {
+        "lower": 16,
+        "same": 0,
+        "higher": 0,
+        "medianChangePct": -6.6253,
+        "maxIncreasePct": -1.9512
+      },
+      "rowColorGroups": {
+        "lower": 13,
+        "same": 1,
+        "higher": 2,
+        "medianChangePct": -1.0526,
+        "maxIncreasePct": 2.8302
+      }
+    }
+  },
+  "results": [
+    {
+      "photo": "houston",
+      "w": 29,
+      "h": 19,
+      "boardCap": 1,
+      "colorCap": 12,
+      "boards": 1,
+      "before": {
+        "horizontalRuns": 192,
+        "verticalRuns": 205,
+        "rowColorGroups": 87
+      },
+      "methods": {
+        "guarded": {
+          "after": {
+            "horizontalRuns": 174,
+            "verticalRuns": 200,
+            "rowColorGroups": 90
+          },
+          "deltas": {
+            "horizontalRuns": -18,
+            "verticalRuns": -5,
+            "rowColorGroups": 3
+          },
+          "singletons": -12
+        },
+        "craft-first": {
+          "after": {
+            "horizontalRuns": 177,
+            "verticalRuns": 201,
+            "rowColorGroups": 86
+          },
+          "deltas": {
+            "horizontalRuns": -15,
+            "verticalRuns": -4,
+            "rowColorGroups": -1
+          },
+          "singletons": -23
+        }
+      }
+    },
+    {
+      "photo": "houston",
+      "w": 29,
+      "h": 19,
+      "boardCap": 1,
+      "colorCap": 24,
+      "boards": 1,
+      "before": {
+        "horizontalRuns": 186,
+        "verticalRuns": 207,
+        "rowColorGroups": 86
+      },
+      "methods": {
+        "guarded": {
+          "after": {
+            "horizontalRuns": 179,
+            "verticalRuns": 193,
+            "rowColorGroups": 84
+          },
+          "deltas": {
+            "horizontalRuns": -7,
+            "verticalRuns": -14,
+            "rowColorGroups": -2
+          },
+          "singletons": -15
+        },
+        "craft-first": {
+          "after": {
+            "horizontalRuns": 174,
+            "verticalRuns": 189,
+            "rowColorGroups": 83
+          },
+          "deltas": {
+            "horizontalRuns": -12,
+            "verticalRuns": -18,
+            "rowColorGroups": -3
+          },
+          "singletons": -34
+        }
+      }
+    },
+    {
+      "photo": "houston",
+      "w": 58,
+      "h": 39,
+      "boardCap": 4,
+      "colorCap": 12,
+      "boards": 4,
+      "before": {
+        "horizontalRuns": 736,
+        "verticalRuns": 797,
+        "rowColorGroups": 368
+      },
+      "methods": {
+        "guarded": {
+          "after": {
+            "horizontalRuns": 713,
+            "verticalRuns": 786,
+            "rowColorGroups": 367
+          },
+          "deltas": {
+            "horizontalRuns": -23,
+            "verticalRuns": -11,
+            "rowColorGroups": -1
+          },
+          "singletons": -46
+        },
+        "craft-first": {
+          "after": {
+            "horizontalRuns": 715,
+            "verticalRuns": 759,
+            "rowColorGroups": 367
+          },
+          "deltas": {
+            "horizontalRuns": -21,
+            "verticalRuns": -38,
+            "rowColorGroups": -1
+          },
+          "singletons": -86
+        }
+      }
+    },
+    {
+      "photo": "houston",
+      "w": 58,
+      "h": 39,
+      "boardCap": 4,
+      "colorCap": 24,
+      "boards": 4,
+      "before": {
+        "horizontalRuns": 835,
+        "verticalRuns": 893,
+        "rowColorGroups": 477
+      },
+      "methods": {
+        "guarded": {
+          "after": {
+            "horizontalRuns": 807,
+            "verticalRuns": 868,
+            "rowColorGroups": 480
+          },
+          "deltas": {
+            "horizontalRuns": -28,
+            "verticalRuns": -25,
+            "rowColorGroups": 3
+          },
+          "singletons": -74
+        },
+        "craft-first": {
+          "after": {
+            "horizontalRuns": 776,
+            "verticalRuns": 848,
+            "rowColorGroups": 471
+          },
+          "deltas": {
+            "horizontalRuns": -59,
+            "verticalRuns": -45,
+            "rowColorGroups": -6
+          },
+          "singletons": -148
+        }
+      }
+    },
+    {
+      "photo": "ladybeetle",
+      "w": 29,
+      "h": 19,
+      "boardCap": 1,
+      "colorCap": 12,
+      "boards": 1,
+      "before": {
+        "horizontalRuns": 304,
+        "verticalRuns": 380,
+        "rowColorGroups": 116
+      },
+      "methods": {
+        "guarded": {
+          "after": {
+            "horizontalRuns": 304,
+            "verticalRuns": 366,
+            "rowColorGroups": 115
+          },
+          "deltas": {
+            "horizontalRuns": 0,
+            "verticalRuns": -14,
+            "rowColorGroups": -1
+          },
+          "singletons": -42
+        },
+        "craft-first": {
+          "after": {
+            "horizontalRuns": 293,
+            "verticalRuns": 341,
+            "rowColorGroups": 115
+          },
+          "deltas": {
+            "horizontalRuns": -11,
+            "verticalRuns": -39,
+            "rowColorGroups": -1
+          },
+          "singletons": -76
+        }
+      }
+    },
+    {
+      "photo": "ladybeetle",
+      "w": 29,
+      "h": 19,
+      "boardCap": 1,
+      "colorCap": 24,
+      "boards": 1,
+      "before": {
+        "horizontalRuns": 328,
+        "verticalRuns": 391,
+        "rowColorGroups": 131
+      },
+      "methods": {
+        "guarded": {
+          "after": {
+            "horizontalRuns": 332,
+            "verticalRuns": 371,
+            "rowColorGroups": 139
+          },
+          "deltas": {
+            "horizontalRuns": 4,
+            "verticalRuns": -20,
+            "rowColorGroups": 8
+          },
+          "singletons": -42
+        },
+        "craft-first": {
+          "after": {
+            "horizontalRuns": 303,
+            "verticalRuns": 368,
+            "rowColorGroups": 131
+          },
+          "deltas": {
+            "horizontalRuns": -25,
+            "verticalRuns": -23,
+            "rowColorGroups": 0
+          },
+          "singletons": -62
+        }
+      }
+    },
+    {
+      "photo": "ladybeetle",
+      "w": 58,
+      "h": 39,
+      "boardCap": 4,
+      "colorCap": 12,
+      "boards": 4,
+      "before": {
+        "horizontalRuns": 1130,
+        "verticalRuns": 1387,
+        "rowColorGroups": 424
+      },
+      "methods": {
+        "guarded": {
+          "after": {
+            "horizontalRuns": 1226,
+            "verticalRuns": 1355,
+            "rowColorGroups": 431
+          },
+          "deltas": {
+            "horizontalRuns": 96,
+            "verticalRuns": -32,
+            "rowColorGroups": 7
+          },
+          "singletons": -149
+        },
+        "craft-first": {
+          "after": {
+            "horizontalRuns": 1107,
+            "verticalRuns": 1228,
+            "rowColorGroups": 436
+          },
+          "deltas": {
+            "horizontalRuns": -23,
+            "verticalRuns": -159,
+            "rowColorGroups": 12
+          },
+          "singletons": -263
+        }
+      }
+    },
+    {
+      "photo": "ladybeetle",
+      "w": 58,
+      "h": 39,
+      "boardCap": 4,
+      "colorCap": 24,
+      "boards": 4,
+      "before": {
+        "horizontalRuns": 1188,
+        "verticalRuns": 1368,
+        "rowColorGroups": 510
+      },
+      "methods": {
+        "guarded": {
+          "after": {
+            "horizontalRuns": 1292,
+            "verticalRuns": 1310,
+            "rowColorGroups": 511
+          },
+          "deltas": {
+            "horizontalRuns": 104,
+            "verticalRuns": -58,
+            "rowColorGroups": 1
+          },
+          "singletons": -126
+        },
+        "craft-first": {
+          "after": {
+            "horizontalRuns": 1140,
+            "verticalRuns": 1263,
+            "rowColorGroups": 499
+          },
+          "deltas": {
+            "horizontalRuns": -48,
+            "verticalRuns": -105,
+            "rowColorGroups": -11
+          },
+          "singletons": -206
+        }
+      }
+    },
+    {
+      "photo": "larsen",
+      "w": 29,
+      "h": 29,
+      "boardCap": 1,
+      "colorCap": 12,
+      "boards": 1,
+      "before": {
+        "horizontalRuns": 450,
+        "verticalRuns": 475,
+        "rowColorGroups": 190
+      },
+      "methods": {
+        "guarded": {
+          "after": {
+            "horizontalRuns": 454,
+            "verticalRuns": 447,
+            "rowColorGroups": 188
+          },
+          "deltas": {
+            "horizontalRuns": 4,
+            "verticalRuns": -28,
+            "rowColorGroups": -2
+          },
+          "singletons": -39
+        },
+        "craft-first": {
+          "after": {
+            "horizontalRuns": 420,
+            "verticalRuns": 424,
+            "rowColorGroups": 188
+          },
+          "deltas": {
+            "horizontalRuns": -30,
+            "verticalRuns": -51,
+            "rowColorGroups": -2
+          },
+          "singletons": -88
+        }
+      }
+    },
+    {
+      "photo": "larsen",
+      "w": 29,
+      "h": 29,
+      "boardCap": 1,
+      "colorCap": 24,
+      "boards": 1,
+      "before": {
+        "horizontalRuns": 450,
+        "verticalRuns": 475,
+        "rowColorGroups": 190
+      },
+      "methods": {
+        "guarded": {
+          "after": {
+            "horizontalRuns": 454,
+            "verticalRuns": 447,
+            "rowColorGroups": 188
+          },
+          "deltas": {
+            "horizontalRuns": 4,
+            "verticalRuns": -28,
+            "rowColorGroups": -2
+          },
+          "singletons": -39
+        },
+        "craft-first": {
+          "after": {
+            "horizontalRuns": 420,
+            "verticalRuns": 424,
+            "rowColorGroups": 188
+          },
+          "deltas": {
+            "horizontalRuns": -30,
+            "verticalRuns": -51,
+            "rowColorGroups": -2
+          },
+          "singletons": -88
+        }
+      }
+    },
+    {
+      "photo": "larsen",
+      "w": 58,
+      "h": 57,
+      "boardCap": 4,
+      "colorCap": 12,
+      "boards": 4,
+      "before": {
+        "horizontalRuns": 1777,
+        "verticalRuns": 1828,
+        "rowColorGroups": 645
+      },
+      "methods": {
+        "guarded": {
+          "after": {
+            "horizontalRuns": 1775,
+            "verticalRuns": 1790,
+            "rowColorGroups": 637
+          },
+          "deltas": {
+            "horizontalRuns": -2,
+            "verticalRuns": -38,
+            "rowColorGroups": -8
+          },
+          "singletons": -155
+        },
+        "craft-first": {
+          "after": {
+            "horizontalRuns": 1673,
+            "verticalRuns": 1706,
+            "rowColorGroups": 636
+          },
+          "deltas": {
+            "horizontalRuns": -104,
+            "verticalRuns": -122,
+            "rowColorGroups": -9
+          },
+          "singletons": -287
+        }
+      }
+    },
+    {
+      "photo": "larsen",
+      "w": 58,
+      "h": 57,
+      "boardCap": 4,
+      "colorCap": 24,
+      "boards": 4,
+      "before": {
+        "horizontalRuns": 2029,
+        "verticalRuns": 2152,
+        "rowColorGroups": 819
+      },
+      "methods": {
+        "guarded": {
+          "after": {
+            "horizontalRuns": 1982,
+            "verticalRuns": 2096,
+            "rowColorGroups": 817
+          },
+          "deltas": {
+            "horizontalRuns": -47,
+            "verticalRuns": -56,
+            "rowColorGroups": -2
+          },
+          "singletons": -222
+        },
+        "craft-first": {
+          "after": {
+            "horizontalRuns": 1932,
+            "verticalRuns": 1981,
+            "rowColorGroups": 812
+          },
+          "deltas": {
+            "horizontalRuns": -97,
+            "verticalRuns": -171,
+            "rowColorGroups": -7
+          },
+          "singletons": -361
+        }
+      }
+    },
+    {
+      "photo": "sally",
+      "w": 19,
+      "h": 29,
+      "boardCap": 1,
+      "colorCap": 12,
+      "boards": 1,
+      "before": {
+        "horizontalRuns": 384,
+        "verticalRuns": 337,
+        "rowColorGroups": 218
+      },
+      "methods": {
+        "guarded": {
+          "after": {
+            "horizontalRuns": 366,
+            "verticalRuns": 321,
+            "rowColorGroups": 224
+          },
+          "deltas": {
+            "horizontalRuns": -18,
+            "verticalRuns": -16,
+            "rowColorGroups": 6
+          },
+          "singletons": -45
+        },
+        "craft-first": {
+          "after": {
+            "horizontalRuns": 354,
+            "verticalRuns": 323,
+            "rowColorGroups": 219
+          },
+          "deltas": {
+            "horizontalRuns": -30,
+            "verticalRuns": -14,
+            "rowColorGroups": 1
+          },
+          "singletons": -58
+        }
+      }
+    },
+    {
+      "photo": "sally",
+      "w": 19,
+      "h": 29,
+      "boardCap": 1,
+      "colorCap": 24,
+      "boards": 1,
+      "before": {
+        "horizontalRuns": 393,
+        "verticalRuns": 350,
+        "rowColorGroups": 266
+      },
+      "methods": {
+        "guarded": {
+          "after": {
+            "horizontalRuns": 386,
+            "verticalRuns": 345,
+            "rowColorGroups": 266
+          },
+          "deltas": {
+            "horizontalRuns": -7,
+            "verticalRuns": -5,
+            "rowColorGroups": 0
+          },
+          "singletons": -33
+        },
+        "craft-first": {
+          "after": {
+            "horizontalRuns": 380,
+            "verticalRuns": 332,
+            "rowColorGroups": 265
+          },
+          "deltas": {
+            "horizontalRuns": -13,
+            "verticalRuns": -18,
+            "rowColorGroups": -1
+          },
+          "singletons": -52
+        }
+      }
+    },
+    {
+      "photo": "sally",
+      "w": 38,
+      "h": 57,
+      "boardCap": 4,
+      "colorCap": 12,
+      "boards": 4,
+      "before": {
+        "horizontalRuns": 1279,
+        "verticalRuns": 1110,
+        "rowColorGroups": 690
+      },
+      "methods": {
+        "guarded": {
+          "after": {
+            "horizontalRuns": 1236,
+            "verticalRuns": 1097,
+            "rowColorGroups": 675
+          },
+          "deltas": {
+            "horizontalRuns": -43,
+            "verticalRuns": -13,
+            "rowColorGroups": -15
+          },
+          "singletons": -114
+        },
+        "craft-first": {
+          "after": {
+            "horizontalRuns": 1222,
+            "verticalRuns": 1037,
+            "rowColorGroups": 680
+          },
+          "deltas": {
+            "horizontalRuns": -57,
+            "verticalRuns": -73,
+            "rowColorGroups": -10
+          },
+          "singletons": -186
+        }
+      }
+    },
+    {
+      "photo": "sally",
+      "w": 38,
+      "h": 57,
+      "boardCap": 4,
+      "colorCap": 24,
+      "boards": 4,
+      "before": {
+        "horizontalRuns": 1385,
+        "verticalRuns": 1225,
+        "rowColorGroups": 857
+      },
+      "methods": {
+        "guarded": {
+          "after": {
+            "horizontalRuns": 1378,
+            "verticalRuns": 1166,
+            "rowColorGroups": 849
+          },
+          "deltas": {
+            "horizontalRuns": -7,
+            "verticalRuns": -59,
+            "rowColorGroups": -8
+          },
+          "singletons": -110
+        },
+        "craft-first": {
+          "after": {
+            "horizontalRuns": 1322,
+            "verticalRuns": 1156,
+            "rowColorGroups": 841
+          },
+          "deltas": {
+            "horizontalRuns": -63,
+            "verticalRuns": -69,
+            "rowColorGroups": -16
+          },
+          "singletons": -194
+        }
+      }
+    }
+  ]
+}

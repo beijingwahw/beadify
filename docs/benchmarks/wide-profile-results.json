@@ -1,0 +1,521 @@
+{
+  "browser": "158.0.8127.0",
+  "fixtures": [
+    {
+      "file": "YellowFlower-sRGB.jpg",
+      "expected": "sRGB assignment",
+      "embeddedICC": "untagged; publisher labels sRGB",
+      "classification": "control",
+      "dimensions": [
+        600,
+        400
+      ],
+      "fileURL": "https://webkit.org/blog-files/color-gamut/YellowFlower-sRGB.jpg",
+      "source": "https://webkit.org/blog-files/color-gamut/",
+      "sha256": "70e8454322e76f3dbf41f205d6f4f8bb484d574b94252e2f7a6b8260ae98fc09"
+    },
+    {
+      "file": "YellowFlower-P3.jpg",
+      "expected": "Display P3",
+      "embeddedICC": "Display P3",
+      "classification": "wide",
+      "dimensions": [
+        600,
+        400
+      ],
+      "fileURL": "https://webkit.org/blog-files/color-gamut/YellowFlower-P3.jpg",
+      "source": "https://webkit.org/blog-files/color-gamut/",
+      "sha256": "59a31408f7997a79ad57e67dd9ee64aa1719f3aa5ebe2d51304e2c2cdbbff59f"
+    },
+    {
+      "file": "Flowers-ProPhoto.jpg",
+      "expected": "ProPhoto RGB",
+      "embeddedICC": "ProPhoto RGB",
+      "classification": "wide",
+      "dimensions": [
+        1200,
+        795
+      ],
+      "fileURL": "https://webkit.org/blog-files/color-gamut/Flowers-ProPhoto.jpg",
+      "source": "https://webkit.org/blog-files/color-gamut/",
+      "sha256": "37fcbf81abe112b92ad8b26be3ec0b7346048f31888183547ad48ba07f36f88e"
+    },
+    {
+      "file": "Iceland-P3.jpg",
+      "expected": "Display P3",
+      "embeddedICC": "Display P3",
+      "classification": "wide",
+      "dimensions": [
+        600,
+        400
+      ],
+      "fileURL": "https://webkit.org/blog-files/color-gamut/Iceland-P3.jpg",
+      "source": "https://webkit.org/blog-files/color-gamut/",
+      "sha256": "e614b9963660ad1f614a50077d44cdd7159432adfe9998f7ede32068ef516a07"
+    }
+  ],
+  "summary": {
+    "late": {
+      "qualified": 0,
+      "material": 0,
+      "cases": 6,
+      "defaultEligible": false
+    },
+    "direct": {
+      "qualified": 0,
+      "material": 6,
+      "cases": 6,
+      "defaultEligible": false
+    }
+  },
+  "rows": [
+    {
+      "file": "YellowFlower-sRGB.jpg",
+      "classification": "control",
+      "boardCap": 1,
+      "boards": 1,
+      "w": 29,
+      "h": 19,
+      "lateClippedCells": 79,
+      "preGrid": {
+        "early": 0.212239,
+        "late": 0.158611
+      },
+      "out": {
+        "early": {
+          "near": 12.419431,
+          "far": 7.701272,
+          "colors": 12,
+          "physicalSingles": 62,
+          "physicalSingleShare": 0.11252268602540835
+        },
+        "late": {
+          "near": 12.40208,
+          "far": 7.687482,
+          "colors": 12,
+          "physicalSingles": 57,
+          "physicalSingleShare": 0.10344827586206896
+        },
+        "direct": {
+          "near": 11.923577,
+          "far": 8.132865,
+          "colors": 12,
+          "physicalSingles": 84,
+          "physicalSingleShare": 0.15245009074410162
+        }
+      },
+      "gate": {
+        "late": {
+          "delta": {
+            "near": -0.017350999999999672,
+            "far": -0.013790000000000191,
+            "singles": -0.009074410163339389
+          },
+          "qualified": false,
+          "material": false
+        },
+        "direct": {
+          "delta": {
+            "near": -0.4958539999999996,
+            "far": 0.43159300000000034,
+            "singles": 0.03992740471869327
+          },
+          "qualified": false,
+          "material": true
+        }
+      }
+    },
+    {
+      "file": "YellowFlower-sRGB.jpg",
+      "classification": "control",
+      "boardCap": 4,
+      "boards": 4,
+      "w": 58,
+      "h": 39,
+      "lateClippedCells": 365,
+      "preGrid": {
+        "early": 0.203673,
+        "late": 0.164473
+      },
+      "out": {
+        "early": {
+          "near": 12.617777,
+          "far": 8.898742,
+          "colors": 15,
+          "physicalSingles": 152,
+          "physicalSingleShare": 0.0671971706454465
+        },
+        "late": {
+          "near": 12.593529,
+          "far": 8.972157,
+          "colors": 15,
+          "physicalSingles": 169,
+          "physicalSingleShare": 0.07471264367816093
+        },
+        "direct": {
+          "near": 12.137288,
+          "far": 9.226171,
+          "colors": 15,
+          "physicalSingles": 186,
+          "physicalSingleShare": 0.08222811671087533
+        }
+      },
+      "gate": {
+        "late": {
+          "delta": {
+            "near": -0.024248000000000047,
+            "far": 0.0734149999999989,
+            "singles": 0.007515473032714423
+          },
+          "qualified": false,
+          "material": false
+        },
+        "direct": {
+          "delta": {
+            "near": -0.4804890000000004,
+            "far": 0.3274290000000004,
+            "singles": 0.015030946065428832
+          },
+          "qualified": false,
+          "material": true
+        }
+      }
+    },
+    {
+      "file": "YellowFlower-P3.jpg",
+      "classification": "wide",
+      "boardCap": 1,
+      "boards": 1,
+      "w": 29,
+      "h": 19,
+      "lateClippedCells": 403,
+      "preGrid": {
+        "early": 2.817899,
+        "late": 2.71433
+      },
+      "out": {
+        "early": {
+          "near": 14.710582,
+          "far": 10.806671,
+          "colors": 12,
+          "physicalSingles": 60,
+          "physicalSingleShare": 0.1088929219600726
+        },
+        "late": {
+          "near": 14.735535,
+          "far": 10.736137,
+          "colors": 12,
+          "physicalSingles": 56,
+          "physicalSingleShare": 0.10163339382940109
+        },
+        "direct": {
+          "near": 14.244022,
+          "far": 11.246643,
+          "colors": 12,
+          "physicalSingles": 71,
+          "physicalSingleShare": 0.12885662431941924
+        }
+      },
+      "gate": {
+        "late": {
+          "delta": {
+            "near": 0.024953000000000003,
+            "far": -0.07053400000000032,
+            "singles": -0.007259528130671503
+          },
+          "qualified": false,
+          "material": false
+        },
+        "direct": {
+          "delta": {
+            "near": -0.4665600000000012,
+            "far": 0.4399720000000009,
+            "singles": 0.01996370235934665
+          },
+          "qualified": false,
+          "material": true
+        }
+      }
+    },
+    {
+      "file": "YellowFlower-P3.jpg",
+      "classification": "wide",
+      "boardCap": 4,
+      "boards": 4,
+      "w": 58,
+      "h": 39,
+      "lateClippedCells": 1654,
+      "preGrid": {
+        "early": 2.779377,
+        "late": 2.725531
+      },
+      "out": {
+        "early": {
+          "near": 15.025139,
+          "far": 11.80798,
+          "colors": 16,
+          "physicalSingles": 181,
+          "physicalSingleShare": 0.08001768346595933
+        },
+        "late": {
+          "near": 14.9756,
+          "far": 11.757901,
+          "colors": 16,
+          "physicalSingles": 154,
+          "physicalSingleShare": 0.0680813439434129
+        },
+        "direct": {
+          "near": 14.426113,
+          "far": 12.128315,
+          "colors": 16,
+          "physicalSingles": 179,
+          "physicalSingleShare": 0.07913351016799293
+        }
+      },
+      "gate": {
+        "late": {
+          "delta": {
+            "near": -0.049538999999999334,
+            "far": -0.05007900000000021,
+            "singles": -0.011936339522546427
+          },
+          "qualified": false,
+          "material": false
+        },
+        "direct": {
+          "delta": {
+            "near": -0.5990259999999985,
+            "far": 0.32033500000000004,
+            "singles": -0.0008841732979664035
+          },
+          "qualified": false,
+          "material": true
+        }
+      }
+    },
+    {
+      "file": "Flowers-ProPhoto.jpg",
+      "classification": "wide",
+      "boardCap": 1,
+      "boards": 1,
+      "w": 29,
+      "h": 19,
+      "lateClippedCells": 91,
+      "preGrid": {
+        "early": 0.915086,
+        "late": 0.381893
+      },
+      "out": {
+        "early": {
+          "near": 8.430324,
+          "far": 2.253406,
+          "colors": 24,
+          "physicalSingles": 130,
+          "physicalSingleShare": 0.23593466424682397
+        },
+        "late": {
+          "near": 9.726254,
+          "far": 1.986069,
+          "colors": 24,
+          "physicalSingles": 120,
+          "physicalSingleShare": 0.2177858439201452
+        },
+        "direct": {
+          "near": 7.4005,
+          "far": 3.315347,
+          "colors": 24,
+          "physicalSingles": 197,
+          "physicalSingleShare": 0.35753176043557167
+        }
+      },
+      "gate": {
+        "late": {
+          "delta": {
+            "near": 1.2959300000000002,
+            "far": -0.26733699999999994,
+            "singles": -0.018148820326678777
+          },
+          "qualified": false,
+          "material": false
+        },
+        "direct": {
+          "delta": {
+            "near": -1.0298240000000005,
+            "far": 1.061941,
+            "singles": 0.1215970961887477
+          },
+          "qualified": false,
+          "material": true
+        }
+      }
+    },
+    {
+      "file": "Flowers-ProPhoto.jpg",
+      "classification": "wide",
+      "boardCap": 4,
+      "boards": 4,
+      "w": 58,
+      "h": 38,
+      "lateClippedCells": 618,
+      "preGrid": {
+        "early": 1.049264,
+        "late": 0.631776
+      },
+      "out": {
+        "early": {
+          "near": 9.613853,
+          "far": 3.494771,
+          "colors": 24,
+          "physicalSingles": 492,
+          "physicalSingleShare": 0.22323049001814882
+        },
+        "late": {
+          "near": 9.617717,
+          "far": 3.427004,
+          "colors": 24,
+          "physicalSingles": 485,
+          "physicalSingleShare": 0.22005444646098005
+        },
+        "direct": {
+          "near": 8.769509,
+          "far": 4.538419,
+          "colors": 24,
+          "physicalSingles": 658,
+          "physicalSingleShare": 0.2985480943738657
+        }
+      },
+      "gate": {
+        "late": {
+          "delta": {
+            "near": 0.0038640000000000896,
+            "far": -0.06776699999999991,
+            "singles": -0.003176043557168773
+          },
+          "qualified": false,
+          "material": false
+        },
+        "direct": {
+          "delta": {
+            "near": -0.8443440000000013,
+            "far": 1.0436480000000001,
+            "singles": 0.07531760435571688
+          },
+          "qualified": false,
+          "material": true
+        }
+      }
+    },
+    {
+      "file": "Iceland-P3.jpg",
+      "classification": "wide",
+      "boardCap": 1,
+      "boards": 1,
+      "w": 29,
+      "h": 19,
+      "lateClippedCells": 23,
+      "preGrid": {
+        "early": 0.321704,
+        "late": 0.199715
+      },
+      "out": {
+        "early": {
+          "near": 11.911836,
+          "far": 5.483682,
+          "colors": 24,
+          "physicalSingles": 69,
+          "physicalSingleShare": 0.12522686025408347
+        },
+        "late": {
+          "near": 12.164058,
+          "far": 5.559106,
+          "colors": 24,
+          "physicalSingles": 80,
+          "physicalSingleShare": 0.14519056261343014
+        },
+        "direct": {
+          "near": 10.115492,
+          "far": 7.137744,
+          "colors": 24,
+          "physicalSingles": 28,
+          "physicalSingleShare": 0.050816696914700546
+        }
+      },
+      "gate": {
+        "late": {
+          "delta": {
+            "near": 0.2522220000000015,
+            "far": 0.07542399999999994,
+            "singles": 0.019963702359346663
+          },
+          "qualified": false,
+          "material": false
+        },
+        "direct": {
+          "delta": {
+            "near": -1.7963439999999995,
+            "far": 1.6540619999999997,
+            "singles": -0.07441016333938293
+          },
+          "qualified": false,
+          "material": true
+        }
+      }
+    },
+    {
+      "file": "Iceland-P3.jpg",
+      "classification": "wide",
+      "boardCap": 4,
+      "boards": 4,
+      "w": 58,
+      "h": 39,
+      "lateClippedCells": 164,
+      "preGrid": {
+        "early": 0.322239,
+        "late": 0.204895
+      },
+      "out": {
+        "early": {
+          "near": 12.267503,
+          "far": 7.003071,
+          "colors": 24,
+          "physicalSingles": 263,
+          "physicalSingleShare": 0.11626878868258178
+        },
+        "late": {
+          "near": 12.316787,
+          "far": 6.998963,
+          "colors": 24,
+          "physicalSingles": 270,
+          "physicalSingleShare": 0.11936339522546419
+        },
+        "direct": {
+          "near": 10.315985,
+          "far": 7.681869,
+          "colors": 24,
+          "physicalSingles": 71,
+          "physicalSingleShare": 0.03138815207780725
+        }
+      },
+      "gate": {
+        "late": {
+          "delta": {
+            "near": 0.049284000000000106,
+            "far": -0.004108000000000445,
+            "singles": 0.0030946065428824054
+          },
+          "qualified": false,
+          "material": false
+        },
+        "direct": {
+          "delta": {
+            "near": -1.951518,
+            "far": 0.6787979999999996,
+            "singles": -0.08488063660477453
+          },
+          "qualified": false,
+          "material": true
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,5 @@
+# 随包媒体与字体的出处
+
+- 工作台仅随包发布一张实拍示例：NASA Johnson Space Center / Apollo 17，[AS17-148-22727](https://eol.jsc.nasa.gov/SearchPhotos/photo.pl?frame=22727&mission=AS17&roll=148)（[The Blue Marble 官方说明](https://science.nasa.gov/resource/the-blue-marble/)），缩小为 384×384 JPEG。搭配的 288×288 WebP 是 Beadify 生成的拼豆图预览。首页与 README 已署名，未用 NASA 标志或暗示支持；遵守 [NASA 媒体使用指南](https://www.nasa.gov/nasa-brand-center/images-and-media/)。
+- 站点图标和通用分享图由 [图标生成器](../tools/gen-icons.js)绘制。测试的 PNG/JPEG XL [几何夹具](../test/fixtures/jpeg-xl/README.md)是项目生成；三张 golden 是 [测试代码](../test/golden-image.test.js)用合成数据画出的色卡、比色卡和用量卡，不是用户截图。研究文档只保存源码、指标与源链接；外部实拍基准和工作台截图不随包发布。
+- 自托管字体的 [版权清单](../public/fonts/NOTICES.txt)及 [Fraunces 原版 OFL](../public/fonts/fraunces-OFL.txt)、[Spline Sans 原版 OFL](../public/fonts/spline-sans-OFL.txt)与 WOFF2 同目录发布。清单保留字体内嵌版权，两份许可原文也保留各上游原有版权行。可逐字节核对 [Fraunces 上游](https://github.com/undercasetype/Fraunces/blob/master/OFL.txt)、[Spline Sans 上游](https://github.com/SorkinType/SplineSans/blob/main/OFL.txt)。PDF 中文指引的 Noto Sans CJK 子集另有 [原有字体许可](../licenses/beadify-paper-guide-OFL.txt)。这些文件不为 Beadify 项目代码新增许可。

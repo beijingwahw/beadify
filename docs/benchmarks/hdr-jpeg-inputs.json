@@ -1,0 +1,69 @@
+[
+  {
+    "content": "iso21496-1-base_rec2100hlg-altr_none-use_base.jpg",
+    "rawSha": "3b90e45abe26eeb7951f0ba44cdb84393e5cc9221295b12325545b8f152dc16a",
+    "primaryFile": "iso21496-1-base_rec2100hlg-altr_none-use_base-primary.jpg",
+    "primarySha": "088ba06c9001308e69d3a43eec8edff924112f9253d77f453b2a3cdcc5bc1fa5",
+    "size": [
+      16,
+      64
+    ],
+    "primaryBytes": 9687,
+    "secondaryBytes": 571,
+    "sdr": false
+  },
+  {
+    "content": "iso21496-1-base_rec2100pq-altr_none-use_base.jpg",
+    "rawSha": "3b8f2fd67db6567e5a08a518bb3125bb45e011305c1da2e23c2b5aa455818465",
+    "primaryFile": "iso21496-1-base_rec2100pq-altr_none-use_base-primary.jpg",
+    "primarySha": "96231164af6e6a3cd532e20dd05d8478ea5aa9bc1b267358e0240421e62950fb",
+    "size": [
+      16,
+      64
+    ],
+    "primaryBytes": 9683,
+    "secondaryBytes": 571,
+    "sdr": false
+  },
+  {
+    "content": "iso21496-1-base_srgb-altr_none-use_base.jpg",
+    "rawSha": "8bff6e47ce728f57ff1eb1690a02f9c782e633b1a9eb83b6a785d3f5f14b501d",
+    "primaryFile": "iso21496-1-base_srgb-altr_none-use_base-primary.jpg",
+    "primarySha": "47f607749bae67cd28766ba76fbd1b5be445c6beb18f946ce6abd4e7a7eff610",
+    "size": [
+      16,
+      64
+    ],
+    "primaryBytes": 961,
+    "secondaryBytes": 490,
+    "sdr": true
+  },
+  {
+    "content": "iso21496-1-base_srgb-altr_rec2020-use_altr.jpg",
+    "rawSha": "e3d185f2abd677ccafa84843aefdd5a1aa36c61cb732150fae8cd57c2473e941",
+    "primaryFile": "iso21496-1-base_srgb-altr_rec2020-use_altr-primary.jpg",
+    "primarySha": "47f607749bae67cd28766ba76fbd1b5be445c6beb18f946ce6abd4e7a7eff610",
+    "size": [
+      16,
+      64
+    ],
+    "primaryBytes": 961,
+    "secondaryBytes": 1081,
+    "sdr": true
+  },
+  {
+    "content": "nasa-earth-strip-with-iso-gain.jpg",
+    "rawSha": "884251f91728660a22a4005e57c119fa9d0aa3a330cc58c36ce9f10a07661a2e",
+    "primaryFile": "nasa-earth-strip-primary.jpg",
+    "primarySha": "161da3e192c2a412fc0c6e2f15c086d9b3b043aaf1f4a3128ba9103fc92ba3f2",
+    "size": [
+      96,
+      384
+    ],
+    "primaryBytes": 24332,
+    "secondaryBytes": 490,
+    "sdr": true,
+    "real": true,
+    "source": "NASA Apollo 17 Earth demo and WPT synthetic gain map donor"
+  }
+]

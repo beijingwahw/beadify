@@ -1,0 +1,16 @@
+Beadify bundled web-font notices
+================================
+
+Fraunces (three WOFF2 subsets)
+Copyright 2020 The Fraunces Project Authors (github.com/undercasetype/Fraunces)
+See fraunces-OFL.txt for the unmodified upstream SIL Open Font License 1.1
+and the author's original copyright notice.
+Source: https://github.com/undercasetype/Fraunces/blob/master/OFL.txt
+
+Spline Sans (two WOFF2 subsets)
+Copyright 2021 The Spline Sans Project Authors (https://github.com/SorkinType/SplineSans)
+See spline-sans-OFL.txt for the unmodified upstream SIL Open Font License 1.1
+and the author's original copyright notice.
+Source: https://github.com/SorkinType/SplineSans/blob/main/OFL.txt
+
+These notices apply to the listed font assets, not to the Beadify program.

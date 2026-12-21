@@ -1,0 +1,54 @@
+[
+  {
+    "id": "europe",
+    "file": "europe.jpg",
+    "kind": "dark roads and horizon",
+    "credit": "NASA / ISS Expedition 70",
+    "source": "https://science.nasa.gov/earth/earth-observatory/europe-at-night-152693/",
+    "url": "https://assets.science.nasa.gov/dynamicimage/assets/science/esd/eo/images/imagerecords/152000/152693/iss070e075895_lrg.jpg?fit=clip&w=1200&h=1200",
+    "inputDimensions": [
+      1200,
+      800
+    ],
+    "sha256": "8fce79517e413e9e154c187f784c76508076dd5030bd45c11c3cfcbe1e7ffc86"
+  },
+  {
+    "id": "namib",
+    "file": "namib.jpg",
+    "kind": "fine natural terrain texture",
+    "credit": "NASA Earth Observatory / Joshua Stevens, Landsat USGS",
+    "source": "https://science.nasa.gov/earth/earth-observatory/between-the-ripples-of-the-namib-sand-sea-92695/",
+    "url": "https://assets.science.nasa.gov/dynamicimage/assets/science/esd/eo/images/imagerecords/92000/92695/namibia_oli_2018186_lrg.jpg?fit=clip&w=1200&h=1200",
+    "inputDimensions": [
+      1200,
+      1200
+    ],
+    "sha256": "a51e798a87207590a0d29beb92c4fe3818c882cf19ac72f5d3ea0c7865ef17d5"
+  },
+  {
+    "id": "swallowtail",
+    "file": "swallowtail.jpg",
+    "kind": "saturated macro and contour",
+    "credit": "Peggy Greb / USDA ARS, public domain per source",
+    "source": "https://www.ars.usda.gov/oc/images/photos/featuredphoto/june18/swallowtailbutterfly/",
+    "url": "https://www.ars.usda.gov/ARSUserFiles/oc/images/photos/300dpi/kesa/d3967-1.jpg",
+    "inputDimensions": [
+      1620,
+      1080
+    ],
+    "sha256": "060b30bf503fc43bf1614fb781d8fd0088a3837f32ae879d1a1abdbd30ad74de"
+  },
+  {
+    "id": "cernan",
+    "file": "cernan.jpg",
+    "kind": "indoor portrait and dusty suit",
+    "credit": "NASA / Apollo 17, evaluation only",
+    "source": "https://science.nasa.gov/resource/gene-cernan-in-the-lunar-module/",
+    "url": "https://assets.science.nasa.gov/dynamicimage/assets/science/psd/lunar-science/2023/09/eugene_cernan.jpg?fit=clip&w=1200&h=1200",
+    "inputDimensions": [
+      1200,
+      1200
+    ],
+    "sha256": "4545d34db085dc2f8971edbdb43a71e8ac319211e38dcee6c13385e41e6552fd"
+  }
+]

@@ -1,0 +1,34 @@
+{
+  "imageFixture": "Lighthouse, hash-pinned earlier witness holdout",
+  "sourceHash": "35a6337acabef2fa027283c2343bd0b8a797760de606474f764fad92e5efe8ef",
+  "comparisonStates": [
+    "accepted 6db218a exact standalone",
+    "fbe3af9 exact standalone candidate before test update"
+  ],
+  "engine": "Chromium 158",
+  "viewport": [
+    320,
+    568
+  ],
+  "actualSamePaperSha256": "6f05f3792a461f2d55bf551c0650dbe15f58508dae405bbf6fd25a5859e5598f",
+  "variantDigests": {
+    "a1e4d4b19cae98f013d1ba56acf689c8354d6cb70fe57e035b711628f9cda44c": 752635,
+    "b8a4152e5ef9280f6d4b23474391db208eb39a8585576dd7b7b0e611f5429495": 752498
+  },
+  "pixelDimensions": [
+    1410,
+    1504
+  ],
+  "nonIdatChunksExactlyEqual": true,
+  "physicalPixelsPerMetre": [
+    5600,
+    5600
+  ],
+  "differingRgbaPixels": 386,
+  "inclusiveCoordinatesXYXY": [
+    56,
+    933,
+    83,
+    960
+  ]
+}

@@ -1,0 +1,565 @@
+{
+  "node": "v24.24.0",
+  "positives": [
+    {
+      "sprite": 0,
+      "unit": 2,
+      "w": 16,
+      "h": 19,
+      "W": 32,
+      "H": 38,
+      "recognized": {
+        "unit": 2,
+        "columns": 16,
+        "rows": 19,
+        "opaqueCells": 220
+      },
+      "sourceColors": 7,
+      "baselineColors": 230,
+      "baselineDifferent": 416,
+      "baselineDifferentFraction": 0.34211,
+      "restoredDifferent": 0,
+      "timeMs": [
+        0.23663,
+        0.14222,
+        1.46579
+      ]
+    },
+    {
+      "sprite": 0,
+      "unit": 3,
+      "w": 16,
+      "h": 19,
+      "W": 48,
+      "H": 57,
+      "recognized": {
+        "unit": 3,
+        "columns": 16,
+        "rows": 19,
+        "opaqueCells": 220
+      },
+      "sourceColors": 7,
+      "baselineColors": 230,
+      "baselineDifferent": 966,
+      "baselineDifferentFraction": 0.35307,
+      "restoredDifferent": 0,
+      "timeMs": [
+        0.0461,
+        0.03694,
+        0.03514
+      ]
+    },
+    {
+      "sprite": 0,
+      "unit": 5,
+      "w": 16,
+      "h": 19,
+      "W": 80,
+      "H": 95,
+      "recognized": {
+        "unit": 5,
+        "columns": 16,
+        "rows": 19,
+        "opaqueCells": 220
+      },
+      "sourceColors": 7,
+      "baselineColors": 230,
+      "baselineDifferent": 2571,
+      "baselineDifferentFraction": 0.33829,
+      "restoredDifferent": 0,
+      "timeMs": [
+        2.54302,
+        0.13131,
+        0.1008
+      ]
+    },
+    {
+      "sprite": 0,
+      "unit": 7,
+      "w": 16,
+      "h": 19,
+      "W": 112,
+      "H": 133,
+      "recognized": {
+        "unit": 7,
+        "columns": 16,
+        "rows": 19,
+        "opaqueCells": 220
+      },
+      "sourceColors": 7,
+      "baselineColors": 230,
+      "baselineDifferent": 4950,
+      "baselineDifferentFraction": 0.3323,
+      "restoredDifferent": 0,
+      "timeMs": [
+        0.26102,
+        0.29756,
+        0.17695
+      ]
+    },
+    {
+      "sprite": 1,
+      "unit": 2,
+      "w": 19,
+      "h": 16,
+      "W": 38,
+      "H": 32,
+      "recognized": {
+        "unit": 2,
+        "columns": 19,
+        "rows": 16,
+        "opaqueCells": 207
+      },
+      "sourceColors": 7,
+      "baselineColors": 122,
+      "baselineDifferent": 335,
+      "baselineDifferentFraction": 0.27549,
+      "restoredDifferent": 0,
+      "timeMs": [
+        0.02086,
+        0.01466,
+        0.01255
+      ]
+    },
+    {
+      "sprite": 1,
+      "unit": 3,
+      "w": 19,
+      "h": 16,
+      "W": 57,
+      "H": 48,
+      "recognized": {
+        "unit": 3,
+        "columns": 19,
+        "rows": 16,
+        "opaqueCells": 207
+      },
+      "sourceColors": 7,
+      "baselineColors": 123,
+      "baselineDifferent": 832,
+      "baselineDifferentFraction": 0.30409,
+      "restoredDifferent": 0,
+      "timeMs": [
+        0.03162,
+        0.02573,
+        0.02231
+      ]
+    },
+    {
+      "sprite": 1,
+      "unit": 5,
+      "w": 19,
+      "h": 16,
+      "W": 95,
+      "H": 80,
+      "recognized": {
+        "unit": 5,
+        "columns": 19,
+        "rows": 16,
+        "opaqueCells": 207
+      },
+      "sourceColors": 7,
+      "baselineColors": 122,
+      "baselineDifferent": 2199,
+      "baselineDifferentFraction": 0.28934,
+      "restoredDifferent": 0,
+      "timeMs": [
+        0.07291,
+        0.06194,
+        0.06074
+      ]
+    },
+    {
+      "sprite": 1,
+      "unit": 7,
+      "w": 19,
+      "h": 16,
+      "W": 133,
+      "H": 112,
+      "recognized": {
+        "unit": 7,
+        "columns": 19,
+        "rows": 16,
+        "opaqueCells": 207
+      },
+      "sourceColors": 7,
+      "baselineColors": 122,
+      "baselineDifferent": 4615,
+      "baselineDifferentFraction": 0.30981,
+      "restoredDifferent": 0,
+      "timeMs": [
+        0.12028,
+        0.11851,
+        0.11433
+      ]
+    },
+    {
+      "sprite": 2,
+      "unit": 2,
+      "w": 29,
+      "h": 20,
+      "W": 58,
+      "H": 40,
+      "recognized": {
+        "unit": 2,
+        "columns": 29,
+        "rows": 20,
+        "opaqueCells": 326
+      },
+      "sourceColors": 7,
+      "baselineColors": 7,
+      "baselineDifferent": 0,
+      "baselineDifferentFraction": 0,
+      "restoredDifferent": 0,
+      "timeMs": [
+        0.02038,
+        0.01649,
+        0.01779
+      ]
+    },
+    {
+      "sprite": 2,
+      "unit": 3,
+      "w": 29,
+      "h": 20,
+      "W": 87,
+      "H": 60,
+      "recognized": {
+        "unit": 3,
+        "columns": 29,
+        "rows": 20,
+        "opaqueCells": 326
+      },
+      "sourceColors": 7,
+      "baselineColors": 7,
+      "baselineDifferent": 0,
+      "baselineDifferentFraction": 0,
+      "restoredDifferent": 0,
+      "timeMs": [
+        0.05651,
+        0.03817,
+        0.03467
+      ]
+    },
+    {
+      "sprite": 2,
+      "unit": 5,
+      "w": 29,
+      "h": 20,
+      "W": 145,
+      "H": 100,
+      "recognized": {
+        "unit": 5,
+        "columns": 29,
+        "rows": 20,
+        "opaqueCells": 326
+      },
+      "sourceColors": 7,
+      "baselineColors": 7,
+      "baselineDifferent": 0,
+      "baselineDifferentFraction": 0,
+      "restoredDifferent": 0,
+      "timeMs": [
+        0.10708,
+        0.1019,
+        0.11194
+      ]
+    },
+    {
+      "sprite": 2,
+      "unit": 7,
+      "w": 29,
+      "h": 20,
+      "W": 203,
+      "H": 140,
+      "recognized": {
+        "unit": 7,
+        "columns": 29,
+        "rows": 20,
+        "opaqueCells": 326
+      },
+      "sourceColors": 7,
+      "baselineColors": 7,
+      "baselineDifferent": 0,
+      "baselineDifferentFraction": 0,
+      "restoredDifferent": 0,
+      "timeMs": [
+        0.19184,
+        0.23917,
+        0.17464
+      ]
+    },
+    {
+      "sprite": 3,
+      "unit": 2,
+      "w": 48,
+      "h": 16,
+      "W": 96,
+      "H": 32,
+      "recognized": {
+        "unit": 2,
+        "columns": 48,
+        "rows": 16,
+        "opaqueCells": 697
+      },
+      "sourceColors": 6,
+      "baselineColors": 161,
+      "baselineDifferent": 2071,
+      "baselineDifferentFraction": 0.67415,
+      "restoredDifferent": 0,
+      "timeMs": [
+        0.04129,
+        0.0348,
+        0.03109
+      ]
+    },
+    {
+      "sprite": 3,
+      "unit": 3,
+      "w": 48,
+      "h": 16,
+      "W": 144,
+      "H": 48,
+      "recognized": {
+        "unit": 3,
+        "columns": 48,
+        "rows": 16,
+        "opaqueCells": 697
+      },
+      "sourceColors": 6,
+      "baselineColors": 161,
+      "baselineDifferent": 4796,
+      "baselineDifferentFraction": 0.69387,
+      "restoredDifferent": 0,
+      "timeMs": [
+        0.07694,
+        0.06649,
+        0.08524
+      ]
+    },
+    {
+      "sprite": 3,
+      "unit": 5,
+      "w": 48,
+      "h": 16,
+      "W": 240,
+      "H": 80,
+      "recognized": {
+        "unit": 5,
+        "columns": 48,
+        "rows": 16,
+        "opaqueCells": 697
+      },
+      "sourceColors": 6,
+      "baselineColors": 161,
+      "baselineDifferent": 13272,
+      "baselineDifferentFraction": 0.69125,
+      "restoredDifferent": 0,
+      "timeMs": [
+        0.20207,
+        0.17196,
+        0.16351
+      ]
+    },
+    {
+      "sprite": 3,
+      "unit": 7,
+      "w": 48,
+      "h": 16,
+      "W": 336,
+      "H": 112,
+      "recognized": {
+        "unit": 7,
+        "columns": 48,
+        "rows": 16,
+        "opaqueCells": 697
+      },
+      "sourceColors": 6,
+      "baselineColors": 161,
+      "baselineDifferent": 25892,
+      "baselineDifferentFraction": 0.68803,
+      "restoredDifferent": 0,
+      "timeMs": [
+        2.3511,
+        0.31781,
+        0.3269
+      ]
+    }
+  ],
+  "negatives": [
+    {
+      "label": "unreplicated 0",
+      "w": 16,
+      "h": 19,
+      "ms": 1.31232
+    },
+    {
+      "label": "off-grid margin 0",
+      "w": 48,
+      "h": 57,
+      "ms": 0.01456
+    },
+    {
+      "label": "single off-grid pixel 0",
+      "w": 48,
+      "h": 57,
+      "ms": 0.00583
+    },
+    {
+      "label": "partial opacity 0",
+      "w": 48,
+      "h": 57,
+      "ms": 0.00345
+    },
+    {
+      "label": "fractional sampling 0",
+      "w": 48,
+      "h": 57,
+      "ms": 0.0273
+    },
+    {
+      "label": "JPEG roundtrip",
+      "w": 48,
+      "h": 57,
+      "ms": 0.08203
+    },
+    {
+      "label": "unreplicated 1",
+      "w": 19,
+      "h": 16,
+      "ms": 0.00233
+    },
+    {
+      "label": "off-grid margin 1",
+      "w": 57,
+      "h": 48,
+      "ms": 0.00547
+    },
+    {
+      "label": "single off-grid pixel 1",
+      "w": 57,
+      "h": 48,
+      "ms": 0.00426
+    },
+    {
+      "label": "partial opacity 1",
+      "w": 57,
+      "h": 48,
+      "ms": 0.00126
+    },
+    {
+      "label": "fractional sampling 1",
+      "w": 57,
+      "h": 48,
+      "ms": 0.00901
+    },
+    {
+      "label": "unreplicated 2",
+      "w": 29,
+      "h": 20,
+      "ms": 0.00131
+    },
+    {
+      "label": "off-grid margin 2",
+      "w": 87,
+      "h": 60,
+      "ms": 0.01179
+    },
+    {
+      "label": "single off-grid pixel 2",
+      "w": 87,
+      "h": 60,
+      "ms": 0.00218
+    },
+    {
+      "label": "partial opacity 2",
+      "w": 87,
+      "h": 60,
+      "ms": 0.00206
+    },
+    {
+      "label": "fractional sampling 2",
+      "w": 87,
+      "h": 60,
+      "ms": 0.01638
+    },
+    {
+      "label": "unreplicated 3",
+      "w": 48,
+      "h": 16,
+      "ms": 0.00302
+    },
+    {
+      "label": "off-grid margin 3",
+      "w": 144,
+      "h": 48,
+      "ms": 0.0097
+    },
+    {
+      "label": "single off-grid pixel 3",
+      "w": 144,
+      "h": 48,
+      "ms": 0.00214
+    },
+    {
+      "label": "partial opacity 3",
+      "w": 144,
+      "h": 48,
+      "ms": 0.00149
+    },
+    {
+      "label": "fractional sampling 3",
+      "w": 144,
+      "h": 48,
+      "ms": 0.01024
+    },
+    {
+      "label": "uniform",
+      "w": 144,
+      "h": 144,
+      "ms": 0.20958
+    },
+    {
+      "label": "only one axis has transitions",
+      "w": 144,
+      "h": 144,
+      "ms": 0.2214
+    },
+    {
+      "label": "bounded by source area",
+      "w": 1024,
+      "h": 1026,
+      "ms": 0.00031
+    },
+    {
+      "label": "earth",
+      "w": 384,
+      "h": 384,
+      "ms": 0.01684
+    },
+    {
+      "label": "himalayas",
+      "w": 1024,
+      "h": 683,
+      "ms": 0.00405
+    },
+    {
+      "label": "portrait",
+      "w": 299,
+      "h": 380,
+      "ms": 0.01251
+    },
+    {
+      "label": "zinnia",
+      "w": 1024,
+      "h": 681,
+      "ms": 0.00521
+    },
+    {
+      "label": "night",
+      "w": 1024,
+      "h": 683,
+      "ms": 0.00455
+    }
+  ]
+}

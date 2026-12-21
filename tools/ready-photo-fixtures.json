@@ -1,0 +1,37 @@
+{
+  "mastcam": {
+    "file": "mastcam.jpg",
+    "mime": "image/jpeg",
+    "dimensions": [9238, 2451],
+    "sha256": "2b9e68c713700bc713dea9ce532e10bb0889061b7374575bee8a1d95791f48a2",
+    "source": "https://science.nasa.gov/photojournal/mastcam-zs-first-360-degree-panorama/",
+    "download": "https://assets.science.nasa.gov/content/dam/science/psd/photojournal/pia/pia24/pia24264/PIA24264.jpg",
+    "credit": "NASA/JPL-Caltech/MSSS/ASU",
+    "panoramic": true
+  },
+  "curiosity": {
+    "file": "curiosity-web.png",
+    "mime": "image/png",
+    "dimensions": [5000, 512],
+    "sha256": "6e2740c9785945a4bc0694971c10864180467b2523775a8cb0071252485d2fdf",
+    "source": "https://science.nasa.gov/resource/curiosity-captures-a-spaghetti-western-landscape-on-mars/",
+    "download": "https://assets.science.nasa.gov/content/dam/science/psd/mars/downloadable_items/4/5/45123_PIA23971-spaghetti_western_butte_pediment.jpg",
+    "credit": "NASA/JPL-Caltech/MSSS",
+    "panoramic": true
+  },
+  "earth": {
+    "file": "sample-earth.jpg",
+    "mime": "image/jpeg",
+    "sha256": "5ecbad1ca2345d352573bc216baed958dfc64c2e1ae612d2a789f2a0b5713087",
+    "source": "https://science.nasa.gov/resource/the-blue-marble/",
+    "credit": "NASA Johnson Space Center / Apollo 17",
+    "panoramic": false
+  },
+  "upright": {
+    "file": "earthrise-nasa-original.jpg",
+    "mime": "image/jpeg",
+    "sha256": "baa407f00962fa70cf5eeb35f7139a352a0f9d637ca529ed6f491aac93baa778",
+    "credit": "NASA / Artemis II",
+    "panoramic": false
+  }
+}

@@ -1,0 +1,1111 @@
+{
+  "node": "v24.24.0",
+  "gates": {
+    "far": -0.08,
+    "near": 0.15,
+    "edge": -0.015,
+    "singleShare": 0.003,
+    "materialFar": 0.3,
+    "materialEdge": -0.04,
+    "materialSingleShare": 0.02,
+    "holdoutMinimum": 8
+  },
+  "fixtureHashes": [
+    {
+      "id": "europe",
+      "sha256": "8fce79517e413e9e154c187f784c76508076dd5030bd45c11c3cfcbe1e7ffc86"
+    },
+    {
+      "id": "namib",
+      "sha256": "a51e798a87207590a0d29beb92c4fe3818c882cf19ac72f5d3ea0c7865ef17d5"
+    },
+    {
+      "id": "swallowtail",
+      "sha256": "060b30bf503fc43bf1614fb781d8fd0088a3837f32ae879d1a1abdbd30ad74de"
+    },
+    {
+      "id": "cernan",
+      "sha256": "4545d34db085dc2f8971edbdb43a71e8ac319211e38dcee6c13385e41e6552fd"
+    }
+  ],
+  "summary": {
+    "cases": 16,
+    "qualified": 0,
+    "material": 8,
+    "holdoutEligible": false
+  },
+  "results": [
+    {
+      "photo": "europe",
+      "w": 29,
+      "h": 19,
+      "boardCap": 1,
+      "colorCap": 12,
+      "boards": 1,
+      "objective": {
+        "before": 1.041973,
+        "after": 1.038943,
+        "swaps": 4
+      },
+      "solveMs": [
+        4.958945,
+        5.013761,
+        8.435142
+      ],
+      "inventoryExact": true,
+      "before": {
+        "nearDE": 13.86433,
+        "nearP95": 18.01698,
+        "farDE": 11.20709,
+        "farP95": 17.62014,
+        "edgeF1": 0,
+        "edgeRecall": 0,
+        "edgePrecision": 0,
+        "sourceEdges": 69,
+        "targetEdges": 0,
+        "edgeBias": 2.34607,
+        "edgeThreshold": 6.54645,
+        "colors": 5,
+        "beads": 551,
+        "singles": 9,
+        "singleRate": 0.01633,
+        "physicalSingles": 9,
+        "physicalSingleShare": 0.016333938294010888
+      },
+      "after": {
+        "nearDE": 13.84875,
+        "nearP95": 18.01698,
+        "farDE": 11.20934,
+        "farP95": 17.62014,
+        "edgeF1": 0,
+        "edgeRecall": 0,
+        "edgePrecision": 0,
+        "sourceEdges": 69,
+        "targetEdges": 0,
+        "edgeBias": 2.33949,
+        "edgeThreshold": 6.54645,
+        "colors": 5,
+        "beads": 551,
+        "singles": 12,
+        "singleRate": 0.02178,
+        "physicalSingles": 12,
+        "physicalSingleShare": 0.021778584392014518
+      },
+      "check": {
+        "delta": {
+          "far": 0.002249999999998309,
+          "near": -0.015579999999999927,
+          "edge": 0,
+          "singleShare": 0.00544464609800363
+        },
+        "qualified": false,
+        "material": false
+      }
+    },
+    {
+      "photo": "europe",
+      "w": 29,
+      "h": 19,
+      "boardCap": 1,
+      "colorCap": 24,
+      "boards": 1,
+      "objective": {
+        "before": 1.041973,
+        "after": 1.038943,
+        "swaps": 4
+      },
+      "solveMs": [
+        2.560408,
+        1.554347,
+        1.873832
+      ],
+      "inventoryExact": true,
+      "before": {
+        "nearDE": 13.86433,
+        "nearP95": 18.01698,
+        "farDE": 11.20709,
+        "farP95": 17.62014,
+        "edgeF1": 0,
+        "edgeRecall": 0,
+        "edgePrecision": 0,
+        "sourceEdges": 69,
+        "targetEdges": 0,
+        "edgeBias": 2.34607,
+        "edgeThreshold": 6.54645,
+        "colors": 5,
+        "beads": 551,
+        "singles": 9,
+        "singleRate": 0.01633,
+        "physicalSingles": 9,
+        "physicalSingleShare": 0.016333938294010888
+      },
+      "after": {
+        "nearDE": 13.84875,
+        "nearP95": 18.01698,
+        "farDE": 11.20934,
+        "farP95": 17.62014,
+        "edgeF1": 0,
+        "edgeRecall": 0,
+        "edgePrecision": 0,
+        "sourceEdges": 69,
+        "targetEdges": 0,
+        "edgeBias": 2.33949,
+        "edgeThreshold": 6.54645,
+        "colors": 5,
+        "beads": 551,
+        "singles": 12,
+        "singleRate": 0.02178,
+        "physicalSingles": 12,
+        "physicalSingleShare": 0.021778584392014518
+      },
+      "check": {
+        "delta": {
+          "far": 0.002249999999998309,
+          "near": -0.015579999999999927,
+          "edge": 0,
+          "singleShare": 0.00544464609800363
+        },
+        "qualified": false,
+        "material": false
+      }
+    },
+    {
+      "photo": "europe",
+      "w": 58,
+      "h": 39,
+      "boardCap": 4,
+      "colorCap": 12,
+      "boards": 4,
+      "objective": {
+        "before": 4.537764,
+        "after": 4.486528,
+        "swaps": 81
+      },
+      "solveMs": [
+        15.464151,
+        10.966557,
+        29.973665
+      ],
+      "inventoryExact": true,
+      "before": {
+        "nearDE": 14.28585,
+        "nearP95": 18.01698,
+        "farDE": 12.06003,
+        "farP95": 17.89323,
+        "edgeF1": 0.63596,
+        "edgeRecall": 0.46624,
+        "edgePrecision": 1,
+        "sourceEdges": 311,
+        "targetEdges": 54,
+        "edgeBias": 1.78022,
+        "edgeThreshold": 5.75002,
+        "colors": 9,
+        "beads": 2262,
+        "singles": 89,
+        "singleRate": 0.03935,
+        "physicalSingles": 89,
+        "physicalSingleShare": 0.03934571175950486
+      },
+      "after": {
+        "nearDE": 14.26617,
+        "nearP95": 18.01698,
+        "farDE": 12.07389,
+        "farP95": 17.89323,
+        "edgeF1": 0.64488,
+        "edgeRecall": 0.47588,
+        "edgePrecision": 1,
+        "sourceEdges": 311,
+        "targetEdges": 60,
+        "edgeBias": 1.76591,
+        "edgeThreshold": 5.75002,
+        "colors": 9,
+        "beads": 2262,
+        "singles": 84,
+        "singleRate": 0.03714,
+        "physicalSingles": 84,
+        "physicalSingleShare": 0.03713527851458886
+      },
+      "check": {
+        "delta": {
+          "far": 0.013860000000001094,
+          "near": -0.019679999999999254,
+          "edge": 0.008920000000000039,
+          "singleShare": -0.002210433244916002
+        },
+        "qualified": false,
+        "material": false
+      }
+    },
+    {
+      "photo": "europe",
+      "w": 58,
+      "h": 39,
+      "boardCap": 4,
+      "colorCap": 24,
+      "boards": 4,
+      "objective": {
+        "before": 4.537764,
+        "after": 4.486528,
+        "swaps": 81
+      },
+      "solveMs": [
+        25.236971,
+        19.233701,
+        11.344999
+      ],
+      "inventoryExact": true,
+      "before": {
+        "nearDE": 14.28585,
+        "nearP95": 18.01698,
+        "farDE": 12.06003,
+        "farP95": 17.89323,
+        "edgeF1": 0.63596,
+        "edgeRecall": 0.46624,
+        "edgePrecision": 1,
+        "sourceEdges": 311,
+        "targetEdges": 54,
+        "edgeBias": 1.78022,
+        "edgeThreshold": 5.75002,
+        "colors": 9,
+        "beads": 2262,
+        "singles": 89,
+        "singleRate": 0.03935,
+        "physicalSingles": 89,
+        "physicalSingleShare": 0.03934571175950486
+      },
+      "after": {
+        "nearDE": 14.26617,
+        "nearP95": 18.01698,
+        "farDE": 12.07389,
+        "farP95": 17.89323,
+        "edgeF1": 0.64488,
+        "edgeRecall": 0.47588,
+        "edgePrecision": 1,
+        "sourceEdges": 311,
+        "targetEdges": 60,
+        "edgeBias": 1.76591,
+        "edgeThreshold": 5.75002,
+        "colors": 9,
+        "beads": 2262,
+        "singles": 84,
+        "singleRate": 0.03714,
+        "physicalSingles": 84,
+        "physicalSingleShare": 0.03713527851458886
+      },
+      "check": {
+        "delta": {
+          "far": 0.013860000000001094,
+          "near": -0.019679999999999254,
+          "edge": 0.008920000000000039,
+          "singleShare": -0.002210433244916002
+        },
+        "qualified": false,
+        "material": false
+      }
+    },
+    {
+      "photo": "namib",
+      "w": 29,
+      "h": 29,
+      "boardCap": 1,
+      "colorCap": 12,
+      "boards": 1,
+      "objective": {
+        "before": 2.672816,
+        "after": 2.375005,
+        "swaps": 230
+      },
+      "solveMs": [
+        16.18479,
+        9.403393,
+        7.800443
+      ],
+      "inventoryExact": true,
+      "before": {
+        "nearDE": 13.23336,
+        "nearP95": 19.1471,
+        "farDE": 9.35005,
+        "farP95": 18.85761,
+        "edgeF1": 0.99543,
+        "edgeRecall": 0.99091,
+        "edgePrecision": 1,
+        "sourceEdges": 110,
+        "targetEdges": 73,
+        "edgeBias": 1.21036,
+        "edgeThreshold": 7.3626,
+        "colors": 7,
+        "beads": 841,
+        "singles": 53,
+        "singleRate": 0.06302,
+        "physicalSingles": 53,
+        "physicalSingleShare": 0.06302021403091558
+      },
+      "after": {
+        "nearDE": 13.1856,
+        "nearP95": 19.1471,
+        "farDE": 9.3691,
+        "farP95": 18.85761,
+        "edgeF1": 0.99543,
+        "edgeRecall": 0.99091,
+        "edgePrecision": 1,
+        "sourceEdges": 110,
+        "targetEdges": 75,
+        "edgeBias": 1.06776,
+        "edgeThreshold": 7.3626,
+        "colors": 7,
+        "beads": 841,
+        "singles": 106,
+        "singleRate": 0.12604,
+        "physicalSingles": 106,
+        "physicalSingleShare": 0.12604042806183116
+      },
+      "check": {
+        "delta": {
+          "far": 0.01905000000000001,
+          "near": -0.04775999999999847,
+          "edge": 0,
+          "singleShare": 0.06302021403091558
+        },
+        "qualified": false,
+        "material": true
+      }
+    },
+    {
+      "photo": "namib",
+      "w": 29,
+      "h": 29,
+      "boardCap": 1,
+      "colorCap": 24,
+      "boards": 1,
+      "objective": {
+        "before": 2.565199,
+        "after": 2.203396,
+        "swaps": 268
+      },
+      "solveMs": [
+        7.353065,
+        8.210899,
+        7.797294
+      ],
+      "inventoryExact": true,
+      "before": {
+        "nearDE": 13.31888,
+        "nearP95": 19.1471,
+        "farDE": 8,
+        "farP95": 18.85761,
+        "edgeF1": 1,
+        "edgeRecall": 1,
+        "edgePrecision": 1,
+        "sourceEdges": 110,
+        "targetEdges": 75,
+        "edgeBias": 1.14908,
+        "edgeThreshold": 7.3626,
+        "colors": 10,
+        "beads": 841,
+        "singles": 61,
+        "singleRate": 0.07253,
+        "physicalSingles": 61,
+        "physicalSingleShare": 0.07253269916765755
+      },
+      "after": {
+        "nearDE": 13.27001,
+        "nearP95": 19.1471,
+        "farDE": 7.97332,
+        "farP95": 18.85761,
+        "edgeF1": 0.99543,
+        "edgeRecall": 0.99091,
+        "edgePrecision": 1,
+        "sourceEdges": 110,
+        "targetEdges": 74,
+        "edgeBias": 1.06935,
+        "edgeThreshold": 7.3626,
+        "colors": 10,
+        "beads": 841,
+        "singles": 147,
+        "singleRate": 0.17479,
+        "physicalSingles": 147,
+        "physicalSingleShare": 0.17479191438763378
+      },
+      "check": {
+        "delta": {
+          "far": -0.026679999999999815,
+          "near": -0.04887000000000086,
+          "edge": -0.004569999999999963,
+          "singleShare": 0.10225921521997623
+        },
+        "qualified": false,
+        "material": true
+      }
+    },
+    {
+      "photo": "namib",
+      "w": 58,
+      "h": 58,
+      "boardCap": 4,
+      "colorCap": 12,
+      "boards": 4,
+      "objective": {
+        "before": 10.656194,
+        "after": 9.159025,
+        "swaps": 1212
+      },
+      "solveMs": [
+        77.305594,
+        50.005196,
+        30.16913
+      ],
+      "inventoryExact": true,
+      "before": {
+        "nearDE": 13.5402,
+        "nearP95": 19.17312,
+        "farDE": 8.91319,
+        "farP95": 18.93336,
+        "edgeF1": 0.80384,
+        "edgeRecall": 0.90658,
+        "edgePrecision": 0.72201,
+        "sourceEdges": 471,
+        "targetEdges": 536,
+        "edgeBias": 0.74242,
+        "edgeThreshold": 1.54119,
+        "colors": 10,
+        "beads": 3364,
+        "singles": 126,
+        "singleRate": 0.03746,
+        "physicalSingles": 132,
+        "physicalSingleShare": 0.039239001189060645
+      },
+      "after": {
+        "nearDE": 13.505,
+        "nearP95": 19.15629,
+        "farDE": 8.8953,
+        "farP95": 18.93336,
+        "edgeF1": 0.95977,
+        "edgeRecall": 0.94055,
+        "edgePrecision": 0.9798,
+        "sourceEdges": 471,
+        "targetEdges": 396,
+        "edgeBias": 0.62252,
+        "edgeThreshold": 1.54119,
+        "colors": 10,
+        "beads": 3364,
+        "singles": 561,
+        "singleRate": 0.16677,
+        "physicalSingles": 563,
+        "physicalSingleShare": 0.1673602853745541
+      },
+      "check": {
+        "delta": {
+          "far": -0.017889999999999517,
+          "near": -0.035199999999999676,
+          "edge": 0.15593,
+          "singleShare": 0.12812128418549346
+        },
+        "qualified": false,
+        "material": true
+      }
+    },
+    {
+      "photo": "namib",
+      "w": 58,
+      "h": 58,
+      "boardCap": 4,
+      "colorCap": 24,
+      "boards": 4,
+      "objective": {
+        "before": 10.171807,
+        "after": 8.855489,
+        "swaps": 1213
+      },
+      "solveMs": [
+        47.499833,
+        36.932979,
+        24.12451
+      ],
+      "inventoryExact": true,
+      "before": {
+        "nearDE": 13.47855,
+        "nearP95": 19.1471,
+        "farDE": 8.887,
+        "farP95": 18.93336,
+        "edgeF1": 0.84639,
+        "edgeRecall": 0.94692,
+        "edgePrecision": 0.76515,
+        "sourceEdges": 471,
+        "targetEdges": 528,
+        "edgeBias": 0.72355,
+        "edgeThreshold": 1.54119,
+        "colors": 11,
+        "beads": 3364,
+        "singles": 127,
+        "singleRate": 0.03775,
+        "physicalSingles": 129,
+        "physicalSingleShare": 0.03834720570749108
+      },
+      "after": {
+        "nearDE": 13.44376,
+        "nearP95": 19.1471,
+        "farDE": 8.86573,
+        "farP95": 18.93336,
+        "edgeF1": 0.97373,
+        "edgeRecall": 0.97877,
+        "edgePrecision": 0.96875,
+        "sourceEdges": 471,
+        "targetEdges": 448,
+        "edgeBias": 0.6132,
+        "edgeThreshold": 1.54119,
+        "colors": 11,
+        "beads": 3364,
+        "singles": 588,
+        "singleRate": 0.17479,
+        "physicalSingles": 594,
+        "physicalSingleShare": 0.17657550535077288
+      },
+      "check": {
+        "delta": {
+          "far": -0.021270000000001232,
+          "near": -0.03479000000000099,
+          "edge": 0.12734,
+          "singleShare": 0.1382282996432818
+        },
+        "qualified": false,
+        "material": true
+      }
+    },
+    {
+      "photo": "swallowtail",
+      "w": 29,
+      "h": 19,
+      "boardCap": 1,
+      "colorCap": 12,
+      "boards": 1,
+      "objective": {
+        "before": 1.982819,
+        "after": 1.750214,
+        "swaps": 204
+      },
+      "solveMs": [
+        5.084211,
+        4.290751,
+        5.559224
+      ],
+      "inventoryExact": true,
+      "before": {
+        "nearDE": 9.46162,
+        "nearP95": 16.95695,
+        "farDE": 4.66991,
+        "farP95": 10.61133,
+        "edgeF1": 0.87805,
+        "edgeRecall": 0.78261,
+        "edgePrecision": 1,
+        "sourceEdges": 69,
+        "targetEdges": 31,
+        "edgeBias": 1.26089,
+        "edgeThreshold": 8.08055,
+        "colors": 12,
+        "beads": 551,
+        "singles": 70,
+        "singleRate": 0.12704,
+        "physicalSingles": 70,
+        "physicalSingleShare": 0.12704174228675136
+      },
+      "after": {
+        "nearDE": 9.98678,
+        "nearP95": 19.53981,
+        "farDE": 4.62041,
+        "farP95": 10.2592,
+        "edgeF1": 0.8595,
+        "edgeRecall": 0.75362,
+        "edgePrecision": 1,
+        "sourceEdges": 69,
+        "targetEdges": 29,
+        "edgeBias": 1.13803,
+        "edgeThreshold": 8.08055,
+        "colors": 12,
+        "beads": 551,
+        "singles": 96,
+        "singleRate": 0.17423,
+        "physicalSingles": 96,
+        "physicalSingleShare": 0.17422867513611615
+      },
+      "check": {
+        "delta": {
+          "far": -0.0495000000000001,
+          "near": 0.5251599999999996,
+          "edge": -0.018549999999999955,
+          "singleShare": 0.04718693284936479
+        },
+        "qualified": false,
+        "material": true
+      }
+    },
+    {
+      "photo": "swallowtail",
+      "w": 29,
+      "h": 19,
+      "boardCap": 1,
+      "colorCap": 24,
+      "boards": 1,
+      "objective": {
+        "before": 1.731628,
+        "after": 1.522774,
+        "swaps": 187
+      },
+      "solveMs": [
+        4.611646,
+        4.916306,
+        4.673391
+      ],
+      "inventoryExact": true,
+      "before": {
+        "nearDE": 9.20415,
+        "nearP95": 16.38826,
+        "farDE": 4.44409,
+        "farP95": 10.28278,
+        "edgeF1": 0.87805,
+        "edgeRecall": 0.78261,
+        "edgePrecision": 1,
+        "sourceEdges": 69,
+        "targetEdges": 37,
+        "edgeBias": 1.19547,
+        "edgeThreshold": 8.08055,
+        "colors": 24,
+        "beads": 551,
+        "singles": 102,
+        "singleRate": 0.18512,
+        "physicalSingles": 102,
+        "physicalSingleShare": 0.1851179673321234
+      },
+      "after": {
+        "nearDE": 9.93406,
+        "nearP95": 19.7101,
+        "farDE": 4.42961,
+        "farP95": 10.03094,
+        "edgeF1": 0.87805,
+        "edgeRecall": 0.78261,
+        "edgePrecision": 1,
+        "sourceEdges": 69,
+        "targetEdges": 39,
+        "edgeBias": 1.10299,
+        "edgeThreshold": 8.08055,
+        "colors": 24,
+        "beads": 551,
+        "singles": 113,
+        "singleRate": 0.20508,
+        "physicalSingles": 113,
+        "physicalSingleShare": 0.20508166969147004
+      },
+      "check": {
+        "delta": {
+          "far": -0.014479999999999826,
+          "near": 0.7299100000000003,
+          "edge": 0,
+          "singleShare": 0.019963702359346636
+        },
+        "qualified": false,
+        "material": false
+      }
+    },
+    {
+      "photo": "swallowtail",
+      "w": 58,
+      "h": 39,
+      "boardCap": 4,
+      "colorCap": 12,
+      "boards": 4,
+      "objective": {
+        "before": 12.234859,
+        "after": 11.1799,
+        "swaps": 785
+      },
+      "solveMs": [
+        15.380683,
+        16.607092,
+        21.916656
+      ],
+      "inventoryExact": true,
+      "before": {
+        "nearDE": 10.04612,
+        "nearP95": 18.06069,
+        "farDE": 5.91911,
+        "farP95": 12.79132,
+        "edgeF1": 0.87523,
+        "edgeRecall": 0.77814,
+        "edgePrecision": 1,
+        "sourceEdges": 311,
+        "targetEdges": 169,
+        "edgeBias": 1.32603,
+        "edgeThreshold": 6.6049,
+        "colors": 12,
+        "beads": 2262,
+        "singles": 168,
+        "singleRate": 0.07427,
+        "physicalSingles": 176,
+        "physicalSingleShare": 0.07780725022104333
+      },
+      "after": {
+        "nearDE": 10.49765,
+        "nearP95": 19.52978,
+        "farDE": 5.95017,
+        "farP95": 12.42544,
+        "edgeF1": 0.87726,
+        "edgeRecall": 0.78135,
+        "edgePrecision": 1,
+        "sourceEdges": 311,
+        "targetEdges": 156,
+        "edgeBias": 1.21899,
+        "edgeThreshold": 6.6049,
+        "colors": 12,
+        "beads": 2262,
+        "singles": 289,
+        "singleRate": 0.12776,
+        "physicalSingles": 301,
+        "physicalSingleShare": 0.1330680813439434
+      },
+      "check": {
+        "delta": {
+          "far": 0.031060000000000088,
+          "near": 0.45153,
+          "edge": 0.0020300000000000873,
+          "singleShare": 0.055260831122900075
+        },
+        "qualified": false,
+        "material": true
+      }
+    },
+    {
+      "photo": "swallowtail",
+      "w": 58,
+      "h": 39,
+      "boardCap": 4,
+      "colorCap": 24,
+      "boards": 4,
+      "objective": {
+        "before": 9.76521,
+        "after": 8.797562,
+        "swaps": 800
+      },
+      "solveMs": [
+        18.885247,
+        17.543617,
+        16.098228
+      ],
+      "inventoryExact": true,
+      "before": {
+        "nearDE": 9.65673,
+        "nearP95": 17.46832,
+        "farDE": 5.64235,
+        "farP95": 12.84728,
+        "edgeF1": 0.90685,
+        "edgeRecall": 0.82958,
+        "edgePrecision": 1,
+        "sourceEdges": 311,
+        "targetEdges": 193,
+        "edgeBias": 1.17302,
+        "edgeThreshold": 6.6049,
+        "colors": 24,
+        "beads": 2262,
+        "singles": 304,
+        "singleRate": 0.13439,
+        "physicalSingles": 314,
+        "physicalSingleShare": 0.138815207780725
+      },
+      "after": {
+        "nearDE": 10.13798,
+        "nearP95": 19.3218,
+        "farDE": 5.70793,
+        "farP95": 12.48524,
+        "edgeF1": 0.8873,
+        "edgeRecall": 0.79743,
+        "edgePrecision": 1,
+        "sourceEdges": 311,
+        "targetEdges": 184,
+        "edgeBias": 1.07689,
+        "edgeThreshold": 6.6049,
+        "colors": 24,
+        "beads": 2262,
+        "singles": 405,
+        "singleRate": 0.17905,
+        "physicalSingles": 427,
+        "physicalSingleShare": 0.1887709991158267
+      },
+      "check": {
+        "delta": {
+          "far": 0.06557999999999975,
+          "near": 0.48125000000000107,
+          "edge": -0.019550000000000067,
+          "singleShare": 0.049955791335101696
+        },
+        "qualified": false,
+        "material": true
+      }
+    },
+    {
+      "photo": "cernan",
+      "w": 29,
+      "h": 29,
+      "boardCap": 1,
+      "colorCap": 12,
+      "boards": 1,
+      "objective": {
+        "before": 1.633346,
+        "after": 1.519813,
+        "swaps": 87
+      },
+      "solveMs": [
+        4.629407,
+        4.153853,
+        4.01877
+      ],
+      "inventoryExact": true,
+      "before": {
+        "nearDE": 13.00864,
+        "nearP95": 18.05881,
+        "farDE": 8.02771,
+        "farP95": 17.92657,
+        "edgeF1": 0.70588,
+        "edgeRecall": 0.54545,
+        "edgePrecision": 1,
+        "sourceEdges": 110,
+        "targetEdges": 40,
+        "edgeBias": 1.97382,
+        "edgeThreshold": 9.85507,
+        "colors": 12,
+        "beads": 841,
+        "singles": 101,
+        "singleRate": 0.1201,
+        "physicalSingles": 101,
+        "physicalSingleShare": 0.12009512485136742
+      },
+      "after": {
+        "nearDE": 13.02227,
+        "nearP95": 18.05881,
+        "farDE": 8.03962,
+        "farP95": 17.92657,
+        "edgeF1": 0.70588,
+        "edgeRecall": 0.54545,
+        "edgePrecision": 1,
+        "sourceEdges": 110,
+        "targetEdges": 41,
+        "edgeBias": 1.89054,
+        "edgeThreshold": 9.85507,
+        "colors": 12,
+        "beads": 841,
+        "singles": 85,
+        "singleRate": 0.10107,
+        "physicalSingles": 85,
+        "physicalSingleShare": 0.10107015457788347
+      },
+      "check": {
+        "delta": {
+          "far": 0.011909999999998533,
+          "near": 0.01363000000000092,
+          "edge": 0,
+          "singleShare": -0.019024970273483946
+        },
+        "qualified": false,
+        "material": false
+      }
+    },
+    {
+      "photo": "cernan",
+      "w": 29,
+      "h": 29,
+      "boardCap": 1,
+      "colorCap": 24,
+      "boards": 1,
+      "objective": {
+        "before": 1.483113,
+        "after": 1.407659,
+        "swaps": 77
+      },
+      "solveMs": [
+        6.710355,
+        5.152325,
+        4.41232
+      ],
+      "inventoryExact": true,
+      "before": {
+        "nearDE": 12.83857,
+        "nearP95": 18.05881,
+        "farDE": 7.83121,
+        "farP95": 17.92657,
+        "edgeF1": 0.72093,
+        "edgeRecall": 0.56364,
+        "edgePrecision": 1,
+        "sourceEdges": 110,
+        "targetEdges": 40,
+        "edgeBias": 1.83516,
+        "edgeThreshold": 9.85507,
+        "colors": 19,
+        "beads": 841,
+        "singles": 124,
+        "singleRate": 0.14744,
+        "physicalSingles": 124,
+        "physicalSingleShare": 0.14744351961950058
+      },
+      "after": {
+        "nearDE": 12.83609,
+        "nearP95": 18.05881,
+        "farDE": 7.8839,
+        "farP95": 17.92657,
+        "edgeF1": 0.70588,
+        "edgeRecall": 0.54545,
+        "edgePrecision": 1,
+        "sourceEdges": 110,
+        "targetEdges": 40,
+        "edgeBias": 1.78887,
+        "edgeThreshold": 9.85507,
+        "colors": 19,
+        "beads": 841,
+        "singles": 119,
+        "singleRate": 0.1415,
+        "physicalSingles": 119,
+        "physicalSingleShare": 0.14149821640903687
+      },
+      "check": {
+        "delta": {
+          "far": 0.052690000000000126,
+          "near": -0.0024800000000002598,
+          "edge": -0.015050000000000008,
+          "singleShare": -0.005945303210463715
+        },
+        "qualified": false,
+        "material": false
+      }
+    },
+    {
+      "photo": "cernan",
+      "w": 58,
+      "h": 58,
+      "boardCap": 4,
+      "colorCap": 12,
+      "boards": 4,
+      "objective": {
+        "before": 7.273975,
+        "after": 6.755441,
+        "swaps": 302
+      },
+      "solveMs": [
+        23.79664,
+        31.167994,
+        22.491944
+      ],
+      "inventoryExact": true,
+      "before": {
+        "nearDE": 13.41878,
+        "nearP95": 18.10546,
+        "farDE": 9.17312,
+        "farP95": 17.98269,
+        "edgeF1": 0.74567,
+        "edgeRecall": 0.59448,
+        "edgePrecision": 1,
+        "sourceEdges": 471,
+        "targetEdges": 196,
+        "edgeBias": 1.81688,
+        "edgeThreshold": 9.35314,
+        "colors": 12,
+        "beads": 3364,
+        "singles": 212,
+        "singleRate": 0.06302,
+        "physicalSingles": 223,
+        "physicalSingleShare": 0.06629013079667063
+      },
+      "after": {
+        "nearDE": 13.37673,
+        "nearP95": 18.10546,
+        "farDE": 9.19348,
+        "farP95": 17.98269,
+        "edgeF1": 0.75232,
+        "edgeRecall": 0.60297,
+        "edgePrecision": 1,
+        "sourceEdges": 471,
+        "targetEdges": 197,
+        "edgeBias": 1.78049,
+        "edgeThreshold": 9.35314,
+        "colors": 12,
+        "beads": 3364,
+        "singles": 256,
+        "singleRate": 0.0761,
+        "physicalSingles": 264,
+        "physicalSingleShare": 0.07847800237812129
+      },
+      "check": {
+        "delta": {
+          "far": 0.02035999999999838,
+          "near": -0.0420499999999997,
+          "edge": 0.006649999999999934,
+          "singleShare": 0.012187871581450654
+        },
+        "qualified": false,
+        "material": false
+      }
+    },
+    {
+      "photo": "cernan",
+      "w": 58,
+      "h": 58,
+      "boardCap": 4,
+      "colorCap": 24,
+      "boards": 4,
+      "objective": {
+        "before": 6.30088,
+        "after": 5.990174,
+        "swaps": 339
+      },
+      "solveMs": [
+        31.626674,
+        32.400853,
+        33.42928
+      ],
+      "inventoryExact": true,
+      "before": {
+        "nearDE": 13.2497,
+        "nearP95": 18.10172,
+        "farDE": 8.84568,
+        "farP95": 17.98269,
+        "edgeF1": 0.76216,
+        "edgeRecall": 0.61571,
+        "edgePrecision": 1,
+        "sourceEdges": 471,
+        "targetEdges": 213,
+        "edgeBias": 1.7236,
+        "edgeThreshold": 9.35314,
+        "colors": 24,
+        "beads": 3364,
+        "singles": 347,
+        "singleRate": 0.10315,
+        "physicalSingles": 352,
+        "physicalSingleShare": 0.10463733650416171
+      },
+      "after": {
+        "nearDE": 13.24358,
+        "nearP95": 18.10172,
+        "farDE": 8.87209,
+        "farP95": 17.98269,
+        "edgeF1": 0.78137,
+        "edgeRecall": 0.64119,
+        "edgePrecision": 1,
+        "sourceEdges": 471,
+        "targetEdges": 217,
+        "edgeBias": 1.68856,
+        "edgeThreshold": 9.35314,
+        "colors": 24,
+        "beads": 3364,
+        "singles": 414,
+        "singleRate": 0.12307,
+        "physicalSingles": 423,
+        "physicalSingleShare": 0.12574316290130796
+      },
+      "check": {
+        "delta": {
+          "far": 0.026410000000000267,
+          "near": -0.0061200000000010135,
+          "edge": 0.01921000000000006,
+          "singleShare": 0.021105826397146255
+        },
+        "qualified": false,
+        "material": true
+      }
+    }
+  ]
+}

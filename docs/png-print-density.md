@@ -1,0 +1,9 @@
+# Preserve one real-size density in a PNG export
+
+A PNG can carry the intended pixel pitch but cannot control printer scaling. Beadify's ordinary PNG uses the existing nominal 5 mm per bead grid for its metadata. For independent print scaling, use the vector PDF's actual-size option and verify both of its calibration rulers before starting.
+
+The [PNG Third Edition](https://www.w3.org/TR/png-3/#11pHYs) describes the single physical-size chunk before the first IDAT. The [HTML Canvas standard](https://html.spec.whatwg.org/multipage/canvas.html#serializing-bitmaps-to-a-file) describes an encoder's default resolution when possible. Maintain the product density on both paths: insert the chunk if absent or replace the encoder's default in place if present, without duplicating it. Preserve the browser's other chunks, compressed image and palette legend byte-for-byte. If a browser result cannot be read or a safe boundary cannot be found, use the original encoded file.
+
+The app formerly read the entire PNG into a JavaScript array and allocated another full-sized array to insert 21 bytes. The metadata pass now reads only an initial 1 KiB and, when needed, individual eight-byte handles for later headers. It constructs the output Blob from unchanged sections of the original encoded image. The image data never has to be loaded into a JavaScript array by this step. The unit test measures 1,032 bytes read even when a profile pushes the image-data header beyond 8 KiB. This is an explicit bound on the application's own reads, not a claim about OS-level copies, browser/device peak memory, whole-export speed or results from a physical printer.
+
+Reproduce the format checks with node test/run.js legend.test.js. An installed-offline large PNG and compatibility path can also be verified through the actual file and download controls with test/large-raster-offline.browser.js (needs the pinned Zinnia portable chart).

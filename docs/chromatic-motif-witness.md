@@ -1,0 +1,18 @@
+# Preregistered: preserve picture boundaries carried by hue rather than lightness
+
+The optional motifs protect a signed lightness contour and low-pass ΔE. A red surface against an equally bright green one can still separate two regions even when its brightness gradient is almost zero. [Mullen's original contrast experiments](https://doi.org/10.1113/jphysiol.1985.sp015591) vary chromatic contrast by spatial frequency; [Zhang and Wandell](https://doi.org/10.1889/1.1985127) model different image appearance effects in different channels. Neither establishes visual thresholds for fuse beads, the reuse of these controls, or the correctness of any product score.
+
+First audit, no optimization: after the same 5×5 linear-light binomial average, measure two-component signed Lab chroma vectors (`Δa*, Δb*`) on horizontal and vertical target boundaries. Mark a boundary only if magnitude ≥5 and at least twice abs(ΔL*) (separate nearly isoluminant cue from ordinary contrast); fuse overlapping clues by reporting both orientations, not assuming a perfectly invisible shift from blur. An *earlier matched* boundary must be at the exact same peg boundary, retain direction within 45°, and retain ≥60% of its reference magnitude. Lost witnesses, gain, and magnitude-degraded witnesses recorded separately; a long, coherent lost run (≥3 contiguous parallel edges) gets extra attention. Thresholds 3/8 and blur scale 1/2 are sensitivity checks only, not replacements for a poor main result.
+
+Synthetic proof: hue boundaries at fixed L* detected, correct retained, matched reversal rejected, erased boundary rejected, neutral texture and brightness-only transition never treated as hue-only. The primary runs use all 24 existing independent motif confirmation settings against the exact already-feasible image, existing optional baseline/after, and holdout hashes. A one-time follow-up may prototype an independent signed chroma veto **only** after observing a pattern worth fixing: ≥3 coherent losses across ≥2 distinct original colour scenes that would otherwise pass the existing production thresholds, and explicit evidence of what would be lost in physical benefit by vetoing. A synthetic regression alone is not enough to change product behavior. No photographs, derivatives, or new client controls enter the research branch; no claims of physical light calibration or real-world perception from these checks.
+
+## Observed in the 24 frozen real-photo settings
+
+The actual optional product solver admitted 19 proposals. At the declared main threshold, 1,131 hue-only boundaries were matched by the existing result; the candidates retained 1,084 of those, lost 47 and gained 24 at other boundaries (1,108 matched after). Only one accepted chart had a coherent loss of at least three adjacent boundaries, in the four-board 24-colour USDA zinnia and bee (49 fewer isolated beads). Thus the signed-lightness guard does not prove chroma retention, but a new automatic chroma veto does not clear the pre-registered gate. At a weaker threshold of 3, four coherent losses across three photos would qualify; at the stronger and wider-scale checks there were none. That sensitivity argues against promoting the weaker threshold to an automatic gate after observing the results. Audit only; no product change or perceptual calibration claim. There were six underlying original photographs, not 24 independent pictures.
+
+[All paired and threshold measurements](benchmarks/chromatic-motif-witness.json) include the affected position and physical reduction; the source JPEGs are not in this experiment's output.
+
+```sh
+node test/run.js chromatic-motif-witness.test.js
+node tools/bench-chromatic-motif-witness.js PHOTO_DIR OUTPUT_DIR
+```

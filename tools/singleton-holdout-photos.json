@@ -1,0 +1,42 @@
+[
+  {
+    "id": "houston",
+    "file": "houston.jpg",
+    "subject": "noisy, low-light city roads",
+    "credit": "NASA / ISS Expedition 22",
+    "source": "https://science.nasa.gov/earth/earth-observatory/houston-texas-at-night-43196/",
+    "url": "https://assets.science.nasa.gov/dynamicimage/assets/science/esd/eo/images/imagerecords/43000/43196/ISS022-E-078463_lrg.jpg?fit=clip&w=1200&h=1200",
+    "dimensions": [1200, 800],
+    "sha256": "d45418e144464dc5cf6baa42d2c5fa0910f4a1c3236f72aa4fefc940764b3f1a"
+  },
+  {
+    "id": "ladybeetle",
+    "file": "ladybeetle.jpg",
+    "subject": "strong pink/green contrast and small markings",
+    "credit": "Peggy Greb / USDA Agricultural Research Service",
+    "source": "https://www.ars.usda.gov/oc/images/photos/oct09/d1516-1/",
+    "url": "https://www.ars.usda.gov/ARSUserFiles/oc/graphics/photos/oct09/d1516-1.jpg",
+    "dimensions": [640, 427],
+    "sha256": "c549a101b4324d5aa0a4b844bc7a2b1c8c11b591c94b58a5fbc861bdd8bd5e20"
+  },
+  {
+    "id": "larsen",
+    "file": "larsen.jpg",
+    "subject": "quiet low-contrast ice and water",
+    "credit": "Landsat 7 Science Team / NASA GSFC",
+    "source": "https://science.nasa.gov/earth/earth-observatory/larsen-ice-shelf-antarctica-1102/",
+    "url": "https://assets.science.nasa.gov/dynamicimage/assets/science/esd/eo/images/imagerecords/1000/1102/landsat_larsen_feb2000_lrg.jpg?fit=clip&w=1200&h=1200",
+    "dimensions": [1200, 1190],
+    "sha256": "d239d49d4f4d4e4a28135eba09304f99611cc3e84f31a14598952ef43adc7cb8"
+  },
+  {
+    "id": "sally",
+    "file": "sally.jpg",
+    "subject": "skin, light-blue fabric and a busy indoor portrait",
+    "credit": "NASA / STS-7; evaluation only",
+    "source": "https://www.nasa.gov/image-article/sally-ride-middeck/",
+    "url": "https://www.nasa.gov/wp-content/uploads/2023/03/251174main_GPN-2000-001081_full.jpg",
+    "dimensions": [1041, 1568],
+    "sha256": "33306f4147b984657e30654eb2664f95dacbf67b4f1e3e40882a3f2a1ba2f4c5"
+  }
+]

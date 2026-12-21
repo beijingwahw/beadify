@@ -1,0 +1,71 @@
+# Beadify · systemd 单元（厦门新源站 2C2G 适配版）
+#   拷到 /etc/systemd/system/beadify.service 后：
+#   systemctl daemon-reload && systemctl enable --now beadify
+# 与 deploy/beadify.service（4C8G 旧源站）唯一差异在资源上限一节的注释与取值；
+# 沙箱/优雅排空/启动退避等保持逐字一致，避免两套单元行为漂移。
+[Unit]
+Description=Beadify 拼豆图纸生成器 (node server.js)
+After=network.target
+# 信任 RestartSec=2 的退避已足够温和，start-limit 只用来拦 boot 期的疯狂
+# 拉起循环（端口被占/env 文件坏/数据目录权限错这类每 2s 必崩的场景）：
+# 2 分钟窗口内 30 次才触发，触发后单元进 failed 等人工介入（Restart=
+# always 不豁免 start-limit，不设这两行时 systemd 默认 10s/5 次会把
+# 「always」的语义悄悄打折扣）
+StartLimitIntervalSec=120
+StartLimitBurst=30
+
+[Service]
+User=www-data
+WorkingDirectory=/opt/beadify
+EnvironmentFile=/etc/beadify.env
+ExecStart=/usr/bin/node server.js
+Restart=always
+RestartSec=2
+# fd 上限：systemd 默认软限 1024，对 MAX_CONNECTIONS=512 + 静态文件句柄 +
+# upstream keepalive 池太贴近；65535 一劳永逸
+LimitNOFILE=65535
+# SIGTERM 优雅排空是 server.js 内建行为，systemd 默认发 SIGTERM 正好吻合；
+# 排空超时兜底
+TimeoutStopSec=15
+KillSignal=SIGTERM
+# 资源上限（厦门机 2C / 1.8Gi / 无 swap 时补了 2G /swapfile）：
+# MemoryHigh=700M：到达后内核优先回收该 cgroup 页而非立刻 OOM——V8 堆 +
+# PAT/OG/LIST 各缓存都有上限，常态远低于此，先节流留出 GC 追赶空间；
+# MemoryMax=1G：硬顶。整机 1.8G 里还要留 nginx(~50M)、系统服务(~200M)、
+# 页缓存与 2G swap 的缓冲余量，绝不能照抄旧源站的 2G——那等于允许单服务
+# 把整机吃穿。CPUQuota=150%：双核留半核给 nginx/ssh/日志，og 渲染高峰
+# 最多吃满 1.5 核。CLUSTER_WORKERS=1，无多 worker 分摊。
+MemoryHigh=700M
+MemoryMax=1G
+CPUQuota=150%
+
+# 最小权限：文件系统只读，仅数据库目录可写（SQLITE_PATH 指向那里）
+NoNewPrivileges=true
+ProtectSystem=strict
+ReadWritePaths=/data/beadify
+PrivateTmp=true
+ProtectHome=true
+# 沙箱加严：清空能力集（node 监听 3000 是 unprivileged 端口，无需任何
+# capability）、只允许本机 + IPv4/IPv6 socket、只允许本机系统调用族与本
+# 架构、内核态接口（tunables/modules/cgroups/clock/hostname）与 /proc 的
+# 他人进程全部隔离
+CapabilityBoundingSet=
+AmbientCapabilities=
+SystemCallFilter=@system-service
+SystemCallArchitectures=native
+RestrictAddressFamilies=AF_UNIX AF_INET AF_INET6
+RestrictNamespaces=true
+RestrictSUIDSGID=true
+LockPersonality=true
+PrivateDevices=true
+ProtectKernelTunables=true
+ProtectKernelModules=true
+ProtectControlGroups=true
+ProtectClock=true
+ProtectHostname=true
+ProtectProc=invisible
+# 刻意不加 MemoryDenyWriteExecute：V8 JIT 需要可写可执行内存，开启须配
+# node --jitless（性能大损），对单机拼豆站不划算
+
+[Install]
+WantedBy=multi-user.target

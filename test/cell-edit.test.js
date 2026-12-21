@@ -1,0 +1,18 @@
+'use strict';
+const assert=require('node:assert/strict');
+const {checkCell,physicalCell,fit,locate}=require('../public/js/cell-edit.js');
+const original=Int32Array.of(0,1,-1,1,0,0);
+const args={data:original,w:3,h:2,x:0,y:0,counts:new Map([[0,3],[1,2]])};
+assert.deepEqual(checkCell({...args,to:1}),{at:0,to:1});
+assert.deepEqual(checkCell({...args,to:-1}),{at:0,to:-1});
+assert.equal(checkCell({...args,to:1,stock:[-1,2]}).reason,'stock');
+assert.equal(checkCell({...args,to:1,stock:[-1,3]}).at,0);
+assert.equal(checkCell({...args,to:2}).reason,'color');
+assert.equal(checkCell({...args,to:1,x:3}).reason,'bounds');
+assert.equal(checkCell({...args,data:Int32Array.of(0),w:1,h:1,counts:new Map([[0,1]]),to:-1}).reason,'empty');
+assert.deepEqual(physicalCell(48,29,29,29),{board:4,row:1,col:1});
+const f=fit(58,116,150,100);
+assert.deepEqual(locate(f.left+.1,f.top+.1,f,58,116),{x:0,y:0});
+assert.equal(locate(0,0,f,58,116),null);
+assert.deepEqual(original,Int32Array.of(0,1,-1,1,0,0));
+console.log('one exact physical peg, no new colors or shortage, read-only selection');

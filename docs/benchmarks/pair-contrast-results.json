@@ -1,0 +1,2013 @@
+{
+  "gates": {
+    "minEdgeF1": 0.02,
+    "maxPrecisionLoss": 0.02,
+    "maxFarIncrease": 0.1,
+    "maxNearIncrease": 0.15,
+    "maxSinglesIncrease": 0.005,
+    "defaultMinimum": 12,
+    "materialFar": 0.3,
+    "materialSingles": 0.02
+  },
+  "fixtures": [
+    {
+      "id": "europe",
+      "w": 1024,
+      "h": 683,
+      "sha256": "8fce79517e413e9e154c187f784c76508076dd5030bd45c11c3cfcbe1e7ffc86"
+    },
+    {
+      "id": "namib",
+      "w": 1024,
+      "h": 1024,
+      "sha256": "a51e798a87207590a0d29beb92c4fe3818c882cf19ac72f5d3ea0c7865ef17d5"
+    },
+    {
+      "id": "swallowtail",
+      "w": 1024,
+      "h": 683,
+      "sha256": "060b30bf503fc43bf1614fb781d8fd0088a3837f32ae879d1a1abdbd30ad74de"
+    },
+    {
+      "id": "cernan",
+      "w": 1024,
+      "h": 1024,
+      "sha256": "4545d34db085dc2f8971edbdb43a71e8ac319211e38dcee6c13385e41e6552fd"
+    }
+  ],
+  "runtime": {
+    "node": "v24.24.0",
+    "pillow": "13.0.0",
+    "cpu": "INTEL(R) XEON(R) PLATINUM 8573C",
+    "repeats": 2
+  },
+  "summary": {
+    "checker": {
+      "cases": 16,
+      "qualified": 2,
+      "material": 6,
+      "defaultEligible": false
+    },
+    "signed": {
+      "cases": 16,
+      "qualified": 0,
+      "material": 1,
+      "defaultEligible": false
+    }
+  },
+  "results": [
+    {
+      "photo": "europe",
+      "boardCap": 1,
+      "actualBoards": 1,
+      "colorCap": 12,
+      "w": 29,
+      "h": 19,
+      "output": {
+        "reference": {
+          "nearDE": 13.86433,
+          "nearP95": 18.01698,
+          "farDE": 11.20709,
+          "farP95": 17.62014,
+          "edgeF1": 0,
+          "edgeRecall": 0,
+          "edgePrecision": 0,
+          "sourceEdges": 69,
+          "targetEdges": 0,
+          "edgeBias": 2.34607,
+          "edgeThreshold": 6.54645,
+          "colors": 5,
+          "beads": 551,
+          "singles": 9,
+          "singleRate": 0.01633,
+          "physicalSingles": 9,
+          "physicalSingleShare": 0.016333938294010888,
+          "targetPairs": 0,
+          "targetCellsChanged": 0,
+          "targetMeanExactError": 0,
+          "targetMean8BitError": 0,
+          "solverMs": [
+            523.307287,
+            367.734446
+          ]
+        },
+        "checker": {
+          "nearDE": 13.86793,
+          "nearP95": 18.01698,
+          "farDE": 11.23121,
+          "farP95": 17.62014,
+          "edgeF1": 0,
+          "edgeRecall": 0,
+          "edgePrecision": 0,
+          "sourceEdges": 69,
+          "targetEdges": 0,
+          "edgeBias": 2.34593,
+          "edgeThreshold": 6.54645,
+          "colors": 5,
+          "beads": 551,
+          "singles": 9,
+          "singleRate": 0.01633,
+          "physicalSingles": 9,
+          "physicalSingleShare": 0.016333938294010888,
+          "targetPairs": 266,
+          "targetCellsChanged": 474,
+          "targetMeanExactError": 2.7755575615628914e-17,
+          "targetMean8BitError": 0.001386,
+          "solverMs": [
+            748.576665,
+            672.357294
+          ]
+        },
+        "signed": {
+          "nearDE": 13.86443,
+          "nearP95": 18.01698,
+          "farDE": 11.20884,
+          "farP95": 17.62014,
+          "edgeF1": 0,
+          "edgeRecall": 0,
+          "edgePrecision": 0,
+          "sourceEdges": 69,
+          "targetEdges": 0,
+          "edgeBias": 2.33667,
+          "edgeThreshold": 6.54645,
+          "colors": 5,
+          "beads": 551,
+          "singles": 13,
+          "singleRate": 0.02359,
+          "physicalSingles": 13,
+          "physicalSingleShare": 0.023593466424682397,
+          "targetPairs": 115,
+          "targetCellsChanged": 230,
+          "targetMeanExactError": 2.7755575615628914e-17,
+          "targetMean8BitError": 0.001138,
+          "solverMs": [
+            579.173493,
+            359.112126
+          ]
+        }
+      },
+      "compared": {
+        "checker": {
+          "diff": {
+            "edgeF1": 0,
+            "edgePrecision": 0,
+            "farDE": 0.02411999999999992,
+            "nearDE": 0.0035999999999987153,
+            "physicalSingleShare": 0
+          },
+          "breakage": [
+            "edge"
+          ],
+          "qualified": false,
+          "material": false
+        },
+        "signed": {
+          "diff": {
+            "edgeF1": 0,
+            "edgePrecision": 0,
+            "farDE": 0.0017499999999994742,
+            "nearDE": 0.00009999999999976694,
+            "physicalSingleShare": 0.0072595281306715095
+          },
+          "breakage": [
+            "edge",
+            "physical singles"
+          ],
+          "qualified": false,
+          "material": false
+        }
+      }
+    },
+    {
+      "photo": "europe",
+      "boardCap": 1,
+      "actualBoards": 1,
+      "colorCap": 24,
+      "w": 29,
+      "h": 19,
+      "output": {
+        "reference": {
+          "nearDE": 13.86433,
+          "nearP95": 18.01698,
+          "farDE": 11.20709,
+          "farP95": 17.62014,
+          "edgeF1": 0,
+          "edgeRecall": 0,
+          "edgePrecision": 0,
+          "sourceEdges": 69,
+          "targetEdges": 0,
+          "edgeBias": 2.34607,
+          "edgeThreshold": 6.54645,
+          "colors": 5,
+          "beads": 551,
+          "singles": 9,
+          "singleRate": 0.01633,
+          "physicalSingles": 9,
+          "physicalSingleShare": 0.016333938294010888,
+          "targetPairs": 0,
+          "targetCellsChanged": 0,
+          "targetMeanExactError": 0,
+          "targetMean8BitError": 0,
+          "solverMs": [
+            421.741589,
+            395.432266
+          ]
+        },
+        "checker": {
+          "nearDE": 13.86793,
+          "nearP95": 18.01698,
+          "farDE": 11.23121,
+          "farP95": 17.62014,
+          "edgeF1": 0,
+          "edgeRecall": 0,
+          "edgePrecision": 0,
+          "sourceEdges": 69,
+          "targetEdges": 0,
+          "edgeBias": 2.34593,
+          "edgeThreshold": 6.54645,
+          "colors": 5,
+          "beads": 551,
+          "singles": 9,
+          "singleRate": 0.01633,
+          "physicalSingles": 9,
+          "physicalSingleShare": 0.016333938294010888,
+          "targetPairs": 266,
+          "targetCellsChanged": 474,
+          "targetMeanExactError": 2.7755575615628914e-17,
+          "targetMean8BitError": 0.001386,
+          "solverMs": [
+            509.237119,
+            282.584772
+          ]
+        },
+        "signed": {
+          "nearDE": 13.86443,
+          "nearP95": 18.01698,
+          "farDE": 11.20884,
+          "farP95": 17.62014,
+          "edgeF1": 0,
+          "edgeRecall": 0,
+          "edgePrecision": 0,
+          "sourceEdges": 69,
+          "targetEdges": 0,
+          "edgeBias": 2.33667,
+          "edgeThreshold": 6.54645,
+          "colors": 5,
+          "beads": 551,
+          "singles": 13,
+          "singleRate": 0.02359,
+          "physicalSingles": 13,
+          "physicalSingleShare": 0.023593466424682397,
+          "targetPairs": 115,
+          "targetCellsChanged": 230,
+          "targetMeanExactError": 2.7755575615628914e-17,
+          "targetMean8BitError": 0.001138,
+          "solverMs": [
+            467.734383,
+            497.166829
+          ]
+        }
+      },
+      "compared": {
+        "checker": {
+          "diff": {
+            "edgeF1": 0,
+            "edgePrecision": 0,
+            "farDE": 0.02411999999999992,
+            "nearDE": 0.0035999999999987153,
+            "physicalSingleShare": 0
+          },
+          "breakage": [
+            "edge"
+          ],
+          "qualified": false,
+          "material": false
+        },
+        "signed": {
+          "diff": {
+            "edgeF1": 0,
+            "edgePrecision": 0,
+            "farDE": 0.0017499999999994742,
+            "nearDE": 0.00009999999999976694,
+            "physicalSingleShare": 0.0072595281306715095
+          },
+          "breakage": [
+            "edge",
+            "physical singles"
+          ],
+          "qualified": false,
+          "material": false
+        }
+      }
+    },
+    {
+      "photo": "europe",
+      "boardCap": 4,
+      "actualBoards": 4,
+      "colorCap": 12,
+      "w": 58,
+      "h": 39,
+      "output": {
+        "reference": {
+          "nearDE": 14.28585,
+          "nearP95": 18.01698,
+          "farDE": 12.06003,
+          "farP95": 17.89323,
+          "edgeF1": 0.63596,
+          "edgeRecall": 0.46624,
+          "edgePrecision": 1,
+          "sourceEdges": 311,
+          "targetEdges": 54,
+          "edgeBias": 1.78022,
+          "edgeThreshold": 5.75002,
+          "colors": 9,
+          "beads": 2262,
+          "singles": 89,
+          "singleRate": 0.03935,
+          "physicalSingles": 89,
+          "physicalSingleShare": 0.03934571175950486,
+          "targetPairs": 0,
+          "targetCellsChanged": 0,
+          "targetMeanExactError": 0,
+          "targetMean8BitError": 0,
+          "solverMs": [
+            3750.872672,
+            1801.272138
+          ]
+        },
+        "checker": {
+          "nearDE": 14.30246,
+          "nearP95": 18.01698,
+          "farDE": 12.04787,
+          "farP95": 17.90045,
+          "edgeF1": 0.65368,
+          "edgeRecall": 0.48553,
+          "edgePrecision": 1,
+          "sourceEdges": 311,
+          "targetEdges": 64,
+          "edgeBias": 1.77276,
+          "edgeThreshold": 5.75002,
+          "colors": 10,
+          "beads": 2262,
+          "singles": 73,
+          "singleRate": 0.03227,
+          "physicalSingles": 73,
+          "physicalSingleShare": 0.03227232537577365,
+          "targetPairs": 1131,
+          "targetCellsChanged": 1980,
+          "targetMeanExactError": 5.551115123125783e-17,
+          "targetMean8BitError": 0.001722,
+          "solverMs": [
+            3626.359768,
+            2291.337298
+          ]
+        },
+        "signed": {
+          "nearDE": 14.31204,
+          "nearP95": 18.01698,
+          "farDE": 12.05377,
+          "farP95": 17.89323,
+          "edgeF1": 0.58957,
+          "edgeRecall": 0.41801,
+          "edgePrecision": 1,
+          "sourceEdges": 311,
+          "targetEdges": 56,
+          "edgeBias": 1.7839,
+          "edgeThreshold": 5.75002,
+          "colors": 10,
+          "beads": 2262,
+          "singles": 85,
+          "singleRate": 0.03758,
+          "physicalSingles": 85,
+          "physicalSingleShare": 0.03757736516357206,
+          "targetPairs": 456,
+          "targetCellsChanged": 912,
+          "targetMeanExactError": 2.7755575615628914e-17,
+          "targetMean8BitError": 0.001238,
+          "solverMs": [
+            2554.604831,
+            2259.504985
+          ]
+        }
+      },
+      "compared": {
+        "checker": {
+          "diff": {
+            "edgeF1": 0.01772000000000007,
+            "edgePrecision": 0,
+            "farDE": -0.012159999999999727,
+            "nearDE": 0.016610000000000014,
+            "physicalSingleShare": -0.0070733863837312075
+          },
+          "breakage": [
+            "edge"
+          ],
+          "qualified": false,
+          "material": false
+        },
+        "signed": {
+          "diff": {
+            "edgeF1": -0.04638999999999993,
+            "edgePrecision": 0,
+            "farDE": -0.006259999999999266,
+            "nearDE": 0.026189999999999714,
+            "physicalSingleShare": -0.0017683465959328001
+          },
+          "breakage": [
+            "edge"
+          ],
+          "qualified": false,
+          "material": false
+        }
+      }
+    },
+    {
+      "photo": "europe",
+      "boardCap": 4,
+      "actualBoards": 4,
+      "colorCap": 24,
+      "w": 58,
+      "h": 39,
+      "output": {
+        "reference": {
+          "nearDE": 14.28585,
+          "nearP95": 18.01698,
+          "farDE": 12.06003,
+          "farP95": 17.89323,
+          "edgeF1": 0.63596,
+          "edgeRecall": 0.46624,
+          "edgePrecision": 1,
+          "sourceEdges": 311,
+          "targetEdges": 54,
+          "edgeBias": 1.78022,
+          "edgeThreshold": 5.75002,
+          "colors": 9,
+          "beads": 2262,
+          "singles": 89,
+          "singleRate": 0.03935,
+          "physicalSingles": 89,
+          "physicalSingleShare": 0.03934571175950486,
+          "targetPairs": 0,
+          "targetCellsChanged": 0,
+          "targetMeanExactError": 0,
+          "targetMean8BitError": 0,
+          "solverMs": [
+            1849.464744,
+            4504.151087
+          ]
+        },
+        "checker": {
+          "nearDE": 14.30386,
+          "nearP95": 18.01698,
+          "farDE": 12.03887,
+          "farP95": 17.90045,
+          "edgeF1": 0.63297,
+          "edgeRecall": 0.46302,
+          "edgePrecision": 1,
+          "sourceEdges": 311,
+          "targetEdges": 58,
+          "edgeBias": 1.77721,
+          "edgeThreshold": 5.75002,
+          "colors": 9,
+          "beads": 2262,
+          "singles": 73,
+          "singleRate": 0.03227,
+          "physicalSingles": 73,
+          "physicalSingleShare": 0.03227232537577365,
+          "targetPairs": 1131,
+          "targetCellsChanged": 1980,
+          "targetMeanExactError": 5.551115123125783e-17,
+          "targetMean8BitError": 0.001722,
+          "solverMs": [
+            1671.171225,
+            3724.977044
+          ]
+        },
+        "signed": {
+          "nearDE": 14.29254,
+          "nearP95": 18.01698,
+          "farDE": 12.05579,
+          "farP95": 17.89323,
+          "edgeF1": 0.62693,
+          "edgeRecall": 0.45659,
+          "edgePrecision": 1,
+          "sourceEdges": 311,
+          "targetEdges": 53,
+          "edgeBias": 1.77879,
+          "edgeThreshold": 5.75002,
+          "colors": 10,
+          "beads": 2262,
+          "singles": 83,
+          "singleRate": 0.03669,
+          "physicalSingles": 83,
+          "physicalSingleShare": 0.03669319186560566,
+          "targetPairs": 456,
+          "targetCellsChanged": 912,
+          "targetMeanExactError": 2.7755575615628914e-17,
+          "targetMean8BitError": 0.001238,
+          "solverMs": [
+            3761.24957,
+            3096.840158
+          ]
+        }
+      },
+      "compared": {
+        "checker": {
+          "diff": {
+            "edgeF1": -0.002989999999999937,
+            "edgePrecision": 0,
+            "farDE": -0.021160000000000068,
+            "nearDE": 0.018010000000000304,
+            "physicalSingleShare": -0.0070733863837312075
+          },
+          "breakage": [
+            "edge"
+          ],
+          "qualified": false,
+          "material": false
+        },
+        "signed": {
+          "diff": {
+            "edgeF1": -0.009029999999999982,
+            "edgePrecision": 0,
+            "farDE": -0.004239999999999355,
+            "nearDE": 0.006690000000000751,
+            "physicalSingleShare": -0.0026525198938992037
+          },
+          "breakage": [
+            "edge"
+          ],
+          "qualified": false,
+          "material": false
+        }
+      }
+    },
+    {
+      "photo": "namib",
+      "boardCap": 1,
+      "actualBoards": 1,
+      "colorCap": 12,
+      "w": 29,
+      "h": 29,
+      "output": {
+        "reference": {
+          "nearDE": 13.23336,
+          "nearP95": 19.1471,
+          "farDE": 9.35005,
+          "farP95": 18.85761,
+          "edgeF1": 0.99543,
+          "edgeRecall": 0.99091,
+          "edgePrecision": 1,
+          "sourceEdges": 110,
+          "targetEdges": 73,
+          "edgeBias": 1.21036,
+          "edgeThreshold": 7.3626,
+          "colors": 7,
+          "beads": 841,
+          "singles": 53,
+          "singleRate": 0.06302,
+          "physicalSingles": 53,
+          "physicalSingleShare": 0.06302021403091558,
+          "targetPairs": 0,
+          "targetCellsChanged": 0,
+          "targetMeanExactError": 0,
+          "targetMean8BitError": 0,
+          "solverMs": [
+            1693.080669,
+            1472.776089
+          ]
+        },
+        "checker": {
+          "nearDE": 13.63789,
+          "nearP95": 19.15629,
+          "farDE": 7.85428,
+          "farP95": 18.85761,
+          "edgeF1": 1,
+          "edgeRecall": 1,
+          "edgePrecision": 1,
+          "sourceEdges": 110,
+          "targetEdges": 76,
+          "edgeBias": 1.13518,
+          "edgeThreshold": 7.3626,
+          "colors": 10,
+          "beads": 841,
+          "singles": 152,
+          "singleRate": 0.18074,
+          "physicalSingles": 152,
+          "physicalSingleShare": 0.1807372175980975,
+          "targetPairs": 406,
+          "targetCellsChanged": 694,
+          "targetMeanExactError": 1.1102230246251565e-16,
+          "targetMean8BitError": 0.002644,
+          "solverMs": [
+            1913.332398,
+            1845.512848
+          ]
+        },
+        "signed": {
+          "nearDE": 13.58616,
+          "nearP95": 19.15629,
+          "farDE": 7.86546,
+          "farP95": 18.85761,
+          "edgeF1": 0.99543,
+          "edgeRecall": 0.99091,
+          "edgePrecision": 1,
+          "sourceEdges": 110,
+          "targetEdges": 73,
+          "edgeBias": 1.13719,
+          "edgeThreshold": 7.3626,
+          "colors": 9,
+          "beads": 841,
+          "singles": 69,
+          "singleRate": 0.08205,
+          "physicalSingles": 69,
+          "physicalSingleShare": 0.08204518430439953,
+          "targetPairs": 83,
+          "targetCellsChanged": 166,
+          "targetMeanExactError": 1.1102230246251565e-16,
+          "targetMean8BitError": 0.002811,
+          "solverMs": [
+            2052.880833,
+            2667.369822
+          ]
+        }
+      },
+      "compared": {
+        "checker": {
+          "diff": {
+            "edgeF1": 0.004569999999999963,
+            "edgePrecision": 0,
+            "farDE": -1.4957699999999994,
+            "nearDE": 0.40453000000000117,
+            "physicalSingleShare": 0.11771700356718191
+          },
+          "breakage": [
+            "edge",
+            "near",
+            "physical singles"
+          ],
+          "qualified": false,
+          "material": true
+        },
+        "signed": {
+          "diff": {
+            "edgeF1": 0,
+            "edgePrecision": 0,
+            "farDE": -1.4845899999999999,
+            "nearDE": 0.3528000000000002,
+            "physicalSingleShare": 0.019024970273483946
+          },
+          "breakage": [
+            "edge",
+            "near",
+            "physical singles"
+          ],
+          "qualified": false,
+          "material": false
+        }
+      }
+    },
+    {
+      "photo": "namib",
+      "boardCap": 1,
+      "actualBoards": 1,
+      "colorCap": 24,
+      "w": 29,
+      "h": 29,
+      "output": {
+        "reference": {
+          "nearDE": 13.31888,
+          "nearP95": 19.1471,
+          "farDE": 8,
+          "farP95": 18.85761,
+          "edgeF1": 1,
+          "edgeRecall": 1,
+          "edgePrecision": 1,
+          "sourceEdges": 110,
+          "targetEdges": 75,
+          "edgeBias": 1.14908,
+          "edgeThreshold": 7.3626,
+          "colors": 10,
+          "beads": 841,
+          "singles": 61,
+          "singleRate": 0.07253,
+          "physicalSingles": 61,
+          "physicalSingleShare": 0.07253269916765755,
+          "targetPairs": 0,
+          "targetCellsChanged": 0,
+          "targetMeanExactError": 0,
+          "targetMean8BitError": 0,
+          "solverMs": [
+            2013.162547,
+            2070.538792
+          ]
+        },
+        "checker": {
+          "nearDE": 13.63789,
+          "nearP95": 19.15629,
+          "farDE": 7.85428,
+          "farP95": 18.85761,
+          "edgeF1": 1,
+          "edgeRecall": 1,
+          "edgePrecision": 1,
+          "sourceEdges": 110,
+          "targetEdges": 76,
+          "edgeBias": 1.13518,
+          "edgeThreshold": 7.3626,
+          "colors": 10,
+          "beads": 841,
+          "singles": 152,
+          "singleRate": 0.18074,
+          "physicalSingles": 152,
+          "physicalSingleShare": 0.1807372175980975,
+          "targetPairs": 406,
+          "targetCellsChanged": 694,
+          "targetMeanExactError": 1.1102230246251565e-16,
+          "targetMean8BitError": 0.002644,
+          "solverMs": [
+            3333.918671,
+            1106.079491
+          ]
+        },
+        "signed": {
+          "nearDE": 13.58191,
+          "nearP95": 19.1471,
+          "farDE": 8.67747,
+          "farP95": 18.85761,
+          "edgeF1": 1,
+          "edgeRecall": 1,
+          "edgePrecision": 1,
+          "sourceEdges": 110,
+          "targetEdges": 72,
+          "edgeBias": 1.18717,
+          "edgeThreshold": 7.3626,
+          "colors": 10,
+          "beads": 841,
+          "singles": 70,
+          "singleRate": 0.08323,
+          "physicalSingles": 70,
+          "physicalSingleShare": 0.08323424494649227,
+          "targetPairs": 83,
+          "targetCellsChanged": 166,
+          "targetMeanExactError": 1.1102230246251565e-16,
+          "targetMean8BitError": 0.002811,
+          "solverMs": [
+            1733.319481,
+            972.599969
+          ]
+        }
+      },
+      "compared": {
+        "checker": {
+          "diff": {
+            "edgeF1": 0,
+            "edgePrecision": 0,
+            "farDE": -0.14571999999999985,
+            "nearDE": 0.31901000000000046,
+            "physicalSingleShare": 0.10820451843043995
+          },
+          "breakage": [
+            "edge",
+            "near",
+            "physical singles"
+          ],
+          "qualified": false,
+          "material": true
+        },
+        "signed": {
+          "diff": {
+            "edgeF1": 0,
+            "edgePrecision": 0,
+            "farDE": 0.6774699999999996,
+            "nearDE": 0.26303000000000054,
+            "physicalSingleShare": 0.010701545778834726
+          },
+          "breakage": [
+            "edge",
+            "far",
+            "near",
+            "physical singles"
+          ],
+          "qualified": false,
+          "material": true
+        }
+      }
+    },
+    {
+      "photo": "namib",
+      "boardCap": 4,
+      "actualBoards": 4,
+      "colorCap": 12,
+      "w": 58,
+      "h": 58,
+      "output": {
+        "reference": {
+          "nearDE": 13.5402,
+          "nearP95": 19.17312,
+          "farDE": 8.91319,
+          "farP95": 18.93336,
+          "edgeF1": 0.80384,
+          "edgeRecall": 0.90658,
+          "edgePrecision": 0.72201,
+          "sourceEdges": 471,
+          "targetEdges": 536,
+          "edgeBias": 0.74242,
+          "edgeThreshold": 1.54119,
+          "colors": 10,
+          "beads": 3364,
+          "singles": 126,
+          "singleRate": 0.03746,
+          "physicalSingles": 132,
+          "physicalSingleShare": 0.039239001189060645,
+          "targetPairs": 0,
+          "targetCellsChanged": 0,
+          "targetMeanExactError": 0,
+          "targetMean8BitError": 0,
+          "solverMs": [
+            4399.111608,
+            12258.491821
+          ]
+        },
+        "checker": {
+          "nearDE": 13.59097,
+          "nearP95": 19.1471,
+          "farDE": 8.84188,
+          "farP95": 18.93348,
+          "edgeF1": 0.88813,
+          "edgeRecall": 0.92144,
+          "edgePrecision": 0.85714,
+          "sourceEdges": 471,
+          "targetEdges": 455,
+          "edgeBias": 0.68338,
+          "edgeThreshold": 1.54119,
+          "colors": 10,
+          "beads": 3364,
+          "singles": 1076,
+          "singleRate": 0.31986,
+          "physicalSingles": 1078,
+          "physicalSingleShare": 0.32045184304399527,
+          "targetPairs": 1682,
+          "targetCellsChanged": 2901,
+          "targetMeanExactError": 1.1102230246251565e-16,
+          "targetMean8BitError": 0.002562,
+          "solverMs": [
+            5207.871241,
+            5596.873316
+          ]
+        },
+        "signed": {
+          "nearDE": 13.39791,
+          "nearP95": 19.1471,
+          "farDE": 8.98179,
+          "farP95": 18.93336,
+          "edgeF1": 0.8607,
+          "edgeRecall": 0.91932,
+          "edgePrecision": 0.80911,
+          "sourceEdges": 471,
+          "targetEdges": 461,
+          "edgeBias": 0.71438,
+          "edgeThreshold": 1.54119,
+          "colors": 11,
+          "beads": 3364,
+          "singles": 149,
+          "singleRate": 0.04429,
+          "physicalSingles": 156,
+          "physicalSingleShare": 0.04637336504161712,
+          "targetPairs": 225,
+          "targetCellsChanged": 450,
+          "targetMeanExactError": 1.1102230246251565e-16,
+          "targetMean8BitError": 0.002873,
+          "solverMs": [
+            4514.732791,
+            5253.343568
+          ]
+        }
+      },
+      "compared": {
+        "checker": {
+          "diff": {
+            "edgeF1": 0.08428999999999998,
+            "edgePrecision": 0.13512999999999997,
+            "farDE": -0.07131000000000043,
+            "nearDE": 0.05076999999999998,
+            "physicalSingleShare": 0.2812128418549346
+          },
+          "breakage": [
+            "physical singles"
+          ],
+          "qualified": false,
+          "material": true
+        },
+        "signed": {
+          "diff": {
+            "edgeF1": 0.05686000000000002,
+            "edgePrecision": 0.08709999999999996,
+            "farDE": 0.0686,
+            "nearDE": -0.14229000000000092,
+            "physicalSingleShare": 0.0071343638525564745
+          },
+          "breakage": [
+            "physical singles"
+          ],
+          "qualified": false,
+          "material": false
+        }
+      }
+    },
+    {
+      "photo": "namib",
+      "boardCap": 4,
+      "actualBoards": 4,
+      "colorCap": 24,
+      "w": 58,
+      "h": 58,
+      "output": {
+        "reference": {
+          "nearDE": 13.47855,
+          "nearP95": 19.1471,
+          "farDE": 8.887,
+          "farP95": 18.93336,
+          "edgeF1": 0.84639,
+          "edgeRecall": 0.94692,
+          "edgePrecision": 0.76515,
+          "sourceEdges": 471,
+          "targetEdges": 528,
+          "edgeBias": 0.72355,
+          "edgeThreshold": 1.54119,
+          "colors": 11,
+          "beads": 3364,
+          "singles": 127,
+          "singleRate": 0.03775,
+          "physicalSingles": 129,
+          "physicalSingleShare": 0.03834720570749108,
+          "targetPairs": 0,
+          "targetCellsChanged": 0,
+          "targetMeanExactError": 0,
+          "targetMean8BitError": 0,
+          "solverMs": [
+            4599.853547,
+            5062.304305
+          ]
+        },
+        "checker": {
+          "nearDE": 13.51566,
+          "nearP95": 19.1471,
+          "farDE": 8.88965,
+          "farP95": 18.93348,
+          "edgeF1": 0.93032,
+          "edgeRecall": 0.93843,
+          "edgePrecision": 0.92235,
+          "sourceEdges": 471,
+          "targetEdges": 425,
+          "edgeBias": 0.67365,
+          "edgeThreshold": 1.54119,
+          "colors": 12,
+          "beads": 3364,
+          "singles": 1123,
+          "singleRate": 0.33383,
+          "physicalSingles": 1130,
+          "physicalSingleShare": 0.33590963139120095,
+          "targetPairs": 1682,
+          "targetCellsChanged": 2901,
+          "targetMeanExactError": 1.1102230246251565e-16,
+          "targetMean8BitError": 0.002562,
+          "solverMs": [
+            5266.745341,
+            6398.543289
+          ]
+        },
+        "signed": {
+          "nearDE": 13.51903,
+          "nearP95": 19.17312,
+          "farDE": 8.94115,
+          "farP95": 18.93336,
+          "edgeF1": 0.82869,
+          "edgeRecall": 0.92144,
+          "edgePrecision": 0.7529,
+          "sourceEdges": 471,
+          "targetEdges": 518,
+          "edgeBias": 0.72983,
+          "edgeThreshold": 1.54119,
+          "colors": 10,
+          "beads": 3364,
+          "singles": 118,
+          "singleRate": 0.03508,
+          "physicalSingles": 125,
+          "physicalSingleShare": 0.037158145065398336,
+          "targetPairs": 225,
+          "targetCellsChanged": 450,
+          "targetMeanExactError": 1.1102230246251565e-16,
+          "targetMean8BitError": 0.002873,
+          "solverMs": [
+            3968.224097,
+            4049.028518
+          ]
+        }
+      },
+      "compared": {
+        "checker": {
+          "diff": {
+            "edgeF1": 0.08393000000000006,
+            "edgePrecision": 0.1572,
+            "farDE": 0.002649999999999153,
+            "nearDE": 0.0371100000000002,
+            "physicalSingleShare": 0.2975624256837099
+          },
+          "breakage": [
+            "physical singles"
+          ],
+          "qualified": false,
+          "material": true
+        },
+        "signed": {
+          "diff": {
+            "edgeF1": -0.017699999999999938,
+            "edgePrecision": -0.012249999999999983,
+            "farDE": 0.05414999999999992,
+            "nearDE": 0.040480000000000516,
+            "physicalSingleShare": -0.0011890606420927458
+          },
+          "breakage": [
+            "edge"
+          ],
+          "qualified": false,
+          "material": false
+        }
+      }
+    },
+    {
+      "photo": "swallowtail",
+      "boardCap": 1,
+      "actualBoards": 1,
+      "colorCap": 12,
+      "w": 29,
+      "h": 19,
+      "output": {
+        "reference": {
+          "nearDE": 9.46162,
+          "nearP95": 16.95695,
+          "farDE": 4.66991,
+          "farP95": 10.61133,
+          "edgeF1": 0.87805,
+          "edgeRecall": 0.78261,
+          "edgePrecision": 1,
+          "sourceEdges": 69,
+          "targetEdges": 31,
+          "edgeBias": 1.26089,
+          "edgeThreshold": 8.08055,
+          "colors": 12,
+          "beads": 551,
+          "singles": 70,
+          "singleRate": 0.12704,
+          "physicalSingles": 70,
+          "physicalSingleShare": 0.12704174228675136,
+          "targetPairs": 0,
+          "targetCellsChanged": 0,
+          "targetMeanExactError": 0,
+          "targetMean8BitError": 0,
+          "solverMs": [
+            842.23625,
+            1478.156737
+          ]
+        },
+        "checker": {
+          "nearDE": 9.68212,
+          "nearP95": 16.95695,
+          "farDE": 4.61885,
+          "farP95": 10.21808,
+          "edgeF1": 0.8595,
+          "edgeRecall": 0.75362,
+          "edgePrecision": 1,
+          "sourceEdges": 69,
+          "targetEdges": 32,
+          "edgeBias": 1.30429,
+          "edgeThreshold": 8.08055,
+          "colors": 12,
+          "beads": 551,
+          "singles": 74,
+          "singleRate": 0.1343,
+          "physicalSingles": 74,
+          "physicalSingleShare": 0.13430127041742287,
+          "targetPairs": 266,
+          "targetCellsChanged": 532,
+          "targetMeanExactError": 1.1102230246251565e-16,
+          "targetMean8BitError": 0.003345,
+          "solverMs": [
+            1326.956877,
+            1497.23858
+          ]
+        },
+        "signed": {
+          "nearDE": 10.16785,
+          "nearP95": 18.95104,
+          "farDE": 4.59023,
+          "farP95": 10.58331,
+          "edgeF1": 0.83051,
+          "edgeRecall": 0.71014,
+          "edgePrecision": 1,
+          "sourceEdges": 69,
+          "targetEdges": 29,
+          "edgeBias": 1.41083,
+          "edgeThreshold": 8.08055,
+          "colors": 12,
+          "beads": 551,
+          "singles": 66,
+          "singleRate": 0.11978,
+          "physicalSingles": 66,
+          "physicalSingleShare": 0.11978221415607986,
+          "targetPairs": 151,
+          "targetCellsChanged": 302,
+          "targetMeanExactError": 1.1102230246251565e-16,
+          "targetMean8BitError": 0.003338,
+          "solverMs": [
+            1260.560137,
+            1936.370908
+          ]
+        }
+      },
+      "compared": {
+        "checker": {
+          "diff": {
+            "edgeF1": -0.018549999999999955,
+            "edgePrecision": 0,
+            "farDE": -0.05105999999999966,
+            "nearDE": 0.22049999999999947,
+            "physicalSingleShare": 0.0072595281306715165
+          },
+          "breakage": [
+            "edge",
+            "near",
+            "physical singles"
+          ],
+          "qualified": false,
+          "material": false
+        },
+        "signed": {
+          "diff": {
+            "edgeF1": -0.04754000000000003,
+            "edgePrecision": 0,
+            "farDE": -0.07967999999999975,
+            "nearDE": 0.7062299999999997,
+            "physicalSingleShare": -0.007259528130671503
+          },
+          "breakage": [
+            "edge",
+            "near"
+          ],
+          "qualified": false,
+          "material": false
+        }
+      }
+    },
+    {
+      "photo": "swallowtail",
+      "boardCap": 1,
+      "actualBoards": 1,
+      "colorCap": 24,
+      "w": 29,
+      "h": 19,
+      "output": {
+        "reference": {
+          "nearDE": 9.20415,
+          "nearP95": 16.38826,
+          "farDE": 4.44409,
+          "farP95": 10.28278,
+          "edgeF1": 0.87805,
+          "edgeRecall": 0.78261,
+          "edgePrecision": 1,
+          "sourceEdges": 69,
+          "targetEdges": 37,
+          "edgeBias": 1.19547,
+          "edgeThreshold": 8.08055,
+          "colors": 24,
+          "beads": 551,
+          "singles": 102,
+          "singleRate": 0.18512,
+          "physicalSingles": 102,
+          "physicalSingleShare": 0.1851179673321234,
+          "targetPairs": 0,
+          "targetCellsChanged": 0,
+          "targetMeanExactError": 0,
+          "targetMean8BitError": 0,
+          "solverMs": [
+            2614.067847,
+            1074.155999
+          ]
+        },
+        "checker": {
+          "nearDE": 9.33518,
+          "nearP95": 16.47055,
+          "farDE": 4.49003,
+          "farP95": 10.22708,
+          "edgeF1": 0.87805,
+          "edgeRecall": 0.78261,
+          "edgePrecision": 1,
+          "sourceEdges": 69,
+          "targetEdges": 35,
+          "edgeBias": 1.25479,
+          "edgeThreshold": 8.08055,
+          "colors": 24,
+          "beads": 551,
+          "singles": 111,
+          "singleRate": 0.20145,
+          "physicalSingles": 111,
+          "physicalSingleShare": 0.2014519056261343,
+          "targetPairs": 266,
+          "targetCellsChanged": 532,
+          "targetMeanExactError": 1.1102230246251565e-16,
+          "targetMean8BitError": 0.003345,
+          "solverMs": [
+            2298.884881,
+            1902.555385
+          ]
+        },
+        "signed": {
+          "nearDE": 9.23855,
+          "nearP95": 16.64656,
+          "farDE": 4.49819,
+          "farP95": 10.67869,
+          "edgeF1": 0.87805,
+          "edgeRecall": 0.78261,
+          "edgePrecision": 1,
+          "sourceEdges": 69,
+          "targetEdges": 41,
+          "edgeBias": 1.18532,
+          "edgeThreshold": 8.08055,
+          "colors": 24,
+          "beads": 551,
+          "singles": 105,
+          "singleRate": 0.19056,
+          "physicalSingles": 105,
+          "physicalSingleShare": 0.19056261343012704,
+          "targetPairs": 151,
+          "targetCellsChanged": 302,
+          "targetMeanExactError": 1.1102230246251565e-16,
+          "targetMean8BitError": 0.003338,
+          "solverMs": [
+            3145.162327,
+            1243.231
+          ]
+        }
+      },
+      "compared": {
+        "checker": {
+          "diff": {
+            "edgeF1": 0,
+            "edgePrecision": 0,
+            "farDE": 0.04593999999999987,
+            "nearDE": 0.1310299999999991,
+            "physicalSingleShare": 0.01633393829401089
+          },
+          "breakage": [
+            "edge",
+            "physical singles"
+          ],
+          "qualified": false,
+          "material": false
+        },
+        "signed": {
+          "diff": {
+            "edgeF1": 0,
+            "edgePrecision": 0,
+            "farDE": 0.05410000000000004,
+            "nearDE": 0.034399999999999764,
+            "physicalSingleShare": 0.00544464609800363
+          },
+          "breakage": [
+            "edge",
+            "physical singles"
+          ],
+          "qualified": false,
+          "material": false
+        }
+      }
+    },
+    {
+      "photo": "swallowtail",
+      "boardCap": 4,
+      "actualBoards": 4,
+      "colorCap": 12,
+      "w": 58,
+      "h": 39,
+      "output": {
+        "reference": {
+          "nearDE": 10.04612,
+          "nearP95": 18.06069,
+          "farDE": 5.91911,
+          "farP95": 12.79132,
+          "edgeF1": 0.87523,
+          "edgeRecall": 0.77814,
+          "edgePrecision": 1,
+          "sourceEdges": 311,
+          "targetEdges": 169,
+          "edgeBias": 1.32603,
+          "edgeThreshold": 6.6049,
+          "colors": 12,
+          "beads": 2262,
+          "singles": 168,
+          "singleRate": 0.07427,
+          "physicalSingles": 176,
+          "physicalSingleShare": 0.07780725022104333,
+          "targetPairs": 0,
+          "targetCellsChanged": 0,
+          "targetMeanExactError": 0,
+          "targetMean8BitError": 0,
+          "solverMs": [
+            4087.66208,
+            3901.159147
+          ]
+        },
+        "checker": {
+          "nearDE": 10.13953,
+          "nearP95": 18.01745,
+          "farDE": 5.885,
+          "farP95": 12.58034,
+          "edgeF1": 0.8833,
+          "edgeRecall": 0.791,
+          "edgePrecision": 1,
+          "sourceEdges": 311,
+          "targetEdges": 168,
+          "edgeBias": 1.32295,
+          "edgeThreshold": 6.6049,
+          "colors": 12,
+          "beads": 2262,
+          "singles": 181,
+          "singleRate": 0.08002,
+          "physicalSingles": 187,
+          "physicalSingleShare": 0.08267020335985853,
+          "targetPairs": 1131,
+          "targetCellsChanged": 2249,
+          "targetMeanExactError": 1.1102230246251565e-16,
+          "targetMean8BitError": 0.003636,
+          "solverMs": [
+            4028.184296,
+            9809.773831
+          ]
+        },
+        "signed": {
+          "nearDE": 10.05485,
+          "nearP95": 17.54024,
+          "farDE": 5.89944,
+          "farP95": 12.67901,
+          "edgeF1": 0.86081,
+          "edgeRecall": 0.75563,
+          "edgePrecision": 1,
+          "sourceEdges": 311,
+          "targetEdges": 156,
+          "edgeBias": 1.29875,
+          "edgeThreshold": 6.6049,
+          "colors": 12,
+          "beads": 2262,
+          "singles": 181,
+          "singleRate": 0.08002,
+          "physicalSingles": 187,
+          "physicalSingleShare": 0.08267020335985853,
+          "targetPairs": 665,
+          "targetCellsChanged": 1330,
+          "targetMeanExactError": 1.1102230246251565e-16,
+          "targetMean8BitError": 0.003745,
+          "solverMs": [
+            4086.127793,
+            3672.77288
+          ]
+        }
+      },
+      "compared": {
+        "checker": {
+          "diff": {
+            "edgeF1": 0.008070000000000022,
+            "edgePrecision": 0,
+            "farDE": -0.034110000000000085,
+            "nearDE": 0.09341000000000044,
+            "physicalSingleShare": 0.004862953138815199
+          },
+          "breakage": [
+            "edge"
+          ],
+          "qualified": false,
+          "material": false
+        },
+        "signed": {
+          "diff": {
+            "edgeF1": -0.014419999999999988,
+            "edgePrecision": 0,
+            "farDE": -0.019669999999999632,
+            "nearDE": 0.008729999999999905,
+            "physicalSingleShare": 0.004862953138815199
+          },
+          "breakage": [
+            "edge"
+          ],
+          "qualified": false,
+          "material": false
+        }
+      }
+    },
+    {
+      "photo": "swallowtail",
+      "boardCap": 4,
+      "actualBoards": 4,
+      "colorCap": 24,
+      "w": 58,
+      "h": 39,
+      "output": {
+        "reference": {
+          "nearDE": 9.65673,
+          "nearP95": 17.46832,
+          "farDE": 5.64235,
+          "farP95": 12.84728,
+          "edgeF1": 0.90685,
+          "edgeRecall": 0.82958,
+          "edgePrecision": 1,
+          "sourceEdges": 311,
+          "targetEdges": 193,
+          "edgeBias": 1.17302,
+          "edgeThreshold": 6.6049,
+          "colors": 24,
+          "beads": 2262,
+          "singles": 304,
+          "singleRate": 0.13439,
+          "physicalSingles": 314,
+          "physicalSingleShare": 0.138815207780725,
+          "targetPairs": 0,
+          "targetCellsChanged": 0,
+          "targetMeanExactError": 0,
+          "targetMean8BitError": 0,
+          "solverMs": [
+            10851.663704,
+            10594.99985
+          ]
+        },
+        "checker": {
+          "nearDE": 9.78763,
+          "nearP95": 17.38985,
+          "farDE": 5.64176,
+          "farP95": 12.55285,
+          "edgeF1": 0.87726,
+          "edgeRecall": 0.78135,
+          "edgePrecision": 1,
+          "sourceEdges": 311,
+          "targetEdges": 182,
+          "edgeBias": 1.15744,
+          "edgeThreshold": 6.6049,
+          "colors": 24,
+          "beads": 2262,
+          "singles": 302,
+          "singleRate": 0.13351,
+          "physicalSingles": 315,
+          "physicalSingleShare": 0.13925729442970822,
+          "targetPairs": 1131,
+          "targetCellsChanged": 2249,
+          "targetMeanExactError": 1.1102230246251565e-16,
+          "targetMean8BitError": 0.003636,
+          "solverMs": [
+            13974.996969,
+            7857.659454
+          ]
+        },
+        "signed": {
+          "nearDE": 9.75321,
+          "nearP95": 17.46832,
+          "farDE": 5.70451,
+          "farP95": 12.50842,
+          "edgeF1": 0.87523,
+          "edgeRecall": 0.77814,
+          "edgePrecision": 1,
+          "sourceEdges": 311,
+          "targetEdges": 184,
+          "edgeBias": 1.15914,
+          "edgeThreshold": 6.6049,
+          "colors": 24,
+          "beads": 2262,
+          "singles": 279,
+          "singleRate": 0.12334,
+          "physicalSingles": 288,
+          "physicalSingleShare": 0.1273209549071618,
+          "targetPairs": 665,
+          "targetCellsChanged": 1330,
+          "targetMeanExactError": 1.1102230246251565e-16,
+          "targetMean8BitError": 0.003745,
+          "solverMs": [
+            4549.200369,
+            7141.474047
+          ]
+        }
+      },
+      "compared": {
+        "checker": {
+          "diff": {
+            "edgeF1": -0.029590000000000005,
+            "edgePrecision": 0,
+            "farDE": -0.0005900000000007566,
+            "nearDE": 0.13090000000000046,
+            "physicalSingleShare": 0.0004420866489832087
+          },
+          "breakage": [
+            "edge"
+          ],
+          "qualified": false,
+          "material": false
+        },
+        "signed": {
+          "diff": {
+            "edgeF1": -0.03162000000000009,
+            "edgePrecision": 0,
+            "farDE": 0.06215999999999955,
+            "nearDE": 0.09647999999999968,
+            "physicalSingleShare": -0.011494252873563204
+          },
+          "breakage": [
+            "edge"
+          ],
+          "qualified": false,
+          "material": false
+        }
+      }
+    },
+    {
+      "photo": "cernan",
+      "boardCap": 1,
+      "actualBoards": 1,
+      "colorCap": 12,
+      "w": 29,
+      "h": 29,
+      "output": {
+        "reference": {
+          "nearDE": 13.00864,
+          "nearP95": 18.05881,
+          "farDE": 8.02771,
+          "farP95": 17.92657,
+          "edgeF1": 0.70588,
+          "edgeRecall": 0.54545,
+          "edgePrecision": 1,
+          "sourceEdges": 110,
+          "targetEdges": 40,
+          "edgeBias": 1.97382,
+          "edgeThreshold": 9.85507,
+          "colors": 12,
+          "beads": 841,
+          "singles": 101,
+          "singleRate": 0.1201,
+          "physicalSingles": 101,
+          "physicalSingleShare": 0.12009512485136742,
+          "targetPairs": 0,
+          "targetCellsChanged": 0,
+          "targetMeanExactError": 0,
+          "targetMean8BitError": 0,
+          "solverMs": [
+            1213.841125,
+            977.595511
+          ]
+        },
+        "checker": {
+          "nearDE": 13.01863,
+          "nearP95": 18.05881,
+          "farDE": 8.06591,
+          "farP95": 17.92657,
+          "edgeF1": 0.72832,
+          "edgeRecall": 0.57273,
+          "edgePrecision": 1,
+          "sourceEdges": 110,
+          "targetEdges": 42,
+          "edgeBias": 1.90072,
+          "edgeThreshold": 9.85507,
+          "colors": 12,
+          "beads": 841,
+          "singles": 96,
+          "singleRate": 0.11415,
+          "physicalSingles": 96,
+          "physicalSingleShare": 0.11414982164090369,
+          "targetPairs": 406,
+          "targetCellsChanged": 807,
+          "targetMeanExactError": 1.1102230246251565e-16,
+          "targetMean8BitError": 0.003115,
+          "solverMs": [
+            1051.585089,
+            1443.568538
+          ]
+        },
+        "signed": {
+          "nearDE": 13.11109,
+          "nearP95": 18.10546,
+          "farDE": 8.07401,
+          "farP95": 17.92657,
+          "edgeF1": 0.70588,
+          "edgeRecall": 0.54545,
+          "edgePrecision": 1,
+          "sourceEdges": 110,
+          "targetEdges": 40,
+          "edgeBias": 1.9565,
+          "edgeThreshold": 9.85507,
+          "colors": 12,
+          "beads": 841,
+          "singles": 93,
+          "singleRate": 0.11058,
+          "physicalSingles": 93,
+          "physicalSingleShare": 0.11058263971462545,
+          "targetPairs": 149,
+          "targetCellsChanged": 298,
+          "targetMeanExactError": 5.551115123125783e-17,
+          "targetMean8BitError": 0.002384,
+          "solverMs": [
+            1044.110729,
+            886.735224
+          ]
+        }
+      },
+      "compared": {
+        "checker": {
+          "diff": {
+            "edgeF1": 0.022440000000000015,
+            "edgePrecision": 0,
+            "farDE": 0.03819999999999979,
+            "nearDE": 0.009990000000000165,
+            "physicalSingleShare": -0.005945303210463729
+          },
+          "breakage": [],
+          "qualified": true,
+          "material": false
+        },
+        "signed": {
+          "diff": {
+            "edgeF1": 0,
+            "edgePrecision": 0,
+            "farDE": 0.046299999999998676,
+            "nearDE": 0.10245000000000104,
+            "physicalSingleShare": -0.009512485136741966
+          },
+          "breakage": [
+            "edge"
+          ],
+          "qualified": false,
+          "material": false
+        }
+      }
+    },
+    {
+      "photo": "cernan",
+      "boardCap": 1,
+      "actualBoards": 1,
+      "colorCap": 24,
+      "w": 29,
+      "h": 29,
+      "output": {
+        "reference": {
+          "nearDE": 12.83857,
+          "nearP95": 18.05881,
+          "farDE": 7.83121,
+          "farP95": 17.92657,
+          "edgeF1": 0.72093,
+          "edgeRecall": 0.56364,
+          "edgePrecision": 1,
+          "sourceEdges": 110,
+          "targetEdges": 40,
+          "edgeBias": 1.83516,
+          "edgeThreshold": 9.85507,
+          "colors": 19,
+          "beads": 841,
+          "singles": 124,
+          "singleRate": 0.14744,
+          "physicalSingles": 124,
+          "physicalSingleShare": 0.14744351961950058,
+          "targetPairs": 0,
+          "targetCellsChanged": 0,
+          "targetMeanExactError": 0,
+          "targetMean8BitError": 0,
+          "solverMs": [
+            2810.516402,
+            1889.071901
+          ]
+        },
+        "checker": {
+          "nearDE": 12.94027,
+          "nearP95": 18.05881,
+          "farDE": 7.78679,
+          "farP95": 17.92841,
+          "edgeF1": 0.72093,
+          "edgeRecall": 0.56364,
+          "edgePrecision": 1,
+          "sourceEdges": 110,
+          "targetEdges": 40,
+          "edgeBias": 1.87336,
+          "edgeThreshold": 9.85507,
+          "colors": 21,
+          "beads": 841,
+          "singles": 151,
+          "singleRate": 0.17955,
+          "physicalSingles": 151,
+          "physicalSingleShare": 0.17954815695600476,
+          "targetPairs": 406,
+          "targetCellsChanged": 807,
+          "targetMeanExactError": 1.1102230246251565e-16,
+          "targetMean8BitError": 0.003115,
+          "solverMs": [
+            1254.93814,
+            1880.602017
+          ]
+        },
+        "signed": {
+          "nearDE": 12.89778,
+          "nearP95": 18.05881,
+          "farDE": 7.81706,
+          "farP95": 17.92657,
+          "edgeF1": 0.72093,
+          "edgeRecall": 0.56364,
+          "edgePrecision": 1,
+          "sourceEdges": 110,
+          "targetEdges": 39,
+          "edgeBias": 1.85588,
+          "edgeThreshold": 9.85507,
+          "colors": 20,
+          "beads": 841,
+          "singles": 128,
+          "singleRate": 0.1522,
+          "physicalSingles": 128,
+          "physicalSingleShare": 0.15219976218787157,
+          "targetPairs": 149,
+          "targetCellsChanged": 298,
+          "targetMeanExactError": 5.551115123125783e-17,
+          "targetMean8BitError": 0.002384,
+          "solverMs": [
+            3454.158188,
+            1977.968394
+          ]
+        }
+      },
+      "compared": {
+        "checker": {
+          "diff": {
+            "edgeF1": 0,
+            "edgePrecision": 0,
+            "farDE": -0.04441999999999968,
+            "nearDE": 0.10169999999999924,
+            "physicalSingleShare": 0.03210463733650418
+          },
+          "breakage": [
+            "edge",
+            "physical singles"
+          ],
+          "qualified": false,
+          "material": true
+        },
+        "signed": {
+          "diff": {
+            "edgeF1": 0,
+            "edgePrecision": 0,
+            "farDE": -0.014149999999999885,
+            "nearDE": 0.05920999999999843,
+            "physicalSingleShare": 0.004756242568370983
+          },
+          "breakage": [
+            "edge"
+          ],
+          "qualified": false,
+          "material": false
+        }
+      }
+    },
+    {
+      "photo": "cernan",
+      "boardCap": 4,
+      "actualBoards": 4,
+      "colorCap": 12,
+      "w": 58,
+      "h": 58,
+      "output": {
+        "reference": {
+          "nearDE": 13.41878,
+          "nearP95": 18.10546,
+          "farDE": 9.17312,
+          "farP95": 17.98269,
+          "edgeF1": 0.74567,
+          "edgeRecall": 0.59448,
+          "edgePrecision": 1,
+          "sourceEdges": 471,
+          "targetEdges": 196,
+          "edgeBias": 1.81688,
+          "edgeThreshold": 9.35314,
+          "colors": 12,
+          "beads": 3364,
+          "singles": 212,
+          "singleRate": 0.06302,
+          "physicalSingles": 223,
+          "physicalSingleShare": 0.06629013079667063,
+          "targetPairs": 0,
+          "targetCellsChanged": 0,
+          "targetMeanExactError": 0,
+          "targetMean8BitError": 0,
+          "solverMs": [
+            8429.165164,
+            4712.721597
+          ]
+        },
+        "checker": {
+          "nearDE": 13.46207,
+          "nearP95": 18.11669,
+          "farDE": 9.1895,
+          "farP95": 17.98269,
+          "edgeF1": 0.77662,
+          "edgeRecall": 0.63482,
+          "edgePrecision": 1,
+          "sourceEdges": 471,
+          "targetEdges": 203,
+          "edgeBias": 1.79438,
+          "edgeThreshold": 9.35314,
+          "colors": 12,
+          "beads": 3364,
+          "singles": 226,
+          "singleRate": 0.06718,
+          "physicalSingles": 235,
+          "physicalSingleShare": 0.06985731272294887,
+          "targetPairs": 1682,
+          "targetCellsChanged": 3344,
+          "targetMeanExactError": 1.1102230246251565e-16,
+          "targetMean8BitError": 0.00346,
+          "solverMs": [
+            4408.927759,
+            4801.600405
+          ]
+        },
+        "signed": {
+          "nearDE": 13.42869,
+          "nearP95": 18.10546,
+          "farDE": 9.22217,
+          "farP95": 17.98269,
+          "edgeF1": 0.75088,
+          "edgeRecall": 0.60297,
+          "edgePrecision": 0.99495,
+          "sourceEdges": 471,
+          "targetEdges": 198,
+          "edgeBias": 1.79069,
+          "edgeThreshold": 9.35314,
+          "colors": 12,
+          "beads": 3364,
+          "singles": 253,
+          "singleRate": 0.07521,
+          "physicalSingles": 258,
+          "physicalSingleShare": 0.07669441141498216,
+          "targetPairs": 608,
+          "targetCellsChanged": 1216,
+          "targetMeanExactError": 5.551115123125783e-17,
+          "targetMean8BitError": 0.003461,
+          "solverMs": [
+            6731.692953,
+            6454.797451
+          ]
+        }
+      },
+      "compared": {
+        "checker": {
+          "diff": {
+            "edgeF1": 0.030949999999999922,
+            "edgePrecision": 0,
+            "farDE": 0.01637999999999984,
+            "nearDE": 0.04329000000000072,
+            "physicalSingleShare": 0.0035671819262782373
+          },
+          "breakage": [],
+          "qualified": true,
+          "material": false
+        },
+        "signed": {
+          "diff": {
+            "edgeF1": 0.005209999999999937,
+            "edgePrecision": -0.005049999999999999,
+            "farDE": 0.04904999999999937,
+            "nearDE": 0.009909999999999641,
+            "physicalSingleShare": 0.010404280618311529
+          },
+          "breakage": [
+            "edge",
+            "physical singles"
+          ],
+          "qualified": false,
+          "material": false
+        }
+      }
+    },
+    {
+      "photo": "cernan",
+      "boardCap": 4,
+      "actualBoards": 4,
+      "colorCap": 24,
+      "w": 58,
+      "h": 58,
+      "output": {
+        "reference": {
+          "nearDE": 13.2497,
+          "nearP95": 18.10172,
+          "farDE": 8.84568,
+          "farP95": 17.98269,
+          "edgeF1": 0.76216,
+          "edgeRecall": 0.61571,
+          "edgePrecision": 1,
+          "sourceEdges": 471,
+          "targetEdges": 213,
+          "edgeBias": 1.7236,
+          "edgeThreshold": 9.35314,
+          "colors": 24,
+          "beads": 3364,
+          "singles": 347,
+          "singleRate": 0.10315,
+          "physicalSingles": 352,
+          "physicalSingleShare": 0.10463733650416171,
+          "targetPairs": 0,
+          "targetCellsChanged": 0,
+          "targetMeanExactError": 0,
+          "targetMean8BitError": 0,
+          "solverMs": [
+            6279.844899,
+            11404.110138
+          ]
+        },
+        "checker": {
+          "nearDE": 13.35445,
+          "nearP95": 18.10172,
+          "farDE": 8.83328,
+          "farP95": 17.98269,
+          "edgeF1": 0.75917,
+          "edgeRecall": 0.61359,
+          "edgePrecision": 0.99533,
+          "sourceEdges": 471,
+          "targetEdges": 214,
+          "edgeBias": 1.71572,
+          "edgeThreshold": 9.35314,
+          "colors": 24,
+          "beads": 3364,
+          "singles": 426,
+          "singleRate": 0.12663,
+          "physicalSingles": 439,
+          "physicalSingleShare": 0.13049940546967895,
+          "targetPairs": 1682,
+          "targetCellsChanged": 3344,
+          "targetMeanExactError": 1.1102230246251565e-16,
+          "targetMean8BitError": 0.00346,
+          "solverMs": [
+            5885.635925,
+            6356.662596
+          ]
+        },
+        "signed": {
+          "nearDE": 13.40027,
+          "nearP95": 18.10546,
+          "farDE": 8.83366,
+          "farP95": 17.9833,
+          "edgeF1": 0.77526,
+          "edgeRecall": 0.63482,
+          "edgePrecision": 0.9955,
+          "sourceEdges": 471,
+          "targetEdges": 222,
+          "edgeBias": 1.70334,
+          "edgeThreshold": 9.35314,
+          "colors": 24,
+          "beads": 3364,
+          "singles": 364,
+          "singleRate": 0.1082,
+          "physicalSingles": 373,
+          "physicalSingleShare": 0.11087990487514864,
+          "targetPairs": 608,
+          "targetCellsChanged": 1216,
+          "targetMeanExactError": 5.551115123125783e-17,
+          "targetMean8BitError": 0.003461,
+          "solverMs": [
+            6495.545415,
+            8912.714268
+          ]
+        }
+      },
+      "compared": {
+        "checker": {
+          "diff": {
+            "edgeF1": -0.002989999999999937,
+            "edgePrecision": -0.004669999999999952,
+            "farDE": -0.012399999999999523,
+            "nearDE": 0.10474999999999923,
+            "physicalSingleShare": 0.025862068965517238
+          },
+          "breakage": [
+            "edge",
+            "physical singles"
+          ],
+          "qualified": false,
+          "material": true
+        },
+        "signed": {
+          "diff": {
+            "edgeF1": 0.0131,
+            "edgePrecision": -0.0044999999999999485,
+            "farDE": -0.012019999999999698,
+            "nearDE": 0.1505700000000001,
+            "physicalSingleShare": 0.006242568370986926
+          },
+          "breakage": [
+            "edge",
+            "near",
+            "physical singles"
+          ],
+          "qualified": false,
+          "material": false
+        }
+      }
+    }
+  ]
+}

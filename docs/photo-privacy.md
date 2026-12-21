@@ -1,0 +1,7 @@
+# Local photo processing and an explicit decision to publish
+
+The cloud creation endpoint makes a chart available to the public gallery; it is not a private backup. The old workbench called it “save to cloud” and initialized the proposed public name from the original photo's file name. The action and dialog now say what will be public. The name starts blank, shows the neutral default, and is never silently populated from the user's source file. Local save remains available under 「存本地」.
+
+A disposable browser proof intercepts every network request through a synthetic PNG upload, board-size generation, local A4 PDF, and local gallery save. It sees no requests containing the file name, no off-origin calls, and no mutation until the person deliberately presses Publish. A local test stub (not a public deployment) accepts the resulting single request. That request contains the editable title and chart payload, not source bytes or the original name. The transmitted thumbnail is independently rebuilt from bead indices and the active material palette; pixel equality verifies it is the bead chart, not a resized original. These results passed at 320px and desktop on Chromium, Firefox, and Linux WebKit. No real chart was published and no user photographs were used.
+
+Reproduce with \`node test/photo-privacy.browser.js\` on a local app, or set \`BEADIFY_PRIVACY_BROWSER\`; \`node test/run.js galhint.test.js\` covers honest backend success/failure messaging.

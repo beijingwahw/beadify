@@ -1,0 +1,97 @@
+{
+  "before": {
+    "axe": "4.11.3",
+    "chromium": "158.0.8127.0",
+    "cases": [
+      {
+        "size": "320×568",
+        "sliderHeightPx": null,
+        "states": {
+          "start": {},
+          "ready": {},
+          "generated": {},
+          "compare": {},
+          "cell-edit": {},
+          "crop": {},
+          "assembly": {}
+        },
+        "tabMoves": 37,
+        "escaped": 0,
+        "obscured": 0
+      },
+      {
+        "size": "1366×900",
+        "sliderHeightPx": 4,
+        "states": {
+          "start": {
+            "target-size": 1
+          },
+          "ready": {
+            "target-size": 1
+          },
+          "generated": {
+            "nested-interactive": 47,
+            "target-size": 1
+          },
+          "compare": {
+            "nested-interactive": 47,
+            "target-size": 1
+          },
+          "cell-edit": {
+            "nested-interactive": 47,
+            "target-size": 1
+          },
+          "crop": {
+            "nested-interactive": 47,
+            "target-size": 1
+          },
+          "assembly": {
+            "nested-interactive": 47,
+            "target-size": 1
+          }
+        },
+        "tabMoves": 37,
+        "escaped": 0,
+        "obscured": 0
+      }
+    ]
+  },
+  "after": {
+    "axe": "4.11.3",
+    "chromium": "158.0.8127.0",
+    "cases": [
+      {
+        "size": "320×568",
+        "sliderHeightPx": null,
+        "states": {
+          "start": {},
+          "ready": {},
+          "generated": {},
+          "compare": {},
+          "cell-edit": {},
+          "crop": {},
+          "assembly": {}
+        },
+        "tabMoves": 37,
+        "escaped": 0,
+        "obscured": 0
+      },
+      {
+        "size": "1366×900",
+        "sliderHeightPx": 28,
+        "states": {
+          "start": {},
+          "ready": {},
+          "generated": {},
+          "compare": {},
+          "cell-edit": {},
+          "crop": {},
+          "assembly": {}
+        },
+        "tabMoves": 37,
+        "escaped": 0,
+        "obscured": 0
+      }
+    ]
+  }
+}

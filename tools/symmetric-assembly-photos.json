@@ -1,0 +1,80 @@
+[
+  {
+    "id": "cabin",
+    "file": "cabin.jpg",
+    "scene": "winter phone photo at night",
+    "dimensions": [
+      750,
+      1000
+    ],
+    "sha256": "53e4d3db0bb096d8af98b186da14056453c636688b2fad9c95363c9f7d5c88eb",
+    "source": "https://www.nps.gov/npgallery/AssetDetail/68d3fd6d-6260-441d-b082-d5431424753d",
+    "asset": "https://www.nps.gov/npgallery/GetAsset/68d3fd6d-6260-441d-b082-d5431424753d/proxymdres.jpg",
+    "credit": "Lida Wise / National Park Service; source marks public domain"
+  },
+  {
+    "id": "canid",
+    "file": "canid.jpg",
+    "scene": "fast animal, fur against a low-contrast ground",
+    "dimensions": [
+      999,
+      543
+    ],
+    "sha256": "04d02f30cbdcea90342ffb93c1e91e0f726737f680ee6641f9d41efec74de2b0",
+    "source": "https://npgallery.nps.gov/AssetDetail/d94f10b4-ed61-45ad-abb9-e780df978b17",
+    "asset": "https://npgallery.nps.gov/GetAsset/d94f10b4-ed61-45ad-abb9-e780df978b17/proxymdres.jpg",
+    "credit": "National Park Service; source marks public domain; species not definitive"
+  },
+  {
+    "id": "canyon",
+    "file": "canyon.png",
+    "scene": "structured turquoise water and red sandstone",
+    "dimensions": [
+      220,
+      165
+    ],
+    "sha256": "a36aae477bfe78c49a8b733e3797465615f35b0914e507698ae75c837327cf09",
+    "source": "https://www.usgs.gov/media/images/little-colorado-river-1",
+    "asset": "https://d9-wret.s3.us-west-2.amazonaws.com/assets/palladium/production/s3fs-public/styles/medium/public/media/images/DSCN0625_MariaDzul.png?itok=7WrubPvL",
+    "credit": "Maria Dzul / USGS; primary source marks public domain"
+  },
+  {
+    "id": "chicago",
+    "file": "chicago.jpg",
+    "scene": "long horizontal streetscape with crosshatched shadows",
+    "dimensions": [
+      1024,
+      470
+    ],
+    "sha256": "407af1d5544c118f42ae76e741aed6f52c5e33bbaadc0634d43555ca6b3536fa",
+    "source": "https://www.loc.gov/pictures/item/2020721900/",
+    "asset": "https://tile.loc.gov/storage-services/service/pnp/highsm/63000/63038v.jpg",
+    "credit": "Carol M. Highsmith Archive, Library of Congress; source states no known restrictions; photo test only"
+  },
+  {
+    "id": "ranger",
+    "file": "ranger.jpg",
+    "scene": "candid people under indoor lighting",
+    "dimensions": [
+      1086,
+      724
+    ],
+    "sha256": "628ebd2597f33ee5ddd7540c5dc2496971007692fb78d01688b70be3914f7281",
+    "source": "https://npgallery.nps.gov/AssetDetail/6f876b90-d094-425f-9ed5-cb126e8c2c3c",
+    "asset": "https://npgallery.nps.gov/GetAsset/6f876b90-d094-425f-9ed5-cb126e8c2c3c/proxylores.jpg",
+    "credit": "Jacob W. Frank / National Park Service; primary source marks public domain; photo test only"
+  },
+  {
+    "id": "sunflower",
+    "file": "sunflower.jpg",
+    "scene": "saturated bloom and repeated petals",
+    "dimensions": [
+      640,
+      416
+    ],
+    "sha256": "536cd61cb196558060cafb992a8d78892559e2e589a7eca3a083fd0be0e8e860",
+    "source": "https://www.ars.usda.gov/oc/images/photos/nov00/k9116-1/",
+    "asset": "https://www.ars.usda.gov/ARSUserFiles/oc/graphics/photos/nov00/k9116-1.jpg",
+    "credit": "Peggy Greb / USDA ARS K9116-1"
+  }
+]

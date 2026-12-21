@@ -1,0 +1,7 @@
+# Nested workbench dialogs stay in front for keyboard users
+
+On the mobile controls drawer, opening stock and then its import sheet used to leave the stock panel selected as the keyboard target. Tab moved into its obscured controls, and Escape closed the mobile drawer without dismissing the import. The application's keyboard handler now uses the visible stacking order (fixed sibling dialogs, then their order at equal z-index) for both Escape and Tab. Layers behind the top dialog are inactive. Closing an inner sheet restores the exact button that opened it, even when the outer sheet is still open. Stock import's first focus uses the same modal lifecycle instead of a timer.
+
+Local Chromium, Firefox and Linux WebKit verified both 320px and 1366px with the real stock import UI and assembly supply. In mobile, three successive Escapes close the import, then stock, then its drawer. Reopening the import restores its opener on every close and clears the previous draft text without importing anything. The existing workbench note and guided-build tests still show no obscured focus across selected modal states; supply counts, actual A4 output and 96 confirmed rows survive the broader journey. No screen-reader conformance claim.
+
+Run `node test/nested-dialog-focus.browser.js` against a local server. Set `BEADIFY_NESTED_BROWSER` for Firefox or WebKit and see the [W3C modal dialog pattern](https://www.w3.org/WAI/ARIA/apg/patterns/dialog-modal/) for the keyboard convention.

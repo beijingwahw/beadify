@@ -1,0 +1,62 @@
+[
+  {
+    "id": "cactus",
+    "file": "cactus.png",
+    "matte": "author",
+    "sha256": "28f3953c38c7228058d5f91a7b866bdab0e092c00ae3bec151009a1a1979292f",
+    "by": "Andrikkos",
+    "source": "https://commons.wikimedia.org/wiki/File:Cactus_flower_extracted.png",
+    "media": "https://upload.wikimedia.org/wikipedia/commons/f/fd/Cactus_flower_extracted.png",
+    "license": "https://creativecommons.org/publicdomain/zero/1.0/"
+  },
+  {
+    "id": "frog",
+    "file": "frog.png",
+    "matte": "author",
+    "sha256": "496777d587b9e0ac515225dd35f45cd9bb00e42f18aca25b80667c8ffe1805af",
+    "by": "Lokal Profil, matte by Ellicrum",
+    "source": "https://commons.wikimedia.org/wiki/File:Dryopsophus_phyllochrous.png",
+    "media": "https://upload.wikimedia.org/wikipedia/commons/7/74/Dryopsophus_phyllochrous.png",
+    "license": "https://creativecommons.org/licenses/by-sa/4.0/"
+  },
+  {
+    "id": "salamander",
+    "file": "salamander.png",
+    "matte": "author",
+    "sha256": "f93655bc14d441fe5644ea25d5fb9fde30b3fdc16707d8140ac640b79ab3d135",
+    "by": "Archaeodontosaurus, matte by Ellicrum",
+    "source": "https://commons.wikimedia.org/wiki/File:Salamandra_salamandra.png",
+    "media": "https://upload.wikimedia.org/wikipedia/commons/0/02/Salamandra_salamandra.png",
+    "license": "https://creativecommons.org/licenses/by-sa/4.0/"
+  },
+  {
+    "id": "eggplant",
+    "file": "eggplant.png",
+    "matte": "author",
+    "sha256": "d4b06d08b67466fcf285142e576b981fa86e30189ca90f07b54f450b554e33e4",
+    "by": "Tiia Monto",
+    "source": "https://commons.wikimedia.org/wiki/File:Solanum_melongena.png",
+    "media": "https://upload.wikimedia.org/wikipedia/commons/6/6b/Solanum_melongena.png",
+    "license": "https://creativecommons.org/licenses/by-sa/4.0/"
+  },
+  {
+    "id": "almonds",
+    "file": "almonds.png",
+    "matte": "author",
+    "sha256": "7841d009e88ad3825357d9016dbaecfc878b48626f3d53c017469534fcd0440a",
+    "by": "Douglas P Perkins",
+    "source": "https://commons.wikimedia.org/wiki/File:Bowl_of_chopped_almonds_no_bg.png",
+    "media": "https://upload.wikimedia.org/wikipedia/commons/a/af/Bowl_of_chopped_almonds_no_bg.png",
+    "license": "https://creativecommons.org/licenses/by-sa/3.0/"
+  },
+  {
+    "id": "apple",
+    "file": "apple.png",
+    "matte": "author",
+    "sha256": "ffe75f2d324092664cb5859711dd9f609212ca9d09cf3a170b8c510f18c55946",
+    "by": "Slewrate, matte by Σ",
+    "source": "https://commons.wikimedia.org/wiki/File:Apple_in_lightbox.png",
+    "media": "https://upload.wikimedia.org/wikipedia/commons/5/53/Apple_in_lightbox.png",
+    "license": "https://creativecommons.org/licenses/by-sa/2.0/"
+  }
+]

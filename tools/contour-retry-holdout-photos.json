@@ -1,0 +1,80 @@
+[
+  {
+    "id": "arch",
+    "file": "arch.jpg",
+    "scene": "dark stone arch at sunset",
+    "dimensions": [
+      999,
+      684
+    ],
+    "sha256": "f354b3db1160dcef623a128498ae5d0e118460670a685b87c07a530b3fa9d1c7",
+    "source": "https://npgallery.nps.gov/AssetDetail/5383b763-d2a7-49a9-8288-e7e106b326be",
+    "asset": "https://npgallery.nps.gov/GetAsset/5383b763-d2a7-49a9-8288-e7e106b326be/proxymdres.jpg",
+    "credit": "Nicole Segnini / National Park Service; primary source marks Public Domain"
+  },
+  {
+    "id": "berry",
+    "file": "berry.jpg",
+    "scene": "small colorful berries and layered leaves",
+    "dimensions": [
+      641,
+      432
+    ],
+    "sha256": "5476f277c4f8bba263e46f22f9a97202e1828e1e0d91142bb2998125e1ed12d3",
+    "source": "https://www.ars.usda.gov/oc/images/photos/jul19/d3645-1/",
+    "asset": "https://www.ars.usda.gov/ARSUserFiles/oc/images/photos/jul19/d3645-1.jpg",
+    "credit": "Peggy Greb / USDA ARS D3645-1"
+  },
+  {
+    "id": "edison",
+    "file": "edison.jpg",
+    "scene": "monochrome historical portrait",
+    "dimensions": [
+      808,
+      999
+    ],
+    "sha256": "d0c1c673a445f706fa49ad5a3640475f7f0e856973d8e8e9cab0fd9206ebb88c",
+    "source": "https://npgallery.nps.gov/AssetDetail/b35cd9dee1814d51907ef32ba11802d9",
+    "asset": "https://npgallery.nps.gov/GetAsset/b35cd9dee1814d51907ef32ba11802d9/proxymdres.jpg",
+    "credit": "Pach Bros., 1906 / National Park Service; source marks Public Domain; test-only portrait"
+  },
+  {
+    "id": "fox",
+    "file": "fox.jpg",
+    "scene": "sparse fine fur and background texture",
+    "dimensions": [
+      220,
+      165
+    ],
+    "sha256": "8419f84fb5bb2543e7e3a97755c3937b25909fa10037ce9eb04d1e7b9666f09a",
+    "source": "https://www.usgs.gov/media/images/red-fox-vulpes-vulpes-prairie",
+    "asset": "https://d9-wret.s3.us-west-2.amazonaws.com/assets/palladium/production/s3fs-public/styles/medium/public/thumbnails/image/Red%20Fox.JPG?itok=xigYiAOH",
+    "credit": "USGS National Wildlife Health Center; primary source marks Public Domain"
+  },
+  {
+    "id": "motel",
+    "file": "motel.jpg",
+    "scene": "colorful signage and lettering under outdoor light",
+    "dimensions": [
+      1024,
+      683
+    ],
+    "sha256": "0858cd9039d2d1f7927d085fda66d3bcc5326600698cf4c7a51e612cd4ee7560",
+    "source": "https://www.loc.gov/item/2017881794/",
+    "asset": "https://tile.loc.gov/storage-services/service/pnp/highsm/44900/44980v.jpg",
+    "credit": "Carol M. Highsmith Archive, Library of Congress, highsm.44980; no known restrictions per source; test only"
+  },
+  {
+    "id": "rings",
+    "file": "rings.jpg",
+    "scene": "fine tonal rings and shadows, telescope stress fixture",
+    "dimensions": [
+      647,
+      395
+    ],
+    "sha256": "e689af2be775b40784a2905e98aef7a80bd3f279a270cc21bc3e8c2814a283bd",
+    "source": "https://science.nasa.gov/photojournal/rings-and-shadows/",
+    "asset": "https://assets.science.nasa.gov/dynamicimage/assets/science/psd/photojournal/pia/pia05/pia05394/PIA05394.jpg?fit=clip&h=395&w=647",
+    "credit": "NASA / JPL / Space Science Institute PIA05394; test only"
+  }
+]

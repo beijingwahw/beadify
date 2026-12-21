@@ -1,0 +1,6182 @@
+{
+  "fixtures": [
+    {
+      "id": "earth",
+      "sha256": "5ecbad1ca2345d352573bc216baed958dfc64c2e1ae612d2a789f2a0b5713087"
+    },
+    {
+      "id": "himalayas",
+      "sha256": "4f25a1df9228c8dcce60e03c52c7bce3e9bbc9d670343cf1db5bdf187b3bea17"
+    },
+    {
+      "id": "portrait",
+      "sha256": "5040d0d7a3a1b04fe37a124c1ca6e63396b9d5eca453df203e5a3bfd0586d515"
+    },
+    {
+      "id": "zinnia",
+      "sha256": "68f0744df31a025c1d62887c579114fe40f5bafa6b8a519002ab21fdcbab98d1"
+    },
+    {
+      "id": "night",
+      "sha256": "c2936c77c99459fc98a5c2adf2dd0b5e3dcc6149ccf45cc2715944020d85508c"
+    }
+  ],
+  "summary": {
+    "affected": 20,
+    "repaired": 20,
+    "better": 13,
+    "severe": 12,
+    "normal": 20,
+    "notFeasible": 20
+  },
+  "cases": [
+    {
+      "photo": "earth",
+      "w": 29,
+      "h": 29,
+      "boards": 1,
+      "boardCap": 1,
+      "k": 8,
+      "needed": 841,
+      "proof": {
+        "reason": "reserve-feasible",
+        "seats": 841,
+        "selected": 165,
+        "bound": 928,
+        "initial": [
+          40,
+          43,
+          46,
+          49,
+          55,
+          57,
+          59,
+          64
+        ],
+        "colors": [
+          40,
+          43,
+          46,
+          49,
+          55,
+          57,
+          59,
+          61
+        ],
+        "capacity": 878,
+        "initialSketch": 20.683678973419358,
+        "finalSketch": 18.80772894304837,
+        "changes": 1
+      },
+      "searchMs": 1.669351,
+      "base": {
+        "nearDE": 15.39176,
+        "nearP95": 29.93615,
+        "farDE": 6.23908,
+        "farP95": 17.71148,
+        "edgeF1": 0.46633,
+        "edgeRecall": 0.33636,
+        "edgePrecision": 0.76,
+        "sourceEdges": 110,
+        "targetEdges": 25,
+        "edgeBias": 2.51803,
+        "edgeThreshold": 13.24932,
+        "colors": 8,
+        "beads": 841,
+        "singles": 159,
+        "singleRate": 0.18906,
+        "physicalSingles": 159,
+        "physicalSingleShare": 0.18906064209274673,
+        "missing": 676
+      },
+      "stock": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        3,
+        0,
+        0,
+        0,
+        14,
+        0,
+        0,
+        0,
+        0,
+        15,
+        0,
+        0,
+        0,
+        27,
+        0,
+        0,
+        0,
+        0,
+        0,
+        116,
+        0,
+        0,
+        116,
+        0,
+        0,
+        116,
+        0,
+        0,
+        116,
+        0,
+        0,
+        0,
+        0,
+        0,
+        116,
+        17,
+        116,
+        0,
+        116,
+        0,
+        66,
+        0,
+        0,
+        116,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        5,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        18,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "prior": [
+        21,
+        25,
+        30,
+        34,
+        56,
+        61,
+        71,
+        79
+      ],
+      "top": {
+        "nearDE": 30.07725,
+        "nearP95": 47.61309,
+        "farDE": 15.95779,
+        "farP95": 38.2796,
+        "edgeF1": 0,
+        "edgeRecall": 0,
+        "edgePrecision": 0,
+        "sourceEdges": 110,
+        "targetEdges": 0,
+        "edgeBias": 4.31816,
+        "edgeThreshold": 13.24932,
+        "colors": 8,
+        "beads": 841,
+        "singles": 210,
+        "singleRate": 0.2497,
+        "physicalSingles": 210,
+        "physicalSingleShare": 0.2497027348394768,
+        "uses": [
+          [
+            40,
+            116
+          ],
+          [
+            43,
+            116
+          ],
+          [
+            46,
+            88
+          ],
+          [
+            49,
+            57
+          ],
+          [
+            55,
+            116
+          ],
+          [
+            57,
+            116
+          ],
+          [
+            59,
+            116
+          ],
+          [
+            64,
+            116
+          ]
+        ],
+        "missing": 0
+      },
+      "ranked": {
+        "nearDE": 28.11664,
+        "nearP95": 47.61309,
+        "farDE": 14.68204,
+        "farP95": 38.81724,
+        "edgeF1": 0,
+        "edgeRecall": 0,
+        "edgePrecision": 0,
+        "sourceEdges": 110,
+        "targetEdges": 0,
+        "edgeBias": 3.96871,
+        "edgeThreshold": 13.24932,
+        "colors": 8,
+        "beads": 841,
+        "singles": 206,
+        "singleRate": 0.24495,
+        "physicalSingles": 206,
+        "physicalSingleShare": 0.24494649227110582,
+        "uses": [
+          [
+            40,
+            116
+          ],
+          [
+            43,
+            116
+          ],
+          [
+            46,
+            110
+          ],
+          [
+            49,
+            85
+          ],
+          [
+            55,
+            116
+          ],
+          [
+            57,
+            116
+          ],
+          [
+            59,
+            116
+          ],
+          [
+            61,
+            66
+          ]
+        ],
+        "missing": 0
+      },
+      "topComparedWithRanked": {
+        "near": -1.96061,
+        "far": -1.27575,
+        "edge": 0,
+        "singles": -4
+      },
+      "rankedComparedWithShortage": {
+        "near": 12.72488,
+        "far": 8.44296,
+        "edge": -0.46633,
+        "singles": 47
+      }
+    },
+    {
+      "photo": "earth",
+      "w": 29,
+      "h": 29,
+      "boards": 1,
+      "boardCap": 1,
+      "k": 12,
+      "needed": 841,
+      "proof": {
+        "reason": "reserve-feasible",
+        "seats": 841,
+        "selected": 164,
+        "bound": 936,
+        "initial": [
+          9,
+          14,
+          17,
+          23,
+          51,
+          57,
+          64,
+          78,
+          80,
+          88,
+          91,
+          92
+        ],
+        "colors": [
+          17,
+          23,
+          30,
+          51,
+          57,
+          61,
+          64,
+          78,
+          80,
+          88,
+          91,
+          92
+        ],
+        "capacity": 851,
+        "initialSketch": 21.41451915104222,
+        "finalSketch": 13.431048227011157,
+        "changes": 2
+      },
+      "searchMs": 3.354999,
+      "base": {
+        "nearDE": 15.11108,
+        "nearP95": 29.67628,
+        "farDE": 6.34652,
+        "farP95": 17.54616,
+        "edgeF1": 0.37333,
+        "edgeRecall": 0.25455,
+        "edgePrecision": 0.7,
+        "sourceEdges": 110,
+        "targetEdges": 20,
+        "edgeBias": 2.45322,
+        "edgeThreshold": 13.24932,
+        "colors": 12,
+        "beads": 841,
+        "singles": 183,
+        "singleRate": 0.2176,
+        "physicalSingles": 183,
+        "physicalSingleShare": 0.21759809750297265,
+        "missing": 677
+      },
+      "stock": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        6,
+        0,
+        78,
+        0,
+        0,
+        1,
+        0,
+        78,
+        0,
+        0,
+        78,
+        0,
+        0,
+        0,
+        3,
+        0,
+        78,
+        0,
+        17,
+        0,
+        0,
+        0,
+        0,
+        12,
+        0,
+        0,
+        0,
+        25,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        9,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        78,
+        0,
+        0,
+        0,
+        0,
+        17,
+        78,
+        0,
+        0,
+        0,
+        59,
+        0,
+        0,
+        78,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        5,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        78,
+        9,
+        78,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        78,
+        0,
+        0,
+        78,
+        78,
+        0,
+        0,
+        0
+      ],
+      "prior": [
+        7,
+        12,
+        21,
+        25,
+        30,
+        34,
+        43,
+        56,
+        61,
+        71,
+        79,
+        84
+      ],
+      "top": {
+        "nearDE": 30.65187,
+        "nearP95": 48.83125,
+        "farDE": 24.26276,
+        "farP95": 44.16778,
+        "edgeF1": 0,
+        "edgeRecall": 0,
+        "edgePrecision": 0,
+        "sourceEdges": 110,
+        "targetEdges": 0,
+        "edgeBias": 3.72503,
+        "edgeThreshold": 13.24932,
+        "colors": 12,
+        "beads": 841,
+        "singles": 38,
+        "singleRate": 0.04518,
+        "physicalSingles": 38,
+        "physicalSingleShare": 0.04518430439952437,
+        "uses": [
+          [
+            9,
+            78
+          ],
+          [
+            14,
+            48
+          ],
+          [
+            17,
+            78
+          ],
+          [
+            23,
+            78
+          ],
+          [
+            51,
+            13
+          ],
+          [
+            57,
+            78
+          ],
+          [
+            64,
+            78
+          ],
+          [
+            78,
+            78
+          ],
+          [
+            80,
+            78
+          ],
+          [
+            88,
+            78
+          ],
+          [
+            91,
+            78
+          ],
+          [
+            92,
+            78
+          ]
+        ],
+        "missing": 0
+      },
+      "ranked": {
+        "nearDE": 28.74095,
+        "nearP95": 55.01942,
+        "farDE": 21.12369,
+        "farP95": 45.3783,
+        "edgeF1": 0,
+        "edgeRecall": 0,
+        "edgePrecision": 0,
+        "sourceEdges": 110,
+        "targetEdges": 0,
+        "edgeBias": 3.79786,
+        "edgeThreshold": 13.24932,
+        "colors": 12,
+        "beads": 841,
+        "singles": 45,
+        "singleRate": 0.05351,
+        "physicalSingles": 45,
+        "physicalSingleShare": 0.0535077288941736,
+        "uses": [
+          [
+            17,
+            78
+          ],
+          [
+            23,
+            78
+          ],
+          [
+            30,
+            12
+          ],
+          [
+            51,
+            68
+          ],
+          [
+            57,
+            78
+          ],
+          [
+            61,
+            59
+          ],
+          [
+            64,
+            78
+          ],
+          [
+            78,
+            78
+          ],
+          [
+            80,
+            78
+          ],
+          [
+            88,
+            78
+          ],
+          [
+            91,
+            78
+          ],
+          [
+            92,
+            78
+          ]
+        ],
+        "missing": 0
+      },
+      "topComparedWithRanked": {
+        "near": -1.91092,
+        "far": -3.13907,
+        "edge": 0,
+        "singles": 7
+      },
+      "rankedComparedWithShortage": {
+        "near": 13.62987,
+        "far": 14.77717,
+        "edge": -0.37333,
+        "singles": -138
+      }
+    },
+    {
+      "photo": "earth",
+      "w": 58,
+      "h": 58,
+      "boards": 4,
+      "boardCap": 4,
+      "k": 8,
+      "needed": 3364,
+      "proof": {
+        "reason": "reserve-feasible",
+        "seats": 3364,
+        "selected": 670,
+        "bound": 3704,
+        "initial": [
+          20,
+          27,
+          38,
+          40,
+          42,
+          59,
+          73,
+          90
+        ],
+        "colors": [
+          20,
+          38,
+          40,
+          42,
+          59,
+          61,
+          73,
+          90
+        ],
+        "capacity": 3492,
+        "initialSketch": 22.14790383196485,
+        "finalSketch": 17.61806300495589,
+        "changes": 1
+      },
+      "searchMs": 1.241694,
+      "base": {
+        "nearDE": 15.33736,
+        "nearP95": 29.93615,
+        "farDE": 9.4475,
+        "farP95": 22.85073,
+        "edgeF1": 0.62151,
+        "edgeRecall": 0.59236,
+        "edgePrecision": 0.65368,
+        "sourceEdges": 471,
+        "targetEdges": 231,
+        "edgeBias": 2.53133,
+        "edgeThreshold": 10.86072,
+        "colors": 8,
+        "beads": 3364,
+        "singles": 450,
+        "singleRate": 0.13377,
+        "physicalSingles": 458,
+        "physicalSingleShare": 0.1361474435196195,
+        "missing": 2694
+      },
+      "stock": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        61,
+        0,
+        0,
+        0,
+        0,
+        28,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        463,
+        53,
+        0,
+        0,
+        0,
+        93,
+        0,
+        463,
+        0,
+        0,
+        85,
+        0,
+        0,
+        0,
+        73,
+        0,
+        0,
+        0,
+        463,
+        0,
+        463,
+        0,
+        463,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        463,
+        0,
+        251,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        26,
+        0,
+        463,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        463,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "prior": [
+        7,
+        12,
+        21,
+        25,
+        30,
+        34,
+        61,
+        71
+      ],
+      "top": {
+        "nearDE": 32.61292,
+        "nearP95": 61.62667,
+        "farDE": 25.97617,
+        "farP95": 61.2871,
+        "edgeF1": 0.20829,
+        "edgeRecall": 0.11677,
+        "edgePrecision": 0.96296,
+        "sourceEdges": 471,
+        "targetEdges": 27,
+        "edgeBias": 3.46816,
+        "edgeThreshold": 10.86072,
+        "colors": 8,
+        "beads": 3364,
+        "singles": 109,
+        "singleRate": 0.0324,
+        "physicalSingles": 112,
+        "physicalSingleShare": 0.03329369797859691,
+        "uses": [
+          [
+            20,
+            463
+          ],
+          [
+            27,
+            123
+          ],
+          [
+            38,
+            463
+          ],
+          [
+            40,
+            463
+          ],
+          [
+            42,
+            463
+          ],
+          [
+            59,
+            463
+          ],
+          [
+            73,
+            463
+          ],
+          [
+            90,
+            463
+          ]
+        ],
+        "missing": 0
+      },
+      "ranked": {
+        "nearDE": 32.00618,
+        "nearP95": 73.96055,
+        "farDE": 20.27545,
+        "farP95": 64.30329,
+        "edgeF1": 0.19885,
+        "edgeRecall": 0.1104,
+        "edgePrecision": 1,
+        "sourceEdges": 471,
+        "targetEdges": 19,
+        "edgeBias": 3.81622,
+        "edgeThreshold": 10.86072,
+        "colors": 8,
+        "beads": 3364,
+        "singles": 467,
+        "singleRate": 0.13882,
+        "physicalSingles": 476,
+        "physicalSingleShare": 0.14149821640903687,
+        "uses": [
+          [
+            20,
+            463
+          ],
+          [
+            38,
+            463
+          ],
+          [
+            40,
+            463
+          ],
+          [
+            42,
+            463
+          ],
+          [
+            59,
+            463
+          ],
+          [
+            61,
+            251
+          ],
+          [
+            73,
+            463
+          ],
+          [
+            90,
+            335
+          ]
+        ],
+        "missing": 0
+      },
+      "topComparedWithRanked": {
+        "near": -0.60674,
+        "far": -5.70072,
+        "edge": -0.00944,
+        "singles": 364
+      },
+      "rankedComparedWithShortage": {
+        "near": 16.66882,
+        "far": 10.82795,
+        "edge": -0.42266,
+        "singles": 18
+      }
+    },
+    {
+      "photo": "earth",
+      "w": 58,
+      "h": 58,
+      "boards": 4,
+      "boardCap": 4,
+      "k": 12,
+      "needed": 3364,
+      "proof": {
+        "reason": "reserve-feasible",
+        "seats": 3364,
+        "selected": 670,
+        "bound": 3708,
+        "initial": [
+          11,
+          13,
+          22,
+          28,
+          35,
+          39,
+          57,
+          64,
+          68,
+          70,
+          92,
+          94
+        ],
+        "colors": [
+          13,
+          28,
+          30,
+          35,
+          39,
+          57,
+          61,
+          64,
+          68,
+          70,
+          92,
+          94
+        ],
+        "capacity": 3415,
+        "initialSketch": 22.041798273490475,
+        "finalSketch": 13.553778971477463,
+        "changes": 2
+      },
+      "searchMs": 5.551805,
+      "base": {
+        "nearDE": 15.38765,
+        "nearP95": 29.67628,
+        "farDE": 9.07751,
+        "farP95": 21.77075,
+        "edgeF1": 0.66162,
+        "edgeRecall": 0.63907,
+        "edgePrecision": 0.68582,
+        "sourceEdges": 471,
+        "targetEdges": 261,
+        "edgeBias": 2.46509,
+        "edgeThreshold": 10.86072,
+        "colors": 12,
+        "beads": 3364,
+        "singles": 583,
+        "singleRate": 0.17331,
+        "physicalSingles": 592,
+        "physicalSingleShare": 0.1759809750297265,
+        "missing": 2694
+      },
+      "stock": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        35,
+        0,
+        0,
+        0,
+        309,
+        1,
+        309,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        15,
+        309,
+        0,
+        0,
+        48,
+        0,
+        0,
+        309,
+        0,
+        57,
+        0,
+        0,
+        0,
+        90,
+        309,
+        0,
+        0,
+        0,
+        309,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        51,
+        309,
+        0,
+        0,
+        0,
+        268,
+        0,
+        0,
+        309,
+        0,
+        0,
+        0,
+        309,
+        0,
+        309,
+        27,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        32,
+        0,
+        0,
+        0,
+        0,
+        11,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        309,
+        35,
+        309,
+        0
+      ],
+      "prior": [
+        7,
+        12,
+        21,
+        25,
+        30,
+        34,
+        56,
+        61,
+        71,
+        79,
+        84,
+        93
+      ],
+      "top": {
+        "nearDE": 33.43477,
+        "nearP95": 67.13273,
+        "farDE": 26.75018,
+        "farP95": 64.20881,
+        "edgeF1": 0.0375,
+        "edgeRecall": 0.01911,
+        "edgePrecision": 1,
+        "sourceEdges": 471,
+        "targetEdges": 2,
+        "edgeBias": 3.73836,
+        "edgeThreshold": 10.86072,
+        "colors": 12,
+        "beads": 3364,
+        "singles": 179,
+        "singleRate": 0.05321,
+        "physicalSingles": 183,
+        "physicalSingleShare": 0.05439952437574316,
+        "uses": [
+          [
+            11,
+            72
+          ],
+          [
+            13,
+            309
+          ],
+          [
+            22,
+            309
+          ],
+          [
+            28,
+            202
+          ],
+          [
+            35,
+            309
+          ],
+          [
+            39,
+            309
+          ],
+          [
+            57,
+            309
+          ],
+          [
+            64,
+            309
+          ],
+          [
+            68,
+            309
+          ],
+          [
+            70,
+            309
+          ],
+          [
+            92,
+            309
+          ],
+          [
+            94,
+            309
+          ]
+        ],
+        "missing": 0
+      },
+      "ranked": {
+        "nearDE": 29.96305,
+        "nearP95": 66.84106,
+        "farDE": 24.37633,
+        "farP95": 65.5632,
+        "edgeF1": 0.34737,
+        "edgeRecall": 0.21019,
+        "edgePrecision": 1,
+        "sourceEdges": 471,
+        "targetEdges": 71,
+        "edgeBias": 3.254,
+        "edgeThreshold": 10.86072,
+        "colors": 12,
+        "beads": 3364,
+        "singles": 156,
+        "singleRate": 0.04637,
+        "physicalSingles": 161,
+        "physicalSingleShare": 0.047859690844233055,
+        "uses": [
+          [
+            13,
+            309
+          ],
+          [
+            28,
+            258
+          ],
+          [
+            30,
+            57
+          ],
+          [
+            35,
+            309
+          ],
+          [
+            39,
+            309
+          ],
+          [
+            57,
+            309
+          ],
+          [
+            61,
+            268
+          ],
+          [
+            64,
+            309
+          ],
+          [
+            68,
+            309
+          ],
+          [
+            70,
+            309
+          ],
+          [
+            92,
+            309
+          ],
+          [
+            94,
+            309
+          ]
+        ],
+        "missing": 0
+      },
+      "topComparedWithRanked": {
+        "near": -3.47172,
+        "far": -2.37385,
+        "edge": 0.30987,
+        "singles": -22
+      },
+      "rankedComparedWithShortage": {
+        "near": 14.5754,
+        "far": 15.29882,
+        "edge": -0.31425,
+        "singles": -431
+      }
+    },
+    {
+      "photo": "himalayas",
+      "w": 29,
+      "h": 19,
+      "boards": 1,
+      "boardCap": 1,
+      "k": 8,
+      "needed": 551,
+      "proof": {
+        "reason": "reserve-feasible",
+        "seats": 551,
+        "selected": 110,
+        "bound": 627,
+        "initial": [
+          16,
+          19,
+          24,
+          26,
+          51,
+          58,
+          61,
+          76
+        ],
+        "colors": [
+          24,
+          26,
+          51,
+          58,
+          61,
+          76,
+          80,
+          95
+        ],
+        "capacity": 556,
+        "initialSketch": 10.74974569014281,
+        "finalSketch": 10.009359079533864,
+        "changes": 2
+      },
+      "searchMs": 5.869579,
+      "base": {
+        "nearDE": 10.45368,
+        "nearP95": 15.85052,
+        "farDE": 7.69294,
+        "farP95": 16.81782,
+        "edgeF1": 0.71492,
+        "edgeRecall": 0.69565,
+        "edgePrecision": 0.73529,
+        "sourceEdges": 69,
+        "targetEdges": 34,
+        "edgeBias": 1.29731,
+        "edgeThreshold": 4.76733,
+        "colors": 7,
+        "beads": 551,
+        "singles": 23,
+        "singleRate": 0.04174,
+        "physicalSingles": 23,
+        "physicalSingleShare": 0.041742286751361164,
+        "missing": 441
+      },
+      "stock": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        76,
+        0,
+        0,
+        76,
+        0,
+        0,
+        0,
+        0,
+        76,
+        0,
+        76,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        76,
+        2,
+        0,
+        0,
+        0,
+        0,
+        0,
+        76,
+        0,
+        0,
+        95,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        76,
+        0,
+        0,
+        0,
+        76,
+        0,
+        0,
+        0,
+        0,
+        0,
+        5,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        5
+      ],
+      "prior": [
+        52,
+        61,
+        69,
+        72,
+        86,
+        87,
+        95
+      ],
+      "top": {
+        "nearDE": 37.40617,
+        "nearP95": 62.7712,
+        "farDE": 36.06677,
+        "farP95": 59.3969,
+        "edgeF1": 0.1479,
+        "edgeRecall": 0.15942,
+        "edgePrecision": 0.13793,
+        "sourceEdges": 69,
+        "targetEdges": 58,
+        "edgeBias": 2.1565,
+        "edgeThreshold": 4.76733,
+        "colors": 8,
+        "beads": 551,
+        "singles": 4,
+        "singleRate": 0.00726,
+        "physicalSingles": 4,
+        "physicalSingleShare": 0.007259528130671506,
+        "uses": [
+          [
+            16,
+            1
+          ],
+          [
+            19,
+            75
+          ],
+          [
+            24,
+            76
+          ],
+          [
+            26,
+            76
+          ],
+          [
+            51,
+            76
+          ],
+          [
+            58,
+            76
+          ],
+          [
+            61,
+            95
+          ],
+          [
+            76,
+            76
+          ]
+        ],
+        "missing": 0
+      },
+      "ranked": {
+        "nearDE": 32.94324,
+        "nearP95": 54.64075,
+        "farDE": 31.4627,
+        "farP95": 50.34046,
+        "edgeF1": 0.07207,
+        "edgeRecall": 0.05797,
+        "edgePrecision": 0.09524,
+        "sourceEdges": 69,
+        "targetEdges": 63,
+        "edgeBias": 2.24539,
+        "edgeThreshold": 4.76733,
+        "colors": 8,
+        "beads": 551,
+        "singles": 1,
+        "singleRate": 0.00181,
+        "physicalSingles": 1,
+        "physicalSingleShare": 0.0018148820326678765,
+        "uses": [
+          [
+            24,
+            71
+          ],
+          [
+            26,
+            76
+          ],
+          [
+            51,
+            76
+          ],
+          [
+            58,
+            76
+          ],
+          [
+            61,
+            95
+          ],
+          [
+            76,
+            76
+          ],
+          [
+            80,
+            76
+          ],
+          [
+            95,
+            5
+          ]
+        ],
+        "missing": 0
+      },
+      "topComparedWithRanked": {
+        "near": -4.46293,
+        "far": -4.60407,
+        "edge": -0.07583,
+        "singles": -3
+      },
+      "rankedComparedWithShortage": {
+        "near": 22.48956,
+        "far": 23.76976,
+        "edge": -0.64285,
+        "singles": -22
+      }
+    },
+    {
+      "photo": "himalayas",
+      "w": 29,
+      "h": 19,
+      "boards": 1,
+      "boardCap": 1,
+      "k": 12,
+      "needed": 551,
+      "proof": {
+        "reason": "reserve-feasible",
+        "seats": 551,
+        "selected": 110,
+        "bound": 655,
+        "initial": [
+          10,
+          13,
+          16,
+          19,
+          23,
+          36,
+          37,
+          39,
+          61,
+          70,
+          81,
+          85
+        ],
+        "colors": [
+          16,
+          19,
+          23,
+          36,
+          37,
+          39,
+          61,
+          70,
+          81,
+          85,
+          86,
+          95
+        ],
+        "capacity": 565,
+        "initialSketch": 10.579021475941866,
+        "finalSketch": 9.701883813308468,
+        "changes": 2
+      },
+      "searchMs": 10.350805,
+      "base": {
+        "nearDE": 10.48833,
+        "nearP95": 15.9698,
+        "farDE": 7.72657,
+        "farP95": 16.9307,
+        "edgeF1": 0.68085,
+        "edgeRecall": 0.69565,
+        "edgePrecision": 0.66667,
+        "sourceEdges": 69,
+        "targetEdges": 39,
+        "edgeBias": 1.30477,
+        "edgeThreshold": 4.76733,
+        "colors": 7,
+        "beads": 551,
+        "singles": 24,
+        "singleRate": 0.04356,
+        "physicalSingles": 24,
+        "physicalSingleShare": 0.043557168784029036,
+        "missing": 441
+      },
+      "stock": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        51,
+        0,
+        0,
+        51,
+        0,
+        0,
+        51,
+        0,
+        0,
+        51,
+        0,
+        0,
+        0,
+        51,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        51,
+        51,
+        0,
+        51,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        94,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        51,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        51,
+        0,
+        0,
+        0,
+        51,
+        5,
+        1,
+        0,
+        0,
+        0,
+        0,
+        51,
+        0,
+        0,
+        7
+      ],
+      "prior": [
+        45,
+        52,
+        61,
+        69,
+        86,
+        87,
+        95
+      ],
+      "top": {
+        "nearDE": 41.65737,
+        "nearP95": 65.13712,
+        "farDE": 41.93415,
+        "farP95": 60.57195,
+        "edgeF1": 0.08658,
+        "edgeRecall": 0.08696,
+        "edgePrecision": 0.08621,
+        "sourceEdges": 69,
+        "targetEdges": 116,
+        "edgeBias": 2.0603,
+        "edgeThreshold": 4.76733,
+        "colors": 10,
+        "beads": 551,
+        "singles": 6,
+        "singleRate": 0.01089,
+        "physicalSingles": 6,
+        "physicalSingleShare": 0.010889292196007259,
+        "uses": [
+          [
+            13,
+            51
+          ],
+          [
+            19,
+            49
+          ],
+          [
+            23,
+            51
+          ],
+          [
+            36,
+            51
+          ],
+          [
+            37,
+            51
+          ],
+          [
+            39,
+            51
+          ],
+          [
+            61,
+            94
+          ],
+          [
+            70,
+            51
+          ],
+          [
+            81,
+            51
+          ],
+          [
+            85,
+            51
+          ]
+        ],
+        "missing": 0
+      },
+      "ranked": {
+        "nearDE": 41.26834,
+        "nearP95": 65.2637,
+        "farDE": 41.67631,
+        "farP95": 61.86088,
+        "edgeF1": 0.13239,
+        "edgeRecall": 0.17391,
+        "edgePrecision": 0.10687,
+        "sourceEdges": 69,
+        "targetEdges": 131,
+        "edgeBias": 2.22945,
+        "edgeThreshold": 4.76733,
+        "colors": 12,
+        "beads": 551,
+        "singles": 6,
+        "singleRate": 0.01089,
+        "physicalSingles": 6,
+        "physicalSingleShare": 0.010889292196007259,
+        "uses": [
+          [
+            16,
+            37
+          ],
+          [
+            19,
+            51
+          ],
+          [
+            23,
+            51
+          ],
+          [
+            36,
+            51
+          ],
+          [
+            37,
+            51
+          ],
+          [
+            39,
+            51
+          ],
+          [
+            61,
+            94
+          ],
+          [
+            70,
+            51
+          ],
+          [
+            81,
+            51
+          ],
+          [
+            85,
+            51
+          ],
+          [
+            86,
+            5
+          ],
+          [
+            95,
+            7
+          ]
+        ],
+        "missing": 0
+      },
+      "topComparedWithRanked": {
+        "near": -0.38903,
+        "far": -0.25784,
+        "edge": 0.04581,
+        "singles": 0
+      },
+      "rankedComparedWithShortage": {
+        "near": 30.78001,
+        "far": 33.94974,
+        "edge": -0.54846,
+        "singles": -18
+      }
+    },
+    {
+      "photo": "himalayas",
+      "w": 58,
+      "h": 39,
+      "boards": 4,
+      "boardCap": 4,
+      "k": 8,
+      "needed": 2262,
+      "proof": {
+        "reason": "reserve-feasible",
+        "seats": 2262,
+        "selected": 451,
+        "bound": 2590,
+        "initial": [
+          8,
+          11,
+          15,
+          28,
+          61,
+          66,
+          88,
+          89
+        ],
+        "colors": [
+          11,
+          15,
+          28,
+          61,
+          66,
+          88,
+          89,
+          95
+        ],
+        "capacity": 2293,
+        "initialSketch": 10.901890959409792,
+        "finalSketch": 10.286906569824781,
+        "changes": 1
+      },
+      "searchMs": 3.546222,
+      "base": {
+        "nearDE": 10.62839,
+        "nearP95": 16.0345,
+        "farDE": 8.55098,
+        "farP95": 16.52364,
+        "edgeF1": 0.66542,
+        "edgeRecall": 0.59486,
+        "edgePrecision": 0.75497,
+        "sourceEdges": 311,
+        "targetEdges": 151,
+        "edgeBias": 1.36215,
+        "edgeThreshold": 4.8016,
+        "colors": 8,
+        "beads": 2262,
+        "singles": 66,
+        "singleRate": 0.02918,
+        "physicalSingles": 69,
+        "physicalSingleShare": 0.03050397877984085,
+        "missing": 1811
+      },
+      "stock": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        312,
+        0,
+        0,
+        312,
+        0,
+        0,
+        0,
+        312,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        312,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        8,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        406,
+        0,
+        0,
+        0,
+        0,
+        312,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        6,
+        0,
+        0,
+        0,
+        0,
+        13,
+        0,
+        312,
+        312,
+        0,
+        0,
+        0,
+        0,
+        312,
+        15
+      ],
+      "prior": [
+        51,
+        52,
+        60,
+        61,
+        72,
+        81,
+        86,
+        95
+      ],
+      "top": {
+        "nearDE": 46.67072,
+        "nearP95": 65.03602,
+        "farDE": 45.20789,
+        "farP95": 60.91831,
+        "edgeF1": 0.00545,
+        "edgeRecall": 0.00322,
+        "edgePrecision": 0.01786,
+        "sourceEdges": 311,
+        "targetEdges": 168,
+        "edgeBias": 2.53387,
+        "edgeThreshold": 4.8016,
+        "colors": 7,
+        "beads": 2262,
+        "singles": 32,
+        "singleRate": 0.01415,
+        "physicalSingles": 33,
+        "physicalSingleShare": 0.014588859416445624,
+        "uses": [
+          [
+            8,
+            312
+          ],
+          [
+            15,
+            312
+          ],
+          [
+            28,
+            312
+          ],
+          [
+            61,
+            406
+          ],
+          [
+            66,
+            312
+          ],
+          [
+            88,
+            296
+          ],
+          [
+            89,
+            312
+          ]
+        ],
+        "missing": 0
+      },
+      "ranked": {
+        "nearDE": 47.80547,
+        "nearP95": 66.18622,
+        "farDE": 46.77151,
+        "farP95": 62.1983,
+        "edgeF1": 0.00544,
+        "edgeRecall": 0.00322,
+        "edgePrecision": 0.01765,
+        "sourceEdges": 311,
+        "targetEdges": 170,
+        "edgeBias": 2.55595,
+        "edgeThreshold": 4.8016,
+        "colors": 8,
+        "beads": 2262,
+        "singles": 14,
+        "singleRate": 0.00619,
+        "physicalSingles": 15,
+        "physicalSingleShare": 0.006631299734748011,
+        "uses": [
+          [
+            11,
+            312
+          ],
+          [
+            15,
+            312
+          ],
+          [
+            28,
+            281
+          ],
+          [
+            61,
+            406
+          ],
+          [
+            66,
+            312
+          ],
+          [
+            88,
+            312
+          ],
+          [
+            89,
+            312
+          ],
+          [
+            95,
+            15
+          ]
+        ],
+        "missing": 0
+      },
+      "topComparedWithRanked": {
+        "near": 1.13475,
+        "far": 1.56362,
+        "edge": -0.00001,
+        "singles": -18
+      },
+      "rankedComparedWithShortage": {
+        "near": 37.17708,
+        "far": 38.22053,
+        "edge": -0.65998,
+        "singles": -54
+      }
+    },
+    {
+      "photo": "himalayas",
+      "w": 58,
+      "h": 39,
+      "boards": 4,
+      "boardCap": 4,
+      "k": 12,
+      "needed": 2262,
+      "proof": {
+        "reason": "reserve-feasible",
+        "seats": 2262,
+        "selected": 451,
+        "bound": 2694,
+        "initial": [
+          10,
+          29,
+          34,
+          36,
+          40,
+          42,
+          47,
+          50,
+          61,
+          74,
+          78,
+          82
+        ],
+        "colors": [
+          34,
+          36,
+          40,
+          42,
+          47,
+          50,
+          60,
+          61,
+          74,
+          78,
+          82,
+          95
+        ],
+        "capacity": 2294,
+        "initialSketch": 10.497473043943309,
+        "finalSketch": 10.046895306800122,
+        "changes": 2
+      },
+      "searchMs": 3.753696,
+      "base": {
+        "nearDE": 10.62839,
+        "nearP95": 16.0345,
+        "farDE": 8.55098,
+        "farP95": 16.52364,
+        "edgeF1": 0.66542,
+        "edgeRecall": 0.59486,
+        "edgePrecision": 0.75497,
+        "sourceEdges": 311,
+        "targetEdges": 151,
+        "edgeBias": 1.36215,
+        "edgeThreshold": 4.8016,
+        "colors": 8,
+        "beads": 2262,
+        "singles": 66,
+        "singleRate": 0.02918,
+        "physicalSingles": 69,
+        "physicalSingleShare": 0.03050397877984085,
+        "missing": 1811
+      },
+      "stock": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        208,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        208,
+        0,
+        0,
+        0,
+        0,
+        208,
+        0,
+        208,
+        0,
+        0,
+        0,
+        208,
+        0,
+        208,
+        0,
+        0,
+        0,
+        0,
+        208,
+        0,
+        0,
+        208,
+        1,
+        8,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        406,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        208,
+        0,
+        0,
+        0,
+        208,
+        0,
+        0,
+        6,
+        208,
+        0,
+        0,
+        0,
+        13,
+        0,
+        0,
+        0,
+        0,
+        0,
+        208,
+        0,
+        0,
+        15
+      ],
+      "prior": [
+        51,
+        52,
+        60,
+        61,
+        72,
+        81,
+        86,
+        95
+      ],
+      "top": {
+        "nearDE": 34.46455,
+        "nearP95": 53.33485,
+        "farDE": 33.43117,
+        "farP95": 48.15828,
+        "edgeF1": 0.42891,
+        "edgeRecall": 0.49839,
+        "edgePrecision": 0.37644,
+        "sourceEdges": 311,
+        "targetEdges": 348,
+        "edgeBias": 1.9249,
+        "edgeThreshold": 4.8016,
+        "colors": 10,
+        "beads": 2262,
+        "singles": 239,
+        "singleRate": 0.10566,
+        "physicalSingles": 246,
+        "physicalSingleShare": 0.10875331564986737,
+        "uses": [
+          [
+            29,
+            208
+          ],
+          [
+            34,
+            208
+          ],
+          [
+            40,
+            192
+          ],
+          [
+            42,
+            208
+          ],
+          [
+            47,
+            208
+          ],
+          [
+            50,
+            208
+          ],
+          [
+            61,
+            406
+          ],
+          [
+            74,
+            208
+          ],
+          [
+            78,
+            208
+          ],
+          [
+            82,
+            208
+          ]
+        ],
+        "missing": 0
+      },
+      "ranked": {
+        "nearDE": 35.10088,
+        "nearP95": 59.93674,
+        "farDE": 34.03122,
+        "farP95": 54.39634,
+        "edgeF1": 0.39988,
+        "edgeRecall": 0.50161,
+        "edgePrecision": 0.33246,
+        "sourceEdges": 311,
+        "targetEdges": 382,
+        "edgeBias": 2.08323,
+        "edgeThreshold": 4.8016,
+        "colors": 12,
+        "beads": 2262,
+        "singles": 169,
+        "singleRate": 0.07471,
+        "physicalSingles": 172,
+        "physicalSingleShare": 0.07603890362511052,
+        "uses": [
+          [
+            34,
+            208
+          ],
+          [
+            36,
+            176
+          ],
+          [
+            40,
+            208
+          ],
+          [
+            42,
+            208
+          ],
+          [
+            47,
+            208
+          ],
+          [
+            50,
+            208
+          ],
+          [
+            60,
+            1
+          ],
+          [
+            61,
+            406
+          ],
+          [
+            74,
+            208
+          ],
+          [
+            78,
+            208
+          ],
+          [
+            82,
+            208
+          ],
+          [
+            95,
+            15
+          ]
+        ],
+        "missing": 0
+      },
+      "topComparedWithRanked": {
+        "near": 0.63633,
+        "far": 0.60005,
+        "edge": -0.02903,
+        "singles": -74
+      },
+      "rankedComparedWithShortage": {
+        "near": 24.47249,
+        "far": 25.48024,
+        "edge": -0.26554,
+        "singles": 103
+      }
+    },
+    {
+      "photo": "portrait",
+      "w": 23,
+      "h": 29,
+      "boards": 1,
+      "boardCap": 1,
+      "k": 8,
+      "needed": 667,
+      "proof": {
+        "reason": "reserve-feasible",
+        "seats": 667,
+        "selected": 221,
+        "bound": 736,
+        "initial": [
+          14,
+          21,
+          24,
+          44,
+          54,
+          57,
+          75,
+          78
+        ],
+        "colors": [
+          14,
+          21,
+          24,
+          44,
+          54,
+          75,
+          78,
+          95
+        ],
+        "capacity": 673,
+        "initialSketch": 20.50217520259339,
+        "finalSketch": 14.814273028731632,
+        "changes": 1
+      },
+      "searchMs": 1.219156,
+      "base": {
+        "nearDE": 18.5677,
+        "nearP95": 44.58367,
+        "farDE": 8.17034,
+        "farP95": 19.49349,
+        "edgeF1": 0.39836,
+        "edgeRecall": 0.47674,
+        "edgePrecision": 0.34211,
+        "sourceEdges": 86,
+        "targetEdges": 38,
+        "edgeBias": 3.44522,
+        "edgeThreshold": 12.5251,
+        "colors": 8,
+        "beads": 667,
+        "singles": 58,
+        "singleRate": 0.08696,
+        "physicalSingles": 58,
+        "physicalSingleShare": 0.08695652173913043,
+        "missing": 446
+      },
+      "stock": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        92,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        92,
+        0,
+        0,
+        92,
+        12,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        92,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        92,
+        0,
+        0,
+        92,
+        0,
+        0,
+        7,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        12,
+        0,
+        7,
+        3,
+        0,
+        0,
+        0,
+        92,
+        0,
+        0,
+        92,
+        0,
+        22,
+        0,
+        0,
+        0,
+        40,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        29
+      ],
+      "prior": [
+        24,
+        25,
+        60,
+        68,
+        70,
+        80,
+        84,
+        95
+      ],
+      "top": {
+        "nearDE": 25.95337,
+        "nearP95": 56.74128,
+        "farDE": 18.83551,
+        "farP95": 34.81888,
+        "edgeF1": 0,
+        "edgeRecall": 0,
+        "edgePrecision": 0,
+        "sourceEdges": 86,
+        "targetEdges": 0,
+        "edgeBias": 3.3544,
+        "edgeThreshold": 12.5251,
+        "colors": 8,
+        "beads": 667,
+        "singles": 53,
+        "singleRate": 0.07946,
+        "physicalSingles": 53,
+        "physicalSingleShare": 0.07946026986506746,
+        "uses": [
+          [
+            14,
+            79
+          ],
+          [
+            21,
+            92
+          ],
+          [
+            24,
+            53
+          ],
+          [
+            44,
+            92
+          ],
+          [
+            54,
+            80
+          ],
+          [
+            57,
+            92
+          ],
+          [
+            75,
+            87
+          ],
+          [
+            78,
+            92
+          ]
+        ],
+        "missing": 0
+      },
+      "ranked": {
+        "nearDE": 28.88112,
+        "nearP95": 59.38734,
+        "farDE": 20.43375,
+        "farP95": 41.60273,
+        "edgeF1": 0,
+        "edgeRecall": 0,
+        "edgePrecision": 0,
+        "sourceEdges": 86,
+        "targetEdges": 0,
+        "edgeBias": 3.97152,
+        "edgeThreshold": 12.5251,
+        "colors": 8,
+        "beads": 667,
+        "singles": 64,
+        "singleRate": 0.09595,
+        "physicalSingles": 64,
+        "physicalSingleShare": 0.095952023988006,
+        "uses": [
+          [
+            14,
+            86
+          ],
+          [
+            21,
+            92
+          ],
+          [
+            24,
+            92
+          ],
+          [
+            44,
+            92
+          ],
+          [
+            54,
+            92
+          ],
+          [
+            75,
+            92
+          ],
+          [
+            78,
+            92
+          ],
+          [
+            95,
+            29
+          ]
+        ],
+        "missing": 0
+      },
+      "topComparedWithRanked": {
+        "near": 2.92775,
+        "far": 1.59824,
+        "edge": 0,
+        "singles": 11
+      },
+      "rankedComparedWithShortage": {
+        "near": 10.31342,
+        "far": 12.26341,
+        "edge": -0.39836,
+        "singles": 6
+      }
+    },
+    {
+      "photo": "portrait",
+      "w": 23,
+      "h": 29,
+      "boards": 1,
+      "boardCap": 1,
+      "k": 12,
+      "needed": 667,
+      "proof": {
+        "reason": "reserve-feasible",
+        "seats": 667,
+        "selected": 129,
+        "bound": 744,
+        "initial": [
+          12,
+          19,
+          21,
+          29,
+          40,
+          42,
+          46,
+          59,
+          62,
+          72,
+          77,
+          89
+        ],
+        "colors": [
+          19,
+          21,
+          29,
+          40,
+          42,
+          46,
+          59,
+          62,
+          72,
+          77,
+          89,
+          95
+        ],
+        "capacity": 693,
+        "initialSketch": 15.536667614489051,
+        "finalSketch": 13.123295492668008,
+        "changes": 1
+      },
+      "searchMs": 2.74265,
+      "base": {
+        "nearDE": 13.12043,
+        "nearP95": 22.99799,
+        "farDE": 3.62843,
+        "farP95": 8.32935,
+        "edgeF1": 0.70677,
+        "edgeRecall": 0.54651,
+        "edgePrecision": 1,
+        "sourceEdges": 86,
+        "targetEdges": 17,
+        "edgeBias": 2.00717,
+        "edgeThreshold": 12.5251,
+        "colors": 12,
+        "beads": 667,
+        "singles": 147,
+        "singleRate": 0.22039,
+        "physicalSingles": 147,
+        "physicalSingleShare": 0.22038980509745126,
+        "missing": 538
+      },
+      "stock": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        62,
+        0,
+        0,
+        4,
+        0,
+        0,
+        0,
+        62,
+        0,
+        62,
+        0,
+        0,
+        0,
+        9,
+        0,
+        0,
+        0,
+        62,
+        14,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        62,
+        0,
+        62,
+        0,
+        0,
+        0,
+        62,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        62,
+        8,
+        30,
+        62,
+        0,
+        0,
+        0,
+        0,
+        0,
+        12,
+        5,
+        8,
+        3,
+        62,
+        0,
+        0,
+        0,
+        0,
+        62,
+        0,
+        0,
+        17,
+        0,
+        0,
+        0,
+        8,
+        0,
+        0,
+        0,
+        0,
+        62,
+        0,
+        0,
+        0,
+        0,
+        0,
+        11
+      ],
+      "prior": [
+        15,
+        25,
+        30,
+        60,
+        61,
+        68,
+        69,
+        70,
+        71,
+        80,
+        84,
+        95
+      ],
+      "top": {
+        "nearDE": 27.44439,
+        "nearP95": 63.72695,
+        "farDE": 18.53233,
+        "farP95": 45.00934,
+        "edgeF1": 0,
+        "edgeRecall": 0,
+        "edgePrecision": 0,
+        "sourceEdges": 86,
+        "targetEdges": 0,
+        "edgeBias": 4.01903,
+        "edgeThreshold": 12.5251,
+        "colors": 11,
+        "beads": 667,
+        "singles": 15,
+        "singleRate": 0.02249,
+        "physicalSingles": 15,
+        "physicalSingleShare": 0.022488755622188907,
+        "uses": [
+          [
+            12,
+            62
+          ],
+          [
+            21,
+            62
+          ],
+          [
+            29,
+            62
+          ],
+          [
+            40,
+            62
+          ],
+          [
+            42,
+            62
+          ],
+          [
+            46,
+            47
+          ],
+          [
+            59,
+            62
+          ],
+          [
+            62,
+            62
+          ],
+          [
+            72,
+            62
+          ],
+          [
+            77,
+            62
+          ],
+          [
+            89,
+            62
+          ]
+        ],
+        "missing": 0
+      },
+      "ranked": {
+        "nearDE": 29.74859,
+        "nearP95": 68.36961,
+        "farDE": 21.06179,
+        "farP95": 54.21772,
+        "edgeF1": 0,
+        "edgeRecall": 0,
+        "edgePrecision": 0,
+        "sourceEdges": 86,
+        "targetEdges": 0,
+        "edgeBias": 4.08428,
+        "edgeThreshold": 12.5251,
+        "colors": 12,
+        "beads": 667,
+        "singles": 11,
+        "singleRate": 0.01649,
+        "physicalSingles": 11,
+        "physicalSingleShare": 0.01649175412293853,
+        "uses": [
+          [
+            19,
+            36
+          ],
+          [
+            21,
+            62
+          ],
+          [
+            29,
+            62
+          ],
+          [
+            40,
+            62
+          ],
+          [
+            42,
+            62
+          ],
+          [
+            46,
+            62
+          ],
+          [
+            59,
+            62
+          ],
+          [
+            62,
+            62
+          ],
+          [
+            72,
+            62
+          ],
+          [
+            77,
+            62
+          ],
+          [
+            89,
+            62
+          ],
+          [
+            95,
+            11
+          ]
+        ],
+        "missing": 0
+      },
+      "topComparedWithRanked": {
+        "near": 2.3042,
+        "far": 2.52946,
+        "edge": 0,
+        "singles": -4
+      },
+      "rankedComparedWithShortage": {
+        "near": 16.62816,
+        "far": 17.43336,
+        "edge": -0.70677,
+        "singles": -136
+      }
+    },
+    {
+      "photo": "portrait",
+      "w": 46,
+      "h": 58,
+      "boards": 4,
+      "boardCap": 4,
+      "k": 8,
+      "needed": 2668,
+      "proof": {
+        "reason": "reserve-feasible",
+        "seats": 2668,
+        "selected": 531,
+        "bound": 2936,
+        "initial": [
+          4,
+          28,
+          29,
+          41,
+          47,
+          49,
+          71,
+          91
+        ],
+        "colors": [
+          4,
+          29,
+          41,
+          47,
+          49,
+          61,
+          71,
+          91
+        ],
+        "capacity": 2701,
+        "initialSketch": 20.47731719934783,
+        "finalSketch": 14.139102762805825,
+        "changes": 1
+      },
+      "searchMs": 1.360061,
+      "base": {
+        "nearDE": 13.93204,
+        "nearP95": 23.81244,
+        "farDE": 5.86879,
+        "farP95": 13.83902,
+        "edgeF1": 0.67145,
+        "edgeRecall": 0.50541,
+        "edgePrecision": 1,
+        "sourceEdges": 370,
+        "targetEdges": 104,
+        "edgeBias": 2.34312,
+        "edgeThreshold": 11.89773,
+        "colors": 8,
+        "beads": 2668,
+        "singles": 334,
+        "singleRate": 0.12519,
+        "physicalSingles": 343,
+        "physicalSingleShare": 0.1285607196401799,
+        "missing": 2137
+      },
+      "stock": [
+        0,
+        0,
+        0,
+        0,
+        367,
+        20,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        367,
+        367,
+        82,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        367,
+        0,
+        0,
+        0,
+        0,
+        0,
+        367,
+        0,
+        367,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        132,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        48,
+        0,
+        66,
+        367,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        88,
+        0,
+        0,
+        0,
+        0,
+        0,
+        33,
+        0,
+        0,
+        0,
+        0,
+        367,
+        0,
+        0,
+        0,
+        62
+      ],
+      "prior": [
+        5,
+        30,
+        61,
+        68,
+        70,
+        80,
+        86,
+        95
+      ],
+      "top": {
+        "nearDE": 29.38636,
+        "nearP95": 58.78597,
+        "farDE": 22.61767,
+        "farP95": 52.07122,
+        "edgeF1": 0,
+        "edgeRecall": 0,
+        "edgePrecision": 0,
+        "sourceEdges": 370,
+        "targetEdges": 0,
+        "edgeBias": 3.70239,
+        "edgeThreshold": 11.89773,
+        "colors": 8,
+        "beads": 2668,
+        "singles": 110,
+        "singleRate": 0.04123,
+        "physicalSingles": 115,
+        "physicalSingleShare": 0.04310344827586207,
+        "uses": [
+          [
+            4,
+            367
+          ],
+          [
+            28,
+            99
+          ],
+          [
+            29,
+            367
+          ],
+          [
+            41,
+            367
+          ],
+          [
+            47,
+            367
+          ],
+          [
+            49,
+            367
+          ],
+          [
+            71,
+            367
+          ],
+          [
+            91,
+            367
+          ]
+        ],
+        "missing": 0
+      },
+      "ranked": {
+        "nearDE": 26.8853,
+        "nearP95": 54.45142,
+        "farDE": 20.22393,
+        "farP95": 44.26438,
+        "edgeF1": 0.05263,
+        "edgeRecall": 0.02703,
+        "edgePrecision": 1,
+        "sourceEdges": 370,
+        "targetEdges": 6,
+        "edgeBias": 3.50292,
+        "edgeThreshold": 11.89773,
+        "colors": 8,
+        "beads": 2668,
+        "singles": 78,
+        "singleRate": 0.02924,
+        "physicalSingles": 80,
+        "physicalSingleShare": 0.029985007496251874,
+        "uses": [
+          [
+            4,
+            367
+          ],
+          [
+            29,
+            334
+          ],
+          [
+            41,
+            367
+          ],
+          [
+            47,
+            367
+          ],
+          [
+            49,
+            367
+          ],
+          [
+            61,
+            132
+          ],
+          [
+            71,
+            367
+          ],
+          [
+            91,
+            367
+          ]
+        ],
+        "missing": 0
+      },
+      "topComparedWithRanked": {
+        "near": -2.50106,
+        "far": -2.39374,
+        "edge": 0.05263,
+        "singles": -35
+      },
+      "rankedComparedWithShortage": {
+        "near": 12.95326,
+        "far": 14.35514,
+        "edge": -0.61882,
+        "singles": -263
+      }
+    },
+    {
+      "photo": "portrait",
+      "w": 46,
+      "h": 58,
+      "boards": 4,
+      "boardCap": 4,
+      "k": 12,
+      "needed": 2668,
+      "proof": {
+        "reason": "reserve-feasible",
+        "seats": 2668,
+        "selected": 530,
+        "bound": 2940,
+        "initial": [
+          2,
+          9,
+          14,
+          19,
+          20,
+          32,
+          35,
+          37,
+          41,
+          64,
+          73,
+          81
+        ],
+        "colors": [
+          2,
+          14,
+          19,
+          20,
+          32,
+          35,
+          37,
+          41,
+          64,
+          73,
+          81,
+          95
+        ],
+        "capacity": 2754,
+        "initialSketch": 20.76605708437213,
+        "finalSketch": 16.120561857571424,
+        "changes": 1
+      },
+      "searchMs": 4.359629,
+      "base": {
+        "nearDE": 13.07051,
+        "nearP95": 23.16751,
+        "farDE": 5.57025,
+        "farP95": 13.76629,
+        "edgeF1": 0.69027,
+        "edgeRecall": 0.52703,
+        "edgePrecision": 1,
+        "sourceEdges": 370,
+        "targetEdges": 113,
+        "edgeBias": 2.22881,
+        "edgeThreshold": 11.89773,
+        "colors": 12,
+        "beads": 2668,
+        "singles": 376,
+        "singleRate": 0.14093,
+        "physicalSingles": 384,
+        "physicalSingleShare": 0.14392803598200898,
+        "missing": 2138
+      },
+      "stock": [
+        0,
+        0,
+        245,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        245,
+        0,
+        0,
+        0,
+        0,
+        245,
+        20,
+        0,
+        0,
+        0,
+        245,
+        245,
+        0,
+        0,
+        0,
+        0,
+        25,
+        0,
+        0,
+        0,
+        0,
+        62,
+        0,
+        245,
+        0,
+        0,
+        245,
+        0,
+        245,
+        0,
+        0,
+        0,
+        245,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        19,
+        111,
+        0,
+        0,
+        245,
+        0,
+        0,
+        0,
+        53,
+        0,
+        43,
+        10,
+        0,
+        245,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        72,
+        245,
+        0,
+        0,
+        33,
+        0,
+        23,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        59
+      ],
+      "prior": [
+        15,
+        25,
+        30,
+        60,
+        61,
+        68,
+        70,
+        71,
+        80,
+        84,
+        86,
+        95
+      ],
+      "top": {
+        "nearDE": 35.43242,
+        "nearP95": 71.99897,
+        "farDE": 28.46132,
+        "farP95": 68.43817,
+        "edgeF1": 0.01047,
+        "edgeRecall": 0.00541,
+        "edgePrecision": 0.16667,
+        "sourceEdges": 370,
+        "targetEdges": 12,
+        "edgeBias": 3.74295,
+        "edgeThreshold": 11.89773,
+        "colors": 12,
+        "beads": 2668,
+        "singles": 66,
+        "singleRate": 0.02474,
+        "physicalSingles": 72,
+        "physicalSingleShare": 0.026986506746626688,
+        "uses": [
+          [
+            2,
+            245
+          ],
+          [
+            9,
+            210
+          ],
+          [
+            14,
+            245
+          ],
+          [
+            19,
+            8
+          ],
+          [
+            20,
+            245
+          ],
+          [
+            32,
+            245
+          ],
+          [
+            35,
+            245
+          ],
+          [
+            37,
+            245
+          ],
+          [
+            41,
+            245
+          ],
+          [
+            64,
+            245
+          ],
+          [
+            73,
+            245
+          ],
+          [
+            81,
+            245
+          ]
+        ],
+        "missing": 0
+      },
+      "ranked": {
+        "nearDE": 35.19926,
+        "nearP95": 72.03985,
+        "farDE": 27.99305,
+        "farP95": 68.04772,
+        "edgeF1": 0.03593,
+        "edgeRecall": 0.01892,
+        "edgePrecision": 0.35714,
+        "sourceEdges": 370,
+        "targetEdges": 14,
+        "edgeBias": 3.70996,
+        "edgeThreshold": 11.89773,
+        "colors": 12,
+        "beads": 2668,
+        "singles": 74,
+        "singleRate": 0.02774,
+        "physicalSingles": 77,
+        "physicalSingleShare": 0.02886056971514243,
+        "uses": [
+          [
+            2,
+            245
+          ],
+          [
+            14,
+            245
+          ],
+          [
+            19,
+            159
+          ],
+          [
+            20,
+            245
+          ],
+          [
+            32,
+            245
+          ],
+          [
+            35,
+            245
+          ],
+          [
+            37,
+            245
+          ],
+          [
+            41,
+            245
+          ],
+          [
+            64,
+            245
+          ],
+          [
+            73,
+            245
+          ],
+          [
+            81,
+            245
+          ],
+          [
+            95,
+            59
+          ]
+        ],
+        "missing": 0
+      },
+      "topComparedWithRanked": {
+        "near": -0.23316,
+        "far": -0.46827,
+        "edge": 0.02546,
+        "singles": 5
+      },
+      "rankedComparedWithShortage": {
+        "near": 22.12875,
+        "far": 22.4228,
+        "edge": -0.65434,
+        "singles": -307
+      }
+    },
+    {
+      "photo": "zinnia",
+      "w": 29,
+      "h": 19,
+      "boards": 1,
+      "boardCap": 1,
+      "k": 8,
+      "needed": 551,
+      "proof": {
+        "reason": "reserve-feasible",
+        "seats": 551,
+        "selected": 105,
+        "bound": 608,
+        "initial": [
+          5,
+          13,
+          22,
+          31,
+          34,
+          63,
+          70,
+          77
+        ],
+        "colors": [
+          5,
+          22,
+          31,
+          34,
+          63,
+          68,
+          70,
+          77
+        ],
+        "capacity": 557,
+        "initialSketch": 25.054509563880625,
+        "finalSketch": 18.352224216245702,
+        "changes": 1
+      },
+      "searchMs": 1.261885,
+      "base": {
+        "nearDE": 15.01158,
+        "nearP95": 37.50608,
+        "farDE": 9.45419,
+        "farP95": 20.17216,
+        "edgeF1": 0.62678,
+        "edgeRecall": 0.47826,
+        "edgePrecision": 0.90909,
+        "sourceEdges": 69,
+        "targetEdges": 11,
+        "edgeBias": 1.43809,
+        "edgeThreshold": 7.48095,
+        "colors": 8,
+        "beads": 551,
+        "singles": 65,
+        "singleRate": 0.11797,
+        "physicalSingles": 65,
+        "physicalSingleShare": 0.11796733212341198,
+        "missing": 446
+      },
+      "stock": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        76,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        76,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        76,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        76,
+        0,
+        0,
+        76,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        25,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        4,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        10,
+        0,
+        76,
+        0,
+        0,
+        0,
+        0,
+        25,
+        0,
+        76,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        76,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        11,
+        8,
+        0,
+        0,
+        0,
+        16,
+        0,
+        0,
+        0,
+        6
+      ],
+      "prior": [
+        41,
+        51,
+        61,
+        68,
+        86,
+        87,
+        91,
+        95
+      ],
+      "top": {
+        "nearDE": 34.08192,
+        "nearP95": 54.11466,
+        "farDE": 30.18469,
+        "farP95": 43.86181,
+        "edgeF1": 0,
+        "edgeRecall": 0,
+        "edgePrecision": 0,
+        "sourceEdges": 69,
+        "targetEdges": 0,
+        "edgeBias": 2.52404,
+        "edgeThreshold": 7.48095,
+        "colors": 8,
+        "beads": 551,
+        "singles": 15,
+        "singleRate": 0.02722,
+        "physicalSingles": 15,
+        "physicalSingleShare": 0.02722323049001815,
+        "uses": [
+          [
+            5,
+            76
+          ],
+          [
+            13,
+            76
+          ],
+          [
+            22,
+            76
+          ],
+          [
+            31,
+            76
+          ],
+          [
+            34,
+            76
+          ],
+          [
+            63,
+            65
+          ],
+          [
+            70,
+            30
+          ],
+          [
+            77,
+            76
+          ]
+        ],
+        "missing": 0
+      },
+      "ranked": {
+        "nearDE": 33.23022,
+        "nearP95": 54.43879,
+        "farDE": 29.01617,
+        "farP95": 43.83746,
+        "edgeF1": 0,
+        "edgeRecall": 0,
+        "edgePrecision": 0,
+        "sourceEdges": 69,
+        "targetEdges": 0,
+        "edgeBias": 2.32515,
+        "edgeThreshold": 7.48095,
+        "colors": 8,
+        "beads": 551,
+        "singles": 13,
+        "singleRate": 0.02359,
+        "physicalSingles": 13,
+        "physicalSingleShare": 0.023593466424682397,
+        "uses": [
+          [
+            5,
+            76
+          ],
+          [
+            22,
+            76
+          ],
+          [
+            31,
+            76
+          ],
+          [
+            34,
+            76
+          ],
+          [
+            63,
+            70
+          ],
+          [
+            68,
+            25
+          ],
+          [
+            70,
+            76
+          ],
+          [
+            77,
+            76
+          ]
+        ],
+        "missing": 0
+      },
+      "topComparedWithRanked": {
+        "near": -0.8517,
+        "far": -1.16852,
+        "edge": 0,
+        "singles": -2
+      },
+      "rankedComparedWithShortage": {
+        "near": 18.21864,
+        "far": 19.56198,
+        "edge": -0.62678,
+        "singles": -52
+      }
+    },
+    {
+      "photo": "zinnia",
+      "w": 29,
+      "h": 19,
+      "boards": 1,
+      "boardCap": 1,
+      "k": 12,
+      "needed": 551,
+      "proof": {
+        "reason": "reserve-feasible",
+        "seats": 551,
+        "selected": 104,
+        "bound": 612,
+        "initial": [
+          3,
+          10,
+          17,
+          20,
+          28,
+          32,
+          38,
+          45,
+          58,
+          80,
+          92,
+          94
+        ],
+        "colors": [
+          17,
+          20,
+          28,
+          32,
+          38,
+          41,
+          45,
+          58,
+          68,
+          80,
+          92,
+          94
+        ],
+        "capacity": 559,
+        "initialSketch": 19.130803446497275,
+        "finalSketch": 15.678478682878058,
+        "changes": 2
+      },
+      "searchMs": 1.71067,
+      "base": {
+        "nearDE": 15.18643,
+        "nearP95": 37.65193,
+        "farDE": 9.61742,
+        "farP95": 20.47962,
+        "edgeF1": 0.66019,
+        "edgeRecall": 0.49275,
+        "edgePrecision": 1,
+        "sourceEdges": 69,
+        "targetEdges": 12,
+        "edgeBias": 1.40566,
+        "edgeThreshold": 7.48095,
+        "colors": 12,
+        "beads": 551,
+        "singles": 70,
+        "singleRate": 0.12704,
+        "physicalSingles": 70,
+        "physicalSingleShare": 0.12704174228675136,
+        "missing": 447
+      },
+      "stock": [
+        0,
+        0,
+        0,
+        51,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        51,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        51,
+        0,
+        0,
+        51,
+        0,
+        0,
+        2,
+        0,
+        0,
+        0,
+        0,
+        51,
+        0,
+        0,
+        0,
+        51,
+        0,
+        0,
+        0,
+        0,
+        0,
+        51,
+        0,
+        0,
+        24,
+        1,
+        0,
+        0,
+        51,
+        0,
+        0,
+        0,
+        0,
+        0,
+        3,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        51,
+        0,
+        3,
+        9,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        25,
+        0,
+        0,
+        0,
+        0,
+        5,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        51,
+        0,
+        0,
+        0,
+        0,
+        0,
+        7,
+        7,
+        0,
+        0,
+        0,
+        13,
+        51,
+        0,
+        51,
+        5
+      ],
+      "prior": [
+        23,
+        41,
+        42,
+        51,
+        60,
+        61,
+        68,
+        73,
+        86,
+        87,
+        91,
+        95
+      ],
+      "top": {
+        "nearDE": 39.20617,
+        "nearP95": 66.95431,
+        "farDE": 34.87943,
+        "farP95": 61.01459,
+        "edgeF1": 0.16867,
+        "edgeRecall": 0.10145,
+        "edgePrecision": 0.5,
+        "sourceEdges": 69,
+        "targetEdges": 18,
+        "edgeBias": 2.67384,
+        "edgeThreshold": 7.48095,
+        "colors": 11,
+        "beads": 551,
+        "singles": 16,
+        "singleRate": 0.02904,
+        "physicalSingles": 16,
+        "physicalSingleShare": 0.029038112522686024,
+        "uses": [
+          [
+            3,
+            51
+          ],
+          [
+            17,
+            51
+          ],
+          [
+            20,
+            51
+          ],
+          [
+            28,
+            50
+          ],
+          [
+            32,
+            51
+          ],
+          [
+            38,
+            51
+          ],
+          [
+            45,
+            51
+          ],
+          [
+            58,
+            51
+          ],
+          [
+            80,
+            51
+          ],
+          [
+            92,
+            42
+          ],
+          [
+            94,
+            51
+          ]
+        ],
+        "missing": 0
+      },
+      "ranked": {
+        "nearDE": 36.48016,
+        "nearP95": 68.98247,
+        "farDE": 32.05871,
+        "farP95": 62.72134,
+        "edgeF1": 0.15568,
+        "edgeRecall": 0.11594,
+        "edgePrecision": 0.23684,
+        "sourceEdges": 69,
+        "targetEdges": 38,
+        "edgeBias": 2.61795,
+        "edgeThreshold": 7.48095,
+        "colors": 12,
+        "beads": 551,
+        "singles": 23,
+        "singleRate": 0.04174,
+        "physicalSingles": 23,
+        "physicalSingleShare": 0.041742286751361164,
+        "uses": [
+          [
+            17,
+            51
+          ],
+          [
+            20,
+            51
+          ],
+          [
+            28,
+            45
+          ],
+          [
+            32,
+            51
+          ],
+          [
+            38,
+            51
+          ],
+          [
+            41,
+            24
+          ],
+          [
+            45,
+            51
+          ],
+          [
+            58,
+            51
+          ],
+          [
+            68,
+            25
+          ],
+          [
+            80,
+            51
+          ],
+          [
+            92,
+            49
+          ],
+          [
+            94,
+            51
+          ]
+        ],
+        "missing": 0
+      },
+      "topComparedWithRanked": {
+        "near": -2.72601,
+        "far": -2.82072,
+        "edge": -0.01299,
+        "singles": 7
+      },
+      "rankedComparedWithShortage": {
+        "near": 21.29373,
+        "far": 22.44129,
+        "edge": -0.50451,
+        "singles": -47
+      }
+    },
+    {
+      "photo": "zinnia",
+      "w": 58,
+      "h": 39,
+      "boards": 4,
+      "boardCap": 4,
+      "k": 8,
+      "needed": 2262,
+      "proof": {
+        "reason": "reserve-feasible",
+        "seats": 2262,
+        "selected": 449,
+        "bound": 2496,
+        "initial": [
+          9,
+          30,
+          31,
+          40,
+          69,
+          77,
+          85,
+          90
+        ],
+        "colors": [
+          30,
+          31,
+          40,
+          68,
+          69,
+          77,
+          85,
+          90
+        ],
+        "capacity": 2285,
+        "initialSketch": 20.347102238872544,
+        "finalSketch": 17.075374659175925,
+        "changes": 1
+      },
+      "searchMs": 0.926158,
+      "base": {
+        "nearDE": 15.05034,
+        "nearP95": 38.3979,
+        "farDE": 11.02768,
+        "farP95": 30.2239,
+        "edgeF1": 0.60227,
+        "edgeRecall": 0.44695,
+        "edgePrecision": 0.92308,
+        "sourceEdges": 311,
+        "targetEdges": 91,
+        "edgeBias": 1.57585,
+        "edgeThreshold": 6.12535,
+        "colors": 8,
+        "beads": 2262,
+        "singles": 219,
+        "singleRate": 0.09682,
+        "physicalSingles": 231,
+        "physicalSingleShare": 0.10212201591511937,
+        "missing": 1813
+      },
+      "stock": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        312,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        312,
+        312,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        312,
+        105,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        25,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        53,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        101,
+        312,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        312,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        312,
+        36,
+        27,
+        0,
+        0,
+        312,
+        67,
+        0,
+        0,
+        0,
+        35
+      ],
+      "prior": [
+        41,
+        51,
+        61,
+        68,
+        86,
+        87,
+        91,
+        95
+      ],
+      "top": {
+        "nearDE": 30.89627,
+        "nearP95": 50.64931,
+        "farDE": 28.43686,
+        "farP95": 45.25559,
+        "edgeF1": 0.46274,
+        "edgeRecall": 0.62058,
+        "edgePrecision": 0.36891,
+        "sourceEdges": 311,
+        "targetEdges": 431,
+        "edgeBias": 2.36716,
+        "edgeThreshold": 6.12535,
+        "colors": 8,
+        "beads": 2262,
+        "singles": 50,
+        "singleRate": 0.0221,
+        "physicalSingles": 54,
+        "physicalSingleShare": 0.023872679045092837,
+        "uses": [
+          [
+            9,
+            78
+          ],
+          [
+            30,
+            312
+          ],
+          [
+            31,
+            312
+          ],
+          [
+            40,
+            312
+          ],
+          [
+            69,
+            312
+          ],
+          [
+            77,
+            312
+          ],
+          [
+            85,
+            312
+          ],
+          [
+            90,
+            312
+          ]
+        ],
+        "missing": 0
+      },
+      "ranked": {
+        "nearDE": 28.97905,
+        "nearP95": 44.90769,
+        "farDE": 26.44691,
+        "farP95": 38.68482,
+        "edgeF1": 0.46985,
+        "edgeRecall": 0.53698,
+        "edgePrecision": 0.41765,
+        "sourceEdges": 311,
+        "targetEdges": 340,
+        "edgeBias": 2.1829,
+        "edgeThreshold": 6.12535,
+        "colors": 8,
+        "beads": 2262,
+        "singles": 48,
+        "singleRate": 0.02122,
+        "physicalSingles": 53,
+        "physicalSingleShare": 0.023430592396109638,
+        "uses": [
+          [
+            30,
+            312
+          ],
+          [
+            31,
+            312
+          ],
+          [
+            40,
+            312
+          ],
+          [
+            68,
+            101
+          ],
+          [
+            69,
+            312
+          ],
+          [
+            77,
+            312
+          ],
+          [
+            85,
+            312
+          ],
+          [
+            90,
+            289
+          ]
+        ],
+        "missing": 0
+      },
+      "topComparedWithRanked": {
+        "near": -1.91722,
+        "far": -1.98995,
+        "edge": 0.00711,
+        "singles": -1
+      },
+      "rankedComparedWithShortage": {
+        "near": 13.92871,
+        "far": 15.41923,
+        "edge": -0.13242,
+        "singles": -178
+      }
+    },
+    {
+      "photo": "zinnia",
+      "w": 58,
+      "h": 39,
+      "boards": 4,
+      "boardCap": 4,
+      "k": 12,
+      "needed": 2262,
+      "proof": {
+        "reason": "reserve-feasible",
+        "seats": 2262,
+        "selected": 447,
+        "bound": 2496,
+        "initial": [
+          0,
+          21,
+          23,
+          26,
+          31,
+          33,
+          35,
+          40,
+          62,
+          64,
+          69,
+          70
+        ],
+        "colors": [
+          21,
+          23,
+          26,
+          31,
+          33,
+          35,
+          40,
+          62,
+          64,
+          68,
+          69,
+          70
+        ],
+        "capacity": 2365,
+        "initialSketch": 16.79552628782704,
+        "finalSketch": 14.680365729009859,
+        "changes": 1
+      },
+      "searchMs": 1.523642,
+      "base": {
+        "nearDE": 14.82181,
+        "nearP95": 40.94032,
+        "farDE": 11.26293,
+        "farP95": 29.44296,
+        "edgeF1": 0.60994,
+        "edgeRecall": 0.45659,
+        "edgePrecision": 0.91837,
+        "sourceEdges": 311,
+        "targetEdges": 98,
+        "edgeBias": 1.44517,
+        "edgeThreshold": 6.12535,
+        "colors": 12,
+        "beads": 2262,
+        "singles": 339,
+        "singleRate": 0.14987,
+        "physicalSingles": 352,
+        "physicalSingleShare": 0.15561450044208666,
+        "missing": 1815
+      },
+      "stock": [
+        208,
+        0,
+        0,
+        0,
+        0,
+        3,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        208,
+        0,
+        208,
+        0,
+        0,
+        208,
+        0,
+        0,
+        0,
+        0,
+        208,
+        43,
+        208,
+        0,
+        208,
+        0,
+        0,
+        0,
+        0,
+        208,
+        58,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        25,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        40,
+        0,
+        42,
+        208,
+        0,
+        208,
+        0,
+        0,
+        0,
+        77,
+        208,
+        208,
+        0,
+        0,
+        20,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        34,
+        23,
+        0,
+        0,
+        0,
+        57,
+        0,
+        0,
+        0,
+        25
+      ],
+      "prior": [
+        5,
+        32,
+        41,
+        51,
+        59,
+        61,
+        68,
+        73,
+        86,
+        87,
+        91,
+        95
+      ],
+      "top": {
+        "nearDE": 28.58077,
+        "nearP95": 44.28996,
+        "farDE": 25.4377,
+        "farP95": 41.26652,
+        "edgeF1": 0.15199,
+        "edgeRecall": 0.11254,
+        "edgePrecision": 0.23404,
+        "sourceEdges": 311,
+        "targetEdges": 188,
+        "edgeBias": 2.31082,
+        "edgeThreshold": 6.12535,
+        "colors": 12,
+        "beads": 2262,
+        "singles": 123,
+        "singleRate": 0.05438,
+        "physicalSingles": 127,
+        "physicalSingleShare": 0.05614500442086649,
+        "uses": [
+          [
+            0,
+            7
+          ],
+          [
+            21,
+            208
+          ],
+          [
+            23,
+            208
+          ],
+          [
+            26,
+            208
+          ],
+          [
+            31,
+            208
+          ],
+          [
+            33,
+            208
+          ],
+          [
+            35,
+            208
+          ],
+          [
+            40,
+            208
+          ],
+          [
+            62,
+            208
+          ],
+          [
+            64,
+            208
+          ],
+          [
+            69,
+            208
+          ],
+          [
+            70,
+            175
+          ]
+        ],
+        "missing": 0
+      },
+      "ranked": {
+        "nearDE": 27.34905,
+        "nearP95": 42.41292,
+        "farDE": 24.2722,
+        "farP95": 40.16721,
+        "edgeF1": 0.12646,
+        "edgeRecall": 0.08039,
+        "edgePrecision": 0.2963,
+        "sourceEdges": 311,
+        "targetEdges": 135,
+        "edgeBias": 2.1652,
+        "edgeThreshold": 6.12535,
+        "colors": 12,
+        "beads": 2262,
+        "singles": 114,
+        "singleRate": 0.0504,
+        "physicalSingles": 117,
+        "physicalSingleShare": 0.05172413793103448,
+        "uses": [
+          [
+            21,
+            208
+          ],
+          [
+            23,
+            208
+          ],
+          [
+            26,
+            208
+          ],
+          [
+            31,
+            208
+          ],
+          [
+            33,
+            208
+          ],
+          [
+            35,
+            208
+          ],
+          [
+            40,
+            208
+          ],
+          [
+            62,
+            208
+          ],
+          [
+            64,
+            208
+          ],
+          [
+            68,
+            77
+          ],
+          [
+            69,
+            208
+          ],
+          [
+            70,
+            105
+          ]
+        ],
+        "missing": 0
+      },
+      "topComparedWithRanked": {
+        "near": -1.23172,
+        "far": -1.1655,
+        "edge": -0.02553,
+        "singles": -10
+      },
+      "rankedComparedWithShortage": {
+        "near": 12.52724,
+        "far": 13.00927,
+        "edge": -0.48348,
+        "singles": -235
+      }
+    },
+    {
+      "photo": "night",
+      "w": 29,
+      "h": 19,
+      "boards": 1,
+      "boardCap": 1,
+      "k": 8,
+      "needed": 551,
+      "proof": {
+        "reason": "reserve-feasible",
+        "seats": 551,
+        "selected": 109,
+        "bound": 636,
+        "initial": [
+          5,
+          10,
+          20,
+          47,
+          61,
+          65,
+          69,
+          84
+        ],
+        "colors": [
+          20,
+          47,
+          61,
+          65,
+          69,
+          73,
+          84,
+          91
+        ],
+        "capacity": 561,
+        "initialSketch": 17.57223229637424,
+        "finalSketch": 17.299513444725804,
+        "changes": 2
+      },
+      "searchMs": 3.397217,
+      "base": {
+        "nearDE": 17.33446,
+        "nearP95": 18.32036,
+        "farDE": 16.36412,
+        "farP95": 18.19273,
+        "edgeF1": 0,
+        "edgeRecall": 0,
+        "edgePrecision": 0,
+        "sourceEdges": 69,
+        "targetEdges": 0,
+        "edgeBias": 1.6718,
+        "edgeThreshold": 5.97937,
+        "colors": 5,
+        "beads": 551,
+        "singles": 6,
+        "singleRate": 0.01089,
+        "physicalSingles": 6,
+        "physicalSingleShare": 0.010889292196007259,
+        "missing": 442
+      },
+      "stock": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        76,
+        0,
+        0,
+        0,
+        0,
+        76,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        76,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        2,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        76,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        104,
+        0,
+        0,
+        1,
+        76,
+        0,
+        0,
+        0,
+        76,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        76,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        76,
+        0,
+        0,
+        0,
+        0
+      ],
+      "prior": [
+        12,
+        30,
+        61,
+        64,
+        73
+      ],
+      "top": {
+        "nearDE": 38.7617,
+        "nearP95": 69.4263,
+        "farDE": 36.98119,
+        "farP95": 64.09421,
+        "edgeF1": 0.10244,
+        "edgeRecall": 0.15942,
+        "edgePrecision": 0.07547,
+        "sourceEdges": 69,
+        "targetEdges": 53,
+        "edgeBias": 2.37132,
+        "edgeThreshold": 5.97937,
+        "colors": 8,
+        "beads": 551,
+        "singles": 7,
+        "singleRate": 0.0127,
+        "physicalSingles": 7,
+        "physicalSingleShare": 0.012704174228675136,
+        "uses": [
+          [
+            5,
+            76
+          ],
+          [
+            10,
+            3
+          ],
+          [
+            20,
+            64
+          ],
+          [
+            47,
+            76
+          ],
+          [
+            61,
+            104
+          ],
+          [
+            65,
+            76
+          ],
+          [
+            69,
+            76
+          ],
+          [
+            84,
+            76
+          ]
+        ],
+        "missing": 0
+      },
+      "ranked": {
+        "nearDE": 35.54055,
+        "nearP95": 69.4263,
+        "farDE": 34.19761,
+        "farP95": 64.09949,
+        "edgeF1": 0,
+        "edgeRecall": 0,
+        "edgePrecision": 0,
+        "sourceEdges": 69,
+        "targetEdges": 67,
+        "edgeBias": 2.83512,
+        "edgeThreshold": 5.97937,
+        "colors": 8,
+        "beads": 551,
+        "singles": 15,
+        "singleRate": 0.02722,
+        "physicalSingles": 15,
+        "physicalSingleShare": 0.02722323049001815,
+        "uses": [
+          [
+            20,
+            66
+          ],
+          [
+            47,
+            76
+          ],
+          [
+            61,
+            104
+          ],
+          [
+            65,
+            76
+          ],
+          [
+            69,
+            76
+          ],
+          [
+            73,
+            1
+          ],
+          [
+            84,
+            76
+          ],
+          [
+            91,
+            76
+          ]
+        ],
+        "missing": 0
+      },
+      "topComparedWithRanked": {
+        "near": -3.22115,
+        "far": -2.78358,
+        "edge": -0.10244,
+        "singles": 8
+      },
+      "rankedComparedWithShortage": {
+        "near": 18.20609,
+        "far": 17.83349,
+        "edge": 0,
+        "singles": 9
+      }
+    },
+    {
+      "photo": "night",
+      "w": 29,
+      "h": 19,
+      "boards": 1,
+      "boardCap": 1,
+      "k": 12,
+      "needed": 551,
+      "proof": {
+        "reason": "reserve-feasible",
+        "seats": 551,
+        "selected": 160,
+        "bound": 665,
+        "initial": [
+          8,
+          13,
+          14,
+          20,
+          35,
+          40,
+          43,
+          44,
+          49,
+          61,
+          62,
+          77
+        ],
+        "colors": [
+          14,
+          20,
+          30,
+          35,
+          40,
+          43,
+          44,
+          49,
+          61,
+          62,
+          73,
+          77
+        ],
+        "capacity": 566,
+        "initialSketch": 17.60046914739632,
+        "finalSketch": 17.24863113393577,
+        "changes": 2
+      },
+      "searchMs": 1.704218,
+      "base": {
+        "nearDE": 17.88472,
+        "nearP95": 24.64749,
+        "farDE": 17.01818,
+        "farP95": 19.42727,
+        "edgeF1": 0,
+        "edgeRecall": 0,
+        "edgePrecision": 0,
+        "sourceEdges": 69,
+        "targetEdges": 0,
+        "edgeBias": 1.59079,
+        "edgeThreshold": 5.97937,
+        "colors": 6,
+        "beads": 551,
+        "singles": 5,
+        "singleRate": 0.00907,
+        "physicalSingles": 5,
+        "physicalSingleShare": 0.009074410163339383,
+        "missing": 391
+      },
+      "stock": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        51,
+        0,
+        0,
+        0,
+        0,
+        51,
+        51,
+        0,
+        0,
+        0,
+        0,
+        0,
+        51,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        2,
+        0,
+        0,
+        0,
+        0,
+        51,
+        0,
+        0,
+        0,
+        0,
+        51,
+        0,
+        0,
+        51,
+        51,
+        0,
+        0,
+        0,
+        0,
+        51,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        104,
+        51,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        51,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        51,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "prior": [
+        30,
+        43,
+        56,
+        61,
+        64,
+        73
+      ],
+      "top": {
+        "nearDE": 43.3171,
+        "nearP95": 66.77184,
+        "farDE": 44.56152,
+        "farP95": 59.19986,
+        "edgeF1": 0.49661,
+        "edgeRecall": 0.43478,
+        "edgePrecision": 0.57895,
+        "sourceEdges": 69,
+        "targetEdges": 76,
+        "edgeBias": 2.22293,
+        "edgeThreshold": 5.97937,
+        "colors": 11,
+        "beads": 551,
+        "singles": 20,
+        "singleRate": 0.0363,
+        "physicalSingles": 20,
+        "physicalSingleShare": 0.036297640653357534,
+        "uses": [
+          [
+            8,
+            51
+          ],
+          [
+            14,
+            51
+          ],
+          [
+            20,
+            1
+          ],
+          [
+            35,
+            38
+          ],
+          [
+            40,
+            51
+          ],
+          [
+            43,
+            51
+          ],
+          [
+            44,
+            51
+          ],
+          [
+            49,
+            51
+          ],
+          [
+            61,
+            104
+          ],
+          [
+            62,
+            51
+          ],
+          [
+            77,
+            51
+          ]
+        ],
+        "missing": 0
+      },
+      "ranked": {
+        "nearDE": 43.86423,
+        "nearP95": 69.31844,
+        "farDE": 45.02521,
+        "farP95": 65.38509,
+        "edgeF1": 0.37179,
+        "edgeRecall": 0.42029,
+        "edgePrecision": 0.33333,
+        "sourceEdges": 69,
+        "targetEdges": 114,
+        "edgeBias": 2.47102,
+        "edgeThreshold": 5.97937,
+        "colors": 12,
+        "beads": 551,
+        "singles": 5,
+        "singleRate": 0.00907,
+        "physicalSingles": 5,
+        "physicalSingleShare": 0.009074410163339383,
+        "uses": [
+          [
+            14,
+            51
+          ],
+          [
+            20,
+            36
+          ],
+          [
+            30,
+            2
+          ],
+          [
+            35,
+            51
+          ],
+          [
+            40,
+            51
+          ],
+          [
+            43,
+            51
+          ],
+          [
+            44,
+            51
+          ],
+          [
+            49,
+            51
+          ],
+          [
+            61,
+            104
+          ],
+          [
+            62,
+            51
+          ],
+          [
+            73,
+            1
+          ],
+          [
+            77,
+            51
+          ]
+        ],
+        "missing": 0
+      },
+      "topComparedWithRanked": {
+        "near": 0.54713,
+        "far": 0.46369,
+        "edge": -0.12482,
+        "singles": -15
+      },
+      "rankedComparedWithShortage": {
+        "near": 25.97951,
+        "far": 28.00703,
+        "edge": 0.37179,
+        "singles": 0
+      }
+    },
+    {
+      "photo": "night",
+      "w": 58,
+      "h": 39,
+      "boards": 4,
+      "boardCap": 4,
+      "k": 8,
+      "needed": 2262,
+      "proof": {
+        "reason": "reserve-feasible",
+        "seats": 2262,
+        "selected": 452,
+        "bound": 2615,
+        "initial": [
+          10,
+          39,
+          45,
+          48,
+          50,
+          52,
+          61,
+          62
+        ],
+        "colors": [
+          10,
+          30,
+          48,
+          50,
+          52,
+          61,
+          62,
+          75
+        ],
+        "capacity": 2313,
+        "initialSketch": 17.45865112942203,
+        "finalSketch": 17.30091063716991,
+        "changes": 2
+      },
+      "searchMs": 4.529083,
+      "base": {
+        "nearDE": 17.49646,
+        "nearP95": 18.32036,
+        "farDE": 16.41652,
+        "farP95": 18.27817,
+        "edgeF1": 0.60887,
+        "edgeRecall": 0.49518,
+        "edgePrecision": 0.79032,
+        "sourceEdges": 311,
+        "targetEdges": 124,
+        "edgeBias": 1.20911,
+        "edgeThreshold": 3.65991,
+        "colors": 8,
+        "beads": 2262,
+        "singles": 16,
+        "singleRate": 0.00707,
+        "physicalSingles": 17,
+        "physicalSingleShare": 0.007515473032714412,
+        "missing": 1810
+      },
+      "stock": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        312,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        10,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        312,
+        0,
+        0,
+        0,
+        1,
+        0,
+        312,
+        0,
+        1,
+        312,
+        0,
+        312,
+        0,
+        312,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        431,
+        312,
+        0,
+        5,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        2,
+        0,
+        312,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "prior": [
+        26,
+        30,
+        43,
+        47,
+        56,
+        61,
+        64,
+        73
+      ],
+      "top": {
+        "nearDE": 37.50003,
+        "nearP95": 62.35009,
+        "farDE": 36.8983,
+        "farP95": 59.70576,
+        "edgeF1": 0.43574,
+        "edgeRecall": 0.60129,
+        "edgePrecision": 0.34167,
+        "sourceEdges": 311,
+        "targetEdges": 480,
+        "edgeBias": 1.88286,
+        "edgeThreshold": 3.65991,
+        "colors": 8,
+        "beads": 2262,
+        "singles": 9,
+        "singleRate": 0.00398,
+        "physicalSingles": 9,
+        "physicalSingleShare": 0.003978779840848806,
+        "uses": [
+          [
+            10,
+            13
+          ],
+          [
+            39,
+            312
+          ],
+          [
+            45,
+            258
+          ],
+          [
+            48,
+            312
+          ],
+          [
+            50,
+            312
+          ],
+          [
+            52,
+            312
+          ],
+          [
+            61,
+            431
+          ],
+          [
+            62,
+            312
+          ]
+        ],
+        "missing": 0
+      },
+      "ranked": {
+        "nearDE": 41.03893,
+        "nearP95": 72.56788,
+        "farDE": 40.24527,
+        "farP95": 70.71723,
+        "edgeF1": 0.45121,
+        "edgeRecall": 0.54984,
+        "edgePrecision": 0.38259,
+        "sourceEdges": 311,
+        "targetEdges": 379,
+        "edgeBias": 1.70136,
+        "edgeThreshold": 3.65991,
+        "colors": 8,
+        "beads": 2262,
+        "singles": 8,
+        "singleRate": 0.00354,
+        "physicalSingles": 8,
+        "physicalSingleShare": 0.0035366931918656055,
+        "uses": [
+          [
+            10,
+            261
+          ],
+          [
+            30,
+            10
+          ],
+          [
+            48,
+            312
+          ],
+          [
+            50,
+            312
+          ],
+          [
+            52,
+            312
+          ],
+          [
+            61,
+            431
+          ],
+          [
+            62,
+            312
+          ],
+          [
+            75,
+            312
+          ]
+        ],
+        "missing": 0
+      },
+      "topComparedWithRanked": {
+        "near": 3.5389,
+        "far": 3.34697,
+        "edge": 0.01547,
+        "singles": -1
+      },
+      "rankedComparedWithShortage": {
+        "near": 23.54247,
+        "far": 23.82875,
+        "edge": -0.15766,
+        "singles": -9
+      }
+    },
+    {
+      "photo": "night",
+      "w": 58,
+      "h": 39,
+      "boards": 4,
+      "boardCap": 4,
+      "k": 12,
+      "needed": 2262,
+      "proof": {
+        "reason": "reserve-feasible",
+        "seats": 2262,
+        "selected": 455,
+        "bound": 2719,
+        "initial": [
+          10,
+          16,
+          44,
+          49,
+          61,
+          63,
+          69,
+          74,
+          78,
+          80,
+          83,
+          87
+        ],
+        "colors": [
+          16,
+          30,
+          46,
+          49,
+          61,
+          63,
+          69,
+          74,
+          78,
+          80,
+          83,
+          87
+        ],
+        "capacity": 2315,
+        "initialSketch": 17.279375177399526,
+        "finalSketch": 17.09817087004172,
+        "changes": 2
+      },
+      "searchMs": 2.035039,
+      "base": {
+        "nearDE": 17.5362,
+        "nearP95": 18.32036,
+        "farDE": 16.55257,
+        "farP95": 18.31865,
+        "edgeF1": 0.63808,
+        "edgeRecall": 0.56913,
+        "edgePrecision": 0.72603,
+        "sourceEdges": 311,
+        "targetEdges": 146,
+        "edgeBias": 1.2047,
+        "edgeThreshold": 3.65991,
+        "colors": 11,
+        "beads": 2262,
+        "singles": 24,
+        "singleRate": 0.01061,
+        "physicalSingles": 24,
+        "physicalSingleShare": 0.010610079575596816,
+        "missing": 1807
+      },
+      "stock": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        208,
+        0,
+        0,
+        0,
+        0,
+        0,
+        208,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        11,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        208,
+        0,
+        1,
+        0,
+        0,
+        208,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        1,
+        0,
+        0,
+        0,
+        0,
+        431,
+        1,
+        208,
+        4,
+        0,
+        0,
+        0,
+        0,
+        208,
+        0,
+        0,
+        0,
+        2,
+        208,
+        0,
+        0,
+        0,
+        208,
+        0,
+        208,
+        0,
+        0,
+        208,
+        0,
+        0,
+        0,
+        208,
+        0,
+        0,
+        208,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "prior": [
+        7,
+        26,
+        30,
+        38,
+        46,
+        55,
+        56,
+        61,
+        62,
+        64,
+        73
+      ],
+      "top": {
+        "nearDE": 43.38275,
+        "nearP95": 73.75323,
+        "farDE": 41.83362,
+        "farP95": 69.47954,
+        "edgeF1": 0.45998,
+        "edgeRecall": 0.61415,
+        "edgePrecision": 0.36768,
+        "sourceEdges": 311,
+        "targetEdges": 495,
+        "edgeBias": 2.03892,
+        "edgeThreshold": 3.65991,
+        "colors": 12,
+        "beads": 2262,
+        "singles": 23,
+        "singleRate": 0.01017,
+        "physicalSingles": 24,
+        "physicalSingleShare": 0.010610079575596816,
+        "uses": [
+          [
+            10,
+            12
+          ],
+          [
+            16,
+            1
+          ],
+          [
+            44,
+            208
+          ],
+          [
+            49,
+            208
+          ],
+          [
+            61,
+            431
+          ],
+          [
+            63,
+            154
+          ],
+          [
+            69,
+            208
+          ],
+          [
+            74,
+            208
+          ],
+          [
+            78,
+            208
+          ],
+          [
+            80,
+            208
+          ],
+          [
+            83,
+            208
+          ],
+          [
+            87,
+            208
+          ]
+        ],
+        "missing": 0
+      },
+      "ranked": {
+        "nearDE": 45.00473,
+        "nearP95": 84.29771,
+        "farDE": 43.55789,
+        "farP95": 78.71867,
+        "edgeF1": 0.40278,
+        "edgeRecall": 0.53376,
+        "edgePrecision": 0.32341,
+        "sourceEdges": 311,
+        "targetEdges": 504,
+        "edgeBias": 2.30644,
+        "edgeThreshold": 3.65991,
+        "colors": 12,
+        "beads": 2262,
+        "singles": 25,
+        "singleRate": 0.01105,
+        "physicalSingles": 28,
+        "physicalSingleShare": 0.01237842617152962,
+        "uses": [
+          [
+            16,
+            155
+          ],
+          [
+            30,
+            11
+          ],
+          [
+            46,
+            1
+          ],
+          [
+            49,
+            208
+          ],
+          [
+            61,
+            431
+          ],
+          [
+            63,
+            208
+          ],
+          [
+            69,
+            208
+          ],
+          [
+            74,
+            208
+          ],
+          [
+            78,
+            208
+          ],
+          [
+            80,
+            208
+          ],
+          [
+            83,
+            208
+          ],
+          [
+            87,
+            208
+          ]
+        ],
+        "missing": 0
+      },
+      "topComparedWithRanked": {
+        "near": 1.62198,
+        "far": 1.72427,
+        "edge": -0.0572,
+        "singles": 4
+      },
+      "rankedComparedWithShortage": {
+        "near": 27.46853,
+        "far": 27.00532,
+        "edge": -0.2353,
+        "singles": 4
+      }
+    }
+  ]
+}

@@ -1,0 +1,7 @@
+# Pinch zoom follows the same peg
+
+Dragging two fingers while spreading them now keeps the peg that was below the previous midpoint directly under the new midpoint. The chart scales and moves in one transform, clamped once at its actual edges. If another finger becomes part of the pair, the next frame starts at the new pair's existing spacing. Pointer-capture loss or leaving the window ends the old gesture. Ordinary mouse, keyboard, zoom buttons and one-finger panning are unchanged.
+
+In a 320px browser on the actual NASA sample, Chromium's touch injection moved the pinch centre by 21×17 CSS pixels while zooming about 1.65×, well away from the pan bounds. The previous path drifted **3.197 CSS px**; the candidate drift was below **0.001 CSS px**. A controlled event fixture replaced one finger in the pair: the previous 1px movement jumped to **1.4843×**, the fixed result was the geometrically expected **1.0104×**. It also verified that lost pointer capture clears dragging and the next one-finger pan is exact. Script-generated pair/capture ordering was checked separately from Chromium's real touch injection.
+
+Run `node test/canvas-pinch.browser.js` against a local checkout. Optional `BEADIFY_PINCH_BROWSER` accepts `firefox` and `webkit` for the scripted event checks; this does not claim testing on a physical touchscreen. For the pointer lifecycle, see the W3C [Pointer Events Recommendation](https://www.w3.org/TR/pointerevents3/#the-lostpointercapture-event).

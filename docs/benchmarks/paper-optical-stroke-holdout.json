@@ -1,0 +1,912 @@
+{
+  "report": [
+    {
+      "file": "lighthouse-a4-mono-2.6.pdf",
+      "pitch": 2.6,
+      "minimumRingClearanceMm": 0.11047571993649279,
+      "analytic": {
+        "2": {
+          "unchanged": 0,
+          "changed": 2061
+        },
+        "1": {
+          "unchanged": 0,
+          "changed": 201
+        }
+      },
+      "rendering": {
+        "mupdf-300": {
+          "changedRasterPixels": 289317,
+          "byDigits": {
+            "2": {
+              "cells": 2061,
+              "medianBefore": 31,
+              "medianAfter": 71,
+              "relative": 1.2903225806451613
+            },
+            "1": {
+              "cells": 201,
+              "medianBefore": 18,
+              "medianAfter": 37,
+              "relative": 1.0555555555555556
+            }
+          },
+          "counterSeen": 1272,
+          "counterLost": 0,
+          "emptied": 0
+        },
+        "poppler-300": {
+          "changedRasterPixels": 262527,
+          "byDigits": {
+            "2": {
+              "cells": 2061,
+              "medianBefore": 13,
+              "medianAfter": 52,
+              "relative": 3.0
+            },
+            "1": {
+              "cells": 201,
+              "medianBefore": 7,
+              "medianAfter": 27,
+              "relative": 2.857142857142857
+            }
+          },
+          "counterSeen": 1272,
+          "counterLost": 0,
+          "emptied": 0
+        },
+        "mupdf-600": {
+          "changedRasterPixels": 741313,
+          "byDigits": {
+            "2": {
+              "cells": 2061,
+              "medianBefore": 181,
+              "medianAfter": 322,
+              "relative": 0.7790055248618785
+            },
+            "1": {
+              "cells": 201,
+              "medianBefore": 93,
+              "medianAfter": 166,
+              "relative": 0.7849462365591398
+            }
+          },
+          "counterSeen": 1272,
+          "counterLost": 0,
+          "emptied": 0
+        },
+        "poppler-600": {
+          "changedRasterPixels": 676429,
+          "byDigits": {
+            "2": {
+              "cells": 2061,
+              "medianBefore": 94,
+              "medianAfter": 237,
+              "relative": 1.5212765957446808
+            },
+            "1": {
+              "cells": 201,
+              "medianBefore": 49,
+              "medianAfter": 125,
+              "relative": 1.5510204081632653
+            }
+          },
+          "counterSeen": 1272,
+          "counterLost": 0,
+          "emptied": 0
+        }
+      }
+    },
+    {
+      "file": "lighthouse-a4-mono-3.pdf",
+      "pitch": 3.0,
+      "minimumRingClearanceMm": 0.1473543756970562,
+      "analytic": {
+        "2": {
+          "unchanged": 0,
+          "changed": 2061
+        },
+        "1": {
+          "unchanged": 0,
+          "changed": 201
+        }
+      },
+      "rendering": {
+        "mupdf-300": {
+          "changedRasterPixels": 328059,
+          "byDigits": {
+            "2": {
+              "cells": 2061,
+              "medianBefore": 49,
+              "medianAfter": 90,
+              "relative": 0.8367346938775511
+            },
+            "1": {
+              "cells": 201,
+              "medianBefore": 26,
+              "medianAfter": 47,
+              "relative": 0.8076923076923077
+            }
+          },
+          "counterSeen": 1272,
+          "counterLost": 0,
+          "emptied": 0
+        },
+        "poppler-300": {
+          "changedRasterPixels": 306971,
+          "byDigits": {
+            "2": {
+              "cells": 2061,
+              "medianBefore": 27,
+              "medianAfter": 67,
+              "relative": 1.4814814814814814
+            },
+            "1": {
+              "cells": 201,
+              "medianBefore": 14,
+              "medianAfter": 34,
+              "relative": 1.4285714285714286
+            }
+          },
+          "counterSeen": 1272,
+          "counterLost": 0,
+          "emptied": 0
+        },
+        "mupdf-600": {
+          "changedRasterPixels": 843107,
+          "byDigits": {
+            "2": {
+              "cells": 2061,
+              "medianBefore": 254,
+              "medianAfter": 404,
+              "relative": 0.5905511811023622
+            },
+            "1": {
+              "cells": 201,
+              "medianBefore": 139,
+              "medianAfter": 216,
+              "relative": 0.5539568345323741
+            }
+          },
+          "counterSeen": 1272,
+          "counterLost": 0,
+          "emptied": 0
+        },
+        "poppler-600": {
+          "changedRasterPixels": 782762,
+          "byDigits": {
+            "2": {
+              "cells": 2061,
+              "medianBefore": 129,
+              "medianAfter": 298,
+              "relative": 1.310077519379845
+            },
+            "1": {
+              "cells": 201,
+              "medianBefore": 74,
+              "medianAfter": 156,
+              "relative": 1.1081081081081081
+            }
+          },
+          "counterSeen": 1272,
+          "counterLost": 0,
+          "emptied": 0
+        }
+      }
+    },
+    {
+      "file": "lighthouse-letter-mono-2.6.pdf",
+      "pitch": 2.6,
+      "minimumRingClearanceMm": 0.11047571993649279,
+      "analytic": {
+        "2": {
+          "unchanged": 0,
+          "changed": 2061
+        },
+        "1": {
+          "unchanged": 0,
+          "changed": 201
+        }
+      },
+      "rendering": {
+        "mupdf-300": {
+          "changedRasterPixels": 288873,
+          "byDigits": {
+            "2": {
+              "cells": 2061,
+              "medianBefore": 31,
+              "medianAfter": 70,
+              "relative": 1.2580645161290323
+            },
+            "1": {
+              "cells": 201,
+              "medianBefore": 18,
+              "medianAfter": 37,
+              "relative": 1.0555555555555556
+            }
+          },
+          "counterSeen": 1272,
+          "counterLost": 0,
+          "emptied": 0
+        },
+        "poppler-300": {
+          "changedRasterPixels": 263008,
+          "byDigits": {
+            "2": {
+              "cells": 2061,
+              "medianBefore": 13,
+              "medianAfter": 52,
+              "relative": 3.0
+            },
+            "1": {
+              "cells": 201,
+              "medianBefore": 7,
+              "medianAfter": 28,
+              "relative": 3.0
+            }
+          },
+          "counterSeen": 1272,
+          "counterLost": 0,
+          "emptied": 0
+        },
+        "mupdf-600": {
+          "changedRasterPixels": 740460,
+          "byDigits": {
+            "2": {
+              "cells": 2061,
+              "medianBefore": 183,
+              "medianAfter": 322,
+              "relative": 0.7595628415300546
+            },
+            "1": {
+              "cells": 201,
+              "medianBefore": 96,
+              "medianAfter": 165,
+              "relative": 0.71875
+            }
+          },
+          "counterSeen": 1272,
+          "counterLost": 0,
+          "emptied": 0
+        },
+        "poppler-600": {
+          "changedRasterPixels": 677120,
+          "byDigits": {
+            "2": {
+              "cells": 2061,
+              "medianBefore": 94,
+              "medianAfter": 237,
+              "relative": 1.5212765957446808
+            },
+            "1": {
+              "cells": 201,
+              "medianBefore": 49,
+              "medianAfter": 124,
+              "relative": 1.530612244897959
+            }
+          },
+          "counterSeen": 1272,
+          "counterLost": 0,
+          "emptied": 0
+        }
+      }
+    },
+    {
+      "file": "synthetic-a4-mono-2.6.pdf",
+      "pitch": 2.6,
+      "minimumRingClearanceMm": 0.11053947756468231,
+      "analytic": {
+        "1": {
+          "unchanged": 0,
+          "changed": 27
+        },
+        "2": {
+          "unchanged": 0,
+          "changed": 270
+        },
+        "3": {
+          "unchanged": 544,
+          "changed": 0
+        }
+      },
+      "rendering": {
+        "mupdf-300": {
+          "changedRasterPixels": 38903,
+          "byDigits": {
+            "1": {
+              "cells": 27,
+              "medianBefore": 17,
+              "medianAfter": 38,
+              "relative": 1.2352941176470589
+            },
+            "2": {
+              "cells": 270,
+              "medianBefore": 33.0,
+              "medianAfter": 70.5,
+              "relative": 1.1363636363636365
+            }
+          },
+          "counterSeen": 267,
+          "counterLost": 0,
+          "emptied": 0
+        },
+        "poppler-300": {
+          "changedRasterPixels": 35907,
+          "byDigits": {
+            "1": {
+              "cells": 27,
+              "medianBefore": 6,
+              "medianAfter": 26,
+              "relative": 3.3333333333333335
+            },
+            "2": {
+              "cells": 270,
+              "medianBefore": 14.0,
+              "medianAfter": 55.0,
+              "relative": 2.9285714285714284
+            }
+          },
+          "counterSeen": 267,
+          "counterLost": 0,
+          "emptied": 0
+        },
+        "mupdf-600": {
+          "changedRasterPixels": 99873,
+          "byDigits": {
+            "1": {
+              "cells": 27,
+              "medianBefore": 96,
+              "medianAfter": 163,
+              "relative": 0.6979166666666666
+            },
+            "2": {
+              "cells": 270,
+              "medianBefore": 185.0,
+              "medianAfter": 324.0,
+              "relative": 0.7513513513513513
+            }
+          },
+          "counterSeen": 267,
+          "counterLost": 0,
+          "emptied": 0
+        },
+        "poppler-600": {
+          "changedRasterPixels": 92586,
+          "byDigits": {
+            "1": {
+              "cells": 27,
+              "medianBefore": 49,
+              "medianAfter": 123,
+              "relative": 1.510204081632653
+            },
+            "2": {
+              "cells": 270,
+              "medianBefore": 100.0,
+              "medianAfter": 247.0,
+              "relative": 1.47
+            }
+          },
+          "counterSeen": 267,
+          "counterLost": 0,
+          "emptied": 0
+        }
+      }
+    },
+    {
+      "file": "synthetic-a4-mono-3.pdf",
+      "pitch": 3.0,
+      "minimumRingClearanceMm": 0.14757292705101036,
+      "analytic": {
+        "1": {
+          "unchanged": 0,
+          "changed": 27
+        },
+        "2": {
+          "unchanged": 0,
+          "changed": 270
+        },
+        "3": {
+          "unchanged": 544,
+          "changed": 0
+        }
+      },
+      "rendering": {
+        "mupdf-300": {
+          "changedRasterPixels": 44229,
+          "byDigits": {
+            "1": {
+              "cells": 27,
+              "medianBefore": 26,
+              "medianAfter": 47,
+              "relative": 0.8076923076923077
+            },
+            "2": {
+              "cells": 270,
+              "medianBefore": 49.0,
+              "medianAfter": 91.0,
+              "relative": 0.8571428571428571
+            }
+          },
+          "counterSeen": 267,
+          "counterLost": 0,
+          "emptied": 0
+        },
+        "poppler-300": {
+          "changedRasterPixels": 42199,
+          "byDigits": {
+            "1": {
+              "cells": 27,
+              "medianBefore": 14,
+              "medianAfter": 34,
+              "relative": 1.4285714285714286
+            },
+            "2": {
+              "cells": 270,
+              "medianBefore": 27.0,
+              "medianAfter": 70.0,
+              "relative": 1.5925925925925926
+            }
+          },
+          "counterSeen": 267,
+          "counterLost": 0,
+          "emptied": 0
+        },
+        "mupdf-600": {
+          "changedRasterPixels": 114034,
+          "byDigits": {
+            "1": {
+              "cells": 27,
+              "medianBefore": 139,
+              "medianAfter": 213,
+              "relative": 0.5323741007194245
+            },
+            "2": {
+              "cells": 270,
+              "medianBefore": 263.0,
+              "medianAfter": 418.0,
+              "relative": 0.5893536121673004
+            }
+          },
+          "counterSeen": 267,
+          "counterLost": 0,
+          "emptied": 0
+        },
+        "poppler-600": {
+          "changedRasterPixels": 108006,
+          "byDigits": {
+            "1": {
+              "cells": 27,
+              "medianBefore": 74,
+              "medianAfter": 154,
+              "relative": 1.0810810810810811
+            },
+            "2": {
+              "cells": 270,
+              "medianBefore": 140.5,
+              "medianAfter": 310.0,
+              "relative": 1.206405693950178
+            }
+          },
+          "counterSeen": 267,
+          "counterLost": 0,
+          "emptied": 0
+        }
+      }
+    },
+    {
+      "file": "zinnia-a4-mono-2.6.pdf",
+      "pitch": 2.6,
+      "minimumRingClearanceMm": 0.11047571993649279,
+      "analytic": {
+        "2": {
+          "unchanged": 0,
+          "changed": 1726
+        },
+        "1": {
+          "unchanged": 0,
+          "changed": 536
+        }
+      },
+      "rendering": {
+        "mupdf-300": {
+          "changedRasterPixels": 263104,
+          "byDigits": {
+            "2": {
+              "cells": 1726,
+              "medianBefore": 30.0,
+              "medianAfter": 62.0,
+              "relative": 1.0666666666666667
+            },
+            "1": {
+              "cells": 536,
+              "medianBefore": 19.0,
+              "medianAfter": 40.0,
+              "relative": 1.105263157894737
+            }
+          },
+          "counterSeen": 1933,
+          "counterLost": 0,
+          "emptied": 0
+        },
+        "poppler-300": {
+          "changedRasterPixels": 236759,
+          "byDigits": {
+            "2": {
+              "cells": 1726,
+              "medianBefore": 13.0,
+              "medianAfter": 48.0,
+              "relative": 2.6923076923076925
+            },
+            "1": {
+              "cells": 536,
+              "medianBefore": 9.0,
+              "medianAfter": 35.0,
+              "relative": 2.888888888888889
+            }
+          },
+          "counterSeen": 1933,
+          "counterLost": 0,
+          "emptied": 0
+        },
+        "mupdf-600": {
+          "changedRasterPixels": 666660,
+          "byDigits": {
+            "2": {
+              "cells": 1726,
+              "medianBefore": 160.0,
+              "medianAfter": 275.0,
+              "relative": 0.71875
+            },
+            "1": {
+              "cells": 536,
+              "medianBefore": 111.0,
+              "medianAfter": 187.0,
+              "relative": 0.6846846846846847
+            }
+          },
+          "counterSeen": 1933,
+          "counterLost": 0,
+          "emptied": 0
+        },
+        "poppler-600": {
+          "changedRasterPixels": 616703,
+          "byDigits": {
+            "2": {
+              "cells": 1726,
+              "medianBefore": 90.0,
+              "medianAfter": 220.0,
+              "relative": 1.4444444444444444
+            },
+            "1": {
+              "cells": 536,
+              "medianBefore": 65.0,
+              "medianAfter": 161.0,
+              "relative": 1.476923076923077
+            }
+          },
+          "counterSeen": 1933,
+          "counterLost": 0,
+          "emptied": 0
+        }
+      }
+    },
+    {
+      "file": "zinnia-a4-mono-3.pdf",
+      "pitch": 3.0,
+      "minimumRingClearanceMm": 0.1473543756970562,
+      "analytic": {
+        "2": {
+          "unchanged": 0,
+          "changed": 1726
+        },
+        "1": {
+          "unchanged": 0,
+          "changed": 536
+        }
+      },
+      "rendering": {
+        "mupdf-300": {
+          "changedRasterPixels": 299407,
+          "byDigits": {
+            "2": {
+              "cells": 1726,
+              "medianBefore": 43.0,
+              "medianAfter": 79.0,
+              "relative": 0.8372093023255814
+            },
+            "1": {
+              "cells": 536,
+              "medianBefore": 29.0,
+              "medianAfter": 50.0,
+              "relative": 0.7241379310344828
+            }
+          },
+          "counterSeen": 1933,
+          "counterLost": 0,
+          "emptied": 0
+        },
+        "poppler-300": {
+          "changedRasterPixels": 277524,
+          "byDigits": {
+            "2": {
+              "cells": 1726,
+              "medianBefore": 25.0,
+              "medianAfter": 62.0,
+              "relative": 1.48
+            },
+            "1": {
+              "cells": 536,
+              "medianBefore": 16.0,
+              "medianAfter": 46.0,
+              "relative": 1.875
+            }
+          },
+          "counterSeen": 1933,
+          "counterLost": 0,
+          "emptied": 0
+        },
+        "mupdf-600": {
+          "changedRasterPixels": 767112,
+          "byDigits": {
+            "2": {
+              "cells": 1726,
+              "medianBefore": 212.0,
+              "medianAfter": 360.0,
+              "relative": 0.6981132075471698
+            },
+            "1": {
+              "cells": 536,
+              "medianBefore": 150.0,
+              "medianAfter": 246.0,
+              "relative": 0.64
+            }
+          },
+          "counterSeen": 1933,
+          "counterLost": 0,
+          "emptied": 0
+        },
+        "poppler-600": {
+          "changedRasterPixels": 704638,
+          "byDigits": {
+            "2": {
+              "cells": 1726,
+              "medianBefore": 126.0,
+              "medianAfter": 276.0,
+              "relative": 1.1904761904761905
+            },
+            "1": {
+              "cells": 536,
+              "medianBefore": 99.0,
+              "medianAfter": 199.5,
+              "relative": 1.0151515151515151
+            }
+          },
+          "counterSeen": 1933,
+          "counterLost": 0,
+          "emptied": 0
+        }
+      }
+    },
+    {
+      "file": "zinnia-letter-mono-2.6.pdf",
+      "pitch": 2.6,
+      "minimumRingClearanceMm": 0.11047571993649279,
+      "analytic": {
+        "2": {
+          "unchanged": 0,
+          "changed": 1726
+        },
+        "1": {
+          "unchanged": 0,
+          "changed": 536
+        }
+      },
+      "rendering": {
+        "mupdf-300": {
+          "changedRasterPixels": 262392,
+          "byDigits": {
+            "2": {
+              "cells": 1726,
+              "medianBefore": 30.0,
+              "medianAfter": 61.0,
+              "relative": 1.0333333333333334
+            },
+            "1": {
+              "cells": 536,
+              "medianBefore": 19.0,
+              "medianAfter": 40.0,
+              "relative": 1.105263157894737
+            }
+          },
+          "counterSeen": 1933,
+          "counterLost": 0,
+          "emptied": 0
+        },
+        "poppler-300": {
+          "changedRasterPixels": 236808,
+          "byDigits": {
+            "2": {
+              "cells": 1726,
+              "medianBefore": 14.0,
+              "medianAfter": 48.0,
+              "relative": 2.4285714285714284
+            },
+            "1": {
+              "cells": 536,
+              "medianBefore": 9.0,
+              "medianAfter": 35.0,
+              "relative": 2.888888888888889
+            }
+          },
+          "counterSeen": 1933,
+          "counterLost": 0,
+          "emptied": 0
+        },
+        "mupdf-600": {
+          "changedRasterPixels": 665929,
+          "byDigits": {
+            "2": {
+              "cells": 1726,
+              "medianBefore": 160.0,
+              "medianAfter": 275.0,
+              "relative": 0.71875
+            },
+            "1": {
+              "cells": 536,
+              "medianBefore": 111.0,
+              "medianAfter": 187.0,
+              "relative": 0.6846846846846847
+            }
+          },
+          "counterSeen": 1933,
+          "counterLost": 0,
+          "emptied": 0
+        },
+        "poppler-600": {
+          "changedRasterPixels": 617276,
+          "byDigits": {
+            "2": {
+              "cells": 1726,
+              "medianBefore": 90.0,
+              "medianAfter": 220.0,
+              "relative": 1.4444444444444444
+            },
+            "1": {
+              "cells": 536,
+              "medianBefore": 65.0,
+              "medianAfter": 162.0,
+              "relative": 1.4923076923076923
+            }
+          },
+          "counterSeen": 1933,
+          "counterLost": 0,
+          "emptied": 0
+        }
+      }
+    }
+  ],
+  "unchanged": [
+    "lighthouse-a4-color-2.6.pdf",
+    "lighthouse-a4-mono-2.5.pdf",
+    "lighthouse-a4-mono-2.pdf",
+    "lighthouse-a4-mono-3.01.pdf",
+    "lighthouse-a4-mono-fit.pdf",
+    "lighthouse-letter-mono-5.pdf",
+    "lighthouse-letter-mono-6.pdf",
+    "lighthouse-ordinary.pdf",
+    "synthetic-a4-mono-2.5.pdf",
+    "synthetic-a4-mono-2.pdf",
+    "synthetic-a4-mono-3.01.pdf",
+    "synthetic-a4-mono-6.pdf",
+    "zinnia-a4-color-2.6.pdf",
+    "zinnia-a4-mono-2.5.pdf",
+    "zinnia-a4-mono-2.pdf",
+    "zinnia-a4-mono-3.01.pdf",
+    "zinnia-a4-mono-fit.pdf",
+    "zinnia-letter-mono-5.pdf",
+    "zinnia-letter-mono-6.pdf",
+    "zinnia-ordinary.pdf"
+  ],
+  "summary": {
+    "gates": [
+      {
+        "file": "lighthouse-a4-mono-2.6.pdf",
+        "engine": "mupdf-300",
+        "gain": 1.2903225806451613,
+        "passGain": true
+      },
+      {
+        "file": "lighthouse-a4-mono-2.6.pdf",
+        "engine": "poppler-300",
+        "gain": 3.0,
+        "passGain": true
+      },
+      {
+        "file": "lighthouse-a4-mono-2.6.pdf",
+        "engine": "mupdf-600",
+        "gain": 0.7790055248618785,
+        "passGain": true
+      },
+      {
+        "file": "lighthouse-a4-mono-2.6.pdf",
+        "engine": "poppler-600",
+        "gain": 1.5212765957446808,
+        "passGain": true
+      },
+      {
+        "file": "lighthouse-letter-mono-2.6.pdf",
+        "engine": "mupdf-300",
+        "gain": 1.2580645161290323,
+        "passGain": true
+      },
+      {
+        "file": "lighthouse-letter-mono-2.6.pdf",
+        "engine": "poppler-300",
+        "gain": 3.0,
+        "passGain": true
+      },
+      {
+        "file": "lighthouse-letter-mono-2.6.pdf",
+        "engine": "mupdf-600",
+        "gain": 0.7595628415300546,
+        "passGain": true
+      },
+      {
+        "file": "lighthouse-letter-mono-2.6.pdf",
+        "engine": "poppler-600",
+        "gain": 1.5212765957446808,
+        "passGain": true
+      },
+      {
+        "file": "zinnia-a4-mono-2.6.pdf",
+        "engine": "mupdf-300",
+        "gain": 1.0666666666666667,
+        "passGain": true
+      },
+      {
+        "file": "zinnia-a4-mono-2.6.pdf",
+        "engine": "poppler-300",
+        "gain": 2.6923076923076925,
+        "passGain": true
+      },
+      {
+        "file": "zinnia-a4-mono-2.6.pdf",
+        "engine": "mupdf-600",
+        "gain": 0.71875,
+        "passGain": true
+      },
+      {
+        "file": "zinnia-a4-mono-2.6.pdf",
+        "engine": "poppler-600",
+        "gain": 1.4444444444444444,
+        "passGain": true
+      },
+      {
+        "file": "zinnia-letter-mono-2.6.pdf",
+        "engine": "mupdf-300",
+        "gain": 1.0333333333333334,
+        "passGain": true
+      },
+      {
+        "file": "zinnia-letter-mono-2.6.pdf",
+        "engine": "poppler-300",
+        "gain": 2.4285714285714284,
+        "passGain": true
+      },
+      {
+        "file": "zinnia-letter-mono-2.6.pdf",
+        "engine": "mupdf-600",
+        "gain": 0.71875,
+        "passGain": true
+      },
+      {
+        "file": "zinnia-letter-mono-2.6.pdf",
+        "engine": "poppler-600",
+        "gain": 1.4444444444444444,
+        "passGain": true
+      }
+    ],
+    "allCountersAndGlyphsKept": true,
+    "passOptical": true
+  }
+}

@@ -1,0 +1,80 @@
+[
+  {
+    "id": "craters",
+    "file": "craters.jpg",
+    "scene": "dark lunar crater edges, real instrument stress image",
+    "dimensions": [
+      900,
+      900
+    ],
+    "sha256": "be8c1d3cd8a13d07f16672d25be94f423adca52ae219b9f2528ee9b369314e69",
+    "source": "https://science.nasa.gov/photojournal/farside-northern-highlands/",
+    "asset": "https://assets.science.nasa.gov/dynamicimage/assets/science/psd/photojournal/pia/pia14/pia14008/PIA14008.jpg?fit=clip&h=900&w=900",
+    "credit": "NASA/GSFC/Arizona State University, PIA14008; test only"
+  },
+  {
+    "id": "earhart",
+    "file": "earhart.jpg",
+    "scene": "historical monochrome portrait with sharp jacket edges",
+    "dimensions": [
+      485,
+      640
+    ],
+    "sha256": "440b88dfe2c25b32224e05455607edeed53e293f8b27e02d5ed54a1236626a8d",
+    "source": "https://www.loc.gov/item/2004671909/",
+    "asset": "https://tile.loc.gov/storage-services/service/pnp/cph/3a20000/3a22000/3a22000/3a22092r.jpg",
+    "credit": "Library of Congress cph 3a22092; source lists no known publication restrictions; test only"
+  },
+  {
+    "id": "lighthouse",
+    "file": "lighthouse.jpg",
+    "scene": "angular tower against warm ocean dusk",
+    "dimensions": [
+      1500,
+      1000
+    ],
+    "sha256": "35a6337acabef2fa027283c2343bd0b8a797760de606474f764fad92e5efe8ef",
+    "source": "https://npgallery.nps.gov/AssetDetail/cefdc897-899a-4776-93c2-56c580553332",
+    "asset": "https://npgallery.nps.gov/GetAsset/cefdc897-899a-4776-93c2-56c580553332/proxymdres.jpg",
+    "credit": "Anela Ramos Kopshever / National Park Service; source marks Public Domain"
+  },
+  {
+    "id": "peaches",
+    "file": "peaches.jpg",
+    "scene": "fuzzy fruit and small high-contrast berries",
+    "dimensions": [
+      2700,
+      1800
+    ],
+    "sha256": "1adf5fad224392677a09a726ee1e0ac38680ed126ae9b40b2f63f6117cab3d2a",
+    "source": "https://www.ars.usda.gov/oc/images/photos/featuredphoto/aug18/summerfruits/",
+    "asset": "https://www.ars.usda.gov/ARSUserFiles/oc/images/photos/300dpi/kesa/d3482-1.jpg",
+    "credit": "Peggy Greb / USDA ARS D3482-1; source marks Public Domain"
+  },
+  {
+    "id": "turtle",
+    "file": "turtle.jpg",
+    "scene": "the backlit silhouette and fine shell on a swimming turtle",
+    "dimensions": [
+      1792,
+      1196
+    ],
+    "sha256": "b1cd168830a3a158c4fbfb7d6c2d53eec891d33291b80e0a5c70b6235dbbcd5c",
+    "source": "https://www.noaa.gov/noaa-collections/photo-library/reef2576jpg",
+    "asset": "https://s3.amazonaws.com/s3-east-testmedia-noaa.woc.noaa.gov/dam/Photos/legacy/pl23_reef2576.jpg",
+    "credit": "NOAA Digital Photo Collection; Florida Keys National Marine Sanctuary Staff; source marks public domain collection"
+  },
+  {
+    "id": "volcano",
+    "file": "volcano.jpg",
+    "scene": "layered low-contrast landscape with fog and dark ridge",
+    "dimensions": [
+      220,
+      147
+    ],
+    "sha256": "54dec114351f2b5e2937689307edd69c219fe29c67d8b3d2bcc9914d754ae5d2",
+    "source": "https://www.usgs.gov/media/images/sunrise-mount-st-helens",
+    "asset": "https://d9-wret.s3.us-west-2.amazonaws.com/assets/palladium/production/s3fs-public/styles/medium/public/thumbnails/image/IMG_9847EDITED.jpg?itok=nffK7sRQ",
+    "credit": "USGS Office of Communications; source marks Public Domain"
+  }
+]

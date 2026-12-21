@@ -1,0 +1,11 @@
+'use strict';
+const assert=require('node:assert/strict');
+const {fitsChart,CHART_LIMITS,gridDimensions,largestGridWithinBoards}=require('../public/js/board-plan.js');
+assert.deepEqual(CHART_LIMITS,{w:256,h:4096,cells:262144});
+for(const [w,h] of [[1,1],[1,4096],[64,4096],[256,1024],[116,29],[29,116]])assert.equal(fitsChart(w,h),true);
+for(const [w,h] of [[0,1],[1,4097],[256,1025],[257,12],[48,4800],[1.2,3]])assert.equal(fitsChart(w,h),false);
+const slim=gridDimensions(12,1200,48);
+assert.equal(fitsChart(slim.gridW,slim.gridH),false);
+const normal=largestGridWithinBoards(1200,300,4,12,128,29);
+assert.equal(fitsChart(normal.gridW,normal.gridH),true);
+console.log('shared format envelope: legal long/wide and exact caps accepted; out-of-format geometry rejected before planning work');

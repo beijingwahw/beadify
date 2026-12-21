@@ -1,0 +1,16 @@
+'use strict';
+const assert=require('node:assert/strict');
+const {bound,controls}=require('../tools/signed-edge-capacity.js');
+const verified=controls();
+assert.equal(verified.controls,200);
+assert.equal(verified.tightBounds+verified.strictRelaxations,200);
+assert.ok(verified.tightBounds>0&&verified.strictRelaxations>0);
+assert.equal(verified.sharedOneMandatoryFailure,1);
+assert.equal(verified.couplingCounterexampleTrueFailures,1);
+assert.equal(verified.couplingRelaxationCertifiedFailures,0);
+const v=bound([[[0,2]],[[0,1]],[[0,3]]],[1,2,2,2]);
+assert.equal(v.local.length,0);
+assert.equal(v.uncovered,2);
+assert.equal(v.lower,1);
+assert.equal(v.witness.demand-v.witness.stock,2);
+console.log('signed-edge capacity: physical per-board Hall certificate, exact exhaustive controls and non-tight relaxed counterexample');

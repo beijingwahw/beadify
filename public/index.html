@@ -1,0 +1,1339 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Beadify · 拼豆图纸生成器</title>
+  <meta name="description" content="把照片转成拼豆图纸，获取品牌色号、用量与可打印的分板 PDF。支持在线逐行拼搭，在浏览器中完成转换。">
+  <meta name="theme-color" content="#1a1614">
+  <!--OG-->
+  <!-- ^ per-pattern share injection point (server.js replaces it with the
+       pattern's og:title/og:image). It must stay FIRST: scrapers resolve
+       duplicate og:* properties to the earliest occurrence, so the injected
+       pattern tags have to precede the static site-default cluster below.
+       og:*/twitter:* must be absolute URLs — crawlers do not resolve relative
+       ones (canonical origin per deploy/dns.md: https://doutu.design). -->
+  <meta property="og:title" content="Beadify · 拼豆图纸生成器">
+  <meta property="og:description" content="将任意图片转化为拼豆图纸：三种质量模式、多品牌色卡、库存匹配与采购清单。">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://doutu.design/">
+  <meta property="og:image" content="https://doutu.design/assets/og-default.png">
+  <!-- summary_large_image matches the 1200x630 og card (og:image:width/height
+       below); "summary" would crop it to a square tile. Share-page injection
+       (server.js) already emits summary_large_image — the static site-default
+       cluster must agree with it -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://doutu.design/assets/og-default.png">
+  <!-- static site-default OG/Twitter completion — everything below sits AFTER
+       the injection point on purpose: share pages inject their own
+       og:title/og:image (1200x630, lib/ogimage.js) into the placeholder above,
+       and scrapers resolve duplicate og:* properties to the EARLIEST match,
+       so per-pattern values keep winning over these site defaults -->
+  <meta property="og:site_name" content="Beadify 拼豆图纸">
+  <meta property="og:locale" content="zh_CN">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="拼豆图纸预览">
+  <meta name="twitter:title" content="Beadify · 拼豆图纸生成器">
+  <meta name="twitter:description" content="将任意图片转化为拼豆图纸：三种质量模式、多品牌色卡、库存匹配与采购清单。">
+  <!-- single canonical origin (deploy/dns.md: doutu.design): the OG injection
+       only rewrites the placeholder comment above and never touches this link -->
+  <link rel="canonical" href="https://doutu.design/">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <!-- iOS ignores manifest icons for Add-to-Home-Screen entirely — without an
+       explicit apple-touch-icon, every iOS version installs a screenshot tile;
+       apple-mobile-web-app-capable covers standalone mode on iOS <= 16.3 -->
+  <link rel="apple-touch-icon" href="assets/icon-512.png">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <!-- black-translucent pairs with the dark theme (content under the status
+       bar); title names the A2HS icon label independently of manifest name -->
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Beadify">
+  <!--modulepreload-start-->
+  <link rel="modulepreload" href="js/brands.js">
+  <link rel="modulepreload" href="js/colormath.js">
+  <link rel="modulepreload" href="js/advisor.js">
+  <link rel="modulepreload" href="js/pipeline.js">
+  <link rel="modulepreload" href="js/resample.js">
+  <link rel="modulepreload" href="js/physical.js">
+  <link rel="modulepreload" href="js/calibrate.js">
+  <link rel="modulepreload" href="js/observer.js">
+  <link rel="modulepreload" href="js/renderer.js">
+  <link rel="modulepreload" href="js/board-plan.js">
+  <link rel="modulepreload" href="js/cloud.js">
+  <link rel="modulepreload" href="js/colorscience.js">
+  <link rel="modulepreload" href="js/app-cloud.js">
+  <link rel="modulepreload" href="js/app-stock.js">
+  <link rel="modulepreload" href="js/app-shopping.js">
+  <link rel="modulepreload" href="js/app-assembly.js">
+  <link rel="modulepreload" href="js/app-assembly-supply.js">
+  <link rel="modulepreload" href="js/app-editor.js">
+  <link rel="modulepreload" href="js/app-cutout.js">
+  <link rel="modulepreload" href="js/app-silhouette.js">
+  <link rel="modulepreload" href="js/app-guarded-beads.js">
+  <link rel="modulepreload" href="js/app-photo-prep.js">
+  <link rel="modulepreload" href="js/app-advisor-sampling.js">
+  <link rel="modulepreload" href="js/photo-prep.js">
+  <link rel="modulepreload" href="js/cutout.js">
+  <link rel="modulepreload" href="js/photo-format.js">
+  <link rel="modulepreload" href="js/png-default-poster.js">
+  <link rel="modulepreload" href="js/jpeg-hdr-profile.js">
+  <link rel="modulepreload" href="js/exact-pixel-grid.js">
+  <link rel="modulepreload" href="js/app-export.js">
+  <link rel="modulepreload" href="js/app-portable.js">
+  <link rel="modulepreload" href="js/app-cell-edit.js">
+  <link rel="modulepreload" href="js/recent-chart.js">
+  <link rel="modulepreload" href="js/sw-register.js">
+  <link rel="modulepreload" href="js/shared.js">
+  <link rel="modulepreload" href="js/appearance.js">
+  <link rel="modulepreload" href="js/solver.js">
+  <link rel="modulepreload" href="js/hull.js">
+  <link rel="modulepreload" href="js/frontier.js">
+  <link rel="modulepreload" href="js/apex.js">
+  <link rel="modulepreload" href="js/perceptual.js">
+  <link rel="modulepreload" href="js/adaptive.js">
+  <link rel="modulepreload" href="js/vds.js">
+  <link rel="modulepreload" href="js/craft-clean.js">
+  <link rel="modulepreload" href="js/localdb.js">
+  <link rel="modulepreload" href="js/stock-capacity-bound.js">
+  <link rel="modulepreload" href="js/shoppingimage.js">
+  <link rel="modulepreload" href="js/pattern-color-keys.js">
+  <link rel="modulepreload" href="js/assembly-progress.js">
+  <link rel="modulepreload" href="js/assembly-supply.js">
+  <link rel="modulepreload" href="js/crop-geometry.js">
+  <link rel="modulepreload" href="js/silhouette-gate.js">
+  <link rel="modulepreload" href="js/guarded-beads-proof.js">
+  <link rel="modulepreload" href="js/guarded-beads.js">
+  <link rel="modulepreload" href="js/guarded-contours.js">
+  <link rel="modulepreload" href="js/contour-stencil-model.js">
+  <link rel="modulepreload" href="js/matte-rim.js">
+  <link rel="modulepreload" href="js/advisor-sampling-geometry.js">
+  <link rel="modulepreload" href="js/pdfwriter.js">
+  <link rel="modulepreload" href="js/cell-edit.js">
+  <link rel="modulepreload" href="js/compareimage.js">
+  <link rel="modulepreload" href="js/portable-chart.js">
+  <link rel="modulepreload" href="js/cardpaint.js">
+  <link rel="modulepreload" href="js/guarded-appearance.js">
+  <!--modulepreload-end-->
+  <!-- The module entry sits HERE in <head> (not at body end): module scripts
+       are implicitly deferred, so execution timing is identical — but head
+       placement starts its fetch at head-parse time with no versioned hint
+       that could ever diverge from this tag. -->
+  <!-- Capture explicit pastes and drops even while the workbench is downloading. -->
+  <script defer src="js/intake-shell.js?v=3da22936"></script>
+  <script type="module" src="js/app.js?v=3a66a360"></script>
+  <!-- Hints must be BARE (no ?v=): they have to hit the exact URLs the static
+       imports resolve to, or the browser would fetch every module twice. The
+       block is regenerated by tools/bump-version.js — do not edit by hand. -->
+  <!-- Web fonts are decorative (system fallbacks paint first) and SELF-HOSTED
+       (css/fonts.css + fonts/*.woff2 — no fonts.googleapis.com/gstatic, which
+       are unreachable from CN): the stylesheet is injected at app boot by
+       loadWebFonts() so it can never hold first render hostage. noscript keeps
+       it for JS-less visitors. -->
+  <noscript>
+    <link href="css/fonts.css" rel="stylesheet">
+  </noscript>
+  <!-- CSP: the server ships the policy as a response header (server.js —
+       self-only script/style origins, tightened server-side). This document
+       carries ZERO inline scripts, ZERO inline event handlers and ZERO
+       third-party script/style references; keep it that way when editing so
+       the header policy never needs an unsafe-inline escape hatch. -->
+  <!-- Preload the two LATIN variable subsets — the only ones first paint
+       touches (latin-ext/vietnamese stay lazy via unicode-range). ?v= is the
+       content hash of the woff2 bytes and versioned fonts are cached
+       immutable (lib/static.js): a font change rewrites the URL in fonts.css
+       AND here (test/fonts.test.js asserts the two stay in lockstep). RELATIVE
+       hrefs like every other shell asset (fonts.css itself says ../fonts/
+       because CSS URLs resolve against the sheet, not the document). -->
+  <link rel="preload" as="font" type="font/woff2" crossorigin href="fonts/fraunces-latin.woff2?v=7234ed86">
+  <link rel="preload" as="font" type="font/woff2" crossorigin href="fonts/spline-sans-latin.woff2?v=64513365">
+  <link rel="stylesheet" href="css/style.css?v=276eb84b">
+</head>
+<body>
+<!-- No-JS banner: pure CSS presentation (head noscript can only carry link/
+     meta) — without JS the full UI renders but every button is dead, so
+     visitors must be told WHY instead of meeting a silently broken page. -->
+<noscript>
+  <div class="noscript-banner">本应用需要 JavaScript 才能工作：生成图纸、画廊与导出都依赖浏览器脚本。请启用 JavaScript 后刷新页面。</div>
+</noscript>
+<div class="shell beginner-mode" id="shell">
+  <header class="topbar">
+    <div class="logo">
+      <div class="logo-mark" aria-hidden="true"></div>
+      <!-- logo suffix accent: a neutral <span>, not <em> — the colored "ify" is
+           branding, not stress emphasis (an <em> here announced emphasis the
+           content never had); style.css .logo-accent carries the visual only -->
+      <h1 class="logo-text">Bead<span class="logo-accent">ify</span></h1>
+    </div>
+    <div class="topbar-spacer"></div>
+    <button class="beginner-toggle" id="beginnerToggle" type="button" aria-controls="advancedSettings" aria-expanded="false">
+      <span class="beginner-toggle-label">高级设置</span>
+      <span class="beginner-toggle-track" aria-hidden="true"><span class="beginner-toggle-knob"></span></span>
+    </button>
+    <button class="btn btn-ghost portable-open" id="portableOpen" type="button" aria-haspopup="dialog" aria-controls="portableOverlay">图纸文件</button>
+    <div class="topbar-meta">
+      <span class="topbar-dot"></span>
+      <span class="topbar-meta-text">拼豆图纸生成器</span>
+    </div>
+  </header>
+
+  <div class="workspace">
+    <!-- Sidebar Controls -->
+    <aside class="sidebar" id="sidebar" aria-label="图纸设置">
+      <div class="panel-group">
+        <div class="panel-label">图片上传</div>
+        <div class="dropzone" id="dropzone" role="button" tabindex="0" aria-label="上传图片">
+          <div class="dropzone-icon" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg>
+          </div>
+          <div class="dropzone-title">拖拽图片到此处</div>
+          <div class="dropzone-sub">或点击选择文件 · 支持 PNG/JPG/WebP 等图片格式</div>
+        </div>
+        <div class="img-preview" id="imgPreview" hidden>
+          <div class="img-thumb-wrap"><img id="imgThumb" alt=""></div>
+          <div class="img-info">
+            <span id="imgName" class="img-name">—</span>
+            <span id="imgDims" class="img-dims">—</span>
+          </div>
+          <button class="img-remove" id="imgRemove" title="移除图片" aria-label="移除图片">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg>
+          </button>
+        </div>
+      </div>
+
+      <div class="panel-group column-settings">
+        <div class="panel-label">图纸尺寸 <span class="val" id="beadSizeLabel">48 列</span></div>
+        <div class="slider-row">
+          <input type="range" id="beadSize" min="12" max="128" value="48" step="1" aria-label="图纸列数">
+          <div class="slider-presets" id="beadPresets">
+            <button data-val="29" aria-label="设为 29 列">29</button>
+            <button data-val="48" class="active" aria-label="设为 48 列">48</button>
+            <button data-val="64" aria-label="设为 64 列">64</button>
+            <button data-val="96" aria-label="设为 96 列">96</button>
+          </div>
+        </div>
+        <div class="size-hint" id="sizeHint" hidden></div>
+        <div class="btn-row adv">
+          <button class="btn btn-ghost" id="scanBtn" title="自动扫描多种列数×质量组合，按区域还原度给出质量-成本权衡曲线与推荐配置">质量-成本顾问…</button>
+        </div>
+      </div>
+
+      <div class="panel-group sidebar-actions">
+        <div class="panel-label"><span class="sidebar-gallery-label">已有图纸</span><span class="sidebar-output-label">生成与保存</span></div>
+        <div class="btn-row">
+          <button class="btn btn-primary" id="generateBtn" disabled>
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 2 3 14h9l-1 8 10-12h-9l1-8z"/></svg>
+            <span>生成图纸</span>
+          </button>
+        </div>
+        <div class="btn-row">
+          <button class="btn btn-ghost" id="exportCsvBtn" disabled>导出色卡 CSV</button>
+        </div>
+        <div class="btn-row">
+          <button class="btn btn-ghost" id="printBtn" disabled>
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9V2h12v7M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2M6 14h12v8H6z"/></svg>
+            打印图纸
+          </button>
+        </div>
+        <div class="btn-row">
+          <button class="btn btn-ghost" id="saveCloudBtn" disabled>
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 10h-1.26A8 8 0 1 0 9 20h9a5 5 0 0 0 0-10z"/></svg>
+            公开发布
+          </button>
+          <button class="btn btn-ghost" id="saveLocalBtn" disabled>
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/><path d="M17 21v-5H7v5M7 3v5h5"/></svg>
+            存本地
+          </button>
+          <button class="btn btn-ghost" id="galleryBtn">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>
+            画廊
+          </button>
+        </div>
+      </div>
+
+      <section class="advanced-settings adv" id="advancedSettings" aria-label="高级设置">
+      <div class="panel-group adv">
+        <div class="panel-label">品牌色卡</div>
+        <div class="brand-grid" id="brandGrid"></div>
+        <div class="brand-hint">黄豆豆 / 小舞与 MARD 通用色号；优肯 M 系、漫漫升级为严格色号对照，无对应色号时退为近似对照</div>
+      </div>
+
+      <div class="panel-group adv">
+        <div class="panel-label">转换质量</div>
+        <!-- radiogroup/radio: the three quality modes are mutually exclusive —
+             radio semantics (aria-checked) beat the old button/aria-pressed
+             toggle reading. app.js keeps aria-checked in lockstep with .active
+             (Enter/Space activation already wired there). -->
+        <div class="mode-grid" id="modeGrid" role="radiogroup" aria-label="质量模式">
+          <div class="mode-card active" data-mode="perfect" role="radio" aria-checked="true" tabindex="0">
+            <div class="mode-icon perfect" aria-hidden="true"></div>
+            <div class="mode-info">
+              <div class="mode-name">精细复现</div>
+              <div class="mode-desc">适合照片细节和渐变 · 匹配后可细化图纸</div>
+            </div>
+            <div class="mode-check" aria-hidden="true"></div>
+          </div>
+          <div class="mode-card" data-mode="medium" role="radio" aria-checked="false" tabindex="-1">
+            <div class="mode-icon medium" aria-hidden="true"></div>
+            <div class="mode-info">
+              <div class="mode-name">均衡配色</div>
+              <div class="mode-desc">先匹配实物色号，不扩散颜色误差</div>
+            </div>
+            <div class="mode-check" aria-hidden="true"></div>
+          </div>
+          <div class="mode-card" data-mode="basic" role="radio" aria-checked="false" tabindex="-1">
+            <div class="mode-icon basic" aria-hidden="true"></div>
+            <div class="mode-info">
+              <div class="mode-name">基础呈现</div>
+              <div class="mode-desc">先用 RGB 直接匹配，适合色块分明的图</div>
+            </div>
+            <div class="mode-check" aria-hidden="true"></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="panel-group adv">
+        <div class="panel-label">色卡档位 <span class="val" id="tierLabel">96 色</span></div>
+        <div class="tier-grid" id="tierGrid"></div>
+        <div class="toggle-row spec-toggle" id="specToggleRow" role="button" tabindex="0" aria-pressed="true">
+          <div>
+            <div class="toggle-label">排除特殊材质色</div>
+            <div class="toggle-hint" id="specHint">夜光 / 珍珠 / 闪色不参与配色</div>
+          </div>
+          <div class="switch on" id="toggleNospec" aria-hidden="true"></div>
+        </div>
+      </div>
+
+      <div class="panel-group adv">
+        <div class="panel-label">限色数 <span class="val" id="maxColorsLabel">不限</span></div>
+        <div class="maxcolors-grid" id="maxColorsGrid"></div>
+        <div class="brand-hint">为当前图像智能挑选最优的 K 种豆色，从源头减少购豆种类</div>
+      </div>
+
+      <div class="panel-group adv">
+        <div class="panel-label">色差度量 <span class="val" id="metricLabel">Hellwig CAM</span></div>
+        <div class="metric-grid" id="metricGrid" role="group" aria-label="配色匹配色差度量"></div>
+        <div class="brand-hint">颜色匹配所用的感知色差模型；中等/完美档生效，基础档始终用最快的 RGB 匹配</div>
+      </div>
+
+      <div class="panel-group adv">
+        <div class="panel-label">重采样 <span class="val" id="resampleLabel">区域平均</span></div>
+        <div class="metric-grid" id="resampleGrid" role="group" aria-label="缩略重采样方式"></div>
+        <div class="brand-hint">区域平均（线性光）保留整体明暗；主导色保边缘细节；最近邻适合像素画源</div>
+      </div>
+
+      <div class="panel-group adv">
+        <div class="panel-label">抖动 <span class="val" id="ditherLabel">Floyd-Steinberg</span></div>
+        <div class="metric-grid" id="ditherGrid" role="group" aria-label="完美档抖动核"></div>
+        <div class="brand-hint">仅完美档生效：F-S 误差扩散 / 蓝噪声细颗粒 / Bayer 有序 / 关闭</div>
+      </div>
+
+      <div class="panel-group adv">
+        <div class="toggle-row spec-toggle" id="cleanToggleRow" role="button" tabindex="0" aria-pressed="false">
+          <div>
+            <div class="toggle-label">清理孤立单珠</div>
+            <div class="toggle-hint" id="cleanHint">把四周无同色邻接的孤立单珠并入邻近多数色，便于手工拼制</div>
+          </div>
+          <div class="switch" id="toggleClean" aria-hidden="true"></div>
+        </div>
+      </div>
+
+      <div class="panel-group adv">
+        <div class="panel-label">感知求解器 <span class="val">实验 · Worker 内迭代</span></div>
+        <div class="toggle-row spec-toggle" id="pelToggleRow" role="button" tabindex="0" aria-pressed="false">
+          <div>
+            <div class="toggle-label">PEL 感知能量标号</div>
+            <div class="toggle-hint">邻域协作 ICM：零均值低通反馈 + Oklab 平滑 + 孤岛罚，压制孤立单珠</div>
+          </div>
+          <div class="switch" id="togglePel" aria-hidden="true"></div>
+        </div>
+        <div class="toggle-row spec-toggle" id="repairToggleRow" role="button" tabindex="0" aria-pressed="false">
+          <div>
+            <div class="toggle-label">DPP 多尺度修复</div>
+            <div class="toggle-hint">在孤立/单珠集上串行坐标下降，增量残差直接最小化远观误差（严格单调）</div>
+          </div>
+          <div class="switch" id="toggleRepair" aria-hidden="true"></div>
+        </div>
+        <div class="toggle-row spec-toggle" id="feasToggleRow" role="button" tabindex="0" aria-pressed="false">
+          <div>
+            <div class="toggle-label">FEAS20 可行域约束</div>
+            <div class="toggle-hint">配合 DPP：候选色限制在局部色差 δ≤20 内，抑制远色杂点（需开启 DPP）</div>
+          </div>
+          <div class="switch" id="toggleFeas" aria-hidden="true"></div>
+        </div>
+        <div class="toggle-row spec-toggle" id="jpsToggleRow" role="button" tabindex="0" aria-pressed="false">
+          <div>
+            <div class="toggle-label">JPS 联合选色</div>
+            <div class="toggle-hint">配合限色：全色板 DPP 后按「删色代价」保留最不可替代的 K 色（λ=0）</div>
+          </div>
+          <div class="switch" id="toggleJps" aria-hidden="true"></div>
+        </div>
+        <div class="brand-hint">默认关闭以保持经典管线逐位一致；开启后在 Worker 内迭代求解，大图稍增耗时</div>
+      </div>
+
+      <div class="panel-group adv">
+        <div class="panel-label">表示层跃迁 <span class="val">实验 · 远观混色</span></div>
+        <div class="toggle-row spec-toggle" id="hullToggleRow" role="button" tabindex="0" aria-pressed="false">
+          <div>
+            <div class="toggle-label">凸包光学混色 HYB-GATE</div>
+            <div class="toggle-hint">4×4 块内两色面积配比（2×2 连通子片），低通等效色落入色板凸包；按残差−边缘门控只在平坦块混色，高频/硬边保留逐珠细节</div>
+          </div>
+          <div class="switch" id="toggleHull" aria-hidden="true"></div>
+        </div>
+        <div class="brand-hint">仅 ≥1m 远观装饰画受益；近观呈规则色点图案（未做真人验证）。远色珠总量约 3×、逐珠色差 +15%、结构保真仍逊于逐珠版。默认线性光混色模型；高频/细线/文字图建议关闭</div>
+      </div>
+
+      <div class="panel-group adv">
+        <div class="panel-label">感知金标准 <span class="val">实验 · 冠军采样</span></div>
+        <div class="toggle-row spec-toggle" id="crownToggleRow" role="button" tabindex="0" aria-pressed="true">
+          <div>
+            <div class="toggle-label">冠军采样 CROWN</div>
+            <div class="toggle-hint">逐格色差代理在感知上无效（眼睛对整图低通积分）。以 CSF 加权多尺度 ΔE2000 金标准为准，池化四种抖动核＋当前配置并逐一 APEX 放大，输出金标准最小者——对每个入池家族构造性不劣</div>
+          </div>
+          <div class="switch" id="toggleCrown" aria-hidden="true"></div>
+        </div>
+        <div class="brand-hint">产品默认开启（管线 API 仍默认关闭、直接调用逐位一致）；Worker 内多跑 4 个抖动族＋APEX 放大，耗时约数倍，大图明显。抖动核家族差异仅完美档生效（中/低档池化退化为当前配置＋APEX 放大）</div>
+      </div>
+
+      <div class="panel-group adv">
+        <div class="panel-label">区域自适应 <span class="val">实验 · 逐区选优</span></div>
+        <div class="toggle-row spec-toggle" id="adaptiveToggleRow" role="button" tabindex="0" aria-pressed="true">
+          <div>
+            <div class="toggle-label">区域自适应采样 ADAPTIVE</div>
+            <div class="toggle-hint">单一采样器不可能处处最优：平坦区宜点采样、混色/渐变区宜空间抖动。按 8×8 对齐瓦片分区，逐区实测 CSF 多尺度 ΔE2000 冠冕并自动选择该区最优族（测量驱动，非手工规则）——每区域不劣于任何候选族按构造精确成立</div>
+          </div>
+          <div class="switch" id="toggleAdaptive" aria-hidden="true"></div>
+        </div>
+        <div class="brand-hint">产品默认开启（与冠军采样同开）；共享抖动族池（不重复跑族），合成网格再入冠军池兼得全局支配。逐区取冠冕最优族（平局偏好全局冠冕族）；可选迟滞阈值抑制近乎持平的噪声翻转</div>
+      </div>
+
+      <div class="panel-group adv">
+        <div class="panel-label">物理正向模型 <span class="val">实验 · 所见即所得</span></div>
+        <div class="toggle-row spec-toggle" id="physToggleRow" role="button" tabindex="0" aria-pressed="true">
+          <div>
+            <div class="toggle-label">成品预补偿 PHYS</div>
+            <div class="toggle-hint">珠子是带孔的圆片而非纯色方块：圆盘覆盖 ~66-75%、孔洞遮光、缝隙露底——远观有效色系统性偏暗偏灰（印刷学的「网点增大」）。匹配/抖动/求解器/金标准全部改在「成品实际观感」空间进行，选豆自动预补偿，让<b>熨烫后的实物</b>贴近照片而非理想化平面图</div>
+          </div>
+          <div class="switch" id="togglePhys" aria-hidden="true"></div>
+        </div>
+        <div class="brand-hint">产品默认开启（管线 API 默认关闭、直接调用逐位一致）；几何参数为标称近似（5mm 标准/2.6mm 迷你/未熨烫预设可经管线选项调整），补偿方向对参数扰动稳健、幅度未做真人验证；评分/热力图/质量-成本扫描同步切换到成品空间</div>
+        <!-- per-result forward-model report (app.js _renderPhysReport): the
+             geometry the CURRENT grid was pre-compensated with + the medium
+             bias of the live palette in that preset. Hidden until a phys-built
+             result lands; content is assembled from internal numbers only. -->
+        <div class="phys-report" id="physReport" hidden></div>
+        <!-- photometric calibration (rounds 29-30, app.js CAL block): swap the
+             NOMINAL geometry for a photo-MEASURED forward model of the user's
+             own beads — build the chart, finish it (ironed or not), photograph
+             it on white paper, fit. Round 30: full-palette chart = per-color
+             measured table (no parametric family left), tone curve γ and the
+             illumination field measured from the same photo. Visible only
+             while the phys toggle is on. -->
+        <div class="calib-box" id="calibBox" hidden>
+          <div class="calib-title">照片标定 <span class="val">实验 · 逐色实测</span></div>
+          <div class="calib-steps">① 生成标定图 → ② 用你的豆拼好并熨烫/固定 → ③ 放在白纸上俯拍（四边留纸边）→ ④ 上传照片拟合</div>
+          <div class="calib-chart-row" id="calibChartRow">
+            <label class="cc-opt"><input type="radio" name="calibChart" id="calibChartFull" value="full" checked>全色（逐色实测，推荐）</label>
+            <label class="cc-opt"><input type="radio" name="calibChart" id="calibChartQuick" value="quick">快速 6×6（仅仿射）</label>
+            <span class="calib-chart-info" id="calibChartInfo"></span>
+          </div>
+          <div class="btn-row">
+            <button class="btn btn-ghost" id="calibSwatchBtn" type="button">① 生成标定图</button>
+            <button class="btn btn-ghost" id="calibPhotoBtn" type="button">④ 上传标定照片…</button>
+            <input type="file" id="calibFile" accept="image/*" hidden>
+          </div>
+          <div class="calib-ref-row"><label for="calibRef">参照物反光率</label>
+            <select id="calibRef">
+              <option value="0.85" selected>普通打印纸（≈0.85）</option>
+              <option value="0.92">高白卡纸（≈0.92）</option>
+              <option value="0.18">18% 灰卡（0.18）</option>
+            </select>
+          </div>
+          <div class="calib-out" id="calibOut" hidden></div>
+          <div class="btn-row" id="calibApplyRow" hidden>
+            <button class="btn" id="calibApplyBtn" type="button">应用为已标定预设</button>
+            <button class="btn btn-ghost" id="calibDiscardBtn" type="button">放弃</button>
+          </div>
+          <div class="btn-row" id="calibActiveRow" hidden>
+            <button class="btn btn-ghost" id="calibClearBtn" type="button">清除标定</button>
+          </div>
+          <div class="calib-note">标定把「补偿幅度」从标称几何换成你手上豆子的实测值（熨烫/未熨各标各的）；<b>全色图</b>更进一步：每个色板色的成品观感都逐色直测（印刷业 IT8 表征靶的思路），色调响应 γ 与光照不均也从同一张照片实测校正——不再有参数族假设。平面模型在拟合族内可检验，逐色相对仿射的偏差如实报告。数学上仅有标定图照片无法分辨整体明暗（尺度不可辨识），故需已知反光率的参照物（白纸/灰卡）入镜锚定；纸的标称反光率偏差 ±6% 内单调传递（全色模式下传递给整张表）。</div>
+        </div>
+        <!-- CSF observer model (round 31, app.js VIS block): the eye side.
+             The human observer is a channel-separated FILTER, not an averager
+             — chromatic CSFs die ~8 cyc/deg, luminance reaches ~50. The bead
+             grid's frequency depends on viewing distance: adjacent-bead color
+             blending is a DISTANCE statement with a computable critical
+             distance. Panel: distance + bead pitch → critical distances +
+             this pattern's CSF-weighted error per opponent channel. -->
+        <div class="vis-box" id="visBox" hidden>
+          <div class="calib-title">观视者模型 VIS <span class="val">实验 · 眼侧 CSF</span></div>
+          <div class="vis-ctrl-row">
+            <label>观视距离
+              <select id="visDist">
+                <option value="300">0.3 m（手持）</option>
+                <option value="500">0.5 m（桌上）</option>
+                <option value="1000" selected>1 m（近观）</option>
+                <option value="1500">1.5 m</option>
+                <option value="2300">2.3 m</option>
+                <option value="4600">4.6 m</option>
+                <option value="6500">6.5 m（远墙）</option>
+              </select>
+            </label>
+            <label>豆距
+              <select id="visPitch">
+                <option value="5" selected>标准 5 mm</option>
+                <option value="2.6">迷你 2.6 mm</option>
+              </select>
+            </label>
+          </div>
+          <!-- round 32 · VDS: the observer stops being only a judge. With the
+               distance/pitch above, generation itself descends the CSF-weighted
+               energy (closed-form swap costs, monotone) — model-based
+               halftoning transplanted to beads, distance-parameterized. -->
+          <div class="toggle-row spec-toggle" id="vdsToggleRow" role="button" tabindex="0" aria-pressed="false">
+            <div>
+              <div class="toggle-label">观视距离精修 VDS</div>
+              <div class="toggle-hint">生成时按上面选定的观视距离/豆距，直接最小化「观视者能量」（每次换珠有闭式精确代价，单调不增；半色调学 DBS 的拼豆移植）：远场守护三通道均值与亮度保真、近场回到局部精确匹配。改距离后需重新生成才生效</div>
+            </div>
+            <div class="switch" id="toggleVds" aria-hidden="true"></div>
+          </div>
+          <div class="calib-out" id="visOut" hidden></div>
+          <div class="calib-note">人眼是「分通道的滤波器」而非「平均器」：红绿对比灵敏度约 8 周/度截止、蓝黄更早（~5-6），亮度延伸到 ~50——相邻豆的颜色混融因此是<b>距离命题</b>（有可计算的临界距离），不是天然成立。CSF 常数为标准观察者文献拟合（明视觉），增益归一、只做相对可见度预测，不宣称绝对 JND 标定；未做真人验证（与 28-30 号同一边界，现已附可测量协议）。开启 VDS 后求解目标继承同一模型（含其全部边界）；单换坐标下降存在「颗粒局部极小」，成对换珠（DBS pair moves）为后续工作。</div>
+        </div>
+      </div>
+
+      <div class="panel-group adv">
+        <div class="panel-label">库存匹配</div>
+        <div class="toggle-row spec-toggle" id="stockToggleRow" role="button" tabindex="0" aria-pressed="false">
+          <div>
+            <div class="toggle-label">优先使用已有豆子</div>
+            <div class="toggle-hint" id="stockHint">录入各品牌持有量；即使库存不足，也可以预览图纸</div>
+          </div>
+          <div class="switch" id="toggleUseStock" aria-hidden="true"></div>
+        </div>
+        <div class="btn-row">
+          <button class="btn btn-ghost" id="stockOpenBtn">录入豆子库存…</button>
+          <button class="btn btn-ghost" id="shoppingBtn" title="按当前图纸反算还需购买哪些豆">采购清单…</button>
+        </div>
+      </div>
+
+      <div class="panel-group adv">
+        <div class="panel-label">豆子渲染大小 <span class="val" id="cellSizeLabel">14 px</span></div>
+        <div class="slider-row">
+          <input type="range" id="cellSize" min="6" max="32" value="14" step="1" aria-label="豆子大小">
+        </div>
+      </div>
+
+      <div class="panel-group adv">
+        <div class="panel-label">显示选项</div>
+        <div class="toggle-row" data-toggle="grid" role="button" tabindex="0" aria-pressed="true">
+          <div>
+            <div class="toggle-label">网格线</div>
+            <div class="toggle-hint">每 5 格加粗，辅助计数</div>
+          </div>
+          <div class="switch on" id="toggleGrid" aria-hidden="true"></div>
+        </div>
+        <div class="toggle-row" data-toggle="ruler" role="button" tabindex="0" aria-pressed="false">
+          <div>
+            <div class="toggle-label">坐标标尺</div>
+            <div class="toggle-hint">行列编号刻度</div>
+          </div>
+          <div class="switch" id="toggleRuler" aria-hidden="true"></div>
+        </div>
+        <div class="toggle-row" data-toggle="board" role="button" tabindex="0" aria-pressed="true">
+          <div>
+            <div class="toggle-label">拼豆板分组</div>
+            <div class="toggle-hint">每 29 × 29 格划分一板</div>
+          </div>
+          <div class="switch on" id="toggleBoard" aria-hidden="true"></div>
+        </div>
+        <div class="toggle-row" data-toggle="real" role="button" tabindex="0" aria-pressed="false">
+          <div>
+            <div class="toggle-label">真实质感预览</div>
+            <div class="toggle-hint">珠孔与拼板底色入画：预览即成品远观的近似观感（纯显示层，图纸/导出/拼搭不变）</div>
+          </div>
+          <div class="switch" id="toggleReal" aria-hidden="true"></div>
+        </div>
+      </div>
+
+      <div class="kbd-hints adv">
+        <div class="kbd-hint"><kbd>G</kbd> 网格</div>
+        <div class="kbd-hint"><kbd>R</kbd> 标尺</div>
+        <div class="kbd-hint"><kbd>±</kbd> 缩放</div>
+        <div class="kbd-hint"><kbd>0</kbd> 适应</div>
+        <div class="kbd-hint"><kbd>T</kbd> 旋转</div>
+        <div class="kbd-hint"><kbd>Space</kbd> 重新生成</div>
+      </div>
+      </section>
+    </aside>
+
+    <!-- Canvas Area -->
+    <main class="canvas-area" id="canvasArea">
+      <div class="workbench-header">
+        <div class="canvas-toolbar">
+          <div class="tb-info">
+            <span class="pill" id="gridPill" title="图纸尺寸">— × —</span>
+            <span class="pill" id="colorPill" title="颜色数">0 色</span>
+            <span class="pill" id="beadPill" title="总豆数">0 豆</span>
+            <span class="pill" id="boardPill" title="按 29 × 29 格/板计算" hidden>0 板</span>
+          </div>
+          <div class="tb-spacer"></div>
+          <div class="zoom-ctrl">
+            <button class="zoom-btn" id="zoomOut" title="缩小" aria-label="缩小">−</button>
+            <span class="zoom-display" id="zoomDisplay">100%</span>
+            <button class="zoom-btn" id="zoomIn" title="放大" aria-label="放大">+</button>
+            <button class="zoom-btn" id="zoomFit" title="适应窗口" aria-label="适应窗口">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8V3h5M21 8V3h-5M3 16v5h5M21 16v5h-5"/></svg>
+            </button>
+          </div>
+          <details class="diagram-tools" id="diagramTools">
+            <summary id="diagramToolsSummary">图纸工具</summary>
+            <div class="diagram-tool-panel" role="group" aria-label="可选图纸工具">
+              <button class="btn btn-ghost diagram-tool" id="heatBtn" title="偏差热力图：红色越深表示该豆与原图色差（ΔE）越大" aria-label="偏差热力图" aria-pressed="false">
+                <svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4v10.54a4 4 0 1 1-4 0V4a2 2 0 0 1 4 0Z"/></svg>
+                <span>偏差热力图</span>
+              </button>
+              <button class="btn btn-ghost diagram-tool" id="cellEditBtn" type="button" aria-label="修正一格" title="修正一格" aria-haspopup="dialog" aria-controls="cellEditOverlay" disabled>
+                <svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><path d="m13.5 6.5 4 4M4 20l4.5-1 11-11a2.8 2.8 0 0 0-4-4l-11 11L4 20Z"/></svg>
+                <span>修正一格</span>
+              </button>
+              <button class="btn btn-ghost diagram-tool" id="rotateBtn" title="旋转显示 90°（横屏查看图纸，导出方向不变）" aria-label="旋转预览 90 度" aria-pressed="false">
+                <svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M23 4v6h-6"/><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/></svg>
+                <span>旋转预览</span>
+              </button>
+            </div>
+          </details>
+        </div>
+        <div class="result-actions" id="resultActions" role="group" aria-label="图纸快捷操作" hidden>
+          <button class="btn btn-primary" id="assemblyBtn" disabled title="全屏逐行引导拼搭，记住进度">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16M4 12h10M4 18h7"/><path d="M17 15l4 3-4 3"/></svg>
+              引导拼搭
+            </button>
+          <button class="btn btn-ghost" type="button" id="sourceCompareBtn" aria-haspopup="dialog" aria-controls="sourceCompareOverlay" hidden>对照原图</button>
+          <div class="paper-button-pair">
+            <button class="btn btn-ghost" id="boardsPdfBtn" disabled title="按 29×29 拼豆板分页导出矢量 PDF，格内编号与品牌色号图例对应">
+              分板 PDF
+            </button>
+            <button class="btn btn-ghost paper-more" id="paperOptionsBtn" type="button" aria-label="纸本选项" aria-controls="paperOverlay" aria-haspopup="dialog" title="纸本选项：黑白省墨或按实物孔距打印" disabled>⋯</button>
+          </div>
+          <button class="btn btn-ghost" id="exportPngBtn" data-output-label-overlay aria-label="导出 PNG" disabled><span class="png-label-idle" aria-hidden="true">导出 PNG</span><span class="png-label-pending" aria-hidden="true">导出中</span></button>
+        </div>
+      </div>
+      <p id="sourceResultNotice" class="source-result-notice" role="status" hidden>照片已调整。下方仍是上次图纸，重新生成后可再对照。</p>
+      <div id="sessionDraftNotice" class="source-result-notice stock-fit" hidden>
+        <span>上张未保存图纸暂存在此标签页</span>
+        <button id="sessionDraftRestore" type="button" class="btn btn-ghost" title="恢复图纸，不包含原照片">恢复图纸</button>
+      </div>
+      <div role="status" aria-atomic="true"><p id="sourceBuildFeedback" class="source-result-notice" hidden></p></div>
+      <!-- role="img" (same treatment as cropCanvas/asmCanvas): without it the
+           canvas element's aria-label is exposed inconsistently by AT -->
+      <!-- text alternative for the canvas: app.js fills #canvasSummary with a
+           size/color-count digest so screen readers get the pattern's gist
+           without entering the role=application pan surface -->
+      <div id="stockFit" class="source-result-notice stock-fit" hidden>
+        <span id="stockFitSummary" role="status" aria-atomic="true"></span>
+        <button id="stockFitDetails" class="btn btn-ghost" type="button" aria-haspopup="dialog" aria-controls="shoppingOverlay">看用量清单</button>
+      </div>
+      <span id="canvasSummary" class="sr-only" role="status"></span>
+      <div class="canvas-scroll" id="canvasScroll">
+        <div class="canvas-stage" id="canvasStage">
+          <div class="canvas-wrap" id="canvasWrap" hidden tabindex="0" role="application" aria-label="拼豆图纸画布，可拖拽平移、滚轮缩放，方向键平移">
+            <canvas id="beadCanvas" role="img" aria-label="拼豆图纸"></canvas>
+          </div>
+        </div>
+        <div class="empty-state" id="emptyState">
+          <section class="start-card" id="startCard" aria-labelledby="startTitle">
+            <div class="start-copy">
+              <div class="start-kicker">BEADIFY STUDIO <span>拼豆工作台</span></div>
+              <h2 id="startTitle">把照片变成<span>拼豆图纸</span></h2>
+              <p>从一张照片开始。得到每颗豆子的色号、用量和可打印的分板图纸。</p>
+              <div class="start-actions">
+                <label class="btn btn-primary intake-label" id="esUpload" for="fileInput">
+                  <span aria-hidden="true">选择照片</span>
+                  <input class="sr-only" type="file" id="fileInput" accept="image/*" aria-label="选择照片" required>
+                </label>
+                <button class="btn btn-ghost" type="button" id="esSample" disabled>试试示例</button>
+                <button class="btn btn-ghost" type="button" id="esRestore" hidden>恢复上次图纸</button>
+              </div>
+              <p class="start-hint">也可拖拽或粘贴图片 · 原图留在浏览器</p>
+              <p class="start-hint cold-intake-status" id="coldIntakeStatus" role="status">已接收照片，工作台正在加载。</p>
+            </div>
+            <div class="start-demo">
+              <div class="demo-pair">
+                <figure>
+                  <img src="assets/sample-earth.jpg" width="384" height="384" alt="从太空拍摄的地球">
+                  <figcaption>示例照片</figcaption>
+                </figure>
+                <span class="demo-arrow" aria-hidden="true">→</span>
+                <figure>
+                  <img src="assets/sample-earth-pattern.webp" width="288" height="288" alt="由地球照片生成的拼豆预览">
+                  <figcaption>拼豆预览</figcaption>
+                </figure>
+              </div>
+              <p class="demo-credit">照片：<a href="https://science.nasa.gov/resource/the-blue-marble/" target="_blank" rel="noopener noreferrer">NASA / 阿波罗 17 号</a></p>
+            </div>
+            <ol class="start-steps" aria-label="制作步骤">
+              <li><b>01</b> 选照片</li><li><b>02</b> 生成图纸</li><li><b>03</b> 导出或开始拼搭</li>
+            </ol>
+          </section>
+          <section class="source-ready" id="sourceReady" aria-labelledby="sourceReadyTitle" hidden>
+            <div class="source-ready-identity">
+              <img id="sourceReadyImage" alt="">
+              <div class="source-ready-text">
+                <div class="start-kicker">02 <span>准备图纸</span></div>
+                <h2 id="sourceReadyTitle" tabindex="-1">照片已就绪</h2>
+                <p class="source-ready-meta" id="sourceReadyMeta"><span id="sourceReadyName"></span> <span id="sourceReadyDims"></span></p>
+                <p class="source-ready-meta" id="sourceReadyHdr" role="status" hidden></p>
+              </div>
+            </div>
+            <div class="source-ready-plan">
+              <div class="board-preflight">
+                <div class="board-preflight-head">
+                  <h3>按拼板数量选尺寸</h3>
+                  <span>按 29 × 29 格/板计算</span>
+                </div>
+                <div class="board-plan-pills" role="group" aria-label="拼板上限" id="boardPlanChoices">
+                  <button type="button" class="btn btn-ghost" data-budget="1" aria-pressed="false">最多 1 板</button>
+                  <button type="button" class="btn btn-ghost" data-budget="4" aria-pressed="false">最多 4 板</button>
+                  <button type="button" class="btn btn-ghost" data-budget="9" aria-pressed="false">最多 9 板</button>
+                </div>
+                <p class="board-plan-summary" id="boardPlanSummary" role="status"></p>
+                <button class="btn btn-ghost pixel-grid-choice" id="pixelGridChoice" type="button" aria-pressed="false"
+                  title="按图中重复的方格选择尺寸，不改变配色" hidden>按原像素格</button>
+              </div>
+              <div class="start-actions source-ready-actions">
+                <button class="btn btn-primary" type="button" id="esGenerate">生成图纸</button>
+                <button class="btn btn-ghost" type="button" id="esCrop">裁剪或旋转</button>
+                <button class="btn btn-ghost" type="button" id="esReplace">换一张</button>
+              </div>
+              <details class="source-extra" id="sourceExtra">
+                <summary id="sourceExtraSummary">更多照片工具 <span id="sourceExtraActive" class="source-extra-active" hidden>已调整</span></summary>
+                <div class="start-actions">
+                  <button class="btn btn-ghost" type="button" id="esCutout" aria-haspopup="dialog" aria-controls="cutoutOverlay">背景留空</button>
+                  <button class="btn btn-ghost" type="button" id="esRestoreBackground" hidden>恢复背景</button>
+                  <button class="btn btn-ghost craft-option" type="button" id="esCraft" aria-pressed="false" aria-describedby="esCraftHint">保轮廓，少孤珠</button>
+                </div>
+                <p class="craft-option-hint" id="esCraftHint">可选：少放零碎单珠，尽量保留细小标记。</p>
+              </details>
+            </div>
+          </section>
+        </div>
+        <div class="hover-tip" id="hoverTip" hidden>
+          <span class="ht-swatch" id="htSwatch"></span>
+          <span class="ht-name" id="htName">—</span>
+          <span class="ht-code" id="htCode">—</span>
+          <span class="ht-conv" id="htConv" hidden></span>
+        </div>
+      </div>
+      <div class="loader-overlay" id="loader" role="status" aria-live="polite">
+        <div class="spinner" aria-hidden="true"></div>
+        <div class="loader-caption"><span class="loader-text" id="loaderText">正在生成拼豆图纸…</span><span id="loaderPercent" aria-hidden="true" hidden></span></div>
+        <div class="loader-bar-track"><div class="loader-bar" id="loaderBar"></div></div>
+        <button type="button" class="btn btn-ghost photo-prep-cancel" id="photoPrepCancel" hidden>取消这次生成</button>
+      </div>
+    </main>
+
+    <!-- Palette Panel -->
+    <aside class="palette-panel" id="palettePanel" aria-label="色卡与统计">
+      <div class="palette-head">
+        <h2>色卡清单</h2>
+        <div class="sub">所需拼豆颜色与用量统计</div>
+        <div class="palette-stats">
+          <div class="stat-chip">
+            <div class="num" id="statColors">0</div>
+            <div class="lbl">颜色数</div>
+          </div>
+          <div class="stat-chip">
+            <div class="num" id="statBeads">0</div>
+            <div class="lbl">总豆数</div>
+          </div>
+          <div class="stat-chip physical-overview" title="同一块拼板内，上下左右都没有同色邻珠">
+            <div class="num" id="statSingles">—</div>
+            <div class="lbl">板内孤珠</div>
+          </div>
+          <div class="stat-chip adv" title="区域配色分由估算色差换算，不代表实物或百分比">
+            <div class="num" id="statScore">—</div>
+            <div class="lbl">配色分</div>
+          </div>
+        </div>
+        <div class="quality-hint" id="qualityHint" hidden></div>
+        <div class="conv-row">
+          <button id="convSelect" class="conv-select" aria-haspopup="dialog" aria-controls="convOverlay" aria-expanded="false">
+            <span class="cv-cur" id="convCur">色号对照：不显示</span>
+            <svg class="cv-caret" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+          </button>
+          <button class="btn btn-ghost conv-table-btn" id="convTableBtn" title="打开品牌色号对照表">对照表</button>
+        </div>
+        <button class="btn btn-ghost undo-btn" id="undoBtn" disabled>↶ 撤销编辑</button>
+      </div>
+      <div class="palette-list" id="paletteList">
+        <div class="palette-empty">生成图纸后显示色卡</div>
+      </div>
+      <div class="simplify-box" id="simplifyBox" hidden></div>
+    </aside>
+  </div>
+
+  <!-- Mobile only (≤780px): the two side panels become off-canvas drawers,
+       opened from this thumb-reachable bottom bar. Hidden on desktop via CSS.
+       The scrim stays aria-hidden on purpose: it is a mouse/touch-only dismiss
+       surface — keyboard users get the SAME close path via a global Escape
+       handler in app.js (window keydown → closes the topmost drawer/overlay;
+       verified in this round), so hiding it from AT costs nothing. -->
+  <div class="drawer-scrim" id="drawerScrim" aria-hidden="true"></div>
+  <nav class="mobile-bar" aria-label="手机端快捷操作">
+    <button class="mb-btn" id="mbControls" aria-expanded="false" aria-controls="sidebar" title="打开制作面板">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 6h10M18 6h2M4 12h2M10 12h10M4 18h7M15 18h5"/><circle cx="16" cy="6" r="2"/><circle cx="8" cy="12" r="2"/><circle cx="13" cy="18" r="2"/></svg>
+      <span>制作设置</span>
+    </button>
+    <label class="mb-btn mb-gen" id="mbNativeIntake" for="fileInput" aria-hidden="true">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 2 3 14h9l-1 8 10-12h-9l1-8z"/></svg>
+      <span>选择照片</span>
+    </label>
+    <button class="mb-btn mb-gen" id="mbGenerate" hidden>
+      <svg class="mb-generate-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 2 3 14h9l-1 8 10-12h-9l1-8z"/></svg>
+      <svg class="mb-crop-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3v14h14M3 7h14v14"/></svg>
+      <span>选择照片</span>
+    </button>
+    <button class="mb-btn" id="mbPalette" aria-expanded="false" aria-controls="palettePanel" title="打开色卡清单">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2a10 10 0 0 0 0 20 2 2 0 0 0 1.6-.8 1.7 1.7 0 0 0 .3-1.9 1.9 1.9 0 0 1 1.7-2.8H18a4 4 0 0 0 4-4C22 6.5 17.5 2 12 2Z"/><circle cx="7.5" cy="11.5" r="1" fill="currentColor"/><circle cx="10.5" cy="7.5" r="1" fill="currentColor"/><circle cx="15" cy="7.5" r="1" fill="currentColor"/></svg>
+      <span>色卡</span>
+    </button>
+  </nav>
+</div>
+<!-- Site footer: slim identity + ICP filing strip. The filing number is a
+     regulatory must-show for this deploy's origin and must link to the MIIT
+     registry (beian.miit.gov.cn) — see the layout notes in style.css for why
+     it sits in normal flow instead of fixed. -->
+<footer class="site-footer">
+  <span class="sf-brand">© 2026 Beadify · 拼豆图纸生成器</span>
+  <a class="sf-icp" href="https://beian.miit.gov.cn/" target="_blank" rel="noopener noreferrer"
+     title="工业和信息化部 ICP/IP 地址/域名信息备案管理系统">陕ICP备2026031715号</a>
+</footer>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<!-- Non-destructive background preview on the selected local photo -->
+<div class="modal-overlay" id="cutoutOverlay" role="dialog" aria-modal="true" aria-labelledby="cutoutTitle" hidden>
+  <div class="modal cutout-modal">
+    <div class="modal-head">
+      <h2 id="cutoutTitle">背景留空</h2>
+      <button class="modal-close" type="button" id="cutoutClose" aria-label="关闭">&times;</button>
+    </div>
+    <div class="modal-body">
+      <div class="cutout-preview">
+        <canvas id="cutoutCanvas" tabindex="0" role="application" aria-label="点选边缘背景；用方向键移动、回车预览"></canvas>
+      </div>
+      <p id="cutoutInfo" class="cutout-status" role="status"></p>
+      <div class="cutout-controls">
+        <button class="btn btn-ghost" type="button" id="cutoutAuto">从四角试选</button>
+        <label for="cutoutTolerance">相似范围 <span id="cutoutToleranceLabel">14</span></label>
+        <input type="range" id="cutoutTolerance" min="4" max="32" value="14" step="2">
+      </div>
+    </div>
+    <div class="modal-foot">
+      <button class="btn btn-ghost" type="button" id="cutoutCancel">取消</button>
+      <button class="btn btn-primary" type="button" id="cutoutApply" disabled>应用留空</button>
+    </div>
+  </div>
+</div>
+
+<!-- Original/pattern comparison (local photo only) -->
+<div class="modal-overlay" id="sourceCompareOverlay" role="dialog" aria-modal="true" aria-labelledby="sourceCompareTitle" hidden>
+  <div class="modal source-compare-modal">
+    <div class="modal-head">
+      <h2 id="sourceCompareTitle">对照原图</h2>
+      <button class="modal-close" type="button" id="sourceCompareClose" aria-label="关闭">&times;</button>
+    </div>
+    <div class="modal-body">
+      <div class="source-compare-pair" id="sourceComparePair">
+        <figure>
+          <figcaption>用于生成的照片</figcaption>
+          <canvas id="sourceCompareImage" role="img" aria-label="用于生成图纸的照片"></canvas>
+        </figure>
+        <figure>
+          <figcaption id="sourceComparePatternCaption">当前拼豆配色</figcaption>
+          <canvas id="sourceComparePattern" role="img" aria-label="当前拼豆配色"></canvas>
+        </figure>
+      </div>
+      <div id="sourceViewControls" class="source-view-controls" hidden>
+        <button class="btn btn-ghost source-view-open" type="button" id="sourceViewOpen" aria-controls="sourceComparePair">放大看细节</button>
+        <div id="sourceViewChoices" class="source-view-choices" role="group" aria-label="对照显示方式" hidden>
+          <button class="btn btn-ghost" type="button" id="sourceViewPair" aria-controls="sourceComparePair">并排</button>
+          <button class="btn btn-ghost" type="button" id="sourceViewPhoto" aria-controls="sourceComparePair" aria-pressed="false">照片</button>
+          <button class="btn btn-ghost" type="button" id="sourceViewChart" aria-controls="sourceComparePair" aria-pressed="false">图纸</button>
+        </div>
+      </div>
+      <p id="sourceCompareMetrics" class="source-compare-metrics"></p>
+      <p class="source-compare-note">色差按缩小后的照片估算，不代表实体成品。孤珠按单板统计。</p>
+      <details class="source-extra guard-panel" id="guardPanel" hidden>
+        <summary id="guardSummary">用量不变，整理图纸 <span class="guard-tag">试用</span></summary>
+        <div class="guard-panel-body">
+          <p id="guardStatus" role="status"></p>
+          <div class="guard-check-actions">
+            <button class="btn btn-ghost" id="guardCheck" type="button">整理孤珠</button>
+            <button class="btn btn-ghost" id="guardContourCheck" type="button" hidden>检查明暗轮廓</button>
+          </div>
+          <div class="silhouette-actions" id="guardActions" hidden>
+            <label class="stk-opt"><input type="checkbox" id="guardMark"> 标出移动</label>
+            <button class="btn btn-ghost" id="guardCancel" type="button">保留原图纸</button>
+            <button class="btn btn-primary" id="guardApply" type="button">应用整理</button>
+          </div>
+        </div>
+      </details>
+      <section class="silhouette-panel" id="silhouettePanel" aria-label="透明轮廓微调" hidden>
+        <button class="btn btn-ghost" id="silhouetteCheck" type="button">检查透明细节</button>
+        <p id="silhouetteStatus" role="status"></p>
+        <div class="silhouette-actions" id="silhouetteActions" hidden>
+          <label class="stk-opt"><input type="checkbox" id="silhouetteMark" checked> 标出改动</label>
+          <button class="btn btn-ghost" id="silhouetteCancel" type="button">返回原图纸</button>
+          <button class="btn btn-primary" id="silhouetteApply" type="button">应用微调</button>
+        </div>
+      </section>
+      <div class="source-compare-craft-row">
+        <button class="btn btn-ghost craft-option" type="button" id="sourceCompareCraft" aria-pressed="false">试试少孤珠</button>
+        <span>保持尺寸和品牌不变。</span>
+      </div>
+    </div>
+    <div class="modal-foot source-compare-foot">
+      <p id="sourceCompareFeedback" class="source-compare-feedback" role="status" aria-atomic="true"></p>
+      <button class="btn btn-ghost" type="button" id="sourceCompareCrop" aria-haspopup="dialog" aria-controls="cropOverlay">调整裁剪</button>
+      <button class="btn btn-primary" type="button" id="sourceCompareDownload">下载分板 PDF</button>
+    </div>
+  </div>
+</div>
+
+<!-- Optional paper formats; regular PDF remains a single click. -->
+<div class="modal-overlay" id="paperOverlay" role="dialog" aria-modal="true" aria-labelledby="paperTitle" hidden>
+  <div class="modal paper-modal">
+    <div class="modal-head">
+      <h2 id="paperTitle">纸本选项</h2>
+      <button class="modal-close" type="button" id="paperClose" aria-label="关闭">&times;</button>
+    </div>
+    <div class="modal-body">
+      <fieldset class="paper-edition">
+        <legend>打印样式（均保留色号和数量）</legend>
+        <label class="paper-choice"><input id="paperColor" type="radio" name="paperInk" value="color" checked><span><strong>彩色图纸</strong></span></label>
+        <label class="paper-choice"><input id="paperMono" type="radio" name="paperInk" value="mono"><span><strong>黑白省墨</strong></span></label>
+      </fieldset>
+      <div class="paper-stock">
+        <label for="paperFormat">打印纸张</label>
+        <select class="text-input" id="paperFormat"><option value="a4">A4 · 210 × 297 毫米</option><option value="letter">US Letter · 8.5 × 11 英寸</option></select>
+      </div>
+      <label class="paper-choice" id="paperBlankOption" hidden><input id="paperSkipBlank" type="checkbox"><span><strong id="paperBlankLabel">跳过空板页</strong><small>封面仍标出摆放位置，保留原板号。</small></span></label>
+      <label class="paper-choice"><input id="paperScale" type="checkbox"><span><strong>按实物孔距输出</strong><small>适合垫在透明拼板下，网格不随纸张缩放。</small></span></label>
+      <div class="paper-pitch" id="paperPitchPanel" hidden>
+        <label for="paperPitch">相邻孔中心距</label>
+        <div class="paper-measure"><input class="text-input" id="paperPitch" type="number" inputmode="decimal" min="2" max="6" step="0.01" value="5" aria-describedby="paperPitchHint paperFootprint paperFixedHint"> <span>毫米</span></div>
+        <p id="paperPitchHint">量 11 个孔中心之间的总长，再除以 10。</p>
+        <p id="paperFootprint" class="paper-footprint" hidden></p>
+      </div>
+      <label class="paper-choice" id="paperSingleOption" hidden><input id="paperSingle" type="checkbox"><span><strong>单页图纸</strong><small>图例和两条校准尺完整保留。</small></span></label>
+      <p class="paper-receipt" id="paperReceipt" role="status" hidden></p>
+    </div>
+    <div class="modal-foot paper-foot">
+      <p id="paperFixedHint" hidden>打印选「实际大小 100%」。首页可校验横竖比例，单独打印板页也有 50 毫米标尺。</p>
+      <button class="btn btn-primary" id="paperDownload" type="button">下载 PDF</button>
+    </div>
+  </div>
+</div>
+
+<!-- Save modal -->
+<div class="modal-overlay" id="saveModal" role="dialog" aria-modal="true" aria-labelledby="cloudPublishTitle" aria-describedby="cloudPublishHint" hidden>
+  <div class="modal">
+    <div class="modal-head">
+      <h2 id="cloudPublishTitle">发布到公开画廊</h2>
+      <button class="modal-close" id="saveModalClose" aria-label="关闭">&times;</button>
+    </div>
+    <div class="modal-body">
+      <p class="cloud-publish-hint" id="cloudPublishHint">图纸、缩略图和所填名称将显示在公开画廊。不上传原图，也不会自动使用照片文件名。只想自己留存，请选「存本地」。</p>
+      <label class="field-label" for="saveName">公开图纸名称</label>
+      <input type="text" id="saveName" class="text-input" placeholder="未命名图纸" maxlength="80">
+      <div class="save-preview" id="savePreview">
+        <span id="savePreviewMeta">—</span>
+      </div>
+    </div>
+    <div class="modal-foot">
+      <button class="btn btn-ghost" id="saveCancel">取消</button>
+      <button class="btn btn-primary" id="saveConfirm">发布图纸</button>
+    </div>
+    <div class="save-result" id="saveResult" hidden>
+      <div class="save-result-title">已发布，分享链接：</div>
+      <div class="share-link-row">
+        <input type="text" id="shareLink" class="text-input" readonly aria-label="分享链接">
+        <button class="btn btn-ghost" id="copyLinkBtn">复制</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Gallery overlay: cloud (shared) + local (IndexedDB library) tabs -->
+<div class="gallery-overlay" id="galleryOverlay" role="dialog" aria-modal="true" aria-label="图纸库" hidden>
+  <div class="gallery">
+    <div class="gallery-head">
+      <div class="gal-tabs" id="galTabs" role="tablist" aria-label="图纸来源">
+        <button type="button" class="gal-tab active" id="galTabCloud" role="tab" aria-selected="true" aria-controls="galleryGrid" tabindex="0">云端画廊</button>
+        <button type="button" class="gal-tab" id="galTabLocal" role="tab" aria-selected="false" aria-controls="galleryGrid" tabindex="-1">本地图纸</button>
+      </div>
+      <button class="modal-close" id="galleryClose" aria-label="关闭">&times;</button>
+    </div>
+    <!-- aria-labelledby follows the SELECTED tab (roving tabindex + arrow
+         keys are wired in app-cloud.js) so screen readers announce which tab
+         owns the visible list -->
+    <div class="gallery-grid" id="galleryGrid" role="tabpanel" aria-labelledby="galTabCloud" tabindex="0">
+      <div class="palette-empty">加载中…</div>
+    </div>
+    <button class="btn btn-ghost gallery-more" id="galleryMore" hidden>加载更多</button>
+  </div>
+</div>
+
+<!-- Bead stock entry -->
+<div class="gallery-overlay" id="stockOverlay" role="dialog" aria-modal="true" aria-label="豆子库存" hidden>
+  <div class="gallery stock-gallery">
+    <div class="gallery-head stock-head">
+      <h2>豆子库存 · <span id="stockBrandName">—</span></h2>
+      <button class="modal-close" id="stockClose" aria-label="关闭">&times;</button>
+    </div>
+    <div class="stock-toolbar">
+      <input type="text" id="stockFilter" class="cmp-filter" placeholder="搜索色号 / HEX" aria-label="搜索色号 / HEX">
+      <label class="stk-opt" title="只显示还没录入数量的色，便于聚焦录入">
+        <input type="checkbox" id="stockOnlyUnentered"> 只看未录入
+      </label>
+      <button class="btn btn-ghost stock-strict" id="stockStrictBtn" title="严格模式：未录入的色按 0 颗处理，不会配出你没登记的色；关闭则未录入按不限处理">未录入按不限计</button>
+      <span class="stk-sep" aria-hidden="true"></span>
+      <span class="stk-step-label">步进</span>
+      <div class="stk-step" id="stockStep" role="group" aria-label="步进数量">
+        <button type="button" data-step="1" class="active">1</button>
+        <button type="button" data-step="10">10</button>
+        <button type="button" data-step="50">50</button>
+      </div>
+      <span class="stk-sep" aria-hidden="true"></span>
+      <button class="btn btn-ghost stock-bulk" data-v="0" title="推荐：先全部归 0，再只填你实际持有的色">全部 0</button>
+      <button class="btn btn-ghost stock-bulk" data-v="100">全部 100</button>
+      <button class="btn btn-ghost stock-bulk" data-v="all">全部不限</button>
+      <span class="stk-sep" aria-hidden="true"></span>
+      <button class="btn btn-ghost" id="stockImportBtn" title="粘贴文本批量导入数量，如 A1:50, B3:100">导入…</button>
+      <button class="btn btn-ghost" id="stockExportBtn" title="把当前品牌的已录入库存导出为带品牌标记的 CSV">导出</button>
+      <select id="stockProfileSel" class="cmp-select" title="库存档案" aria-label="库存档案"></select>
+      <button class="btn btn-ghost" id="stockProfileSave" title="把当前所有品牌的库存存为命名档案">存档案</button>
+      <button class="btn btn-ghost" id="stockProfileDel" title="删除选中的档案">删档案</button>
+    </div>
+    <div class="stock-grid" id="stockGrid"></div>
+    <div class="modal-foot stock-foot">
+      <div class="stock-summary" id="stockSummary">—</div>
+      <button class="btn btn-primary" id="stockDone">完成</button>
+    </div>
+  </div>
+</div>
+
+<!-- Stock import (paste text/CSV) -->
+<div class="modal-overlay" id="stockImportOverlay" role="dialog" aria-modal="true" aria-label="批量导入库存" hidden>
+  <div class="modal modal--sm">
+    <div class="modal-head">
+      <h2>批量导入库存</h2>
+      <button class="modal-close" id="stockImportClose" aria-label="关闭">&times;</button>
+    </div>
+    <div class="modal-body">
+      <label class="field-label" for="stockImportText">粘贴文本（当前品牌：<span id="stockImportBrand">—</span>）</label>
+      <textarea id="stockImportText" aria-describedby="stockImportHint" data-modal-initial-focus class="text-input stk-import-text" rows="8" spellcheck="false"
+        placeholder="每行一条，支持：&#10;A1:50&#10;B3 = 100&#10;C2,80&#10;D5 20"></textarea>
+      <div class="stk-import-hint" id="stockImportHint">导入会覆盖清单中已有色号的数量。可粘贴本工具导出的 CSV，或每行填写色号与数量（如 A1:50）。无品牌的旧清单按当前品牌导入。</div>
+      <div role="status" aria-atomic="true"><div class="stk-import-result" id="stockImportResult" hidden></div></div>
+    </div>
+    <div class="modal-foot">
+      <button class="btn btn-ghost" id="stockImportCancel">取消</button>
+      <button class="btn btn-primary" id="stockImportApply">导入</button>
+    </div>
+  </div>
+</div>
+
+<!-- Shopping list (what the pattern still needs vs stock) -->
+<div class="gallery-overlay" id="shoppingOverlay" role="dialog" aria-modal="true" aria-label="采购清单" hidden>
+  <div class="gallery shopping-gallery">
+    <div class="gallery-head shopping-head">
+      <h2>采购清单</h2>
+      <div class="shopping-tools">
+        <select id="shoppingBrand" class="cmp-select" aria-label="采购目标品牌"></select>
+        <button class="btn btn-ghost cmp-export" id="shoppingExportImg">导出图片</button>
+        <button class="btn btn-ghost cmp-export" id="shoppingExport">导出 CSV</button>
+      </div>
+      <button class="modal-close" id="shoppingClose" aria-label="关闭">&times;</button>
+    </div>
+    <div class="shopping-summary" id="shoppingSummary">—</div>
+    <div class="compare-wrap" id="shoppingWrap">
+      <table class="cmp-table" id="shoppingTable"></table>
+    </div>
+  </div>
+</div>
+
+<!-- Cross-brand color-code comparison table -->
+<div class="gallery-overlay" id="compareOverlay" role="dialog" aria-modal="true" aria-label="色号对照表" hidden>
+  <div class="gallery compare-gallery">
+    <div class="gallery-head compare-head">
+      <h2>品牌色号对照表</h2>
+      <div class="compare-tabs" id="compareTabs">
+        <button class="ctab active" data-tab="used">图纸用色</button>
+        <button class="ctab" data-tab="full">全色卡</button>
+      </div>
+      <div class="compare-tools">
+        <span class="cmp-srcbtn"><select id="compareBrand" class="cmp-select" aria-label="对照源品牌"></select></span>
+        <input type="search" id="compareFilter" class="cmp-filter" placeholder="搜索色号…" aria-label="筛选色号">
+        <button class="btn btn-ghost cmp-export" id="compareExportImg">导出图片</button>
+        <button class="btn btn-ghost cmp-export" id="compareExport">导出 CSV</button>
+      </div>
+      <button class="modal-close" id="compareClose" aria-label="关闭">&times;</button>
+    </div>
+    <div class="compare-wrap" id="compareWrap">
+      <div class="palette-empty">加载中…</div>
+    </div>
+  </div>
+</div>
+
+<!-- Color-code conversion target picker — custom sheet, because the native
+     <select> popup on mobile is an unstyled white dialog that clashes with the theme -->
+<div class="modal-overlay" id="convOverlay" role="dialog" aria-modal="true" aria-label="选择色号对照品牌" hidden>
+  <div class="modal conv-sheet">
+    <div class="modal-head">
+      <div class="conv-sheet-title">
+        <h2>色号对照</h2>
+        <div class="conv-sheet-sub">在色卡清单中同时标注其他品牌的对应色号</div>
+      </div>
+      <button class="modal-close" id="convClose" aria-label="关闭">&times;</button>
+    </div>
+    <div class="conv-list" id="convList"></div>
+  </div>
+</div>
+
+<!-- Color picker (for replace) -->
+<div class="modal-overlay" id="replaceOverlay" role="dialog" aria-modal="true" aria-label="替换颜色" hidden>
+  <div class="modal">
+    <div class="modal-head">
+      <h2>替换颜色</h2>
+      <button class="modal-close" id="replaceClose" aria-label="关闭">&times;</button>
+    </div>
+    <div class="modal-body">
+      <div class="replace-from" id="replaceFrom">—</div>
+      <div class="replace-search">
+        <label class="field-label" for="replaceSearch">查找替换色</label>
+        <input class="text-input" type="search" id="replaceSearch" placeholder="色号、名称或品牌" autocomplete="off" data-modal-initial-focus>
+        <p id="replaceStatus" class="replace-status" role="status"></p>
+      </div>
+      <div class="color-picker" id="colorPicker"></div>
+    </div>
+  </div>
+</div>
+
+<!-- Crop editor -->
+<div class="modal-overlay" id="cropOverlay" role="dialog" aria-modal="true" aria-label="裁剪与旋转" hidden>
+  <div class="modal modal--md crop-modal">
+    <div class="modal-head">
+      <h2>裁剪与旋转</h2>
+      <button class="modal-close" id="cropClose" aria-label="关闭">&times;</button>
+    </div>
+    <div class="modal-body crop-body">
+      <div class="crop-stage" id="cropStage"><canvas id="cropCanvas" tabindex="0" role="application" aria-label="照片裁剪区域" aria-describedby="cropPointHint cropCursorStatus cropPlan"></canvas></div>
+      <div class="crop-side">
+        <span id="cropCursorStatus" class="sr-only" role="status"></span>
+        <p class="crop-point-hint" id="cropPointHint" role="status">拖动角点，或点两个对角。键盘用方向键移动，回车定点。</p>
+        <div class="crop-toolbar">
+          <button class="btn btn-ghost" id="cropRotL" title="逆时针90°">⟲ 90°</button>
+          <button class="btn btn-ghost" id="cropRotR" title="顺时针90°">⟳ 90°</button>
+          <label class="crop-aspect"><input type="checkbox" id="cropSquare"> 锁定 1:1</label>
+          <span class="crop-info" id="cropInfo">—</span>
+        </div>
+        <p class="crop-plan" id="cropPlan"></p>
+      </div>
+    </div>
+    <div class="modal-foot">
+      <button class="btn btn-ghost" id="cropSkip">保留原图</button>
+      <button class="btn btn-primary" id="cropApply" aria-describedby="cropPlan">应用裁剪</button>
+    </div>
+  </div>
+</div>
+
+<!-- Guided assembly (board-first, row-by-row) -->
+<div class="gallery-overlay assembly-overlay" id="assemblyOverlay" role="dialog" aria-modal="true" aria-label="引导拼搭" hidden>
+  <div class="assembly" id="assemblyPanel">
+    <div class="asm-head">
+      <h2>引导拼搭</h2>
+      <div class="asm-pos">
+        <span id="asmBoardLabel">板 1/1</span>
+        <span class="asm-pos-sep">·</span>
+        <span id="asmRowLabel">行 1/1</span>
+        <button class="btn btn-ghost asm-tool asm-guide-toggle" id="asmGuideBtn" type="button" aria-pressed="false" aria-controls="asmGuidePanel">编号</button>
+      </div>
+      <div class="asm-head-tools">
+        <label class="stk-opt" title="显示网格线"><input type="checkbox" id="asmShowGrid" checked> 网格</label>
+        <button class="btn btn-ghost asm-tool" id="asmSortBtn" title="切换当前行色卡排序方式">出现顺序</button>
+        <button class="btn btn-ghost asm-tool" id="asmFocusBtn" title="专注模式：隐藏色卡条，放大画布">专注</button>
+      </div>
+      <button class="modal-close" id="asmClose" aria-label="关闭">&times;</button>
+    </div>
+    <div class="asm-core">
+      <details class="asm-map-panel" id="asmMapPanel">
+        <summary id="asmMapToggle">拼板地图</summary>
+        <div class="asm-map-popover">
+          <div class="asm-map-scroll"><div class="asm-board-map" id="asmBoardMap"></div></div>
+          <div class="asm-map-foot">
+            <p>与分板 PDF 编号一致。跳板不确认行。</p>
+            <button class="btn btn-ghost asm-reset" id="asmReset" type="button" aria-haspopup="dialog" aria-controls="asmResetOverlay" hidden>重置进度…</button>
+          </div>
+        </div>
+      </details>
+      <div class="asm-stage" id="asmStage"><canvas id="asmCanvas" role="img" aria-label="当前拼板示意：高亮行与已拼/未拼豆子"></canvas></div>
+      <div class="asm-side">
+        <section class="asm-guide" id="asmGuidePanel" aria-label="当前行的图例编号" hidden>
+          <p>编号与 PDF 图例一致。横向滑动查看本行各列。</p>
+          <ol class="asm-guide-strip" id="asmGuideStrip" tabindex="0" aria-label="当前位置，从左到右"></ol>
+        </section>
+        <div class="asm-colors" id="asmColors"></div>
+      </div>
+    </div>
+    <div class="asm-controls">
+      <button class="btn btn-ghost asm-nav" id="asmPrevBoard" title="上一板，优先定位未拼行">« 上一板</button>
+      <button class="btn btn-ghost asm-nav asm-big" id="asmPrev">‹ 上一行</button>
+      <div class="asm-progress" id="asmProgress" role="progressbar" aria-label="拼搭确认进度" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><div class="asm-progress-fill" id="asmProgressFill"></div></div>
+      <button class="btn btn-primary asm-nav asm-big" id="asmNext">确认本行 ✓</button>
+      <button class="btn btn-ghost asm-nav" id="asmNextBoard" title="下一板，优先定位未拼行">下一板 »</button>
+    </div>
+    <div class="asm-foot">
+      <span class="asm-hint" id="asmHint" aria-live="polite">—</span>
+      <button class="btn btn-ghost asm-tool" id="asmSupplyBtn" type="button" aria-haspopup="dialog" aria-controls="asmSupplyOverlay">本板备料</button>
+      <button class="btn btn-ghost asm-tool" id="asmUnmark" disabled>撤销本行</button>
+    </div>
+  </div>
+</div>
+
+<!-- Remaining colors for the active physical pegboard. -->
+<div class="modal-overlay" id="asmSupplyOverlay" role="dialog" aria-modal="true" aria-labelledby="asmSupplyTitle" hidden>
+  <div class="modal asm-supply-modal">
+    <div class="modal-head">
+      <h2 id="asmSupplyTitle">本板备料</h2>
+      <button class="modal-close" type="button" id="asmSupplyClose" aria-label="关闭">&times;</button>
+    </div>
+    <div class="asm-supply-top">
+      <p id="asmSupplyMeta" class="asm-supply-summary" role="status"></p>
+      <p class="asm-supply-note">只统计本板尚未确认的行。不会扣减库存，也不代表缺料。</p>
+      <label for="asmSupplyQuery" class="sr-only">搜索图例编号或品牌色号</label>
+      <input class="text-input" id="asmSupplyQuery" type="search" placeholder="搜图例编号或品牌色号">
+    </div>
+    <div class="modal-body">
+      <ul id="asmSupplyList" class="asm-supply-list" aria-label="按数量排序的本板待用颜色"></ul>
+      <textarea class="text-input asm-supply-fallback" id="asmSupplyFallback" aria-label="完整本板清单" readonly hidden></textarea>
+    </div>
+    <div class="modal-foot asm-supply-foot">
+      <p id="asmSupplyNotice" role="status"></p>
+      <button class="btn btn-ghost" id="asmSupplyDownload" type="button">保存 CSV</button>
+      <button class="btn btn-primary" id="asmSupplyCopy" type="button">复制完整清单</button>
+    </div>
+  </div>
+</div>
+
+<!-- Scope the destructive action to this chart's local progress. -->
+<div class="modal-overlay" id="asmResetOverlay" role="dialog" aria-modal="true" aria-labelledby="asmResetTitle" aria-describedby="asmResetScope asmResetBoundary" hidden>
+  <div class="modal asm-reset-modal">
+    <div class="modal-head"><h2 id="asmResetTitle">清空这张图纸的进度？</h2></div>
+    <div class="modal-body">
+      <p id="asmResetScope"></p>
+      <p id="asmResetBoundary">只清除本机这张图纸的拼搭记录。图纸、库存和其他图纸的记录不变。</p>
+      <p id="asmResetError" role="alert"></p>
+    </div>
+    <div class="modal-foot">
+      <button class="btn btn-ghost" id="asmResetCancel" type="button">保留进度</button>
+      <button class="btn btn-ghost asm-reset-commit" id="asmResetConfirm" type="button">清空进度</button>
+    </div>
+  </div>
+</div>
+
+<!-- Quality-cost advisor (Pareto scan) -->
+<div class="modal-overlay" id="scanOverlay" role="dialog" aria-modal="true" aria-labelledby="scanTitle" hidden>
+  <div class="modal modal--lg scan-modal">
+    <div class="modal-head">
+      <h2 id="scanTitle">尺寸顾问</h2>
+      <button class="modal-close" id="scanClose" type="button" aria-label="关闭">&times;</button>
+    </div>
+    <div class="modal-body">
+      <div class="scan-rec" id="scanRec" hidden></div>
+      <p class="scan-sub">比较不同列数的图纸和所需拼板范围。还原度是系统估算，未核对你的库存。</p>
+      <details class="source-extra scan-details" id="scanDetails" hidden>
+        <summary>查看完整比较</summary>
+        <div class="scan-chart-wrap"><canvas id="scanChart" width="560" height="220" role="img" aria-label="豆数与还原度曲线，比较数值见下表"></canvas></div>
+        <div class="scan-legend" id="scanLegend" aria-hidden="true"></div>
+        <table class="scan-table" aria-label="每种尺寸和配色的完整比较">
+          <thead><tr><th scope="col">尺寸和配色</th><th scope="col">拼板</th><th scope="col">豆数</th><th scope="col">还原度</th></tr></thead>
+          <tbody id="scanRows"></tbody>
+        </table>
+      </details>
+    </div>
+    <div class="modal-foot scan-foot">
+      <div class="scan-progress" id="scanProgress">—</div>
+      <span class="sr-only" id="scanAnnounce" role="status" aria-atomic="true"></span>
+      <button class="btn btn-primary" id="scanApply" type="button" disabled>应用推荐尺寸</button>
+    </div>
+  </div>
+</div>
+
+<div class="modal-overlay" id="cellEditOverlay" role="dialog" aria-modal="true" aria-labelledby="cellEditTitle" hidden>
+  <div class="modal cell-edit-modal">
+    <div class="modal-head">
+      <h2 id="cellEditTitle">修正一格</h2>
+      <button class="modal-close" type="button" id="cellEditClose" aria-label="关闭">&times;</button>
+    </div>
+    <div class="modal-body cell-edit-body">
+      <p class="cell-edit-note">点总览或填写总图行列。以导出图纸的方向为准。</p>
+      <div class="cell-edit-top">
+        <canvas id="cellEditOverview" width="150" height="96" role="img" aria-label="图纸总览，可以点选，也可填写行列"></canvas>
+        <div class="cell-edit-xy">
+          <label>总图行<input class="text-input" type="number" id="cellEditY" min="1" step="1" inputmode="numeric"></label>
+          <label>总图列<input class="text-input" type="number" id="cellEditX" min="1" step="1" inputmode="numeric"></label>
+        </div>
+      </div>
+      <p class="cell-edit-active" id="cellEditActive" role="status"></p>
+      <div id="cellEditWindow" class="cell-edit-window" role="group" tabindex="0" aria-label="附近的豆，用方向键选择"></div>
+      <div class="cell-edit-choice">
+        <label for="cellEditColor">新豆色</label>
+        <select class="text-input" id="cellEditColor"></select>
+      </div>
+      <p class="cell-edit-note" id="cellEditReason" role="status"></p>
+      <div class="cell-edit-replacement" id="cellEditReplacement" hidden>
+        <p class="cell-edit-note" id="cellEditReplacementHint"></p>
+        <button class="btn btn-ghost" type="button" id="cellEditReplacementBtn" aria-describedby="cellEditReplacementHint">下载替换页 PDF</button>
+      </div>
+    </div>
+    <div class="modal-foot cell-edit-foot">
+      <p class="cell-edit-notice" id="cellEditNotice" role="status"></p>
+      <button class="btn btn-primary" type="button" id="cellEditApply" disabled>应用到这一格</button>
+    </div>
+  </div>
+</div>
+
+<!-- An editable local chart file, not a cloud share. -->
+<div class="modal-overlay" id="portableOverlay" role="dialog" aria-modal="true" aria-labelledby="portableTitle" hidden>
+  <div class="modal portable-modal">
+    <div class="modal-head">
+      <h2 id="portableTitle">图纸文件</h2>
+      <button class="modal-close" type="button" id="portableClose" aria-label="关闭">&times;</button>
+    </div>
+    <div class="modal-body portable-body">
+      <p class="portable-intro">在另一台设备继续编辑或拼搭，不需要登录。文件只包含图纸、色号和拼搭进度，不包含原照片、文件名或库存。</p>
+      <div class="portable-line">
+        <div><h3>保存当前图纸</h3><p id="portableCurrent">还没有可保存的图纸</p></div>
+        <button class="btn btn-ghost" id="portableDownload" type="button" disabled>下载文件</button>
+      </div>
+      <div class="portable-line">
+        <div><h3>打开文件</h3><p>选择 .beadify 文件 · 最大 1 MB</p></div>
+        <button class="btn btn-ghost" id="portableChoose" type="button">选择文件</button>
+        <input id="portableInput" type="file" accept=".beadify" hidden>
+      </div>
+      <section class="portable-preview" id="portablePreview" aria-label="待打开图纸预览" hidden>
+        <canvas id="portableCanvas" width="126" height="96" aria-label="待打开图纸的颜色和轮廓" role="img"></canvas>
+        <div><p class="portable-preview-meta" id="portableMeta"></p><p class="portable-warning" id="portableWarning"></p></div>
+        <button class="btn btn-primary" id="portableApply" type="button">打开这张图纸</button>
+      </section>
+    </div>
+    <p class="portable-status" id="portableStatus" role="status"></p>
+  </div>
+</div>
+
+</body>
+</html>

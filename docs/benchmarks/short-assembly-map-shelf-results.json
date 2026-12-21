@@ -1,0 +1,489 @@
+{
+  "rows": [
+    {
+      "engine": "chromium",
+      "photo": "handset",
+      "width": 568,
+      "height": 320,
+      "forced": false,
+      "dpr": 2,
+      "boardHeight": [
+        131,
+        170
+      ],
+      "boardHeightWithMap": [
+        131,
+        170
+      ],
+      "visiblePegArea": [
+        9604,
+        18769
+      ],
+      "pegSide": [
+        3.3793,
+        4.7241
+      ],
+      "areaMultiple": 1.9543,
+      "rightRailHeight": [
+        131,
+        125
+      ],
+      "mapHitHeight": [
+        38,
+        44
+      ],
+      "openPopCoversConfirmation": [
+        false,
+        false
+      ],
+      "openPopCoversPeg": [
+        true,
+        false
+      ],
+      "confirmedRows": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "undoExact": true,
+      "grid": "08b7feb56def72a86bd972cb9d344ab9d33b3c70257252b824f057e624c84249",
+      "existingPdf": "a8947783e49604c662dccb5476582aa98ee4c6f4f48aa3862795dd128b16eb2e"
+    },
+    {
+      "engine": "chromium",
+      "photo": "handset",
+      "width": 667,
+      "height": 375,
+      "forced": false,
+      "dpr": 2,
+      "boardHeight": [
+        186,
+        225
+      ],
+      "boardHeightWithMap": [
+        186,
+        225
+      ],
+      "visiblePegArea": [
+        23409,
+        36864
+      ],
+      "pegSide": [
+        5.2759,
+        6.6207
+      ],
+      "areaMultiple": 1.5748,
+      "rightRailHeight": [
+        186,
+        180
+      ],
+      "mapHitHeight": [
+        38,
+        44
+      ],
+      "openPopCoversConfirmation": [
+        false,
+        false
+      ],
+      "openPopCoversPeg": [
+        true,
+        false
+      ],
+      "confirmedRows": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "undoExact": true,
+      "grid": "08b7feb56def72a86bd972cb9d344ab9d33b3c70257252b824f057e624c84249",
+      "existingPdf": "a8947783e49604c662dccb5476582aa98ee4c6f4f48aa3862795dd128b16eb2e"
+    },
+    {
+      "engine": "chromium",
+      "photo": "handset",
+      "width": 460,
+      "height": 280,
+      "forced": false,
+      "dpr": 2,
+      "boardHeight": [
+        115,
+        130
+      ],
+      "boardHeightWithMap": [
+        115,
+        130
+      ],
+      "visiblePegArea": [
+        6724,
+        9409
+      ],
+      "pegSide": [
+        2.8276,
+        3.3448
+      ],
+      "areaMultiple": 1.3993,
+      "rightRailHeight": [
+        115,
+        85
+      ],
+      "mapHitHeight": [
+        38,
+        44
+      ],
+      "openPopCoversConfirmation": [
+        false,
+        false
+      ],
+      "openPopCoversPeg": [
+        true,
+        false
+      ],
+      "confirmedRows": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "undoExact": true,
+      "grid": "08b7feb56def72a86bd972cb9d344ab9d33b3c70257252b824f057e624c84249",
+      "existingPdf": "a8947783e49604c662dccb5476582aa98ee4c6f4f48aa3862795dd128b16eb2e"
+    },
+    {
+      "engine": "chromium",
+      "photo": "handset",
+      "width": 320,
+      "height": 568,
+      "forced": false,
+      "dpr": 2,
+      "boardHeight": [
+        93.625,
+        93.625
+      ],
+      "boardHeightWithMap": [
+        0,
+        93.625
+      ],
+      "visiblePegArea": [
+        3675.39,
+        3675.39
+      ],
+      "pegSide": [
+        2.0905,
+        2.0905
+      ],
+      "areaMultiple": 1.0,
+      "rightRailHeight": [
+        0,
+        0
+      ],
+      "mapHitHeight": [
+        36,
+        36
+      ],
+      "openPopCoversConfirmation": [
+        false,
+        false
+      ],
+      "openPopCoversPeg": [
+        false,
+        false
+      ],
+      "confirmedRows": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "undoExact": true,
+      "grid": "08b7feb56def72a86bd972cb9d344ab9d33b3c70257252b824f057e624c84249",
+      "existingPdf": "a8947783e49604c662dccb5476582aa98ee4c6f4f48aa3862795dd128b16eb2e"
+    },
+    {
+      "engine": "chromium",
+      "photo": "handset",
+      "width": 1366,
+      "height": 900,
+      "forced": false,
+      "dpr": 1,
+      "boardHeight": [
+        632,
+        632
+      ],
+      "boardHeightWithMap": [
+        500.5,
+        500.5
+      ],
+      "visiblePegArea": [
+        358801,
+        358801
+      ],
+      "pegSide": [
+        20.6552,
+        20.6552
+      ],
+      "areaMultiple": 1.0,
+      "rightRailHeight": [
+        0,
+        0
+      ],
+      "mapHitHeight": [
+        36,
+        36
+      ],
+      "openPopCoversConfirmation": [
+        false,
+        false
+      ],
+      "openPopCoversPeg": [
+        false,
+        false
+      ],
+      "confirmedRows": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "undoExact": true,
+      "grid": "08b7feb56def72a86bd972cb9d344ab9d33b3c70257252b824f057e624c84249",
+      "existingPdf": "a8947783e49604c662dccb5476582aa98ee4c6f4f48aa3862795dd128b16eb2e"
+    },
+    {
+      "engine": "chromium",
+      "photo": "demo",
+      "width": 568,
+      "height": 320,
+      "forced": false,
+      "dpr": 2,
+      "boardHeight": [
+        131,
+        170
+      ],
+      "boardHeightWithMap": [
+        131,
+        170
+      ],
+      "visiblePegArea": [
+        9604,
+        18769
+      ],
+      "pegSide": [
+        3.3793,
+        4.7241
+      ],
+      "areaMultiple": 1.9543,
+      "rightRailHeight": [
+        131,
+        125
+      ],
+      "mapHitHeight": [
+        38,
+        44
+      ],
+      "openPopCoversConfirmation": [
+        false,
+        false
+      ],
+      "openPopCoversPeg": [
+        true,
+        false
+      ],
+      "confirmedRows": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "undoExact": true,
+      "grid": "1aa0b6bb7a7128fbfcb01e1d61985e3758f72700cd01c89ffc0b13a59b529427",
+      "existingPdf": "fa6b7eb0ab1218eb13c9d13f45194a055548e2833e03c85f0fd7331b3939f51d"
+    },
+    {
+      "engine": "firefox",
+      "photo": "handset",
+      "width": 568,
+      "height": 320,
+      "forced": false,
+      "dpr": 1,
+      "boardHeight": [
+        131,
+        170
+      ],
+      "boardHeightWithMap": [
+        131,
+        170
+      ],
+      "visiblePegArea": [
+        9604,
+        18769
+      ],
+      "pegSide": [
+        3.3793,
+        4.7241
+      ],
+      "areaMultiple": 1.9543,
+      "rightRailHeight": [
+        131,
+        125
+      ],
+      "mapHitHeight": [
+        38,
+        44
+      ],
+      "openPopCoversConfirmation": [
+        false,
+        false
+      ],
+      "openPopCoversPeg": [
+        true,
+        false
+      ],
+      "confirmedRows": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "undoExact": true,
+      "grid": "a039b903e4605ac5f6c9ddaa4018166a176e291c9d7ff08c8e7fa5941e0d280d",
+      "existingPdf": "0a3c83f7a6e2f0466d277e1d0ad971c9022f92cafb302321bffa95cdbb0b68cb"
+    },
+    {
+      "engine": "webkit",
+      "photo": "handset",
+      "width": 568,
+      "height": 320,
+      "forced": false,
+      "dpr": 2,
+      "boardHeight": [
+        131,
+        170
+      ],
+      "boardHeightWithMap": [
+        131,
+        170
+      ],
+      "visiblePegArea": [
+        9604,
+        18769
+      ],
+      "pegSide": [
+        3.3793,
+        4.7241
+      ],
+      "areaMultiple": 1.9543,
+      "rightRailHeight": [
+        131,
+        125
+      ],
+      "mapHitHeight": [
+        38,
+        44
+      ],
+      "openPopCoversConfirmation": [
+        false,
+        false
+      ],
+      "openPopCoversPeg": [
+        true,
+        false
+      ],
+      "confirmedRows": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "undoExact": true,
+      "grid": "724dd4bd1a5564e89183f7115befe960002efa485c70a6a1b940ef20f11a87d5",
+      "existingPdf": "bd50dcdabdde8da69547a47a7d7200af45515ac49639e9d17657630d4037c5c8"
+    },
+    {
+      "engine": "chromium",
+      "photo": "handset",
+      "width": 568,
+      "height": 320,
+      "forced": true,
+      "dpr": 2,
+      "boardHeight": [
+        131,
+        170
+      ],
+      "boardHeightWithMap": [
+        131,
+        170
+      ],
+      "visiblePegArea": [
+        9604,
+        18769
+      ],
+      "pegSide": [
+        3.3793,
+        4.7241
+      ],
+      "areaMultiple": 1.9543,
+      "rightRailHeight": [
+        131,
+        125
+      ],
+      "mapHitHeight": [
+        38,
+        44
+      ],
+      "openPopCoversConfirmation": [
+        false,
+        false
+      ],
+      "openPopCoversPeg": [
+        true,
+        false
+      ],
+      "confirmedRows": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "undoExact": true,
+      "grid": "08b7feb56def72a86bd972cb9d344ab9d33b3c70257252b824f057e624c84249",
+      "existingPdf": "a8947783e49604c662dccb5476582aa98ee4c6f4f48aa3862795dd128b16eb2e"
+    }
+  ],
+  "narrowAdditionalChecks": [
+    {
+      "engine": "firefox",
+      "width": 320,
+      "height": 568,
+      "forced": false,
+      "boardHeight": 90.61666870117188,
+      "afterOpenHeight": 90.61666870117188,
+      "dpr": 1,
+      "pdf": "0a3c83f7a6e2f0466d277e1d0ad971c9022f92cafb302321bffa95cdbb0b68cb",
+      "grid": "a039b903e4605ac5f6c9ddaa4018166a176e291c9d7ff08c8e7fa5941e0d280d"
+    },
+    {
+      "engine": "webkit",
+      "width": 320,
+      "height": 568,
+      "forced": false,
+      "boardHeight": 93.625,
+      "afterOpenHeight": 93.625,
+      "dpr": 2,
+      "pdf": "bd50dcdabdde8da69547a47a7d7200af45515ac49639e9d17657630d4037c5c8",
+      "grid": "724dd4bd1a5564e89183f7115befe960002efa485c70a6a1b940ef20f11a87d5"
+    },
+    {
+      "engine": "chromium",
+      "width": 320,
+      "height": 568,
+      "forced": true,
+      "boardHeight": 93.625,
+      "afterOpenHeight": 93.625,
+      "dpr": 2,
+      "pdf": "a8947783e49604c662dccb5476582aa98ee4c6f4f48aa3862795dd128b16eb2e",
+      "grid": "08b7feb56def72a86bd972cb9d344ab9d33b3c70257252b824f057e624c84249"
+    }
+  ]
+}
